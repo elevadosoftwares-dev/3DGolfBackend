@@ -1,0 +1,34 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/languages/:code"
+  method: PATCH
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: code
+      value: es
+      description: language code
+  body:
+    type: json
+    content: |-
+      {
+        "nativeName": "Español",
+        "isActive": true
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "code": "es",
+        "name": "Spanish",
+        "nativeName": "Español",
+        "isActive": true,
+        "isDefault": false,
+        "createdAt": "2026-11-26T09:18:13.689Z"
+      }
+order: 1000

@@ -1,0 +1,17 @@
+$kind: http-request
+description: |-
+  Deletes a file **nothing uses**. Files used by a draft lesson, a course cover, or any published version (even an old one) are kept, so published courses never break. **Permission:** `courses.manage`.
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 409 | `ASSET_IN_USE` | `details` has the same `usage` object as **Get file** |
+url: "{{baseUrl}}/api/admin/media/:id"
+method: DELETE
+pathVariables:
+  - key: id
+    value: "{{assetId}}"
+    description: asset UUID
+examples: ./.resources/Delete file.resources/examples
+order: 5000

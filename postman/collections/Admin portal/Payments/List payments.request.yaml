@@ -1,0 +1,66 @@
+$kind: http-request
+description: |-
+  Payments recorded by staff, newest first. **Permission:** `payments.read`.
+
+  | Param | Type | Default | Rules |
+  |---|---|---|---|
+  | `q` | string | – | student name/email, course title, reference; max 100 |
+  | `purpose` | string | all | `course`, `retake_fee` |
+  | `method` | string | all | a method (also `online`, reserved for a future payment provider) |
+  | `status` | string | all | `paid` (not voided), `voided` |
+  | `courseId` | uuid | – | one course |
+  | `userId` | uuid | – | one student |
+  | `enrolmentId` | uuid | – | one enrolment (enrolment page → Payments) |
+  | `assessmentId` | uuid | – | retake fees of one assessment |
+  | `from` | ISO datetime | – | `paidAt` on or after, with offset |
+  | `to` | ISO datetime | – | `paidAt` before |
+  | `sort` | string | `newest` | `newest`, `oldest` (by `paidAt`), `amount` |
+  | `page` | integer | 1 | ≥ 1 |
+  | `pageSize` | integer | 20 | 1-100 |
+
+  Besides `data` and `pagination` the response has **`totals`**: `[{ currency, amountMinor, count }]` over **all** matching payments (not just this page), voided ones left out. One row per currency.
+
+  **Payment**: `{ id, purpose (course | retake_fee), status (paid | voided), student { id, email, firstName, lastName }, course { id, slug, title }, enrolmentId, assessment { id, title } | null, amountMinor, currency, method, reference, note, paidAt, recordedBy { id, name }, createdAt, usedFor { attemptId, attemptNumber, usedAt } | null, voided { at, by { id, name }, reason } | null }`.
+
+  `usedFor` is set on a retake-fee payment once the retake it paid for has started.
+url: "{{baseUrl}}/api/admin/payments?sort=newest&page=1&pageSize=20"
+method: GET
+queryParams:
+  - key: q
+    value: ""
+    disabled: true
+  - key: purpose
+    value: ""
+    disabled: true
+  - key: method
+    value: ""
+    disabled: true
+  - key: status
+    value: ""
+    disabled: true
+  - key: courseId
+    value: ""
+    disabled: true
+  - key: userId
+    value: ""
+    disabled: true
+  - key: enrolmentId
+    value: ""
+    disabled: true
+  - key: assessmentId
+    value: ""
+    disabled: true
+  - key: from
+    value: ""
+    disabled: true
+  - key: to
+    value: ""
+    disabled: true
+  - key: sort
+    value: newest
+  - key: page
+    value: "1"
+  - key: pageSize
+    value: "20"
+examples: ./.resources/List payments.resources/examples
+order: 1000

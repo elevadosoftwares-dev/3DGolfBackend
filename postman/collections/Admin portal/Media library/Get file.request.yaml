@@ -1,0 +1,10 @@
+$kind: http-request
+description: "File details plus `usage`: which lessons (by course and language) and course covers use it in drafts, how many published versions include it, the certificate templates using it as logo or signature (`certificateTemplates [{ templateId, name }]`) and how many issued certificates print it (`issuedCertificates`). Show this before offering **Delete**. **Permission:** `courses.read`."
+url: "{{baseUrl}}/api/admin/media/:id"
+method: GET
+pathVariables:
+  - key: id
+    value: "{{assetId}}"
+    description: asset UUID
+examples: ./.resources/Get file.resources/examples
+order: 3000

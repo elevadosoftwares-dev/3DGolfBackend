@@ -1,0 +1,34 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/app/auth/register"
+  method: POST
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "firstName": "Sam",
+        "lastName": "Player",
+        "email": "sam@example.com",
+        "password": "Passw0rd1",
+        "acceptTerms": true,
+        "marketingConsent": false,
+        "languageCode": "en",
+        "timezone": "Asia/Kolkata"
+      }
+response:
+  statusCode: 409
+  statusText: Conflict
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "code": "EMAIL_TAKEN",
+          "message": "An account with this email already exists"
+        }
+      }
+order: 2000

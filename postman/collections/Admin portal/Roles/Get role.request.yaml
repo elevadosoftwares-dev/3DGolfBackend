@@ -1,0 +1,24 @@
+$kind: http-request
+description: |-
+  **Permission:** `users.read`.
+
+  **Role**: `{ id, name, label, description, isSystem, fullAccess, portal, permissionsEditable, deletable, permissions [key], userCount, activeUserCount, createdAt, updatedAt }`.
+
+  - `name` is the fixed key used in URLs and in `users.role`; `label` is the display name (rename freely, unique ignoring case).
+  - `isSystem`: built-in roles (`admin`, `instructor`, `student`) can't be deleted. `deletable` is `!isSystem`.
+  - `fullAccess: true` (admin only): every permission, always. `permissionsEditable` is false for `admin` and `student`.
+  - `portal`: `admin` (staff, signs in to the admin panel) or `app` (student). Every role except `student` is a staff role.
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 404 | `NOT_FOUND` | no such role |
+url: "{{baseUrl}}/api/admin/roles/:name"
+method: GET
+pathVariables:
+  - key: name
+    value: "{{roleName}}"
+    description: role key (`name` from List roles), e.g. `instructor` or a custom role such as `front_desk`
+examples: ./.resources/Get role.resources/examples
+order: 4000

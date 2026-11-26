@@ -1,0 +1,26 @@
+$kind: http-request
+description: |-
+  Undoes a revoke. The previous expiry date is kept unless a new one is sent (if it has passed in the meantime, the enrolment shows as `expired`; send `expiresAt` or use **Extend access**). **Permission:** `enrolments.manage`.
+
+  | Field | Type | Required | Rules |
+  |---|---|---|---|
+  | `expiresAt` | string | null | No | ISO 8601 with time zone, e.g. `2027-01-31T23:59:59Z` in the future, or `null` for no expiry |
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 409 | `NOT_REVOKED` | access isn't revoked |
+url: "{{baseUrl}}/api/admin/enrolments/:id/restore"
+method: POST
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{enrolmentId}}"
+    description: enrolment UUID
+body:
+  type: json
+  content: "{}"
+examples: ./.resources/Restore access.resources/examples
+order: 6000

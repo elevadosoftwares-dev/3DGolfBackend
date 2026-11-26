@@ -1,0 +1,46 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/courses/:courseId/announcements"
+  method: POST
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: courseId
+      value: 2f89ad0a-b388-4197-9124-ee288e05d6d3
+      description: course UUID
+  body:
+    type: json
+    content: |-
+      {
+        "title": "New putting drills",
+        "body": "Three new drills are in module 2. Try them before Saturday's session.",
+        "audience": "active"
+      }
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "id": "959759b4-a0d4-4bd7-97db-9dc6caff9e90",
+        "courseId": "2f89ad0a-b388-4197-9124-ee288e05d6d3",
+        "title": "New putting drills",
+        "body": "Three new drills are in module 2. Try them before Saturday's session.",
+        "audience": "active",
+        "recipientCount": 2,
+        "createdBy": {
+          "id": "abe269ff-824f-4935-a966-13d6d00d7986",
+          "name": "Casey Coach"
+        },
+        "createdAt": "2026-11-26T09:18:16.194Z",
+        "emails": {
+          "sent": 0,
+          "queued": 2,
+          "failed": 0,
+          "skipped": 0
+        }
+      }
+order: 1000

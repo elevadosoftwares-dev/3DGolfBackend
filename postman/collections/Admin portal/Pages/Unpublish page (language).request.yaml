@@ -1,0 +1,20 @@
+$kind: http-request
+description: |-
+  **Permission:** `pages.manage`.
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 400 | `NOT_PUBLISHED` | not published |
+url: "{{baseUrl}}/api/admin/pages/:slug/translations/:lang/unpublish"
+method: POST
+pathVariables:
+  - key: slug
+    value: privacy-policy
+    description: page slug
+  - key: lang
+    value: en
+    description: language code
+examples: ./.resources/Unpublish page (language).resources/examples
+order: 6000

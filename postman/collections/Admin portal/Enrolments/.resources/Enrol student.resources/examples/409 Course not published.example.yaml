@@ -1,0 +1,28 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/enrolments"
+  method: POST
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "userId": "6ba0d159-e619-4560-b8f7-7edd1eba4062",
+        "courseId": "cb6d7716-f88c-471e-b4ce-34599a0476e4"
+      }
+response:
+  statusCode: 409
+  statusText: Conflict
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "code": "COURSE_NOT_PUBLISHED",
+          "message": "Publish the course before enrolling students"
+        }
+      }
+order: 3000

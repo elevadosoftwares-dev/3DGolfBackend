@@ -1,0 +1,171 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/assessments/:id"
+  method: PATCH
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: id
+      value: 0431a000-5a6c-4540-8956-cdfcdb4b70ea
+      description: assessment UUID
+  body:
+    type: json
+    content: |-
+      {
+        "passingScore": 75,
+        "shuffleQuestions": true
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "id": "0431a000-5a6c-4540-8956-cdfcdb4b70ea",
+        "title": "Set-up check",
+        "instructions": "Answer every question. You have 15 minutes.",
+        "status": "draft",
+        "course": {
+          "id": "728ee5c5-99d6-494f-8f5e-9915a32841a8",
+          "slug": "putting-fundamentals",
+          "title": "Putting Fundamentals",
+          "status": "published"
+        },
+        "module": {
+          "id": "990b04c4-a145-4cc4-bab0-827ed7e0da97",
+          "title": "Set-up"
+        },
+        "isRequired": true,
+        "unlockRule": "always",
+        "passingScore": 75,
+        "timeLimitMinutes": 15,
+        "maxAttempts": 3,
+        "questionsPerAttempt": null,
+        "shuffleQuestions": true,
+        "shuffleOptions": false,
+        "resultVisibility": "feedback",
+        "retake": {
+          "waitHours": 24,
+          "windowDays": null,
+          "fee": null
+        },
+        "questionCount": 4,
+        "totalPoints": 11,
+        "stats": {
+          "attempts": 0,
+          "students": 0,
+          "graded": 0,
+          "passed": 0,
+          "pendingReview": 0,
+          "passRate": null,
+          "averagePercent": null
+        },
+        "publishedAt": null,
+        "createdAt": "2026-11-26T09:18:15.005Z",
+        "updatedAt": "2026-11-26T09:18:15.038Z",
+        "questions": [
+          {
+            "id": "27e7ebcc-25a4-4d80-b880-dc85a64725ed",
+            "bankId": "558d9f10-ec30-4451-a978-67671b3e863c",
+            "bankTitle": "Putting fundamentals",
+            "type": "single",
+            "prompt": "Where should your eyes be at address?",
+            "explanation": "Directly over the ball keeps the line true.",
+            "points": 3,
+            "position": 0,
+            "options": [
+              {
+                "id": "ac5453ae-8b36-4912-bc44-11e0ff0b3201",
+                "label": "Over the ball",
+                "isCorrect": true
+              },
+              {
+                "id": "e8a2fbd6-14cf-46b8-871c-e3973ac0d3a3",
+                "label": "Inside the ball",
+                "isCorrect": false
+              },
+              {
+                "id": "d6d36e7e-994f-49dd-a320-7d81f2d97eb5",
+                "label": "On the hole",
+                "isCorrect": false
+              }
+            ],
+            "usedInAssessments": 1,
+            "createdAt": "2026-11-26T09:18:14.924Z",
+            "updatedAt": "2026-11-26T09:18:14.975Z"
+          },
+          {
+            "id": "582b31a2-b7a3-4d6c-9fb6-d3b6097ea7c6",
+            "bankId": "558d9f10-ec30-4451-a978-67671b3e863c",
+            "bankTitle": "Putting fundamentals",
+            "type": "multiple",
+            "prompt": "Which help you read a green?",
+            "explanation": null,
+            "points": 2,
+            "position": 2,
+            "options": [
+              {
+                "id": "ae338055-dd69-4ca1-8f5f-200acae3101d",
+                "label": "Lowest point around the hole",
+                "isCorrect": true
+              },
+              {
+                "id": "dd4317ef-fb22-4731-8255-2b998486d04a",
+                "label": "Grain direction",
+                "isCorrect": true
+              },
+              {
+                "id": "ca954bc7-db18-417e-85b5-f13fc825562d",
+                "label": "Wind speed",
+                "isCorrect": false
+              }
+            ],
+            "usedInAssessments": 1,
+            "createdAt": "2026-11-26T09:18:14.937Z",
+            "updatedAt": "2026-11-26T09:18:14.975Z"
+          },
+          {
+            "id": "c797f8b4-776a-468c-b683-a32f8034bca2",
+            "bankId": "558d9f10-ec30-4451-a978-67671b3e863c",
+            "bankTitle": "Putting fundamentals",
+            "type": "true_false",
+            "prompt": "Grip pressure should be light.",
+            "explanation": null,
+            "points": 1,
+            "position": 1,
+            "options": [
+              {
+                "id": "c00c0c1a-c0cc-48a2-89df-cc8d4bf0af00",
+                "label": "True",
+                "isCorrect": true
+              },
+              {
+                "id": "4ede036e-f172-4ed2-a664-b3288528381b",
+                "label": "False",
+                "isCorrect": false
+              }
+            ],
+            "usedInAssessments": 1,
+            "createdAt": "2026-11-26T09:18:14.943Z",
+            "updatedAt": "2026-11-26T09:18:14.975Z"
+          },
+          {
+            "id": "7b30972e-5235-47b4-bfa7-6f81adf8608a",
+            "bankId": "558d9f10-ec30-4451-a978-67671b3e863c",
+            "bankTitle": "Putting fundamentals",
+            "type": "text",
+            "prompt": "Describe your pre-putt routine.",
+            "explanation": null,
+            "points": 5,
+            "position": 3,
+            "options": [],
+            "usedInAssessments": 1,
+            "createdAt": "2026-11-26T09:18:14.950Z",
+            "updatedAt": "2026-11-26T09:18:14.975Z"
+          }
+        ]
+      }
+order: 1000

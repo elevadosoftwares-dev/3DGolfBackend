@@ -1,0 +1,53 @@
+$kind: http-request
+description: |-
+  Every email queued, sent, skipped or failed, newest first. **Permission:** `notifications.read`.
+
+  | Param | Type | Default | Rules |
+  |---|---|---|---|
+  | `q` | string | – | recipient address, subject or name; max 100 |
+  | `status` | string | all | `queued`, `sending`, `sent`, `failed`, `skipped`, `cancelled` |
+  | `templateKey` | string | all | one template, e.g. `course_expiring` |
+  | `category` | string | all | `account`, `course`, `payment`, `assessment`, `certificate` |
+  | `userId` | uuid | – | one recipient account |
+  | `relatedType` | string | – | with `relatedId`: emails about one thing, e.g. `announcement` |
+  | `relatedId` | uuid | – |  |
+  | `from` | ISO date/datetime | – | created on or after |
+  | `to` | ISO date/datetime | – | created before |
+  | `page` | integer | 1 | ≥ 1 |
+  | `pageSize` | integer | 20 | 1-100 |
+
+  **Email**: `{ id, to, user { id, name } | null, templateKey, templateName, category, languageCode, subject, status, skipReason, skipReasonText, attempts, maxAttempts, nextAttemptAt, lastError, sentAt, isTest, sensitive, related { type, id } | null, createdBy { id, name } | null, createdAt, updatedAt, canRetry, canCancel }`.
+
+  - `status`: `queued` (waiting, also between retries), `sending`, `sent`, `failed` (gave up; retry it), `skipped` (not sent on purpose), `cancelled`.
+  - `skipReason`: `template_off` (staff switched the email off), `preference_off` (the student turned these emails off), `account_inactive` (deactivated account; account emails are still sent).
+  - `related.type`: `user`, `enrolment`, `payment`, `attempt`, `assessment`, `retake_grant`, `certificate`, `announcement`.
+url: "{{baseUrl}}/api/admin/notifications?page=1&pageSize=20"
+method: GET
+queryParams:
+  - key: q
+    value: ""
+    disabled: true
+  - key: status
+    value: ""
+    disabled: true
+  - key: templateKey
+    value: ""
+    disabled: true
+  - key: category
+    value: ""
+    disabled: true
+  - key: userId
+    value: ""
+    disabled: true
+  - key: from
+    value: ""
+    disabled: true
+  - key: to
+    value: ""
+    disabled: true
+  - key: page
+    value: "1"
+  - key: pageSize
+    value: "20"
+examples: ./.resources/Email log.resources/examples
+order: 1000

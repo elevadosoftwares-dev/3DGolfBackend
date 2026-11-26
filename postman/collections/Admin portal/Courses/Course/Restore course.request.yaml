@@ -1,0 +1,17 @@
+$kind: http-request
+description: |-
+  Un-archives. Status becomes `published` if any language is still live, otherwise `draft`. **Permission:** `courses.publish`.
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 409 | `NOT_ARCHIVED` | not archived |
+url: "{{baseUrl}}/api/admin/courses/:id/restore"
+method: POST
+pathVariables:
+  - key: id
+    value: "{{courseId}}"
+    description: course UUID
+examples: ./.resources/Restore course.resources/examples
+order: 8000

@@ -1,0 +1,52 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/media/:id"
+  method: DELETE
+  pathVariables:
+    - key: id
+      value: a8c49c4d-4f92-494f-a9dc-d9d20ade997f
+      description: asset UUID
+response:
+  statusCode: 409
+  statusText: Conflict
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "code": "ASSET_IN_USE",
+          "message": "This file is used by a course, a published version or a certificate and cannot be deleted",
+          "details": {
+            "certificateTemplates": [],
+            "issuedCertificates": 0,
+            "lessons": [
+              {
+                "courseId": "5d757a49-b408-46e2-943a-6cb2312ca6da",
+                "courseSlug": "level-1-coaching",
+                "lessonId": "0a9b94f5-2073-484f-b283-7538cdf06a47",
+                "languageCode": "en",
+                "usedAs": "video"
+              },
+              {
+                "courseId": "5d757a49-b408-46e2-943a-6cb2312ca6da",
+                "courseSlug": "level-1-coaching",
+                "lessonId": "0a9b94f5-2073-484f-b283-7538cdf06a47",
+                "languageCode": "es",
+                "usedAs": "video"
+              },
+              {
+                "courseId": "5d757a49-b408-46e2-943a-6cb2312ca6da",
+                "courseSlug": "level-1-coaching",
+                "lessonId": "f88f5c3c-fa0c-4440-a3d8-247bf74f3f1b",
+                "languageCode": "en",
+                "usedAs": "video"
+              }
+            ],
+            "courseCovers": [],
+            "publishedVersions": 3
+          }
+        }
+      }
+order: 1000

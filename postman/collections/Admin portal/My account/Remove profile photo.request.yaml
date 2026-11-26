@@ -1,0 +1,6 @@
+$kind: http-request
+description: "Deletes the photo. Returns the account with `avatarUrl: null`."
+url: "{{baseUrl}}/api/admin/me/avatar"
+method: DELETE
+examples: ./.resources/Remove profile photo.resources/examples
+order: 4000

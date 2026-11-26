@@ -1,0 +1,37 @@
+$kind: http-request
+description: |-
+  Adds a module at the end, with its title in one language. **Permission:** `courses.manage`.
+
+  Returns `{ id, course }` (new module id + full course detail).
+
+  | Field | Type | Required | Rules |
+  |---|---|---|---|
+  | `languageCode` | string | Yes | language code from **Languages**, e.g. `en`, `es`, `pt-BR`; must be active |
+  | `title` | string | Yes | 1-200 |
+  | `description` | string | null | No | Markdown |
+url: "{{baseUrl}}/api/admin/courses/:id/modules"
+method: POST
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{courseId}}"
+    description: course UUID
+body:
+  type: json
+  content: |-
+    {
+      "languageCode": "en",
+      "title": "The grip",
+      "description": "How to hold the club."
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      // Saves the new id so the following requests can use {{moduleId}}.
+      if (pm.response.code === 200 || pm.response.code === 201) {
+        pm.collectionVariables.set('moduleId', pm.response.json().id);
+      }
+    language: text/javascript
+examples: ./.resources/Add module.resources/examples
+order: 1000

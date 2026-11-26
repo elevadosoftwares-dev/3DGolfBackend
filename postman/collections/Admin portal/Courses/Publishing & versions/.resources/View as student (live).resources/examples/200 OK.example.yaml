@@ -1,0 +1,154 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/courses/:id/live?language=es"
+  method: GET
+  queryParams:
+    - key: language
+      value: es
+      description: the student's preferred language
+  pathVariables:
+    - key: id
+      value: 5d757a49-b408-46e2-943a-6cb2312ca6da
+      description: course UUID
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "requestedLanguage": "es",
+        "servedLanguage": "es",
+        "versionId": "8cedbdbe-0660-40da-99d8-cd61eeef2b6f",
+        "versionNumber": 1,
+        "publishedAt": "2026-11-26T09:18:14.037Z",
+        "courseStatus": "published",
+        "snapshot": {
+          "slug": "level-1-coaching",
+          "stats": {
+            "lessonCount": 4,
+            "moduleCount": 2,
+            "estimatedMinutes": 35
+          },
+          "title": "Certificado de Coaching Nivel 1",
+          "schema": 1,
+          "modules": [
+            {
+              "id": "f0d0df8b-aeab-4c10-8a0f-862fc8378f43",
+              "title": "El agarre",
+              "lessons": [
+                {
+                  "id": "0a9b94f5-2073-484f-b283-7538cdf06a47",
+                  "body": null,
+                  "type": "video",
+                  "title": "El agarre neutral",
+                  "video": {
+                    "id": "a8c49c4d-4f92-494f-a9dc-d9d20ade997f",
+                    "kind": "video",
+                    "title": "Swing intro (final cut)",
+                    "mimeType": "video/mp4",
+                    "sizeBytes": 4108,
+                    "originalName": "swing-intro.mp4",
+                    "url": "http://192.168.0.9:8001/api/media/a8c49c4d-4f92-494f-a9dc-d9d20ade997f?exp=1795699800&dl=0&sig=<signature>",
+                    "urlExpiresAt": "2026-11-26T13:30:00.000Z"
+                  },
+                  "summary": "Colocación de las manos.",
+                  "captions": [],
+                  "document": null,
+                  "resources": [],
+                  "contentLanguage": "es",
+                  "estimatedMinutes": 12
+                },
+                {
+                  "id": "7fa3c342-1f56-4ea9-8c45-1b14ea965182",
+                  "body": "Hold the club **lightly**: about 4 out of 10.",
+                  "type": "text",
+                  "title": "Grip pressure",
+                  "video": null,
+                  "summary": null,
+                  "captions": [],
+                  "document": null,
+                  "resources": [],
+                  "contentLanguage": "en",
+                  "estimatedMinutes": 5
+                }
+              ],
+              "description": "Cómo sujetar el palo.",
+              "contentLanguage": "es"
+            },
+            {
+              "id": "adc9820a-57a3-4fe8-8f35-5462e621b96b",
+              "title": "Stance and alignment",
+              "lessons": [
+                {
+                  "id": "d47590b5-fba1-4ad5-858d-8c288584d010",
+                  "body": null,
+                  "type": "document",
+                  "title": "Alignment checklist",
+                  "video": null,
+                  "summary": null,
+                  "captions": [],
+                  "document": {
+                    "id": "fa2ab251-9cdc-49a7-bc5e-fe314bdc3ed4",
+                    "kind": "document",
+                    "title": "Grip checklist",
+                    "mimeType": "application/pdf",
+                    "sizeBytes": 2019,
+                    "originalName": "grip-checklist.pdf",
+                    "url": "http://192.168.0.9:8001/api/media/fa2ab251-9cdc-49a7-bc5e-fe314bdc3ed4?exp=1795699800&dl=0&sig=<signature>",
+                    "urlExpiresAt": "2026-11-26T13:30:00.000Z"
+                  },
+                  "resources": [],
+                  "contentLanguage": "en",
+                  "estimatedMinutes": 8
+                },
+                {
+                  "id": "f88f5c3c-fa0c-4440-a3d8-247bf74f3f1b",
+                  "body": null,
+                  "type": "video",
+                  "title": "Ball position",
+                  "video": {
+                    "id": "a8c49c4d-4f92-494f-a9dc-d9d20ade997f",
+                    "kind": "video",
+                    "title": "Swing intro (final cut)",
+                    "mimeType": "video/mp4",
+                    "sizeBytes": 4108,
+                    "originalName": "swing-intro.mp4",
+                    "url": "http://192.168.0.9:8001/api/media/a8c49c4d-4f92-494f-a9dc-d9d20ade997f?exp=1795699800&dl=0&sig=<signature>",
+                    "urlExpiresAt": "2026-11-26T13:30:00.000Z"
+                  },
+                  "summary": "Where the ball goes for each club.",
+                  "captions": [],
+                  "document": null,
+                  "resources": [],
+                  "contentLanguage": "en",
+                  "estimatedMinutes": 10
+                }
+              ],
+              "description": null,
+              "contentLanguage": "en"
+            }
+          ],
+          "summary": "Los fundamentos para enseñar el swing.",
+          "courseId": "5d757a49-b408-46e2-943a-6cb2312ca6da",
+          "coverImage": {
+            "id": "a82da095-c5e5-4462-8331-50a51e67feea",
+            "kind": "image",
+            "title": "Course cover",
+            "mimeType": "image/png",
+            "sizeBytes": 520,
+            "originalName": "cover.png",
+            "url": "http://192.168.0.9:8001/api/media/a82da095-c5e5-4462-8331-50a51e67feea?exp=1795699800&dl=0&sig=<signature>",
+            "urlExpiresAt": "2026-11-26T13:30:00.000Z"
+          },
+          "description": "## Lo que aprenderás\n\n- Agarre, postura y alineación",
+          "languageCode": "es",
+          "versionNumber": 1,
+          "contentLanguage": "es",
+          "accessDurationDays": 365,
+          "fallbackLanguageCode": "en"
+        }
+      }
+order: 1000

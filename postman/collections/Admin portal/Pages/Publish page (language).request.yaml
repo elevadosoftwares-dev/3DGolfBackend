@@ -1,0 +1,23 @@
+$kind: http-request
+description: |-
+  Copies the draft to the published copy. **Permission:** `pages.manage`.
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 400 | `PAGE_EMPTY` | body is empty |
+  | 404 | `NOT_FOUND` | no draft in that language |
+
+  When you publish a new version of the **terms** or **privacy policy**, also raise `TERMS_VERSION` / `PRIVACY_POLICY_VERSION` on the server, so new consents record the right version.
+url: "{{baseUrl}}/api/admin/pages/:slug/translations/:lang/publish"
+method: POST
+pathVariables:
+  - key: slug
+    value: privacy-policy
+    description: page slug
+  - key: lang
+    value: en
+    description: language code
+examples: ./.resources/Publish page (language).resources/examples
+order: 5000

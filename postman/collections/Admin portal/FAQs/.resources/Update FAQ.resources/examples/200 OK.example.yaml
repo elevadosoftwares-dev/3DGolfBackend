@@ -1,0 +1,39 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/faqs/:id"
+  method: PATCH
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: id
+      value: dfae2b3c-5a31-4440-a93d-37f95b6a7496
+      description: FAQ UUID
+  body:
+    type: json
+    content: |-
+      {
+        "isPublished": true
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "id": "dfae2b3c-5a31-4440-a93d-37f95b6a7496",
+        "category": "Certificates",
+        "position": 2,
+        "isPublished": true,
+        "translations": {
+          "en": {
+            "question": "Do certificates expire?",
+            "answer": "Yes, after 2 years. You'll get a renewal reminder."
+          }
+        },
+        "createdAt": "2026-11-26T09:18:14.379Z",
+        "updatedAt": "2026-11-26T09:18:14.389Z"
+      }
+order: 1000

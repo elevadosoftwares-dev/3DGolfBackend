@@ -1,0 +1,3 @@
+$kind: collection
+description: Payments recorded by staff for course access and assessment retake fees (no online payment yet). Payments are never edited or deleted; mistakes are voided with a reason.
+order: 16000

@@ -1,0 +1,15 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/certificate-templates/:id"
+  method: DELETE
+  pathVariables:
+    - key: id
+      value: ed200bca-39be-480e-bd40-caa7f71de7a0
+      description: certificate template UUID
+response:
+  statusCode: 204
+  statusText: No Content
+  body:
+    type: text
+    content: ""
+order: 1000

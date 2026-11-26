@@ -1,0 +1,3 @@
+$kind: collection
+description: Figures for the admin home page, limited to what the caller may see.
+order: 4000

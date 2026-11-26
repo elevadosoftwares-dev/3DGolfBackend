@@ -1,0 +1,17 @@
+$kind: http-request
+description: |-
+  Hides the course from new students; history is kept. Published versions stay available to existing enrolments (Phase 3 decides the exact rules). **Permission:** `courses.publish`.
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 409 | `ALREADY_ARCHIVED` | already archived |
+url: "{{baseUrl}}/api/admin/courses/:id/archive"
+method: POST
+pathVariables:
+  - key: id
+    value: "{{courseId}}"
+    description: course UUID
+examples: ./.resources/Archive course.resources/examples
+order: 7000

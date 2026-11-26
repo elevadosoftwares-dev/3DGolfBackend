@@ -1,0 +1,53 @@
+$kind: http-example
+name: 201 True/false
+request:
+  url: "{{baseUrl}}/api/admin/question-banks/:id/questions"
+  method: POST
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: id
+      value: 558d9f10-ec30-4451-a978-67671b3e863c
+      description: question bank UUID
+  body:
+    type: json
+    content: |-
+      {
+        "type": "true_false",
+        "prompt": "Grip pressure should be light.",
+        "correctAnswer": true
+      }
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "id": "c797f8b4-776a-468c-b683-a32f8034bca2",
+        "bankId": "558d9f10-ec30-4451-a978-67671b3e863c",
+        "bankTitle": "Putting fundamentals",
+        "type": "true_false",
+        "prompt": "Grip pressure should be light.",
+        "explanation": null,
+        "points": 1,
+        "position": 2,
+        "options": [
+          {
+            "id": "c00c0c1a-c0cc-48a2-89df-cc8d4bf0af00",
+            "label": "True",
+            "isCorrect": true
+          },
+          {
+            "id": "4ede036e-f172-4ed2-a664-b3288528381b",
+            "label": "False",
+            "isCorrect": false
+          }
+        ],
+        "usedInAssessments": 0,
+        "createdAt": "2026-11-26T09:18:14.943Z",
+        "updatedAt": "2026-11-26T09:18:14.943Z"
+      }
+order: 3000

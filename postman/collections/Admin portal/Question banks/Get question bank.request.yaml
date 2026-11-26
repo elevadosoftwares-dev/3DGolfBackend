@@ -1,0 +1,19 @@
+$kind: http-request
+description: |-
+  The bank with all its questions (including correct answers) in order. **Permission:** `assessments.read`.
+
+  Question: `{ id, bankId, bankTitle, type, prompt, explanation, points, position, options: [{ id, label, isCorrect }], usedInAssessments, createdAt, updatedAt }`.
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 404 | `NOT_FOUND` | unknown bank |
+url: "{{baseUrl}}/api/admin/question-banks/:id"
+method: GET
+pathVariables:
+  - key: id
+    value: "{{bankId}}"
+    description: question bank UUID
+examples: ./.resources/Get question bank.resources/examples
+order: 3000

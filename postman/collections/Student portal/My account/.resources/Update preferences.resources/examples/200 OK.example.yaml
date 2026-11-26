@@ -1,0 +1,34 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/app/me/preferences"
+  method: PATCH
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "languageCode": "en",
+        "timezone": "Europe/London",
+        "captionsEnabled": true,
+        "emailCourseUpdates": true,
+        "emailAssessmentReminders": true,
+        "emailCertificationNotices": false
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "languageCode": "en",
+        "timezone": "Europe/London",
+        "captionsEnabled": true,
+        "emailCourseUpdates": true,
+        "emailAssessmentReminders": true,
+        "emailCertificationNotices": false
+      }
+order: 1000

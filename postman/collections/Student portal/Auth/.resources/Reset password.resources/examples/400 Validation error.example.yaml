@@ -1,0 +1,40 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/app/auth/reset-password"
+  method: POST
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "token": "<token from email link>",
+        "password": "weak"
+      }
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "code": "VALIDATION_ERROR",
+          "message": "Invalid request",
+          "details": [
+            {
+              "location": "body",
+              "field": "password",
+              "message": "Password must be at least 8 characters"
+            },
+            {
+              "location": "body",
+              "field": "password",
+              "message": "Password must contain letters and numbers"
+            }
+          ]
+        }
+      }
+order: 1000

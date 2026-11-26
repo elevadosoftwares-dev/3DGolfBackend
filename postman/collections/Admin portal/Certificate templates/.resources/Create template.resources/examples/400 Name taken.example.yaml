@@ -1,0 +1,34 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/certificate-templates"
+  method: POST
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "name": "Academy standard"
+      }
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "code": "NAME_TAKEN",
+          "message": "A template with this name already exists",
+          "details": [
+            {
+              "location": "body",
+              "field": "name",
+              "message": "A template with this name already exists"
+            }
+          ]
+        }
+      }
+order: 2000

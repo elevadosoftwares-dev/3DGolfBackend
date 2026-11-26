@@ -1,0 +1,42 @@
+$kind: http-request
+description: |-
+  Exchange the refresh token for a **new** access token **and a new refresh token**. Store both; the old refresh token stops working immediately.
+
+  Call this when any request fails with `TOKEN_EXPIRED`, then retry the request. If two requests refresh at the same time, only one succeeds, so queue refreshes in the frontend (single in-flight refresh).
+
+  Reusing an old refresh token is treated as theft: the whole session is ended.
+
+  | Field | Type | Required | Rules |
+  |---|---|---|---|
+  | `refreshToken` | string | Yes | from Login or the previous Refresh |
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 401 | `SESSION_EXPIRED` | session ended, revoked or expired, or token reused; send the user to login |
+  | 403 | `ACCOUNT_INACTIVE` | account deactivated |
+url: "{{baseUrl}}/api/app/auth/refresh"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "refreshToken": "{{studentRefreshToken}}"
+    }
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: |-
+      // Saves the tokens so the other requests in this folder are authenticated.
+      if (pm.response.code === 200) {
+        const body = pm.response.json();
+        pm.collectionVariables.set('studentAccessToken', body.accessToken);
+        pm.collectionVariables.set('studentRefreshToken', body.refreshToken);
+      }
+    language: text/javascript
+examples: ./.resources/Refresh tokens.resources/examples
+order: 5000

@@ -1,0 +1,29 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/public/certificates/:number"
+  method: GET
+  pathVariables:
+    - key: number
+      value: 3DG-A54J-7XBK
+      description: certificate ID as printed, e.g. `3DG-7K2M-9QXP` (any letter case)
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "number": "3DG-A54J-7XBK",
+        "status": "revoked",
+        "studentName": "Robin Green",
+        "credentialName": "3D Golf Certified Putting Coach",
+        "courseTitle": "Putting Coach Programme",
+        "awardedAt": "2026-11-26T09:18:16.016Z",
+        "issuedAt": "2026-11-26T09:18:16.016Z",
+        "expiresAt": "2028-11-26T09:18:16.016Z",
+        "revokedAt": "2026-11-26T09:18:16.030Z",
+        "replacedBy": null
+      }
+order: 4000

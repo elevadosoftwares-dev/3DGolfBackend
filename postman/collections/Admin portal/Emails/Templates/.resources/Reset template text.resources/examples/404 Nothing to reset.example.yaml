@@ -1,0 +1,26 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/email-templates/:key/translations/:lang"
+  method: DELETE
+  pathVariables:
+    - key: key
+      value: payment_received
+      description: template key, e.g. `verification`, `enrolment_confirmed`, `course_expiring`, `certificate_expiring` (see List email templates)
+    - key: lang
+      value: en
+      description: language code (an active language)
+response:
+  statusCode: 404
+  statusText: Not Found
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "code": "NOT_FOUND",
+          "message": "This language has no edited text"
+        }
+      }
+order: 2000

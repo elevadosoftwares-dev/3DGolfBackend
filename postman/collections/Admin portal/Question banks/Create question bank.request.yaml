@@ -1,0 +1,40 @@
+$kind: http-request
+description: |-
+  **Permission:** `assessments.manage`.
+
+  | Field | Type | Required | Rules |
+  |---|---|---|---|
+  | `title` | string | Yes | 1-200 |
+  | `description` | string | null | No | max 1000 |
+  | `courseId` | uuid | null | No | optional grouping; any course's assessments can still use the questions |
+
+  _The test script saves `{{bankId}}`._
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 400 | `COURSE_NOT_FOUND` | unknown `courseId` |
+url: "{{baseUrl}}/api/admin/question-banks"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "title": "Putting fundamentals",
+      "description": "Set-up and green reading",
+      "courseId": "{{courseId}}"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      // Saves ids so the following requests can use them.
+      if (pm.response.code === 200 || pm.response.code === 201) {
+        const body = pm.response.json();
+        pm.collectionVariables.set('bankId', body.id);
+      }
+    language: text/javascript
+examples: ./.resources/Create question bank.resources/examples
+order: 2000

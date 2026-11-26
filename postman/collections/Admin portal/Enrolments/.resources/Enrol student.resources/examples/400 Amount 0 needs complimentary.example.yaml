@@ -1,0 +1,42 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/enrolments"
+  method: POST
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "userId": "64543ffe-9099-47c4-85db-0e8ffd87d932",
+        "courseId": "728ee5c5-99d6-494f-8f5e-9915a32841a8",
+        "payment": {
+          "amountMinor": 0,
+          "currency": "GBP",
+          "method": "bank_transfer",
+          "reference": "BT-20261125-1042",
+          "paidAt": "2026-11-24T10:30:00Z"
+        }
+      }
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "code": "VALIDATION_ERROR",
+          "message": "Enter the amount received, or choose Complimentary",
+          "details": [
+            {
+              "location": "body",
+              "field": "payment.amountMinor",
+              "message": "Enter the amount received, or choose Complimentary"
+            }
+          ]
+        }
+      }
+order: 8000

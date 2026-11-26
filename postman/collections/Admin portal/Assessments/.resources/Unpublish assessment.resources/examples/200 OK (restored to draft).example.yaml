@@ -1,0 +1,85 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/assessments/:id/unpublish"
+  method: POST
+  pathVariables:
+    - key: id
+      value: 18325fd5-19c3-42ad-931f-43e5833e0873
+      description: assessment UUID
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "id": "18325fd5-19c3-42ad-931f-43e5833e0873",
+        "title": "Final theory exam",
+        "instructions": null,
+        "status": "draft",
+        "course": {
+          "id": "728ee5c5-99d6-494f-8f5e-9915a32841a8",
+          "slug": "putting-fundamentals",
+          "title": "Putting Fundamentals",
+          "status": "published"
+        },
+        "module": null,
+        "isRequired": true,
+        "unlockRule": "always",
+        "passingScore": 70,
+        "timeLimitMinutes": null,
+        "maxAttempts": null,
+        "questionsPerAttempt": null,
+        "shuffleQuestions": false,
+        "shuffleOptions": false,
+        "resultVisibility": "none",
+        "retake": {
+          "waitHours": null,
+          "windowDays": null,
+          "fee": null
+        },
+        "questionCount": 1,
+        "totalPoints": 1,
+        "stats": {
+          "attempts": 1,
+          "students": 1,
+          "graded": 1,
+          "passed": 1,
+          "pendingReview": 0,
+          "passRate": 100,
+          "averagePercent": 100
+        },
+        "publishedAt": "2026-11-26T09:18:15.325Z",
+        "createdAt": "2026-11-26T09:18:15.309Z",
+        "updatedAt": "2026-11-26T09:18:15.394Z",
+        "questions": [
+          {
+            "id": "c797f8b4-776a-468c-b683-a32f8034bca2",
+            "bankId": "558d9f10-ec30-4451-a978-67671b3e863c",
+            "bankTitle": "Putting fundamentals",
+            "type": "true_false",
+            "prompt": "Grip pressure should be light.",
+            "explanation": null,
+            "points": 1,
+            "position": 1,
+            "options": [
+              {
+                "id": "c00c0c1a-c0cc-48a2-89df-cc8d4bf0af00",
+                "label": "True",
+                "isCorrect": true
+              },
+              {
+                "id": "4ede036e-f172-4ed2-a664-b3288528381b",
+                "label": "False",
+                "isCorrect": false
+              }
+            ],
+            "usedInAssessments": 2,
+            "createdAt": "2026-11-26T09:18:14.943Z",
+            "updatedAt": "2026-11-26T09:18:14.975Z"
+          }
+        ]
+      }
+order: 1000

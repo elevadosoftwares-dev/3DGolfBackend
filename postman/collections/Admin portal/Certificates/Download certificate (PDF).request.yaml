@@ -1,0 +1,13 @@
+$kind: http-request
+description: |-
+  The certificate as an A4 landscape `application/pdf` download (`certificate-<number>.pdf`). Revoked and replaced certificates are watermarked **REVOKED** / **REPLACED**. **Permission:** `certificates.read`.
+
+  The PDF shows the student's name, credential, course, certificate ID, award date, expiry, signatory, and a link and QR code to the public verification page (`CERTIFICATE_VERIFY_URL`/<number>).
+url: "{{baseUrl}}/api/admin/certificates/:id/pdf"
+method: GET
+pathVariables:
+  - key: id
+    value: "{{certificateId}}"
+    description: certificate UUID
+examples: ./.resources/Download certificate (PDF).resources/examples
+order: 7000

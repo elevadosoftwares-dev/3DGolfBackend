@@ -1,0 +1,37 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/pages/:slug"
+  method: GET
+  pathVariables:
+    - key: slug
+      value: privacy-policy
+      description: page slug
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "id": "5b58e945-eb97-4a17-9272-a879a682559c",
+        "slug": "privacy-policy",
+        "isSystem": true,
+        "translations": [
+          {
+            "languageCode": "en",
+            "draftTitle": "Privacy policy",
+            "draftBody": "## Who we are\n\nUpdated draft, not yet published.",
+            "publishedTitle": "Privacy policy",
+            "publishedBody": "## Who we are\n\n3D Golf Decoded ... \n\n## What we collect\n\n...",
+            "publishedAt": "2026-11-26T09:18:14.305Z",
+            "isPublished": true,
+            "hasUnpublishedChanges": true,
+            "updatedAt": "2026-11-26T09:18:14.311Z"
+          }
+        ],
+        "createdAt": "2026-11-26T09:18:03.926Z",
+        "updatedAt": "2026-11-26T09:18:03.926Z"
+      }
+order: 1000

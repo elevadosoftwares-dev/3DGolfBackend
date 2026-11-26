@@ -1,0 +1,17 @@
+$kind: http-request
+description: |-
+  Retires the assessment and makes it read-only. Students keep their history. **Permission:** `assessments.manage`.
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 409 | `ALREADY_ARCHIVED` | already archived |
+url: "{{baseUrl}}/api/admin/assessments/:id/archive"
+method: POST
+pathVariables:
+  - key: id
+    value: "{{assessmentId}}"
+    description: assessment UUID
+examples: ./.resources/Archive assessment.resources/examples
+order: 8000

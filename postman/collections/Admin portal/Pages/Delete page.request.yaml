@@ -1,0 +1,17 @@
+$kind: http-request
+description: |-
+  Custom pages only. **Permission:** `pages.manage`.
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 400 | `SYSTEM_PAGE` | legal/policy pages can't be deleted |
+url: "{{baseUrl}}/api/admin/pages/:slug"
+method: DELETE
+pathVariables:
+  - key: slug
+    value: about-us
+    description: page slug
+examples: ./.resources/Delete page.resources/examples
+order: 8000

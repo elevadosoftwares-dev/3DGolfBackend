@@ -1,0 +1,31 @@
+$kind: http-request
+description: |-
+  Send **every** lesson id of the module once, in the new order. **Permission:** `courses.manage`. Returns the full **course detail** (same as **Get course**), so the editor can re-render from the response.
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 400 | `ORDER_MISMATCH` | ids missing, duplicated or from another module |
+url: "{{baseUrl}}/api/admin/courses/:id/modules/:moduleId/lessons/order"
+method: PUT
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{courseId}}"
+    description: course UUID
+  - key: moduleId
+    value: "{{moduleId}}"
+    description: module UUID
+body:
+  type: json
+  content: |-
+    {
+      "lessonIds": [
+        "{{lessonId}}",
+        "<other lesson id>"
+      ]
+    }
+examples: ./.resources/Reorder lessons.resources/examples
+order: 7000

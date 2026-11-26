@@ -1,0 +1,23 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/roles/:name"
+  method: GET
+  pathVariables:
+    - key: name
+      value: nobody
+      description: role key (`name` from List roles), e.g. `instructor` or a custom role such as `front_desk`
+response:
+  statusCode: 404
+  statusText: Not Found
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "code": "NOT_FOUND",
+          "message": "Role not found"
+        }
+      }
+order: 2000

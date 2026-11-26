@@ -1,0 +1,252 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/courses/:id/duplicate"
+  method: POST
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: id
+      value: 5d757a49-b408-46e2-943a-6cb2312ca6da
+      description: course UUID
+  body:
+    type: json
+    content: |-
+      {
+        "slug": "level-1-coaching-2027"
+      }
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "id": "d8ed8c5d-7b7b-40b5-93d3-88660d48a958",
+        "slug": "level-1-coaching-2027",
+        "status": "draft",
+        "fallbackLanguageCode": "en",
+        "accessDurationDays": 365,
+        "coverImage": {
+          "id": "a82da095-c5e5-4462-8331-50a51e67feea",
+          "kind": "image",
+          "title": "Course cover",
+          "originalName": "cover.png",
+          "mimeType": "image/png",
+          "sizeBytes": 520,
+          "url": "http://192.168.0.9:8001/api/media/a82da095-c5e5-4462-8331-50a51e67feea?exp=1795699800&dl=0&sig=<signature>",
+          "urlExpiresAt": "2026-11-26T13:30:00.000Z"
+        },
+        "firstPublishedAt": null,
+        "archivedAt": null,
+        "contentUpdatedAt": "2026-11-26T09:18:14.206Z",
+        "createdBy": "5a1eba2b-b79d-44c7-898b-0073083b7aec",
+        "createdAt": "2026-11-26T09:18:14.206Z",
+        "updatedAt": "2026-11-26T09:18:14.206Z",
+        "prices": [
+          {
+            "currency": "GBP",
+            "amountMinor": 49900
+          },
+          {
+            "currency": "USD",
+            "amountMinor": 59900
+          }
+        ],
+        "translations": {
+          "en": {
+            "title": "Level 1 Coaching Certificate (copy)",
+            "summary": "The foundations of coaching the golf swing.",
+            "description": "## What you'll learn\n\n- Grip, stance and alignment\n- Coaching beginners",
+            "updatedAt": "2026-11-26T09:18:14.206Z"
+          },
+          "es": {
+            "title": "Certificado de Coaching Nivel 1 (copy)",
+            "summary": "Los fundamentos para enseñar el swing.",
+            "description": "## Lo que aprenderás\n\n- Agarre, postura y alineación",
+            "updatedAt": "2026-11-26T09:18:14.206Z"
+          }
+        },
+        "liveVersions": [],
+        "modules": [
+          {
+            "id": "d7319e45-85d1-4213-a700-75598fb45f9d",
+            "position": 1,
+            "translations": {
+              "en": {
+                "title": "Stance and alignment",
+                "description": null
+              }
+            },
+            "lessons": [
+              {
+                "id": "0531a4c2-5e1e-4856-8d13-a72424048ce6",
+                "type": "document",
+                "position": 1,
+                "estimatedMinutes": 12,
+                "translations": {
+                  "en": {
+                    "title": "Alignment checklist",
+                    "summary": null,
+                    "body": null,
+                    "video": null,
+                    "document": {
+                      "id": "fa2ab251-9cdc-49a7-bc5e-fe314bdc3ed4",
+                      "kind": "document",
+                      "title": "Grip checklist",
+                      "originalName": "grip-checklist.pdf",
+                      "mimeType": "application/pdf",
+                      "sizeBytes": 2019,
+                      "url": "http://192.168.0.9:8001/api/media/fa2ab251-9cdc-49a7-bc5e-fe314bdc3ed4?exp=1795699800&dl=0&sig=<signature>",
+                      "urlExpiresAt": "2026-11-26T13:30:00.000Z"
+                    },
+                    "resources": [],
+                    "captions": [],
+                    "updatedAt": "2026-11-26T09:18:14.206Z"
+                  }
+                }
+              },
+              {
+                "id": "addee7fc-da77-4a8a-870b-f2ef8b798cf2",
+                "type": "video",
+                "position": 2,
+                "estimatedMinutes": 10,
+                "translations": {
+                  "en": {
+                    "title": "Ball position",
+                    "summary": "Where the ball goes for each club.",
+                    "body": null,
+                    "video": {
+                      "id": "a8c49c4d-4f92-494f-a9dc-d9d20ade997f",
+                      "kind": "video",
+                      "title": "Swing intro (final cut)",
+                      "originalName": "swing-intro.mp4",
+                      "mimeType": "video/mp4",
+                      "sizeBytes": 4108,
+                      "url": "http://192.168.0.9:8001/api/media/a8c49c4d-4f92-494f-a9dc-d9d20ade997f?exp=1795699800&dl=0&sig=<signature>",
+                      "urlExpiresAt": "2026-11-26T13:30:00.000Z"
+                    },
+                    "document": null,
+                    "resources": [],
+                    "captions": [],
+                    "updatedAt": "2026-11-26T09:18:14.206Z"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "d6afe4f2-3b8a-4ffe-b84b-b921c360562b",
+            "position": 2,
+            "translations": {
+              "en": {
+                "title": "The grip",
+                "description": "How to hold the club."
+              },
+              "es": {
+                "title": "El agarre",
+                "description": "Cómo sujetar el palo."
+              }
+            },
+            "lessons": [
+              {
+                "id": "9588c26c-83e4-488e-a9f5-2d8dce1faea1",
+                "type": "text",
+                "position": 1,
+                "estimatedMinutes": 5,
+                "translations": {
+                  "en": {
+                    "title": "Grip pressure",
+                    "summary": null,
+                    "body": "Hold the club **lightly**: about 4 out of 10.",
+                    "video": null,
+                    "document": null,
+                    "resources": [],
+                    "captions": [],
+                    "updatedAt": "2026-11-26T09:18:14.206Z"
+                  }
+                }
+              },
+              {
+                "id": "b3714bc4-dee5-478e-9e38-1be83fc1047e",
+                "type": "video",
+                "position": 2,
+                "estimatedMinutes": 12,
+                "translations": {
+                  "en": {
+                    "title": "The neutral grip",
+                    "summary": "Hand placement for a square clubface.",
+                    "body": null,
+                    "video": {
+                      "id": "a8c49c4d-4f92-494f-a9dc-d9d20ade997f",
+                      "kind": "video",
+                      "title": "Swing intro (final cut)",
+                      "originalName": "swing-intro.mp4",
+                      "mimeType": "video/mp4",
+                      "sizeBytes": 4108,
+                      "url": "http://192.168.0.9:8001/api/media/a8c49c4d-4f92-494f-a9dc-d9d20ade997f?exp=1795699800&dl=0&sig=<signature>",
+                      "urlExpiresAt": "2026-11-26T13:30:00.000Z"
+                    },
+                    "document": null,
+                    "resources": [
+                      {
+                        "id": "8df415a0-5a79-4755-bf15-8510eb5ef50d",
+                        "title": "Grip checklist (PDF)",
+                        "downloadable": true,
+                        "asset": {
+                          "id": "fa2ab251-9cdc-49a7-bc5e-fe314bdc3ed4",
+                          "kind": "document",
+                          "title": "Grip checklist",
+                          "originalName": "grip-checklist.pdf",
+                          "mimeType": "application/pdf",
+                          "sizeBytes": 2019,
+                          "url": "http://192.168.0.9:8001/api/media/fa2ab251-9cdc-49a7-bc5e-fe314bdc3ed4?exp=1795699800&dl=0&sig=<signature>",
+                          "urlExpiresAt": "2026-11-26T13:30:00.000Z",
+                          "downloadUrl": "http://192.168.0.9:8001/api/media/fa2ab251-9cdc-49a7-bc5e-fe314bdc3ed4?exp=1795699800&dl=1&sig=<signature>"
+                        }
+                      }
+                    ],
+                    "captions": [
+                      {
+                        "languageCode": "es",
+                        "asset": {
+                          "id": "cb12d9f5-a852-481b-a87f-82a36eda1045",
+                          "kind": "caption",
+                          "title": null,
+                          "originalName": "swing-intro.es.vtt",
+                          "mimeType": "text/vtt",
+                          "sizeBytes": 44,
+                          "url": "http://192.168.0.9:8001/api/media/cb12d9f5-a852-481b-a87f-82a36eda1045?exp=1795699800&dl=0&sig=<signature>",
+                          "urlExpiresAt": "2026-11-26T13:30:00.000Z"
+                        }
+                      }
+                    ],
+                    "updatedAt": "2026-11-26T09:18:14.206Z"
+                  },
+                  "es": {
+                    "title": "El agarre neutral",
+                    "summary": "Colocación de las manos.",
+                    "body": null,
+                    "video": {
+                      "id": "a8c49c4d-4f92-494f-a9dc-d9d20ade997f",
+                      "kind": "video",
+                      "title": "Swing intro (final cut)",
+                      "originalName": "swing-intro.mp4",
+                      "mimeType": "video/mp4",
+                      "sizeBytes": 4108,
+                      "url": "http://192.168.0.9:8001/api/media/a8c49c4d-4f92-494f-a9dc-d9d20ade997f?exp=1795699800&dl=0&sig=<signature>",
+                      "urlExpiresAt": "2026-11-26T13:30:00.000Z"
+                    },
+                    "document": null,
+                    "resources": [],
+                    "captions": [],
+                    "updatedAt": "2026-11-26T09:18:14.206Z"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+order: 1000

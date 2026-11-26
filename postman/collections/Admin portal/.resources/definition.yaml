@@ -1,0 +1,9 @@
+$kind: collection
+description: "Endpoints for the admin panel (admins and instructors). Bearer token: `{{adminAccessToken}}`."
+auth:
+  - id: a0816185-b8ae-4710-b0c3-e6d1f111d0c9
+    type: bearer
+    name: bearer auth
+    credentials:
+      token: "{{adminAccessToken}}"
+order: 3000

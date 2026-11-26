@@ -1,0 +1,54 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/payments/export?status=paid&sort=newest"
+  method: GET
+  queryParams:
+    - key: q
+      value: ""
+      disabled: true
+    - key: purpose
+      value: ""
+      disabled: true
+    - key: method
+      value: ""
+      disabled: true
+    - key: status
+      value: paid
+    - key: courseId
+      value: ""
+      disabled: true
+    - key: userId
+      value: ""
+      disabled: true
+    - key: enrolmentId
+      value: ""
+      disabled: true
+    - key: assessmentId
+      value: ""
+      disabled: true
+    - key: from
+      value: ""
+      disabled: true
+    - key: to
+      value: ""
+      disabled: true
+    - key: sort
+      value: newest
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: text/csv; charset=utf-8
+    Content-Disposition: attachment; filename="payments-2026-11-26.csv"
+  body:
+    type: text
+    content: "Payment ID,Paid at,Student,Email,Course,For,Assessment,Amount,Currency,Method,Reference,Note,Recorded by,Status,Void reason\r
+
+      3b3ba367-f4d0-4cd7-8686-97596b1a057b,2026-11-26T09:18:15.559Z,Samuel Player,sam.new@example.com,Putting Fundamentals,Retake fee,Putting exam,15.00,GBP,card,POS-5531,,Alex Admin,paid,\r
+
+      47c1b342-d68a-4ef1-a96d-bc1825b75012,2026-11-26T09:18:15.466Z,Alex Buyer,alex.buyer@example.com,Putting Fundamentals,Course,,0.00,GBP,complimentary,,Prize from the club open day,Alex Admin,paid,\r
+
+      fee364c3-d0a7-408e-a194-5a198d8b39ee,2026-11-26T09:18:15.454Z,Samuel Player,sam.new@example.com,Putting Fundamentals,Course,,25.00,GBP,cash,RCPT-0071,First instalment,Alex Admin,paid,\r
+
+      143be70f-9cb2-4cea-b788-b6c2de1ae329,2026-11-24T10:30:00.000Z,Alex Buyer,alex.buyer@example.com,Putting Fundamentals,Course,,49.00,GBP,bank_transfer,BT-20261125-1042,,Alex Admin,paid,\r\n"
+order: 1000

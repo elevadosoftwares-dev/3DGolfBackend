@@ -1,0 +1,23 @@
+$kind: http-request
+description: |-
+  Copies the **draft** (all languages, modules, lessons, file links, prices, settings) into a new draft course. Titles get " (copy)". Versions are not copied. **Permission:** `courses.manage`.
+
+  | Field | Type | Required | Rules |
+  |---|---|---|---|
+  | `slug` | string | Yes | lowercase letters, numbers and single hyphens, max 120, unique, e.g. `level-1-coaching` |
+url: "{{baseUrl}}/api/admin/courses/:id/duplicate"
+method: POST
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{courseId}}"
+    description: course UUID
+body:
+  type: json
+  content: |-
+    {
+      "slug": "level-1-coaching-2027"
+    }
+examples: ./.resources/Duplicate course.resources/examples
+order: 6000

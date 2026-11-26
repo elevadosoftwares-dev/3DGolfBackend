@@ -1,0 +1,35 @@
+$kind: http-request
+description: |-
+  Adds an FAQ at the end. **Permission:** `pages.manage`.
+
+  | Field | Type | Required | Rules |
+  |---|---|---|---|
+  | `category` | string | null | No | max 100, for grouping |
+  | `isPublished` | boolean | No | default `false`; FAQs go live as soon as this is true |
+  | `languageCode` | string | Yes | language code from **Languages**, e.g. `en`, `es`, `pt-BR`; must be active |
+  | `question` | string | Yes | 1-500 |
+  | `answer` | string | Yes | Markdown, 1-20 000 |
+url: "{{baseUrl}}/api/admin/faqs"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "category": "Access",
+      "isPublished": true,
+      "languageCode": "en",
+      "question": "How long can I access a course?",
+      "answer": "12 months from enrolment, unless the course says otherwise."
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      // Saves the new id so the following requests can use {{faqId}}.
+      if (pm.response.code === 200 || pm.response.code === 201) {
+        pm.collectionVariables.set('faqId', pm.response.json().id);
+      }
+    language: text/javascript
+examples: ./.resources/Add FAQ.resources/examples
+order: 2000

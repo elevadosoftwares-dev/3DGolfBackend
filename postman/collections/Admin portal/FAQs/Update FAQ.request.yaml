@@ -1,0 +1,24 @@
+$kind: http-request
+description: |-
+  **Permission:** `pages.manage`.
+
+  | Field | Type | Required | Rules |
+  |---|---|---|---|
+  | `category` | string | null | No | max 100 |
+  | `isPublished` | boolean | No | show/hide publicly |
+url: "{{baseUrl}}/api/admin/faqs/:id"
+method: PATCH
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{faqId}}"
+    description: FAQ UUID
+body:
+  type: json
+  content: |-
+    {
+      "isPublished": true
+    }
+examples: ./.resources/Update FAQ.resources/examples
+order: 3000

@@ -1,0 +1,41 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/app/courses/:courseId/assessments/:assessmentId/attempts"
+  method: POST
+  pathVariables:
+    - key: courseId
+      value: 728ee5c5-99d6-494f-8f5e-9915a32841a8
+      description: course UUID
+    - key: assessmentId
+      value: 0431a000-5a6c-4540-8956-cdfcdb4b70ea
+      description: assessment UUID
+response:
+  statusCode: 409
+  statusText: Conflict
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "code": "RETAKE_WAITING",
+          "message": "You can retake this assessment later",
+          "details": {
+            "eligibility": {
+              "status": "waiting",
+              "canStart": false,
+              "attemptsUsed": 1,
+              "attemptsAllowed": 3,
+              "nextAvailableAt": "2026-11-27T09:18:15.139Z",
+              "retakeDeadline": null,
+              "retakeFee": null,
+              "feeWaived": false,
+              "feePaid": false,
+              "feeCreditAvailable": false,
+              "grant": null
+            }
+          }
+        }
+      }
+order: 4000

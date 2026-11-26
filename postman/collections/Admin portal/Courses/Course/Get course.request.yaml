@@ -1,0 +1,16 @@
+$kind: http-request
+description: |-
+  The **draft** in every language, for the course editor. **Permission:** `courses.read`.
+
+  - `translations` / `modules[].translations` / `lessons[].translations` are keyed by language code. A missing key means "not translated yet".
+  - Files (`video`, `document`, `resources[].asset`, `captions[].asset`, `coverImage`) include signed `url`s; downloadable resources also get `downloadUrl`.
+  - `liveVersions`: published languages. `hasUnpublishedChanges` is true when the draft changed after that version was published (show a "Publish changes" badge).
+  - `status`: `draft` (nothing live), `published` (at least one language live), `archived`.
+url: "{{baseUrl}}/api/admin/courses/:id"
+method: GET
+pathVariables:
+  - key: id
+    value: "{{courseId}}"
+    description: course UUID
+examples: ./.resources/Get course.resources/examples
+order: 3000

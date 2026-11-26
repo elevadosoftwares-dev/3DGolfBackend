@@ -1,0 +1,20 @@
+$kind: http-request
+description: |-
+  **Permission:** `assessments.manage`.
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 409 | `QUESTION_IN_USE` | used in an assessment: remove it there first (past attempts keep their copy either way) |
+url: "{{baseUrl}}/api/admin/question-banks/:id/questions/:questionId"
+method: DELETE
+pathVariables:
+  - key: id
+    value: "{{bankId}}"
+    description: question bank UUID
+  - key: questionId
+    value: "{{questionId}}"
+    description: question UUID
+examples: ./.resources/Delete question.resources/examples
+order: 9000

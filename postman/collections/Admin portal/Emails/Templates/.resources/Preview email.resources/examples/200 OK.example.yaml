@@ -1,0 +1,30 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/email-templates/:key/preview"
+  method: POST
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: key
+      value: payment_received
+      description: template key, e.g. `verification`, `enrolment_confirmed`, `course_expiring`, `certificate_expiring` (see List email templates)
+  body:
+    type: json
+    content: |-
+      {
+        "language": "en"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "subject": "Receipt: £49.00 received",
+        "body": "Hi Sam,\n\nThank you, we received £49.00 for Short Game Skills.\n\nMethod: Bank transfer\nReference: INV-1042",
+        "problems": []
+      }
+order: 1000

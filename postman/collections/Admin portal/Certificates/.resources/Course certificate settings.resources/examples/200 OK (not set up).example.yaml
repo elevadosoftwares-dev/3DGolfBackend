@@ -1,0 +1,31 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/courses/:courseId/certificate-settings"
+  method: GET
+  pathVariables:
+    - key: courseId
+      value: 2f89ad0a-b388-4197-9124-ee288e05d6d3
+      description: course UUID
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "courseId": "2f89ad0a-b388-4197-9124-ee288e05d6d3",
+        "enabled": false,
+        "template": null,
+        "credentialName": null,
+        "defaultCredentialName": "Putting Coach Programme",
+        "validityMonths": null,
+        "updatedAt": null,
+        "certificates": {
+          "active": 0,
+          "expired": 0,
+          "revoked": 0
+        }
+      }
+order: 1000

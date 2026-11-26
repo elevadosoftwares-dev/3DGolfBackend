@@ -1,0 +1,18 @@
+$kind: http-request
+description: Send at least one of `title`, `description`, `courseId` (same rules as create). **Permission:** `assessments.manage`.
+url: "{{baseUrl}}/api/admin/question-banks/:id"
+method: PATCH
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{bankId}}"
+    description: question bank UUID
+body:
+  type: json
+  content: |-
+    {
+      "description": "Set-up, alignment and green reading"
+    }
+examples: ./.resources/Update question bank.resources/examples
+order: 4000

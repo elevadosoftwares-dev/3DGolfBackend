@@ -1,0 +1,46 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/app/attempts/:id/answers/:questionId"
+  method: PUT
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: id
+      value: 01beef72-3945-47b5-a103-18286e200c9a
+      description: attempt UUID
+    - key: questionId
+      value: 582b31a2-b7a3-4d6c-9fb6-d3b6097ea7c6
+      description: question id from the attempt
+  body:
+    type: json
+    content: |-
+      {
+        "optionIds": [
+          "ae338055-dd69-4ca1-8f5f-200acae3101d",
+          "dd4317ef-fb22-4731-8255-2b998486d04a",
+          "ca954bc7-db18-417e-85b5-f13fc825562d"
+        ]
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "questionId": "582b31a2-b7a3-4d6c-9fb6-d3b6097ea7c6",
+        "answer": {
+          "optionIds": [
+            "ae338055-dd69-4ca1-8f5f-200acae3101d",
+            "dd4317ef-fb22-4731-8255-2b998486d04a",
+            "ca954bc7-db18-417e-85b5-f13fc825562d"
+          ],
+          "text": null
+        },
+        "answeredCount": 2,
+        "questionCount": 4,
+        "remainingSeconds": 900
+      }
+order: 3000

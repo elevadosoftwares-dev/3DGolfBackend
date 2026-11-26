@@ -1,0 +1,25 @@
+$kind: http-request
+description: |-
+  One email with its text and every send attempt. **Permission:** `notifications.read`.
+
+  Response: the Email fields plus `body` and `bodyHidden`, and `deliveries [{ id, attemptedAt, success, error, response }]`. Emails with a one-time sign-in or reset link (`sensitive`) never show their text (`body: null`, `bodyHidden: true`).
+
+  **Email**: `{ id, to, user { id, name } | null, templateKey, templateName, category, languageCode, subject, status, skipReason, skipReasonText, attempts, maxAttempts, nextAttemptAt, lastError, sentAt, isTest, sensitive, related { type, id } | null, createdBy { id, name } | null, createdAt, updatedAt, canRetry, canCancel }`.
+
+  - `status`: `queued` (waiting, also between retries), `sending`, `sent`, `failed` (gave up; retry it), `skipped` (not sent on purpose), `cancelled`.
+  - `skipReason`: `template_off` (staff switched the email off), `preference_off` (the student turned these emails off), `account_inactive` (deactivated account; account emails are still sent).
+  - `related.type`: `user`, `enrolment`, `payment`, `attempt`, `assessment`, `retake_grant`, `certificate`, `announcement`.
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 404 | `NOT_FOUND` | unknown email |
+url: "{{baseUrl}}/api/admin/notifications/:id"
+method: GET
+pathVariables:
+  - key: id
+    value: "{{notificationId}}"
+    description: email (notification) UUID
+examples: ./.resources/Get email.resources/examples
+order: 4000

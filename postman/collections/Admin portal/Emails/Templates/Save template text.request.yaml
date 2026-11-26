@@ -1,0 +1,38 @@
+$kind: http-request
+description: |-
+  Saves the text of one email in one language (replaces any earlier edit). Returns the template detail. **Permission:** `notifications.manage`.
+
+  | Field | Type | Required | Rules |
+  |---|---|---|---|
+  | `subject` | string | Yes | 1-200; may use placeholders |
+  | `body` | string | Yes | 1-20,000, plain text; may use placeholders |
+
+  Checked on save: every placeholder must be one of the template's `variables`, every `{{` must be closed, and `required` placeholders (the link the email exists for) must stay.
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 400 | `TEMPLATE_INVALID` | unknown or unclosed placeholder, or a required one removed (`details` lists each problem with its `field`) |
+  | 400 | `LANGUAGE_NOT_FOUND` | the language isn't active |
+  | 404 | `NOT_FOUND` | unknown template |
+url: "{{baseUrl}}/api/admin/email-templates/:key/translations/:lang"
+method: PUT
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: key
+    value: payment_received
+    description: template key, e.g. `verification`, `enrolment_confirmed`, `course_expiring`, `certificate_expiring` (see List email templates)
+  - key: lang
+    value: en
+    description: language code (an active language)
+body:
+  type: json
+  content: |-
+    {
+      "subject": "Receipt: {{amount}} received",
+      "body": "Hi {{firstName}},\n\nThank you, we received {{amount}} for {{paidFor}}.\n\nMethod: {{method}}\nReference: {{reference}}"
+    }
+examples: ./.resources/Save template text.resources/examples
+order: 3000

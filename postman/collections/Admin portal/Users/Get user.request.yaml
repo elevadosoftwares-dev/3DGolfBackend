@@ -1,0 +1,18 @@
+$kind: http-request
+description: |-
+  **Permission:** `users.read`.
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 400 | `VALIDATION_ERROR` | id is not a UUID |
+  | 404 | `NOT_FOUND` | no such user |
+url: "{{baseUrl}}/api/admin/users/:id"
+method: GET
+pathVariables:
+  - key: id
+    value: "{{userId}}"
+    description: user UUID
+examples: ./.resources/Get user.resources/examples
+order: 3000

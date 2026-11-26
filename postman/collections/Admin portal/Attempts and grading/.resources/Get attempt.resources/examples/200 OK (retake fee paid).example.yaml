@@ -1,0 +1,84 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/attempts/:id"
+  method: GET
+  pathVariables:
+    - key: id
+      value: 87bb5234-1758-4c8a-a557-58ed17bccf94
+      description: attempt UUID
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "id": "87bb5234-1758-4c8a-a557-58ed17bccf94",
+        "assessment": {
+          "id": "f89417a0-6754-4807-8878-0a1e067e89e3",
+          "title": "Putting exam",
+          "resultVisibility": "score"
+        },
+        "course": {
+          "id": "728ee5c5-99d6-494f-8f5e-9915a32841a8",
+          "slug": "putting-fundamentals",
+          "title": "Putting Fundamentals"
+        },
+        "student": {
+          "id": "6ba0d159-e619-4560-b8f7-7edd1eba4062",
+          "email": "sam.new@example.com",
+          "firstName": "Samuel",
+          "lastName": "Player"
+        },
+        "enrolmentId": "d89c9407-68b9-46c2-80df-1257597af4e3",
+        "attemptNumber": 2,
+        "isRetake": true,
+        "status": "in_progress",
+        "startedAt": "2026-11-26T09:18:15.575Z",
+        "deadlineAt": null,
+        "submittedAt": null,
+        "timedOut": false,
+        "scorePoints": null,
+        "maxPoints": 1,
+        "scorePercent": null,
+        "passingScore": 70,
+        "passed": null,
+        "gradedAt": null,
+        "gradedBy": null,
+        "resultVisibility": "score",
+        "resultsReleasedAt": null,
+        "retakeFeeStatus": "paid",
+        "retakeGrantId": null,
+        "retakePaymentId": "3b3ba367-f4d0-4cd7-8686-97596b1a057b",
+        "questions": [
+          {
+            "id": "35089b48-7f58-477f-a170-b7cb0d05aae3",
+            "type": "true_false",
+            "prompt": "The putter face should be square at impact.",
+            "explanation": null,
+            "points": 1,
+            "options": [
+              {
+                "id": "e563823b-bcd2-4ccd-8e79-b23c2c16ff0e",
+                "label": "True",
+                "isCorrect": true
+              },
+              {
+                "id": "e7689447-e275-4fbf-9a20-02639f37f96b",
+                "label": "False",
+                "isCorrect": false
+              }
+            ],
+            "answer": null,
+            "isCorrect": null,
+            "pointsAwarded": null,
+            "needsGrading": false,
+            "graderComment": null,
+            "gradedBy": null,
+            "gradedAt": null
+          }
+        ]
+      }
+order: 2000

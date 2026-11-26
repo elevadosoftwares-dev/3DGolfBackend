@@ -1,0 +1,27 @@
+$kind: http-request
+description: |-
+  Reusable sets of questions, most recently changed first. **Permission:** `assessments.read`.
+
+  | Param | Type | Default | Rules |
+  |---|---|---|---|
+  | `q` | string | – | title or description; max 100 |
+  | `courseId` | uuid | – | banks grouped under one course |
+  | `page` | integer | 1 | ≥ 1 |
+  | `pageSize` | integer | 20 | 1-100 |
+
+  Bank: `{ id, title, description, course { id, slug, title } | null, questionCount, createdBy { id, name }, createdAt, updatedAt }`.
+url: "{{baseUrl}}/api/admin/question-banks?page=1&pageSize=20"
+method: GET
+queryParams:
+  - key: q
+    value: ""
+    disabled: true
+  - key: courseId
+    value: ""
+    disabled: true
+  - key: page
+    value: "1"
+  - key: pageSize
+    value: "20"
+examples: ./.resources/List question banks.resources/examples
+order: 1000

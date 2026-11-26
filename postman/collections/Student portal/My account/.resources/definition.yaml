@@ -1,0 +1,3 @@
+$kind: collection
+description: Profile, settings, sessions and consents of the logged-in student.
+order: 2000

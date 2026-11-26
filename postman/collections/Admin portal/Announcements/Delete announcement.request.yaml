@@ -1,0 +1,13 @@
+$kind: http-request
+description: Removes it from the student app (204). Emails already sent stay sent; unsent ones are cancelled. **Permission:** `announcements.manage`.
+url: "{{baseUrl}}/api/admin/courses/:courseId/announcements/:id"
+method: DELETE
+pathVariables:
+  - key: courseId
+    value: "{{courseId}}"
+    description: course UUID
+  - key: id
+    value: "{{announcementId}}"
+    description: announcement UUID
+examples: ./.resources/Delete announcement.resources/examples
+order: 3000

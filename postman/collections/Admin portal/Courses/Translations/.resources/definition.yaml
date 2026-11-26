@@ -1,0 +1,3 @@
+$kind: collection
+description: Course text per language. Saving text in a new language adds that language to the course.
+order: 2000

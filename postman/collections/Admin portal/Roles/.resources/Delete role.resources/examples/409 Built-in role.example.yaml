@@ -1,0 +1,27 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/roles/:name?moveTo=instructor"
+  method: DELETE
+  queryParams:
+    - key: moveTo
+      value: instructor
+      description: role key to move the role's users to; required when anyone has the role. Must be a staff role (not `student`)
+  pathVariables:
+    - key: name
+      value: instructor
+      description: role key (`name` from List roles), e.g. `instructor` or a custom role such as `front_desk`
+response:
+  statusCode: 409
+  statusText: Conflict
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "code": "SYSTEM_ROLE",
+          "message": "Built-in roles can't be deleted"
+        }
+      }
+order: 2000

@@ -1,0 +1,20 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/assessments/:id/release-results"
+  method: POST
+  pathVariables:
+    - key: id
+      value: 18325fd5-19c3-42ad-931f-43e5833e0873
+      description: assessment UUID
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "released": 0
+      }
+order: 1000

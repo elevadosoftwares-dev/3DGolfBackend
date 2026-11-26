@@ -1,0 +1,3 @@
+$kind: collection
+description: Append-only record of sensitive actions.
+order: 6000

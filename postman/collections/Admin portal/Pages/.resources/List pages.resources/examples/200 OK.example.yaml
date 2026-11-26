@@ -1,0 +1,36 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/pages"
+  method: GET
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "id": "5b58e945-eb97-4a17-9272-a879a682559c",
+          "slug": "privacy-policy",
+          "isSystem": true,
+          "translations": [],
+          "updatedAt": "2026-11-26T09:18:03.926Z"
+        },
+        {
+          "id": "b4ee5fed-41f4-47dc-a72d-42dc97efcbe5",
+          "slug": "refund-policy",
+          "isSystem": true,
+          "translations": [],
+          "updatedAt": "2026-11-26T09:18:03.926Z"
+        },
+        {
+          "id": "548fb5d0-f164-444f-a209-74c934addfe1",
+          "slug": "terms",
+          "isSystem": true,
+          "translations": [],
+          "updatedAt": "2026-11-26T09:18:03.926Z"
+        }
+      ]
+order: 1000

@@ -1,0 +1,56 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/app/auth/register"
+  method: POST
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "firstName": "Sam",
+        "lastName": "Player",
+        "email": "not-an-email",
+        "password": "short",
+        "acceptTerms": false,
+        "marketingConsent": false,
+        "languageCode": "en",
+        "timezone": "Asia/Kolkata"
+      }
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "code": "VALIDATION_ERROR",
+          "message": "Invalid request",
+          "details": [
+            {
+              "location": "body",
+              "field": "email",
+              "message": "Enter a valid email address"
+            },
+            {
+              "location": "body",
+              "field": "password",
+              "message": "Password must be at least 8 characters"
+            },
+            {
+              "location": "body",
+              "field": "password",
+              "message": "Password must contain letters and numbers"
+            },
+            {
+              "location": "body",
+              "field": "acceptTerms",
+              "message": "You must accept the terms and privacy policy"
+            }
+          ]
+        }
+      }
+order: 3000

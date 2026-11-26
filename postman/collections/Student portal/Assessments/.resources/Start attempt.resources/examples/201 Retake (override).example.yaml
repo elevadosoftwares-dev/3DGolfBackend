@@ -1,0 +1,103 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/app/courses/:courseId/assessments/:assessmentId/attempts"
+  method: POST
+  pathVariables:
+    - key: courseId
+      value: 728ee5c5-99d6-494f-8f5e-9915a32841a8
+      description: course UUID
+    - key: assessmentId
+      value: 0431a000-5a6c-4540-8956-cdfcdb4b70ea
+      description: assessment UUID
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "id": "d4ef8f14-1782-46b1-843b-3d759ea2b47d",
+        "assessmentId": "0431a000-5a6c-4540-8956-cdfcdb4b70ea",
+        "attemptNumber": 2,
+        "status": "in_progress",
+        "startedAt": "2026-11-26T09:18:15.261Z",
+        "deadlineAt": "2026-11-26T09:33:15.263Z",
+        "submittedAt": null,
+        "timedOut": false,
+        "isRetake": true,
+        "questionCount": 4,
+        "questions": [
+          {
+            "id": "27e7ebcc-25a4-4d80-b880-dc85a64725ed",
+            "type": "single",
+            "prompt": "Where should your eyes be at address?",
+            "points": 3,
+            "options": [
+              {
+                "id": "ac5453ae-8b36-4912-bc44-11e0ff0b3201",
+                "label": "Over the ball"
+              },
+              {
+                "id": "e8a2fbd6-14cf-46b8-871c-e3973ac0d3a3",
+                "label": "Inside the ball"
+              },
+              {
+                "id": "d6d36e7e-994f-49dd-a320-7d81f2d97eb5",
+                "label": "On the hole"
+              }
+            ],
+            "answer": null
+          },
+          {
+            "id": "582b31a2-b7a3-4d6c-9fb6-d3b6097ea7c6",
+            "type": "multiple",
+            "prompt": "Which help you read a green?",
+            "points": 2,
+            "options": [
+              {
+                "id": "ae338055-dd69-4ca1-8f5f-200acae3101d",
+                "label": "Lowest point around the hole"
+              },
+              {
+                "id": "dd4317ef-fb22-4731-8255-2b998486d04a",
+                "label": "Grain direction"
+              },
+              {
+                "id": "ca954bc7-db18-417e-85b5-f13fc825562d",
+                "label": "Wind speed"
+              }
+            ],
+            "answer": null
+          },
+          {
+            "id": "c797f8b4-776a-468c-b683-a32f8034bca2",
+            "type": "true_false",
+            "prompt": "Grip pressure should be light.",
+            "points": 1,
+            "options": [
+              {
+                "id": "c00c0c1a-c0cc-48a2-89df-cc8d4bf0af00",
+                "label": "True"
+              },
+              {
+                "id": "4ede036e-f172-4ed2-a664-b3288528381b",
+                "label": "False"
+              }
+            ],
+            "answer": null
+          },
+          {
+            "id": "7b30972e-5235-47b4-bfa7-6f81adf8608a",
+            "type": "text",
+            "prompt": "Describe your pre-putt routine.",
+            "points": 5,
+            "options": [],
+            "answer": null
+          }
+        ],
+        "remainingSeconds": 900,
+        "resumed": false
+      }
+order: 5000

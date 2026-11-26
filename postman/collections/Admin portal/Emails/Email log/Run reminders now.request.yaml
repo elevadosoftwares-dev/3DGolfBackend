@@ -1,0 +1,9 @@
+$kind: http-request
+description: |-
+  Does now what the background timer does: checks for due reminders, then sends every email that is due. Returns `{ reminders { ran, courses, certificates, retakes }, sent, failed }` (`ran: false` when another server was already checking). **Permission:** `notifications.manage`.
+
+  On servers where the API may be stopped when idle (IIS/iisnode), schedule `npm run notifications:run` instead (e.g. Windows Task Scheduler every 15 minutes).
+url: "{{baseUrl}}/api/admin/notifications/run"
+method: POST
+examples: ./.resources/Run reminders now.resources/examples
+order: 8000

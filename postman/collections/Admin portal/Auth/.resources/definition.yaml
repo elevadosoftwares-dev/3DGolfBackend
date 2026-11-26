@@ -1,0 +1,3 @@
+$kind: collection
+description: Login, sessions and password flows for admins and instructors. There is no self-registration; accounts are created with **Users → Invite user**.
+order: 1000

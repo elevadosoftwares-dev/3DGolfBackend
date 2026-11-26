@@ -1,0 +1,45 @@
+$kind: http-request
+description: |-
+  One lesson with fresh signed media links. Opening a lesson makes it the **resume point** and marks it `in_progress` if it wasn't started.
+
+  | Param | Type | Default | Rules |
+  |---|---|---|---|
+  | `lang` | string | profile language | another language code, if that language is live for the course |
+
+  Response: `lesson` (as in the course, with `progress`; start a video at `progress.positionSeconds`), `module` `{ id, title }`, and `previous` / `next` `{ id, title, moduleId }` (null at the ends) for navigation.
+
+  _The test script stores `next.id` as `{{lessonId}}` to step through the course._
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 403 | `NOT_ENROLLED` | no enrolment: show the course page with a buy/contact option |
+  | 403 | `ACCESS_REVOKED` | an admin removed access: "contact support" |
+  | 403 | `ACCESS_EXPIRED` | `details.expiresAt` says when; offer renewal |
+  | 403 | `FORBIDDEN` | not a student account |
+  | 404 | `NOT_FOUND` | course has no live version (or the lesson isn't in it) |
+url: "{{baseUrl}}/api/app/courses/:courseId/lessons/:lessonId"
+method: GET
+queryParams:
+  - key: lang
+    value: ""
+    disabled: true
+    description: "optional: read another live language"
+pathVariables:
+  - key: courseId
+    value: "{{courseId}}"
+    description: course UUID
+  - key: lessonId
+    value: "{{lessonId}}"
+    description: lesson UUID (stable across versions)
+scripts:
+  - type: afterResponse
+    code: |-
+      // Saves the id so the following requests can use {{lessonId}}.
+      if (pm.response.code === 200 || pm.response.code === 201) {
+        pm.collectionVariables.set('lessonId', pm.response.json().next ? pm.response.json().next.id : pm.response.json().lesson.id);
+      }
+    language: text/javascript
+examples: ./.resources/Open lesson.resources/examples
+order: 3000

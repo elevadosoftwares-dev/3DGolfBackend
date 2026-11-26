@@ -1,0 +1,15 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/pages/:slug"
+  method: DELETE
+  pathVariables:
+    - key: slug
+      value: about-us
+      description: page slug
+response:
+  statusCode: 204
+  statusText: No Content
+  body:
+    type: text
+    content: ""
+order: 1000

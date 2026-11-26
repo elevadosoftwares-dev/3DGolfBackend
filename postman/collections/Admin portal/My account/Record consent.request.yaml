@@ -1,0 +1,27 @@
+$kind: http-request
+description: |-
+  Records a consent decision (kept as history). Terms and privacy policy can only be accepted (`granted: true`), at the current version.
+
+  | Field | Type | Required | Rules |
+  |---|---|---|---|
+  | `type` | string | Yes | `terms` \| `privacy_policy` \| `marketing` |
+  | `granted` | boolean | Yes | must be `true` for terms and privacy_policy |
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 400 | `CONSENT_REQUIRED` | tried to withdraw terms or privacy policy |
+url: "{{baseUrl}}/api/admin/me/consents"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "type": "marketing",
+      "granted": true
+    }
+examples: ./.resources/Record consent.resources/examples
+order: 13000

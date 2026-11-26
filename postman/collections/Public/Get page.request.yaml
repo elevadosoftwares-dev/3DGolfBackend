@@ -1,0 +1,29 @@
+$kind: http-request
+description: |-
+  Published content page for the student portal footer and checkout (privacy policy, terms, refund policy, custom pages).
+
+  Returns the page in `language` when it is published in that language, otherwise in the platform's **default language**. `languageCode` says which one was served. `body` is Markdown.
+
+  | Param | Type | Default | Rules |
+  |---|---|---|---|
+  | `language` | string | default language | preferred language code |
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 404 | `NOT_FOUND` | page doesn't exist or isn't published in either language |
+url: "{{baseUrl}}/api/public/pages/:slug?language=es"
+method: GET
+queryParams:
+  - key: language
+    value: es
+    description: preferred language
+pathVariables:
+  - key: slug
+    value: privacy-policy
+    description: "`privacy-policy`, `terms`, `refund-policy` or a custom page slug"
+auth:
+  type: noauth
+examples: ./.resources/Get page.resources/examples
+order: 3000

@@ -1,0 +1,36 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/attempts/:id/grade"
+  method: POST
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: id
+      value: 01beef72-3945-47b5-a103-18286e200c9a
+      description: attempt UUID
+  body:
+    type: json
+    content: |-
+      {
+        "answers": []
+      }
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "code": "GRADING_INCOMPLETE",
+          "message": "Give points for every written answer",
+          "details": {
+            "questionIds": [
+              "7b30972e-5235-47b4-bfa7-6f81adf8608a"
+            ]
+          }
+        }
+      }
+order: 1000

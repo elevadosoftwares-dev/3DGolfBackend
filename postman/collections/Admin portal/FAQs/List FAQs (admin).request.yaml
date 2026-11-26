@@ -1,0 +1,6 @@
+$kind: http-request
+description: All FAQs in display order, with every translation. **Permission:** `pages.manage`.
+url: "{{baseUrl}}/api/admin/faqs"
+method: GET
+examples: ./.resources/List FAQs (admin).resources/examples
+order: 1000

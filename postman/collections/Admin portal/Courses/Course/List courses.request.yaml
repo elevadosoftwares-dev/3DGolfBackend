@@ -1,0 +1,33 @@
+$kind: http-request
+description: |-
+  **Permission:** `courses.read`.
+
+  | Param | Type | Default | Rules |
+  |---|---|---|---|
+  | `q` | string | – | searches slug and titles in every language |
+  | `status` | string | all | `draft`, `published`, `archived` |
+  | `language` | string | fallback | language for `title` (falls back to the course's fallback language) |
+  | `sort` | string | `updated` | `updated`, `newest`, `title` |
+  | `page` | integer | 1 | ≥ 1 |
+  | `pageSize` | integer | 20 | 1-100 |
+
+  Each row: `languages` (draft translations), `liveVersions` (published languages, with `hasUnpublishedChanges`), counts and `prices` (`amountMinor` in minor units: 49900 = £499.00).
+url: "{{baseUrl}}/api/admin/courses?language=en&sort=updated&page=1&pageSize=20"
+method: GET
+queryParams:
+  - key: q
+    value: ""
+    disabled: true
+  - key: status
+    value: ""
+    disabled: true
+  - key: language
+    value: en
+  - key: sort
+    value: updated
+  - key: page
+    value: "1"
+  - key: pageSize
+    value: "20"
+examples: ./.resources/List courses.resources/examples
+order: 1000

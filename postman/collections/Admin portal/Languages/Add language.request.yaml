@@ -1,0 +1,31 @@
+$kind: http-request
+description: |-
+  **Permission:** `languages.manage`.
+
+  | Field | Type | Required | Rules |
+  |---|---|---|---|
+  | `code` | string | Yes | ISO 639 code with optional region/script: `es`, `pt-BR`, `zh-Hant`; cannot be changed later |
+  | `name` | string | Yes | English name, 1-100 |
+  | `nativeName` | string | Yes | name in the language itself, 1-100 |
+  | `isActive` | boolean | No | default `true`; inactive languages can't receive new content and are hidden from students |
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 409 | `LANGUAGE_EXISTS` | code already added |
+url: "{{baseUrl}}/api/admin/languages"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "code": "es",
+      "name": "Spanish",
+      "nativeName": "Español",
+      "isActive": true
+    }
+examples: ./.resources/Add language.resources/examples
+order: 2000

@@ -1,0 +1,45 @@
+$kind: http-request
+description: |-
+  Creates a **student** account in `pending` status and emails a verification link (`http://localhost:5173/student/verify-email?token=...`). The student cannot log in until the email is verified.
+
+  Records acceptance of the current terms and privacy policy versions, plus the marketing choice.
+
+  | Field | Type | Required | Rules |
+  |---|---|---|---|
+  | `firstName` | string | Yes | 1-100 chars, trimmed |
+  | `lastName` | string | Yes | 1-100 chars, trimmed |
+  | `email` | string | Yes | valid email, max 255; lower-cased by the server |
+  | `password` | string | Yes | 8+ chars, letters and numbers, max 72 bytes |
+  | `acceptTerms` | boolean | Yes | must be `true` |
+  | `marketingConsent` | boolean | No | default `false` |
+  | `languageCode` | string | No | from **List languages**; unknown values fall back to the default |
+  | `timezone` | string | No | IANA zone, e.g. `Intl.DateTimeFormat().resolvedOptions().timeZone`; invalid values fall back to `UTC` |
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 400 | `VALIDATION_ERROR` | a field fails the rules (see `details`) |
+  | 409 | `EMAIL_TAKEN` | email already registered |
+  | 429 | `RATE_LIMITED` | too many auth requests from this IP |
+url: "{{baseUrl}}/api/app/auth/register"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "firstName": "Sam",
+      "lastName": "Player",
+      "email": "sam@example.com",
+      "password": "Passw0rd1",
+      "acceptTerms": true,
+      "marketingConsent": false,
+      "languageCode": "en",
+      "timezone": "Asia/Kolkata"
+    }
+auth:
+  type: noauth
+examples: ./.resources/Register.resources/examples
+order: 1000

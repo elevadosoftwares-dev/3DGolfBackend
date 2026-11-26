@@ -1,0 +1,15 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/languages/:code"
+  method: DELETE
+  pathVariables:
+    - key: code
+      value: fr
+      description: language code
+response:
+  statusCode: 204
+  statusText: No Content
+  body:
+    type: text
+    content: ""
+order: 1000

@@ -1,0 +1,21 @@
+$kind: http-request
+description: |-
+  Sends a new verification link (earlier links stop working). Always returns 200 with the same message, whether or not the email is registered.
+
+  | Field | Type | Required | Rules |
+  |---|---|---|---|
+  | `email` | string | Yes | valid email, max 255; lower-cased by the server |
+url: "{{baseUrl}}/api/app/auth/resend-verification"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "email": "sam@example.com"
+    }
+auth:
+  type: noauth
+examples: ./.resources/Resend verification email.resources/examples
+order: 3000

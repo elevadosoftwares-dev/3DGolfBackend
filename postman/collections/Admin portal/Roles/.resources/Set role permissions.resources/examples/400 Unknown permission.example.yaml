@@ -1,0 +1,33 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/roles/:name/permissions"
+  method: PUT
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: name
+      value: instructor
+      description: role key (`name` from List roles), e.g. `instructor` or a custom role such as `front_desk`
+  body:
+    type: json
+    content: |-
+      {
+        "permissions": [
+          "courses.fly"
+        ]
+      }
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "code": "UNKNOWN_PERMISSION",
+          "message": "Unknown permissions: courses.fly"
+        }
+      }
+order: 3000

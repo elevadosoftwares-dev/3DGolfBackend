@@ -1,0 +1,13 @@
+$kind: http-request
+description: Deletes the module **and its lessons** from the draft (ask for confirmation). Published versions keep their copy until you publish again. **Permission:** `courses.manage`. Returns the full **course detail** (same as **Get course**), so the editor can re-render from the response.
+url: "{{baseUrl}}/api/admin/courses/:id/modules/:moduleId"
+method: DELETE
+pathVariables:
+  - key: id
+    value: "{{courseId}}"
+    description: course UUID
+  - key: moduleId
+    value: "{{moduleId}}"
+    description: module UUID
+examples: ./.resources/Delete module.resources/examples
+order: 5000

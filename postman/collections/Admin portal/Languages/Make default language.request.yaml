@@ -1,0 +1,17 @@
+$kind: http-request
+description: |-
+  Sets the platform default: new users get it, new courses use it as their fallback, and pages/FAQs fall back to it. **Permission:** `languages.manage`.
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 400 | `LANGUAGE_INACTIVE` | activate it first |
+url: "{{baseUrl}}/api/admin/languages/:code/make-default"
+method: POST
+pathVariables:
+  - key: code
+    value: en
+    description: language code
+examples: ./.resources/Make default language.resources/examples
+order: 4000

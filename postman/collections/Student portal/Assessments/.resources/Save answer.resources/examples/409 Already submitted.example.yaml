@@ -1,0 +1,34 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/app/attempts/:id/answers/:questionId"
+  method: PUT
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: id
+      value: 01beef72-3945-47b5-a103-18286e200c9a
+      description: attempt UUID
+    - key: questionId
+      value: c797f8b4-776a-468c-b683-a32f8034bca2
+      description: question id from the attempt
+  body:
+    type: json
+    content: |-
+      {
+        "optionIds": []
+      }
+response:
+  statusCode: 409
+  statusText: Conflict
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "code": "ATTEMPT_SUBMITTED",
+          "message": "This attempt was already submitted"
+        }
+      }
+order: 5000

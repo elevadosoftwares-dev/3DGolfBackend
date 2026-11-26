@@ -1,0 +1,41 @@
+$kind: http-request
+description: |-
+  **Replaces** the role's whole permission list (send every key that should be on). Takes effect within seconds for everyone with the role. Audited when something changed. Returns the Role. **Permission:** `roles.manage`.
+
+  | Field | Type | Required | Rules |
+  |---|---|---|---|
+  | `permissions` | string[] | Yes | keys from **List permissions**, max 200 |
+
+  **Who may change what:** admins may do anything. Anyone else with `roles.manage` can't change their own role (`OWN_ROLE`) and can only give or take away permissions they have themselves (`PERMISSION_NOT_HELD`). Permissions another permission needs are added automatically (e.g. `courses.manage` adds `courses.read`), so the saved list may be longer than the one sent.
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 400 | `ADMIN_ROLE_FIXED` | admins always have full access |
+  | 400 | `STUDENT_ROLE_FIXED` | students use the student app; admin permissions don't apply |
+  | 400 | `UNKNOWN_PERMISSION` | a key does not exist |
+  | 403 | `OWN_ROLE` | non-admin editing their own role |
+  | 403 | `PERMISSION_NOT_HELD` | non-admin adding or removing a permission they don't have |
+  | 404 | `NOT_FOUND` | no such role |
+url: "{{baseUrl}}/api/admin/roles/:name/permissions"
+method: PUT
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: name
+    value: "{{roleName}}"
+    description: role key (`name` from List roles), e.g. `instructor` or a custom role such as `front_desk`
+body:
+  type: json
+  content: |-
+    {
+      "permissions": [
+        "courses.read",
+        "assessments.read",
+        "assessments.grade",
+        "announcements.manage"
+      ]
+    }
+examples: ./.resources/Set role permissions.resources/examples
+order: 7000

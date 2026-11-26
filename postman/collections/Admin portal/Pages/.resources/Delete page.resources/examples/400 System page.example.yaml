@@ -1,0 +1,23 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/pages/:slug"
+  method: DELETE
+  pathVariables:
+    - key: slug
+      value: terms
+      description: page slug
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "code": "SYSTEM_PAGE",
+          "message": "Legal and policy pages cannot be deleted"
+        }
+      }
+order: 2000

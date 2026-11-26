@@ -1,0 +1,13 @@
+$kind: http-request
+description: Deletes the lesson in every language from the draft. Published versions keep it until you publish again. **Permission:** `courses.manage`. Returns the full **course detail** (same as **Get course**), so the editor can re-render from the response.
+url: "{{baseUrl}}/api/admin/courses/:id/lessons/:lessonId"
+method: DELETE
+pathVariables:
+  - key: id
+    value: "{{courseId}}"
+    description: course UUID
+  - key: lessonId
+    value: "{{lessonId}}"
+    description: lesson UUID
+examples: ./.resources/Delete lesson.resources/examples
+order: 8000

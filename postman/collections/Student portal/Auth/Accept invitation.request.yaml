@@ -1,0 +1,29 @@
+$kind: http-request
+description: |-
+  For users created by an admin (**Admin → Users → Invite user**). The invitation email links to `http://localhost:5173/student/accept-invite?token=...` (valid 7 days). Sets the first password and activates the account; then the user logs in.
+
+  | Field | Type | Required | Rules |
+  |---|---|---|---|
+  | `token` | string | Yes | the `token` query param from the email link |
+  | `password` | string | Yes | 8+ chars, letters and numbers, max 72 bytes |
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 400 | `INVALID_TOKEN` | unknown, expired, already used or replaced by a resent invitation |
+url: "{{baseUrl}}/api/app/auth/accept-invite"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "token": "<token from invitation email>",
+      "password": "Instr12345"
+    }
+auth:
+  type: noauth
+examples: ./.resources/Accept invitation.resources/examples
+order: 9000

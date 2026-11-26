@@ -1,0 +1,38 @@
+$kind: http-request
+description: |-
+  Creates or **replaces** the lesson's text and main file in one language: omitted optional fields are cleared. Resources and captions are kept (they have their own endpoints). **Permission:** `courses.manage`. Returns the full **course detail** (same as **Get course**), so the editor can re-render from the response.
+
+  Translated lessons can use a different video (dubbed) or the same video with captions.
+
+  | Field | Type | Required | Rules |
+  |---|---|---|---|
+  | `title` | string | Yes | 1-200 |
+  | `summary` | string | null | No | max 500 |
+  | `body` | string | null | No | Markdown, max 100 000. Main content of `text` lessons; notes for the others |
+  | `videoId` | uuid | null | No | a `video` from the media library (required to publish `video` lessons) |
+  | `documentId` | uuid | null | No | a `document` (PDF) (required to publish `document` lessons) |
+url: "{{baseUrl}}/api/admin/courses/:id/lessons/:lessonId/translations/:lang"
+method: PUT
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{courseId}}"
+    description: course UUID
+  - key: lessonId
+    value: "{{lessonId}}"
+    description: lesson UUID
+  - key: lang
+    value: es
+    description: language code
+body:
+  type: json
+  content: |-
+    {
+      "title": "El agarre neutral",
+      "summary": "Colocación de las manos.",
+      "body": "Notas de la lección.",
+      "videoId": "{{assetId}}"
+    }
+examples: ./.resources/Save lesson content (language).resources/examples
+order: 3000

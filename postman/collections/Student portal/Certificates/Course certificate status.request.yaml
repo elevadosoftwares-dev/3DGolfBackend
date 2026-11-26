@@ -1,0 +1,21 @@
+$kind: http-request
+description: |-
+  The certificate of one of the student's courses and what is still needed: `{ eligibility { certificatesEnabled, lessonsComplete, requiredAssessments [{ id, title, passed }], eligible }, certificate: Certificate | null }`.
+
+  Show it on the course page: "Complete all lessons and pass these assessments to get your certificate", then the certificate with a download button. `certificatesEnabled: false` means the course doesn't award one.
+
+  **Certificate (student)**: `{ id, number, status (active | expired | revoked), course { id, title }, studentName, credentialName, awardedAt, issuedAt, expiresAt, verifyUrl, canDownload, revokedAt, canRequestRenewal, renewalRequestedAt }`. `canRequestRenewal` is true for a current certificate with an expiry date and no open request (see **Ask to renew certificate**).
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 403 | `NOT_ENROLLED` | the student isn't enrolled in the course |
+url: "{{baseUrl}}/api/app/courses/:courseId/certificate"
+method: GET
+pathVariables:
+  - key: courseId
+    value: "{{courseId}}"
+    description: course UUID
+examples: ./.resources/Course certificate status.resources/examples
+order: 2000

@@ -1,0 +1,21 @@
+$kind: http-request
+description: |-
+  What a student still needs for the course certificate, plus their certificates for that course (newest first). Use it before **Issue certificate**. **Permission:** `certificates.read`.
+
+  Response: `{ enrolmentId, eligibility, current: Certificate | null, certificates: [Certificate] }`. `current` is the active or expired one.
+
+  `eligibility`: `{ certificatesEnabled, lessonsComplete, lessonsCompletedAt, accessRevoked, requiredAssessments [{ id, title, passed }], eligible, missing [] }`. `missing` lists what is still needed: `certificates_off`, `access_revoked`, `lessons`, `assessments`. A required assessment counts once it is passed **and the student can see the result** (results hidden until released don't count yet).
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 404 | `NOT_FOUND` | unknown enrolment |
+url: "{{baseUrl}}/api/admin/certificates/eligibility?enrolmentId={{enrolmentId}}"
+method: GET
+queryParams:
+  - key: enrolmentId
+    value: "{{enrolmentId}}"
+    description: enrolment UUID
+examples: ./.resources/Enrolment certificate status.resources/examples
+order: 5000

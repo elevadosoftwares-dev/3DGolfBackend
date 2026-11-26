@@ -1,0 +1,49 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/certificates/export?courseId=2f89ad0a-b388-4197-9124-ee288e05d6d3&sort=newest"
+  method: GET
+  queryParams:
+    - key: q
+      value: ""
+      disabled: true
+    - key: courseId
+      value: 2f89ad0a-b388-4197-9124-ee288e05d6d3
+    - key: userId
+      value: ""
+      disabled: true
+    - key: enrolmentId
+      value: ""
+      disabled: true
+    - key: status
+      value: ""
+      disabled: true
+    - key: issueType
+      value: ""
+      disabled: true
+    - key: override
+      value: ""
+      disabled: true
+    - key: from
+      value: ""
+      disabled: true
+    - key: to
+      value: ""
+      disabled: true
+    - key: sort
+      value: newest
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: text/csv; charset=utf-8
+    Content-Disposition: attachment; filename="certificates-2026-11-26.csv"
+  body:
+    type: text
+    content: "Certificate ID,Status,Student,Email,Course,Credential,Awarded,Issued,Expires,Issued how,Override,Reason,Issued by,Replaces,Replaced by,Revoked,Revoke reason\r
+
+      3DG-A54J-7XBK,Revoked,Robin Green,robin.green@example.com,Putting Coach Programme,3D Golf Certified Putting Coach,2026-11-26T09:18:16.016Z,2026-11-26T09:18:16.016Z,2028-11-26T09:18:16.016Z,Manual,yes,Practical assessment passed in person at the academy,Alex Admin,,,2026-11-26T09:18:16.030Z,Issued in error\r
+
+      3DG-6DSP-9EGZ,Valid,Samuel Player,sam.new@example.com,Putting Coach Programme,3D Golf Certified Putting Coach,2026-11-26T09:18:15.899Z,2026-11-26T09:18:15.982Z,2028-11-30T23:59:59.000Z,Reissue,no,Surname corrected,Alex Admin,3DG-SBKC-K2H7,,,\r
+
+      3DG-SBKC-K2H7,Replaced,Samuel Player,sam.new@example.com,Putting Coach Programme,3D Golf Certified Putting Coach,2026-11-26T09:18:15.899Z,2026-11-26T09:18:15.899Z,2028-11-26T09:18:15.899Z,Automatic,no,,,,3DG-6DSP-9EGZ,,\r\n"
+order: 1000

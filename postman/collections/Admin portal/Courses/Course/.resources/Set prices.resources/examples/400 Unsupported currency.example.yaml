@@ -1,0 +1,43 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/courses/:id/prices"
+  method: PUT
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: id
+      value: 5d757a49-b408-46e2-943a-6cb2312ca6da
+      description: course UUID
+  body:
+    type: json
+    content: |-
+      {
+        "prices": [
+          {
+            "currency": "JPY",
+            "amountMinor": 50000
+          }
+        ]
+      }
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "code": "UNSUPPORTED_CURRENCY",
+          "message": "Supported currencies: GBP, USD, EUR",
+          "details": [
+            {
+              "location": "body",
+              "field": "prices",
+              "message": "JPY is not supported"
+            }
+          ]
+        }
+      }
+order: 2000

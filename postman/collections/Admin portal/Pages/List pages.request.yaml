@@ -1,0 +1,6 @@
+$kind: http-request
+description: "`privacy-policy`, `terms` and `refund-policy` always exist (`isSystem`, can't be deleted). Each translation shows `isPublished` and `hasUnpublishedChanges`. **Permission:** `pages.manage`."
+url: "{{baseUrl}}/api/admin/pages"
+method: GET
+examples: ./.resources/List pages.resources/examples
+order: 1000

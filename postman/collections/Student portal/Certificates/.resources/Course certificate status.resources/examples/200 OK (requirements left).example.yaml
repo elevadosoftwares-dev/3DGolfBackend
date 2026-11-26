@@ -1,0 +1,32 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/app/courses/:courseId/certificate"
+  method: GET
+  pathVariables:
+    - key: courseId
+      value: 2f89ad0a-b388-4197-9124-ee288e05d6d3
+      description: course UUID
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "eligibility": {
+          "certificatesEnabled": true,
+          "lessonsComplete": false,
+          "requiredAssessments": [
+            {
+              "id": "f2787fe6-638f-4732-9e9a-cafee266e26e",
+              "title": "Coaching check",
+              "passed": false
+            }
+          ],
+          "eligible": false
+        },
+        "certificate": null
+      }
+order: 1000

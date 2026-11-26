@@ -1,0 +1,17 @@
+$kind: http-request
+description: |-
+  Only when nobody has attempted it. **Permission:** `assessments.manage`.
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 409 | `ASSESSMENT_HAS_ATTEMPTS` | archive it instead; attempts are permanent records |
+url: "{{baseUrl}}/api/admin/assessments/:id"
+method: DELETE
+pathVariables:
+  - key: id
+    value: "{{assessmentId}}"
+    description: assessment UUID
+examples: ./.resources/Delete assessment.resources/examples
+order: 9000

@@ -1,0 +1,14 @@
+$kind: http-request
+description: |-
+  Every role, in this order: admin, instructor, custom roles A–Z, student. **Permission:** `users.read`.
+
+  **Role**: `{ id, name, label, description, isSystem, fullAccess, portal, permissionsEditable, deletable, permissions [key], userCount, activeUserCount, createdAt, updatedAt }`.
+
+  - `name` is the fixed key used in URLs and in `users.role`; `label` is the display name (rename freely, unique ignoring case).
+  - `isSystem`: built-in roles (`admin`, `instructor`, `student`) can't be deleted. `deletable` is `!isSystem`.
+  - `fullAccess: true` (admin only): every permission, always. `permissionsEditable` is false for `admin` and `student`.
+  - `portal`: `admin` (staff, signs in to the admin panel) or `app` (student). Every role except `student` is a staff role.
+url: "{{baseUrl}}/api/admin/roles"
+method: GET
+examples: ./.resources/List roles.resources/examples
+order: 1000

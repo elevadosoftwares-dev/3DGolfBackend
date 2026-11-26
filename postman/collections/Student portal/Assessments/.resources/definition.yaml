@@ -1,0 +1,3 @@
+$kind: collection
+description: Taking quizzes and exams. The server keeps time and grades; correct answers are only sent when the result visibility allows it.
+order: 4000

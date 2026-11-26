@@ -1,0 +1,46 @@
+$kind: http-request
+description: |-
+  Send only what changes. Allowed while published: attempts already started keep the passing score and result visibility they started with. **Permission:** `assessments.manage`.
+
+  | Field | Type | Required | Rules |
+  |---|---|---|---|
+  | `title` | string | No | 1-200 |
+  | `instructions` | string | null | No | Markdown, max 20000; shown before the student starts |
+  | `moduleId` | uuid | null | No | a module of the course: the assessment belongs after that module. `null` = end of course |
+  | `isRequired` | boolean | No | default `true`; required assessments must be passed for the certificate (Phase 6) |
+  | `unlockRule` | string | No | `always` (default) or `after_lessons`: opens once every lesson of the module (or of the whole course when `moduleId` is null) is complete |
+  | `passingScore` | integer | No | 0-100 percent, default 70 |
+  | `timeLimitMinutes` | integer | null | No | 1-600; `null` = untimed. The server keeps time |
+  | `maxAttempts` | integer | null | No | 1-100 including the first; `null` = unlimited |
+  | `questionsPerAttempt` | integer | null | No | draw this many questions at random per attempt; `null` = all |
+  | `shuffleQuestions` | boolean | No | default `false` |
+  | `shuffleOptions` | boolean | No | default `false` (True/False keeps its order) |
+  | `resultVisibility` | string | No | `score` (default: score and pass/fail), `feedback` (+ which answers were right, explanations, grader comments; never the correct options), `answers` (+ correct options), `none` (nothing until released with **Release results**, then like `score`) |
+  | `retakeWaitHours` | integer | null | No | 1-8760; wait after an attempt before a retake |
+  | `retakeWindowDays` | integer | null | No | 1-3650; retakes must start within N days of the first failed attempt |
+  | `retakeFee` | object | null | No | `{ amountMinor, currency }` (e.g. `{ "amountMinor": 1500, "currency": "GBP" }`). A fee blocks retakes (`RETAKE_FEE_REQUIRED`) until staff record the payment (**Payments → Record payment**, `retake_fee`) or a retake override waives it |
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 400 | `VALIDATION_ERROR` | unknown field or out of range |
+  | 409 | `NOT_ENOUGH_QUESTIONS` | published and `questionsPerAttempt` > questions |
+  | 409 | `ASSESSMENT_ARCHIVED` | restore it first (**Unpublish**) |
+url: "{{baseUrl}}/api/admin/assessments/:id"
+method: PATCH
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{assessmentId}}"
+    description: assessment UUID
+body:
+  type: json
+  content: |-
+    {
+      "passingScore": 75,
+      "shuffleQuestions": true
+    }
+examples: ./.resources/Update settings.resources/examples
+order: 4000

@@ -1,0 +1,17 @@
+$kind: http-request
+description: |-
+  Published FAQs in display order. Each item is in `language` when translated, otherwise in the default language (`languageCode` says which). Group by `category` for display. `answer` is Markdown.
+
+  | Param | Type | Default | Rules |
+  |---|---|---|---|
+  | `language` | string | default language | preferred language code |
+url: "{{baseUrl}}/api/public/faqs?language=es"
+method: GET
+queryParams:
+  - key: language
+    value: es
+    description: preferred language
+auth:
+  type: noauth
+examples: ./.resources/List FAQs.resources/examples
+order: 4000

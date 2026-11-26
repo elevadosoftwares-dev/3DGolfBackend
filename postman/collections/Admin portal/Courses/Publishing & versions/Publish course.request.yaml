@@ -1,0 +1,47 @@
+$kind: http-request
+description: |-
+  Freezes the draft into a new **immutable version** for each language and makes it live. Students only ever see published versions, so editing the draft never changes what they see until you publish again. **Permission:** `courses.publish`.
+
+  All or nothing: if any language has errors, nothing is published and `details` lists `{ <lang>: { errors, warnings } }` (same items as **Preview**). The fallback language is published first, so other languages fall back to its new version.
+
+  Returns `{ versions: [{ languageCode, versionId, versionNumber, publishedAt, warnings }], course }`.
+
+  | Field | Type | Required | Rules |
+  |---|---|---|---|
+  | `languages` | string[] | Yes | 1-50 active language codes |
+  | `changeNote` | string | No | max 500, shown in version history |
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 422 | `PUBLISH_BLOCKED` | fix `details[lang].errors` |
+  | 409 | `COURSE_ARCHIVED` | restore first |
+url: "{{baseUrl}}/api/admin/courses/:id/publish"
+method: POST
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{courseId}}"
+    description: course UUID
+body:
+  type: json
+  content: |-
+    {
+      "languages": [
+        "en",
+        "es"
+      ],
+      "changeNote": "First release"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      // Saves the new id so the following requests can use {{versionId}}.
+      if (pm.response.code === 200 || pm.response.code === 201) {
+        pm.collectionVariables.set('versionId', pm.response.json().versions[0].versionId);
+      }
+    language: text/javascript
+examples: ./.resources/Publish course.resources/examples
+order: 2000

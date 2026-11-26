@@ -1,0 +1,21 @@
+$kind: http-request
+description: |-
+  **Permission:** `retakes.override`.
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 409 | `GRANT_USED` | already used |
+  | 409 | `GRANT_REVOKED` | already revoked |
+url: "{{baseUrl}}/api/admin/assessments/:id/retake-grants/:grantId/revoke"
+method: POST
+pathVariables:
+  - key: id
+    value: "{{assessmentId}}"
+    description: assessment UUID
+  - key: grantId
+    value: "{{grantId}}"
+    description: override UUID
+examples: ./.resources/Revoke retake override.resources/examples
+order: 14000

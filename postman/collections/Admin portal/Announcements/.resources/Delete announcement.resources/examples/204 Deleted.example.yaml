@@ -1,0 +1,18 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/courses/:courseId/announcements/:id"
+  method: DELETE
+  pathVariables:
+    - key: courseId
+      value: 2f89ad0a-b388-4197-9124-ee288e05d6d3
+      description: course UUID
+    - key: id
+      value: 8eda00e0-43bc-4200-be30-2e0add52960f
+      description: announcement UUID
+response:
+  statusCode: 204
+  statusText: No Content
+  body:
+    type: text
+    content: ""
+order: 1000

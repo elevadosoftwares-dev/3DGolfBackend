@@ -1,0 +1,9 @@
+$kind: http-request
+description: |-
+  The student's certificates, newest first: `{ data: [Certificate] }`. Replaced certificates are left out (their replacement is listed).
+
+  **Certificate (student)**: `{ id, number, status (active | expired | revoked), course { id, title }, studentName, credentialName, awardedAt, issuedAt, expiresAt, verifyUrl, canDownload, revokedAt, canRequestRenewal, renewalRequestedAt }`. `canRequestRenewal` is true for a current certificate with an expiry date and no open request (see **Ask to renew certificate**).
+url: "{{baseUrl}}/api/app/certificates"
+method: GET
+examples: ./.resources/My certificates.resources/examples
+order: 1000

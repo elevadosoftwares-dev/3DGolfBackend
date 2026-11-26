@@ -1,0 +1,41 @@
+$kind: http-request
+description: |-
+  Search, filter and page through users. **Permission:** `users.read`.
+
+  | Param | Type | Default | Rules |
+  |---|---|---|---|
+  | `q` | string | – | matches email, first, last or full name (case-insensitive), max 100 |
+  | `role` | string | – | `admin` \| `instructor` \| `student` |
+  | `status` | string | – | `pending` \| `active` \| `inactive` |
+  | `sort` | string | `newest` | `newest` \| `oldest` \| `name` \| `lastLogin` |
+  | `page` | integer | 1 | ≥ 1 |
+  | `pageSize` | integer | 20 | 1-100 |
+
+  All params are optional. Response: `{ data: User[], pagination: { page, pageSize, total, totalPages } }`. User objects: `id, email, firstName, lastName, phone, avatarUrl, role, status (pending|active|inactive), emailVerified, lastLoginAt, createdAt, updatedAt`.
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 400 | `VALIDATION_ERROR` | bad param value |
+  | 403 | `FORBIDDEN` | missing permission (e.g. instructors by default) |
+url: "{{baseUrl}}/api/admin/users?q=sam&role=student&status=active&sort=newest&page=1&pageSize=20"
+method: GET
+queryParams:
+  - key: q
+    value: sam
+    description: search
+  - key: role
+    value: student
+    description: filter
+  - key: status
+    value: active
+    description: filter
+  - key: sort
+    value: newest
+  - key: page
+    value: "1"
+  - key: pageSize
+    value: "20"
+examples: ./.resources/List users.resources/examples
+order: 1000

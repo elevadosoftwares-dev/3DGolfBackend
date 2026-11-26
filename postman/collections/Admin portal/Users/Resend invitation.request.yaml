@@ -1,0 +1,17 @@
+$kind: http-request
+description: |-
+  Emails a new invitation link; the previous link stops working. **Permission:** `users.manage`.
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 409 | `INVITE_ALREADY_ACCEPTED` | user already set a password |
+url: "{{baseUrl}}/api/admin/users/:id/resend-invite"
+method: POST
+pathVariables:
+  - key: id
+    value: "{{userId}}"
+    description: user UUID
+examples: ./.resources/Resend invitation.resources/examples
+order: 8000

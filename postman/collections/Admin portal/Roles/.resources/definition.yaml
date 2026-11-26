@@ -1,0 +1,3 @@
+$kind: collection
+description: "Staff roles and what each may do. Built-in: admin (full access, fixed), instructor and student (student app). Admins can add custom staff roles, set each area to No access / View only / Can edit / Full access, rename, duplicate and delete them."
+order: 5000

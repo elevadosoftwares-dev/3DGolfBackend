@@ -1,0 +1,33 @@
+$kind: http-request
+description: |-
+  Partial update. **Permission:** `languages.manage`.
+
+  | Field | Type | Required | Rules |
+  |---|---|---|---|
+  | `name` | string | No | 1-100 |
+  | `nativeName` | string | No | 1-100 |
+  | `isActive` | boolean | No | the default language can't be deactivated |
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 400 | `DEFAULT_LANGUAGE_REQUIRED` | tried to deactivate the default language |
+  | 404 | `NOT_FOUND` | unknown code |
+url: "{{baseUrl}}/api/admin/languages/:code"
+method: PATCH
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: code
+    value: es
+    description: language code
+body:
+  type: json
+  content: |-
+    {
+      "nativeName": "Español",
+      "isActive": true
+    }
+examples: ./.resources/Update language.resources/examples
+order: 3000

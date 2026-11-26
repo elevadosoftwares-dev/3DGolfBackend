@@ -1,0 +1,40 @@
+$kind: http-request
+description: |-
+  Saves (or replaces) one answer. Save as the student answers so nothing is lost; there is no separate draft.
+
+  | Field | Type | Required | Rules |
+  |---|---|---|---|
+  | `optionIds` | uuid[] | No | choice questions: option ids from the attempt; one for `single`/`true_false`, any for `multiple`; `[]` clears |
+  | `text` | string | No | `text` questions, max 20000 |
+
+  Response: `{ questionId, answer, answeredCount, questionCount, remainingSeconds }`.
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 400 | `INVALID_ANSWER` | wrong kind of answer, unknown option, or several options for a single-answer question |
+  | 404 | `NOT_FOUND` | question not in this attempt |
+  | 409 | `ATTEMPT_TIME_UP` | time ran out: the attempt was submitted; show the result |
+  | 409 | `ATTEMPT_SUBMITTED` | already submitted |
+url: "{{baseUrl}}/api/app/attempts/:id/answers/:questionId"
+method: PUT
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{attemptId}}"
+    description: attempt UUID
+  - key: questionId
+    value: "{{attemptQuestionId}}"
+    description: question id from the attempt
+body:
+  type: json
+  content: |-
+    {
+      "optionIds": [
+        "{{attemptOptionId}}"
+      ]
+    }
+examples: ./.resources/Save answer.resources/examples
+order: 5000

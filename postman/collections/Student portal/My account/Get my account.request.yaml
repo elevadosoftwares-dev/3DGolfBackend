@@ -1,0 +1,21 @@
+$kind: http-request
+description: |-
+  The logged-in user's profile, `permissions` and preferences. Call on app start to restore the session.
+
+  `permissions` lists every permission key the user has (admins get all keys). Use it to show or hide menu items and buttons; the API still enforces them.
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 401 | `UNAUTHENTICATED` | no `Authorization` header |
+  | 401 | `INVALID_TOKEN` | malformed or tampered token |
+  | 401 | `TOKEN_EXPIRED` | refresh and retry |
+  | 401 | `SESSION_EXPIRED` | session ended; go to login |
+  | 403 | `ACCOUNT_INACTIVE` | account deactivated |
+
+  These auth errors apply to **every** authenticated request.
+url: "{{baseUrl}}/api/app/me"
+method: GET
+examples: ./.resources/Get my account.resources/examples
+order: 1000

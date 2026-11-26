@@ -1,0 +1,50 @@
+$kind: http-request
+description: |-
+  Gives a student access to a published course. **Permission:** `enrolments.manage`.
+
+  | Field | Type | Required | Rules |
+  |---|---|---|---|
+  | `userId` | uuid | Yes | a **student** account (any status; inactive students still can't log in) |
+  | `courseId` | uuid | Yes | a **published** course |
+  | `expiresAt` | string | null | No | ISO 8601 with time zone, e.g. `2027-01-31T23:59:59Z`; must be in the future. **Leave out** to use the course's `accessDurationDays` from today; send `null` for no expiry |
+  | `note` | string | No | max 500; internal note shown to admins |
+  | `payment` | object | No | record a payment in the same step: `{ amountMinor, currency, method, reference?, note?, paidAt? }` (fields as in **Payments → Record payment**). Needs `payments.manage` as well. Leave out when the student hasn't paid yet; record it later |
+
+  **One enrolment per student and course.** If the student had access before and it was revoked or expired, the same enrolment is reactivated and their progress kept: the response is `200` with `reactivated: true` (new enrolments: `201`, `reactivated: false`). If they currently have access the request fails with `ALREADY_ENROLLED`; use **Extend access** instead.
+
+  _The test script saves the id as `{{enrolmentId}}`._
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 400 | `VALIDATION_ERROR` | bad field, `expiresAt` in the past (field `expiresAt`), or a bad `payment.*` field |
+  | 403 | `FORBIDDEN` | `payment` sent without `payments.manage` |
+  | 400 | `USER_NOT_FOUND` | unknown `userId` |
+  | 400 | `NOT_A_STUDENT` | the user is an admin or instructor |
+  | 400 | `COURSE_NOT_FOUND` | unknown `courseId` |
+  | 409 | `COURSE_NOT_PUBLISHED` | course is still a draft |
+  | 409 | `COURSE_ARCHIVED` | archived courses take no new students |
+  | 409 | `ALREADY_ENROLLED` | access is already active |
+url: "{{baseUrl}}/api/admin/enrolments"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "userId": "{{userId}}",
+      "courseId": "{{courseId}}",
+      "note": "Paid by bank transfer, invoice 1042"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      // Saves the id so the following requests can use {{enrolmentId}}.
+      if (pm.response.code === 200 || pm.response.code === 201) {
+        pm.collectionVariables.set('enrolmentId', pm.response.json().id);
+      }
+    language: text/javascript
+examples: ./.resources/Enrol student.resources/examples
+order: 3000

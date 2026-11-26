@@ -1,0 +1,104 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/payments?purpose=retake_fee&assessmentId=f89417a0-6754-4807-8878-0a1e067e89e3&page=1&pageSize=20"
+  method: GET
+  queryParams:
+    - key: q
+      value: ""
+      disabled: true
+    - key: purpose
+      value: retake_fee
+    - key: method
+      value: ""
+      disabled: true
+    - key: status
+      value: ""
+      disabled: true
+    - key: courseId
+      value: ""
+      disabled: true
+    - key: userId
+      value: ""
+      disabled: true
+    - key: enrolmentId
+      value: ""
+      disabled: true
+    - key: assessmentId
+      value: f89417a0-6754-4807-8878-0a1e067e89e3
+    - key: from
+      value: ""
+      disabled: true
+    - key: to
+      value: ""
+      disabled: true
+    - key: sort
+      value: ""
+      disabled: true
+    - key: page
+      value: "1"
+    - key: pageSize
+      value: "20"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "data": [
+          {
+            "id": "3b3ba367-f4d0-4cd7-8686-97596b1a057b",
+            "purpose": "retake_fee",
+            "status": "paid",
+            "student": {
+              "id": "6ba0d159-e619-4560-b8f7-7edd1eba4062",
+              "email": "sam.new@example.com",
+              "firstName": "Samuel",
+              "lastName": "Player"
+            },
+            "course": {
+              "id": "728ee5c5-99d6-494f-8f5e-9915a32841a8",
+              "slug": "putting-fundamentals",
+              "title": "Putting Fundamentals"
+            },
+            "enrolmentId": "d89c9407-68b9-46c2-80df-1257597af4e3",
+            "assessment": {
+              "id": "f89417a0-6754-4807-8878-0a1e067e89e3",
+              "title": "Putting exam"
+            },
+            "amountMinor": 1500,
+            "currency": "GBP",
+            "method": "card",
+            "reference": "POS-5531",
+            "note": null,
+            "paidAt": "2026-11-26T09:18:15.559Z",
+            "recordedBy": {
+              "id": "5a1eba2b-b79d-44c7-898b-0073083b7aec",
+              "name": "Alex Admin"
+            },
+            "createdAt": "2026-11-26T09:18:15.560Z",
+            "usedFor": {
+              "attemptId": "87bb5234-1758-4c8a-a557-58ed17bccf94",
+              "attemptNumber": 2,
+              "usedAt": "2026-11-26T09:18:15.575Z"
+            },
+            "voided": null
+          }
+        ],
+        "pagination": {
+          "page": 1,
+          "pageSize": 20,
+          "total": 1,
+          "totalPages": 1
+        },
+        "totals": [
+          {
+            "currency": "GBP",
+            "amountMinor": 1500,
+            "count": 1
+          }
+        ]
+      }
+order: 2000

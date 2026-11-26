@@ -1,0 +1,26 @@
+$kind: http-request
+description: |-
+  Deletes a custom role. Users who have it move to `moveTo` (their sessions continue with the new role's access). Returns `{ moved }` (number of users moved). Audited (`role.deleted`). **Permission:** `roles.manage`.
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 409 | `SYSTEM_ROLE` | built-in roles can't be deleted |
+  | 409 | `ROLE_IN_USE` | people have the role and no `moveTo` was given |
+  | 400 | `INVALID_ROLE` | `moveTo` is the same role, unknown, or `student` |
+  | 403 | `FORBIDDEN` | non-admin moving people to the admin role |
+  | 403 | `PERMISSION_NOT_HELD` | non-admin deleting a role with permissions they don't have |
+  | 404 | `NOT_FOUND` | no such role |
+url: "{{baseUrl}}/api/admin/roles/:name?moveTo=instructor"
+method: DELETE
+queryParams:
+  - key: moveTo
+    value: instructor
+    description: role key to move the role's users to; required when anyone has the role. Must be a staff role (not `student`)
+pathVariables:
+  - key: name
+    value: "{{roleName}}"
+    description: role key (`name` from List roles), e.g. `instructor` or a custom role such as `front_desk`
+examples: ./.resources/Delete role.resources/examples
+order: 8000

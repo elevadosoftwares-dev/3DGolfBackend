@@ -1,0 +1,15 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/me/sessions/:id"
+  method: DELETE
+  pathVariables:
+    - key: id
+      value: cfcbca2c-0888-403b-96a3-617e6dd653ec
+      description: session id from **List my sessions**
+response:
+  statusCode: 204
+  statusText: No Content
+  body:
+    type: text
+    content: ""
+order: 1000

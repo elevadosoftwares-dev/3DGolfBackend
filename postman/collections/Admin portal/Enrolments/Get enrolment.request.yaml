@@ -1,0 +1,23 @@
+$kind: http-request
+description: |-
+  One enrolment with lesson-by-lesson progress. **Permission:** `enrolments.read`.
+
+  Adds to the list fields: `version` (the published version the student is served: `id`, `versionNumber`, `languageCode`), `modules[]` → `lessons[]` each with `progress` `{ status: not_started | in_progress | completed, positionSeconds, durationSeconds, completedAt, lastViewedAt }`, and `resume` (where the student will continue: `lessonId`, `lessonTitle`, `moduleId`, `positionSeconds`; null when finished).
+
+  `version` is null and `modules` empty when the course has no live version.
+
+  **Enrolment fields:** `status` is `active`, `expired` or `revoked` (derived: revoked wins, then `expiresAt` in the past). `completedAt` is set the first time every lesson is complete (it stays set). `progress` = `{ completedLessons, totalLessons, percent }` measured against the published version the student is served (their language, or the fallback). `source` is `manual` (online purchase is not built yet). `payment` = `{ status: paid | free | unpaid, totalMinor, currency, lastPaidAt }` summarises the non-voided course payments (see **Payments**). `grantedBy` / `revokedBy` are `{ id, name }` or null.
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 404 | `NOT_FOUND` | unknown enrolment |
+url: "{{baseUrl}}/api/admin/enrolments/:id"
+method: GET
+pathVariables:
+  - key: id
+    value: "{{enrolmentId}}"
+    description: enrolment UUID
+examples: ./.resources/Get enrolment.resources/examples
+order: 2000

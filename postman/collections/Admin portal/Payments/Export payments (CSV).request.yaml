@@ -1,0 +1,56 @@
+$kind: http-request
+description: |-
+  The payments matching the same filters as **List payments** as `text/csv` (`payments-YYYY-MM-DD.csv`), at most 10,000 rows. **Permission:** `payments.read`.
+
+  Columns: Payment ID, Paid at, Student, Email, Course, For (Course / Retake fee), Assessment, Amount (decimal, e.g. `49.00`), Currency, Method, Reference, Note, Recorded by, Status, Void reason. Written to the audit log (`payment.exported`).
+
+  | Param | Type | Default | Rules |
+  |---|---|---|---|
+  | `q` | string | – | student name/email, course title, reference; max 100 |
+  | `purpose` | string | all | `course`, `retake_fee` |
+  | `method` | string | all | a method (also `online`, reserved for a future payment provider) |
+  | `status` | string | all | `paid` (not voided), `voided` |
+  | `courseId` | uuid | – | one course |
+  | `userId` | uuid | – | one student |
+  | `enrolmentId` | uuid | – | one enrolment (enrolment page → Payments) |
+  | `assessmentId` | uuid | – | retake fees of one assessment |
+  | `from` | ISO datetime | – | `paidAt` on or after, with offset |
+  | `to` | ISO datetime | – | `paidAt` before |
+  | `sort` | string | `newest` | `newest`, `oldest` (by `paidAt`), `amount` |
+url: "{{baseUrl}}/api/admin/payments/export?sort=newest"
+method: GET
+queryParams:
+  - key: q
+    value: ""
+    disabled: true
+  - key: purpose
+    value: ""
+    disabled: true
+  - key: method
+    value: ""
+    disabled: true
+  - key: status
+    value: ""
+    disabled: true
+  - key: courseId
+    value: ""
+    disabled: true
+  - key: userId
+    value: ""
+    disabled: true
+  - key: enrolmentId
+    value: ""
+    disabled: true
+  - key: assessmentId
+    value: ""
+    disabled: true
+  - key: from
+    value: ""
+    disabled: true
+  - key: to
+    value: ""
+    disabled: true
+  - key: sort
+    value: newest
+examples: ./.resources/Export payments (CSV).resources/examples
+order: 2000

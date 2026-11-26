@@ -1,0 +1,60 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/notifications/:id"
+  method: GET
+  pathVariables:
+    - key: id
+      value: 8d612ddb-6e67-4c1d-a895-dae2ef21c325
+      description: email (notification) UUID
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "id": "8d612ddb-6e67-4c1d-a895-dae2ef21c325",
+        "to": "sam.new@example.com",
+        "user": {
+          "id": "6ba0d159-e619-4560-b8f7-7edd1eba4062",
+          "name": "Samuel Player"
+        },
+        "templateKey": "password_reset",
+        "templateName": "Password reset",
+        "category": "account",
+        "languageCode": "en",
+        "subject": "Reset your password",
+        "status": "sent",
+        "skipReason": null,
+        "skipReasonText": null,
+        "attempts": 1,
+        "maxAttempts": 5,
+        "nextAttemptAt": null,
+        "lastError": null,
+        "sentAt": "2026-11-26T09:18:12.752Z",
+        "isTest": false,
+        "sensitive": true,
+        "related": {
+          "type": "user",
+          "id": "6ba0d159-e619-4560-b8f7-7edd1eba4062"
+        },
+        "createdBy": null,
+        "createdAt": "2026-11-26T09:18:12.750Z",
+        "updatedAt": "2026-11-26T09:18:12.752Z",
+        "canRetry": false,
+        "canCancel": false,
+        "body": null,
+        "bodyHidden": true,
+        "deliveries": [
+          {
+            "id": 11,
+            "attemptedAt": "2026-11-26T09:18:12.753Z",
+            "success": true,
+            "error": null,
+            "response": null
+          }
+        ]
+      }
+order: 3000

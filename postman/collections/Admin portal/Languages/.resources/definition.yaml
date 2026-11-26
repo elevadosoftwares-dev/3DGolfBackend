@@ -1,0 +1,3 @@
+$kind: collection
+description: Platform languages for content and preferences. The default language is the fallback for pages, FAQs and new courses.
+order: 7000

@@ -1,0 +1,49 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/pages/:slug/translations/:lang"
+  method: PUT
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: slug
+      value: privacy-policy
+      description: page slug
+    - key: lang
+      value: en
+      description: language code
+  body:
+    type: json
+    content: |-
+      {
+        "title": "Privacy policy",
+        "body": "## Who we are\n\n3D Golf Decoded ... \n\n## What we collect\n\n..."
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "id": "5b58e945-eb97-4a17-9272-a879a682559c",
+        "slug": "privacy-policy",
+        "isSystem": true,
+        "translations": [
+          {
+            "languageCode": "en",
+            "draftTitle": "Privacy policy",
+            "draftBody": "## Who we are\n\n3D Golf Decoded ... \n\n## What we collect\n\n...",
+            "publishedTitle": null,
+            "publishedBody": null,
+            "publishedAt": null,
+            "isPublished": false,
+            "hasUnpublishedChanges": true,
+            "updatedAt": "2026-11-26T09:18:14.300Z"
+          }
+        ],
+        "createdAt": "2026-11-26T09:18:03.926Z",
+        "updatedAt": "2026-11-26T09:18:03.926Z"
+      }
+order: 1000

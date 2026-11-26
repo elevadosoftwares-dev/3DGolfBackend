@@ -1,0 +1,19 @@
+$kind: http-request
+description: |-
+  **Permission:** `certificates.read`.
+
+  **Template**: `{ id, name, heading, statement, footerText, signatoryName, signatoryTitle, logo { id, mimeType, originalName, url } | null, signature { … } | null, accentColor, usage { courses, certificates }, createdAt, updatedAt }`. `url` is a signed, expiring link to show the image.
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 404 | `NOT_FOUND` | unknown template |
+url: "{{baseUrl}}/api/admin/certificate-templates/:id"
+method: GET
+pathVariables:
+  - key: id
+    value: "{{templateId}}"
+    description: certificate template UUID
+examples: ./.resources/Get template.resources/examples
+order: 3000

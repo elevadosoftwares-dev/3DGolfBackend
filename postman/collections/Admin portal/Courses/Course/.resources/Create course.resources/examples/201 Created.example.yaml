@@ -1,0 +1,50 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/courses"
+  method: POST
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "slug": "level-1-coaching",
+        "title": "Level 1 Coaching Certificate",
+        "summary": "The foundations of coaching the golf swing.",
+        "description": "## What you'll learn\n\n- Grip, stance and alignment\n- Coaching beginners",
+        "accessDurationDays": 365
+      }
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "id": "5d757a49-b408-46e2-943a-6cb2312ca6da",
+        "slug": "level-1-coaching",
+        "status": "draft",
+        "fallbackLanguageCode": "en",
+        "accessDurationDays": 365,
+        "coverImage": null,
+        "firstPublishedAt": null,
+        "archivedAt": null,
+        "contentUpdatedAt": "2026-11-26T09:18:13.788Z",
+        "createdBy": "5a1eba2b-b79d-44c7-898b-0073083b7aec",
+        "createdAt": "2026-11-26T09:18:13.788Z",
+        "updatedAt": "2026-11-26T09:18:13.788Z",
+        "prices": [],
+        "translations": {
+          "en": {
+            "title": "Level 1 Coaching Certificate",
+            "summary": "The foundations of coaching the golf swing.",
+            "description": "## What you'll learn\n\n- Grip, stance and alignment\n- Coaching beginners",
+            "updatedAt": "2026-11-26T09:18:13.788Z"
+          }
+        },
+        "liveVersions": [],
+        "modules": []
+      }
+order: 1000

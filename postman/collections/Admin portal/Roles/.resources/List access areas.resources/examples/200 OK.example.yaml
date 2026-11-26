@@ -1,0 +1,379 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/roles/areas"
+  method: GET
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "areas": [
+          {
+            "available": true,
+            "sensitive": false,
+            "key": "courses",
+            "label": "Courses & content",
+            "description": "Courses, modules, lessons, translations and the media library.",
+            "levels": [
+              {
+                "key": "view",
+                "label": "View only",
+                "permissions": [
+                  "courses.read"
+                ],
+                "summary": "See courses, lessons and media."
+              },
+              {
+                "key": "edit",
+                "label": "Can edit",
+                "permissions": [
+                  "courses.manage"
+                ],
+                "summary": "Also create and change courses, lessons and media."
+              },
+              {
+                "key": "full",
+                "label": "Full access",
+                "permissions": [
+                  "courses.publish"
+                ],
+                "summary": "Also publish, unpublish and archive courses."
+              }
+            ],
+            "extras": [
+              {
+                "key": "announcements.manage",
+                "label": "Post course announcements",
+                "summary": "Post and delete announcements; students get them by email."
+              }
+            ]
+          },
+          {
+            "available": true,
+            "sensitive": false,
+            "key": "enrolments",
+            "label": "Enrolments",
+            "description": "Who is on which course, their access dates and progress.",
+            "levels": [
+              {
+                "key": "view",
+                "label": "View only",
+                "permissions": [
+                  "enrolments.read"
+                ],
+                "summary": "See enrolments and learning progress."
+              },
+              {
+                "key": "edit",
+                "label": "Can edit",
+                "permissions": [
+                  "enrolments.manage"
+                ],
+                "summary": "Also enrol students and change, extend or revoke access."
+              }
+            ],
+            "extras": []
+          },
+          {
+            "available": true,
+            "sensitive": false,
+            "key": "assessments",
+            "label": "Assessments",
+            "description": "Quizzes and exams, question banks, attempts and grading.",
+            "levels": [
+              {
+                "key": "view",
+                "label": "View only",
+                "permissions": [
+                  "assessments.read"
+                ],
+                "summary": "See assessments, questions and results."
+              },
+              {
+                "key": "grade",
+                "label": "Can grade",
+                "permissions": [
+                  "assessments.grade"
+                ],
+                "summary": "Also mark written answers and release results."
+              },
+              {
+                "key": "edit",
+                "label": "Full access",
+                "permissions": [
+                  "assessments.manage"
+                ],
+                "summary": "Also create assessments and questions and change their rules."
+              }
+            ],
+            "extras": [
+              {
+                "key": "retakes.override",
+                "label": "Give extra attempts",
+                "summary": "Waive retake limits, waiting times and fees for a student."
+              }
+            ]
+          },
+          {
+            "available": true,
+            "sensitive": false,
+            "key": "payments",
+            "label": "Payments",
+            "description": "Course and retake payments recorded by staff.",
+            "levels": [
+              {
+                "key": "view",
+                "label": "View only",
+                "permissions": [
+                  "payments.read"
+                ],
+                "summary": "See payments and totals."
+              },
+              {
+                "key": "edit",
+                "label": "Can edit",
+                "permissions": [
+                  "payments.manage"
+                ],
+                "summary": "Also record and void payments."
+              }
+            ],
+            "extras": []
+          },
+          {
+            "available": true,
+            "sensitive": false,
+            "key": "certificates",
+            "label": "Certificates",
+            "description": "The certificate register, templates and course certificate settings.",
+            "levels": [
+              {
+                "key": "view",
+                "label": "View only",
+                "permissions": [
+                  "certificates.read"
+                ],
+                "summary": "See and download certificates."
+              },
+              {
+                "key": "issue",
+                "label": "Can issue",
+                "permissions": [
+                  "certificates.issue"
+                ],
+                "summary": "Also issue certificates by hand and reissue them."
+              },
+              {
+                "key": "full",
+                "label": "Full access",
+                "permissions": [
+                  "certificates.templates",
+                  "certificates.revoke"
+                ],
+                "summary": "Also revoke certificates and manage templates and course settings."
+              }
+            ],
+            "extras": []
+          },
+          {
+            "available": true,
+            "sensitive": false,
+            "key": "emails",
+            "label": "Emails",
+            "description": "The email log, email templates and reminder settings.",
+            "levels": [
+              {
+                "key": "view",
+                "label": "View only",
+                "permissions": [
+                  "notifications.read"
+                ],
+                "summary": "See every email sent and its status."
+              },
+              {
+                "key": "edit",
+                "label": "Can edit",
+                "permissions": [
+                  "notifications.manage"
+                ],
+                "summary": "Also edit templates and reminders, and resend or cancel emails."
+              }
+            ],
+            "extras": []
+          },
+          {
+            "available": true,
+            "sensitive": false,
+            "key": "website",
+            "label": "Website pages & FAQs",
+            "description": "Privacy policy, terms and other pages, and the FAQs.",
+            "levels": [
+              {
+                "key": "edit",
+                "label": "Can edit",
+                "permissions": [
+                  "pages.manage"
+                ],
+                "summary": "Create, edit and publish pages and FAQs."
+              }
+            ],
+            "extras": []
+          },
+          {
+            "available": true,
+            "sensitive": true,
+            "key": "users",
+            "label": "Users & roles",
+            "description": "Staff and student accounts, and what each role may do.",
+            "levels": [
+              {
+                "key": "view",
+                "label": "View only",
+                "permissions": [
+                  "users.read"
+                ],
+                "summary": "See accounts and roles."
+              },
+              {
+                "key": "edit",
+                "label": "Can edit",
+                "permissions": [
+                  "users.manage"
+                ],
+                "summary": "Also invite, edit, deactivate and reset accounts."
+              },
+              {
+                "key": "full",
+                "label": "Full access",
+                "permissions": [
+                  "roles.manage"
+                ],
+                "summary": "Also create roles and change their permissions."
+              }
+            ],
+            "extras": []
+          },
+          {
+            "available": true,
+            "sensitive": false,
+            "key": "settings",
+            "label": "Platform settings",
+            "description": "Languages available to students and staff, and other settings.",
+            "levels": [
+              {
+                "key": "edit",
+                "label": "Can edit",
+                "permissions": [
+                  "languages.manage",
+                  "settings.manage"
+                ],
+                "summary": "Add, switch on or off and change languages and settings."
+              }
+            ],
+            "extras": []
+          },
+          {
+            "available": true,
+            "sensitive": false,
+            "key": "audit",
+            "label": "Audit log",
+            "description": "Who changed what, and when.",
+            "levels": [
+              {
+                "key": "view",
+                "label": "View only",
+                "permissions": [
+                  "audit.read"
+                ],
+                "summary": "Read the audit log."
+              }
+            ],
+            "extras": []
+          },
+          {
+            "available": false,
+            "sensitive": false,
+            "key": "reports",
+            "label": "Reports",
+            "description": "Reports and analytics (coming in a later phase).",
+            "levels": [
+              {
+                "key": "view",
+                "label": "View only",
+                "permissions": [
+                  "reports.read"
+                ],
+                "summary": "See reports once they are available."
+              }
+            ],
+            "extras": []
+          },
+          {
+            "available": false,
+            "sensitive": false,
+            "key": "support",
+            "label": "Support tickets",
+            "description": "Student support requests (coming in a later phase).",
+            "levels": [
+              {
+                "key": "edit",
+                "label": "Can edit",
+                "permissions": [
+                  "support.manage"
+                ],
+                "summary": "Handle support tickets once they are available."
+              }
+            ],
+            "extras": []
+          }
+        ],
+        "implies": {
+          "users.manage": [
+            "users.read"
+          ],
+          "roles.manage": [
+            "users.read"
+          ],
+          "courses.manage": [
+            "courses.read"
+          ],
+          "courses.publish": [
+            "courses.read"
+          ],
+          "announcements.manage": [
+            "courses.read"
+          ],
+          "enrolments.manage": [
+            "enrolments.read"
+          ],
+          "assessments.manage": [
+            "assessments.read"
+          ],
+          "assessments.grade": [
+            "assessments.read"
+          ],
+          "retakes.override": [
+            "assessments.read"
+          ],
+          "certificates.templates": [
+            "certificates.read"
+          ],
+          "certificates.issue": [
+            "certificates.read"
+          ],
+          "certificates.revoke": [
+            "certificates.read"
+          ],
+          "payments.manage": [
+            "payments.read"
+          ],
+          "notifications.manage": [
+            "notifications.read"
+          ]
+        }
+      }
+order: 1000

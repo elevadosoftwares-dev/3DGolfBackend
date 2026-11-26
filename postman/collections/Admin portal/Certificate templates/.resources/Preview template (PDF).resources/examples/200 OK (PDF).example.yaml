@@ -1,0 +1,18 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/certificate-templates/:id/preview"
+  method: GET
+  pathVariables:
+    - key: id
+      value: 6faa6cc9-ed72-48c2-94df-e0704b263fe0
+      description: certificate template UUID
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/pdf
+    Content-Disposition: inline; filename="certificate-sample.pdf"
+  body:
+    type: text
+    content: <PDF document, 8690 bytes>
+order: 1000

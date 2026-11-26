@@ -1,0 +1,11 @@
+$kind: http-request
+description: Retries every failed email that can still be sent, optionally only those matching log filters (`q`, `templateKey`, `category`, `userId`, `from`, `to` in the body). Returns `{ retried }`. **Permission:** `notifications.manage`.
+url: "{{baseUrl}}/api/admin/notifications/retry-failed"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: "{}"
+examples: ./.resources/Retry all failed.resources/examples
+order: 6000

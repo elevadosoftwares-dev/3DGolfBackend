@@ -1,0 +1,29 @@
+$kind: http-request
+description: |-
+  Partial update of language-independent fields. Setting `moduleId` moves the lesson to the **end** of that module (then use **Reorder lessons**). **Permission:** `courses.manage`. Returns the full **course detail** (same as **Get course**), so the editor can re-render from the response.
+
+  | Field | Type | Required | Rules |
+  |---|---|---|---|
+  | `type` | string | No | `video`, `document`, `text` |
+  | `estimatedMinutes` | integer | null | No | 1-1440 |
+  | `moduleId` | uuid | No | module of the same course |
+url: "{{baseUrl}}/api/admin/courses/:id/lessons/:lessonId"
+method: PATCH
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{courseId}}"
+    description: course UUID
+  - key: lessonId
+    value: "{{lessonId}}"
+    description: lesson UUID
+body:
+  type: json
+  content: |-
+    {
+      "estimatedMinutes": 15,
+      "moduleId": "{{moduleId}}"
+    }
+examples: ./.resources/Update lesson (type, length, module).resources/examples
+order: 2000

@@ -1,0 +1,83 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/notifications?status=failed&page=1&pageSize=20"
+  method: GET
+  queryParams:
+    - key: q
+      value: ""
+      disabled: true
+    - key: status
+      value: failed
+    - key: templateKey
+      value: ""
+      disabled: true
+    - key: category
+      value: ""
+      disabled: true
+    - key: userId
+      value: ""
+      disabled: true
+    - key: from
+      value: ""
+      disabled: true
+    - key: to
+      value: ""
+      disabled: true
+    - key: page
+      value: "1"
+    - key: pageSize
+      value: "20"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "data": [
+          {
+            "id": "c4d32717-82c1-438b-bda4-b6a54dbe631d",
+            "to": "sam.new@example.com",
+            "user": {
+              "id": "6ba0d159-e619-4560-b8f7-7edd1eba4062",
+              "name": "Samuel Player"
+            },
+            "templateKey": "course_announcement",
+            "templateName": "Course announcement",
+            "category": "course",
+            "languageCode": "en",
+            "subject": "Putting Coach Programme: New putting drills",
+            "status": "failed",
+            "skipReason": null,
+            "skipReasonText": null,
+            "attempts": 5,
+            "maxAttempts": 5,
+            "nextAttemptAt": null,
+            "lastError": "Connection timeout: 421 4.7.0 Try again later",
+            "sentAt": null,
+            "isTest": false,
+            "sensitive": false,
+            "related": {
+              "type": "announcement",
+              "id": "959759b4-a0d4-4bd7-97db-9dc6caff9e90"
+            },
+            "createdBy": {
+              "id": "abe269ff-824f-4935-a966-13d6d00d7986",
+              "name": "Casey Coach"
+            },
+            "createdAt": "2026-11-26T09:18:16.194Z",
+            "updatedAt": "2026-11-26T09:18:16.321Z",
+            "canRetry": true,
+            "canCancel": false
+          }
+        ],
+        "pagination": {
+          "page": 1,
+          "pageSize": 20,
+          "total": 1,
+          "totalPages": 1
+        }
+      }
+order: 1000

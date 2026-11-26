@@ -1,0 +1,45 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/app/attempts/:id/answers/:questionId"
+  method: PUT
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: id
+      value: 01beef72-3945-47b5-a103-18286e200c9a
+      description: attempt UUID
+    - key: questionId
+      value: 27e7ebcc-25a4-4d80-b880-dc85a64725ed
+      description: question id from the attempt
+  body:
+    type: json
+    content: |-
+      {
+        "optionIds": [
+          "ac5453ae-8b36-4912-bc44-11e0ff0b3201",
+          "e8a2fbd6-14cf-46b8-871c-e3973ac0d3a3",
+          "d6d36e7e-994f-49dd-a320-7d81f2d97eb5"
+        ]
+      }
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "code": "INVALID_ANSWER",
+          "message": "Choose only one option",
+          "details": [
+            {
+              "location": "body",
+              "field": "optionIds",
+              "message": "Choose only one option"
+            }
+          ]
+        }
+      }
+order: 2000

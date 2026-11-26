@@ -1,0 +1,40 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/app/courses?status=expired"
+  method: GET
+  queryParams:
+    - key: status
+      value: expired
+      description: active | expired
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "data": [
+          {
+            "enrolmentId": "d89c9407-68b9-46c2-80df-1257597af4e3",
+            "courseId": "728ee5c5-99d6-494f-8f5e-9915a32841a8",
+            "slug": "putting-fundamentals",
+            "title": "Putting Fundamentals",
+            "summary": "Read greens and roll the ball on line.",
+            "coverImage": null,
+            "languageCode": "en",
+            "status": "expired",
+            "expiresAt": "2026-11-24T09:18:14.854Z",
+            "completedAt": null,
+            "lastAccessedAt": "2026-11-26T09:18:14.771Z",
+            "lastLessonId": "44cbc201-c738-47f1-865b-b92d27b4fcbd",
+            "progress": {
+              "completedLessons": 2,
+              "totalLessons": 3,
+              "percent": 67
+            }
+          }
+        ]
+      }
+order: 3000

@@ -1,0 +1,143 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/app/attempts/:id"
+  method: GET
+  pathVariables:
+    - key: id
+      value: 01beef72-3945-47b5-a103-18286e200c9a
+      description: attempt UUID
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "id": "01beef72-3945-47b5-a103-18286e200c9a",
+        "assessmentId": "0431a000-5a6c-4540-8956-cdfcdb4b70ea",
+        "attemptNumber": 1,
+        "status": "graded",
+        "startedAt": "2026-11-26T09:18:15.091Z",
+        "deadlineAt": "2026-11-26T09:33:15.094Z",
+        "submittedAt": "2026-11-26T09:18:15.139Z",
+        "timedOut": false,
+        "isRetake": false,
+        "questionCount": 4,
+        "result": {
+          "scorePoints": 7,
+          "maxPoints": 11,
+          "scorePercent": 63.64,
+          "passingScore": 75,
+          "passed": false,
+          "gradedAt": "2026-11-26T09:18:15.176Z"
+        },
+        "questions": [
+          {
+            "id": "27e7ebcc-25a4-4d80-b880-dc85a64725ed",
+            "type": "single",
+            "prompt": "Where should your eyes be at address?",
+            "points": 3,
+            "options": [
+              {
+                "id": "ac5453ae-8b36-4912-bc44-11e0ff0b3201",
+                "label": "Over the ball"
+              },
+              {
+                "id": "e8a2fbd6-14cf-46b8-871c-e3973ac0d3a3",
+                "label": "Inside the ball"
+              },
+              {
+                "id": "d6d36e7e-994f-49dd-a320-7d81f2d97eb5",
+                "label": "On the hole"
+              }
+            ],
+            "answer": {
+              "optionIds": [
+                "ac5453ae-8b36-4912-bc44-11e0ff0b3201"
+              ],
+              "text": null
+            },
+            "isCorrect": true,
+            "pointsAwarded": 3,
+            "explanation": "Directly over the ball keeps the line true.",
+            "graderComment": null
+          },
+          {
+            "id": "582b31a2-b7a3-4d6c-9fb6-d3b6097ea7c6",
+            "type": "multiple",
+            "prompt": "Which help you read a green?",
+            "points": 2,
+            "options": [
+              {
+                "id": "ae338055-dd69-4ca1-8f5f-200acae3101d",
+                "label": "Lowest point around the hole"
+              },
+              {
+                "id": "dd4317ef-fb22-4731-8255-2b998486d04a",
+                "label": "Grain direction"
+              },
+              {
+                "id": "ca954bc7-db18-417e-85b5-f13fc825562d",
+                "label": "Wind speed"
+              }
+            ],
+            "answer": {
+              "optionIds": [
+                "ae338055-dd69-4ca1-8f5f-200acae3101d",
+                "dd4317ef-fb22-4731-8255-2b998486d04a",
+                "ca954bc7-db18-417e-85b5-f13fc825562d"
+              ],
+              "text": null
+            },
+            "isCorrect": false,
+            "pointsAwarded": 0,
+            "explanation": null,
+            "graderComment": null
+          },
+          {
+            "id": "7b30972e-5235-47b4-bfa7-6f81adf8608a",
+            "type": "text",
+            "prompt": "Describe your pre-putt routine.",
+            "points": 5,
+            "options": [],
+            "answer": {
+              "optionIds": [],
+              "text": "Read from behind the ball, two practice strokes, look at the hole, putt."
+            },
+            "isCorrect": false,
+            "pointsAwarded": 4,
+            "explanation": null,
+            "graderComment": "Good routine; add a look at the lowest point."
+          },
+          {
+            "id": "c797f8b4-776a-468c-b683-a32f8034bca2",
+            "type": "true_false",
+            "prompt": "Grip pressure should be light.",
+            "points": 1,
+            "options": [
+              {
+                "id": "c00c0c1a-c0cc-48a2-89df-cc8d4bf0af00",
+                "label": "True"
+              },
+              {
+                "id": "4ede036e-f172-4ed2-a664-b3288528381b",
+                "label": "False"
+              }
+            ],
+            "answer": {
+              "optionIds": [
+                "4ede036e-f172-4ed2-a664-b3288528381b"
+              ],
+              "text": null
+            },
+            "isCorrect": false,
+            "pointsAwarded": 0,
+            "explanation": null,
+            "graderComment": null
+          }
+        ],
+        "remainingSeconds": null
+      }
+order: 2000

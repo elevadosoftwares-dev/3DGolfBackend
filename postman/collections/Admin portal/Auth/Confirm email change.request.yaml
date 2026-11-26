@@ -1,0 +1,28 @@
+$kind: http-request
+description: |-
+  Second step of **Change email**: called from the `/confirm-email-change` page with the token sent to the **new** address. Updates the email; the old address gets a notice.
+
+  | Field | Type | Required | Rules |
+  |---|---|---|---|
+  | `token` | string | Yes | the `token` query param from the email link |
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 400 | `INVALID_TOKEN` | unknown, expired (24 h) or already used |
+  | 409 | `EMAIL_TAKEN` | someone registered the address meanwhile |
+url: "{{baseUrl}}/api/admin/auth/confirm-email-change"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "token": "<token from email link>"
+    }
+auth:
+  type: noauth
+examples: ./.resources/Confirm email change.resources/examples
+order: 7000

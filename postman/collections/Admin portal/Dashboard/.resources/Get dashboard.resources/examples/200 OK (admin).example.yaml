@@ -1,0 +1,440 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/dashboard?days=30&tz=Europe/London"
+  method: GET
+  queryParams:
+    - key: days
+      value: "30"
+      description: "period: `7`, `30` (default) or `90` days up to today"
+    - key: tz
+      value: Europe/London
+      description: IANA time zone for the daily series (default `UTC`)
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "days": 30,
+        "timeZone": "Europe/London",
+        "generatedAt": "2026-11-26T09:18:16.607Z",
+        "courses": {
+          "published": 3,
+          "draft": 1,
+          "archived": 0
+        },
+        "students": {
+          "active": 5,
+          "new": 5,
+          "previous": 0
+        },
+        "enrolments": {
+          "active": 5,
+          "new": 5,
+          "previous": 0,
+          "completed": 2,
+          "previousCompleted": 0,
+          "expiringSoon": 0,
+          "series": [
+            {
+              "date": "2026-10-28",
+              "enrolments": 0,
+              "completions": 0
+            },
+            {
+              "date": "2026-10-29",
+              "enrolments": 0,
+              "completions": 0
+            },
+            {
+              "date": "2026-10-30",
+              "enrolments": 0,
+              "completions": 0
+            },
+            {
+              "date": "2026-10-31",
+              "enrolments": 0,
+              "completions": 0
+            },
+            {
+              "date": "2026-11-01",
+              "enrolments": 0,
+              "completions": 0
+            },
+            {
+              "date": "2026-11-02",
+              "enrolments": 0,
+              "completions": 0
+            },
+            {
+              "date": "2026-11-03",
+              "enrolments": 0,
+              "completions": 0
+            },
+            {
+              "date": "2026-11-04",
+              "enrolments": 0,
+              "completions": 0
+            },
+            {
+              "date": "2026-11-05",
+              "enrolments": 0,
+              "completions": 0
+            },
+            {
+              "date": "2026-11-06",
+              "enrolments": 0,
+              "completions": 0
+            },
+            {
+              "date": "2026-11-07",
+              "enrolments": 0,
+              "completions": 0
+            },
+            {
+              "date": "2026-11-08",
+              "enrolments": 0,
+              "completions": 0
+            },
+            {
+              "date": "2026-11-09",
+              "enrolments": 0,
+              "completions": 0
+            },
+            {
+              "date": "2026-11-10",
+              "enrolments": 0,
+              "completions": 0
+            },
+            {
+              "date": "2026-11-11",
+              "enrolments": 0,
+              "completions": 0
+            },
+            {
+              "date": "2026-11-12",
+              "enrolments": 0,
+              "completions": 0
+            },
+            {
+              "date": "2026-11-13",
+              "enrolments": 0,
+              "completions": 0
+            },
+            {
+              "date": "2026-11-14",
+              "enrolments": 0,
+              "completions": 0
+            },
+            {
+              "date": "2026-11-15",
+              "enrolments": 0,
+              "completions": 0
+            },
+            {
+              "date": "2026-11-16",
+              "enrolments": 0,
+              "completions": 0
+            },
+            {
+              "date": "2026-11-17",
+              "enrolments": 0,
+              "completions": 0
+            },
+            {
+              "date": "2026-11-18",
+              "enrolments": 0,
+              "completions": 0
+            },
+            {
+              "date": "2026-11-19",
+              "enrolments": 0,
+              "completions": 0
+            },
+            {
+              "date": "2026-11-20",
+              "enrolments": 0,
+              "completions": 0
+            },
+            {
+              "date": "2026-11-21",
+              "enrolments": 0,
+              "completions": 0
+            },
+            {
+              "date": "2026-11-22",
+              "enrolments": 0,
+              "completions": 0
+            },
+            {
+              "date": "2026-11-23",
+              "enrolments": 0,
+              "completions": 0
+            },
+            {
+              "date": "2026-11-24",
+              "enrolments": 0,
+              "completions": 0
+            },
+            {
+              "date": "2026-11-25",
+              "enrolments": 0,
+              "completions": 0
+            },
+            {
+              "date": "2026-11-26",
+              "enrolments": 5,
+              "completions": 2
+            }
+          ],
+          "topCourses": [
+            {
+              "id": "728ee5c5-99d6-494f-8f5e-9915a32841a8",
+              "title": "Putting Fundamentals",
+              "status": "published",
+              "active": 3,
+              "total": 3,
+              "completed": 1,
+              "completionRate": 33
+            },
+            {
+              "id": "2f89ad0a-b388-4197-9124-ee288e05d6d3",
+              "title": "Putting Coach Programme",
+              "status": "published",
+              "active": 2,
+              "total": 2,
+              "completed": 1,
+              "completionRate": 50
+            }
+          ]
+        },
+        "assessments": {
+          "pendingReview": 0,
+          "attempts": 5,
+          "passRate": 40,
+          "previousPassRate": null
+        },
+        "payments": {
+          "totals": [
+            {
+              "currency": "GBP",
+              "amountMinor": 8900,
+              "count": 3,
+              "previousMinor": 0
+            }
+          ],
+          "currency": "GBP",
+          "series": [
+            {
+              "date": "2026-10-28",
+              "amountMinor": 0
+            },
+            {
+              "date": "2026-10-29",
+              "amountMinor": 0
+            },
+            {
+              "date": "2026-10-30",
+              "amountMinor": 0
+            },
+            {
+              "date": "2026-10-31",
+              "amountMinor": 0
+            },
+            {
+              "date": "2026-11-01",
+              "amountMinor": 0
+            },
+            {
+              "date": "2026-11-02",
+              "amountMinor": 0
+            },
+            {
+              "date": "2026-11-03",
+              "amountMinor": 0
+            },
+            {
+              "date": "2026-11-04",
+              "amountMinor": 0
+            },
+            {
+              "date": "2026-11-05",
+              "amountMinor": 0
+            },
+            {
+              "date": "2026-11-06",
+              "amountMinor": 0
+            },
+            {
+              "date": "2026-11-07",
+              "amountMinor": 0
+            },
+            {
+              "date": "2026-11-08",
+              "amountMinor": 0
+            },
+            {
+              "date": "2026-11-09",
+              "amountMinor": 0
+            },
+            {
+              "date": "2026-11-10",
+              "amountMinor": 0
+            },
+            {
+              "date": "2026-11-11",
+              "amountMinor": 0
+            },
+            {
+              "date": "2026-11-12",
+              "amountMinor": 0
+            },
+            {
+              "date": "2026-11-13",
+              "amountMinor": 0
+            },
+            {
+              "date": "2026-11-14",
+              "amountMinor": 0
+            },
+            {
+              "date": "2026-11-15",
+              "amountMinor": 0
+            },
+            {
+              "date": "2026-11-16",
+              "amountMinor": 0
+            },
+            {
+              "date": "2026-11-17",
+              "amountMinor": 0
+            },
+            {
+              "date": "2026-11-18",
+              "amountMinor": 0
+            },
+            {
+              "date": "2026-11-19",
+              "amountMinor": 0
+            },
+            {
+              "date": "2026-11-20",
+              "amountMinor": 0
+            },
+            {
+              "date": "2026-11-21",
+              "amountMinor": 0
+            },
+            {
+              "date": "2026-11-22",
+              "amountMinor": 0
+            },
+            {
+              "date": "2026-11-23",
+              "amountMinor": 0
+            },
+            {
+              "date": "2026-11-24",
+              "amountMinor": 4900
+            },
+            {
+              "date": "2026-11-25",
+              "amountMinor": 0
+            },
+            {
+              "date": "2026-11-26",
+              "amountMinor": 4000
+            }
+          ]
+        },
+        "certificates": {
+          "issued": 3,
+          "previous": 0,
+          "valid": 1,
+          "expiringSoon": 0,
+          "renewalRequests": 0
+        },
+        "emails": {
+          "failed": 0,
+          "waiting": 0,
+          "sent": 33
+        },
+        "activity": [
+          {
+            "id": "187",
+            "action": "role.deleted",
+            "entityType": "role",
+            "entityId": "front_desk",
+            "actorId": "5a1eba2b-b79d-44c7-898b-0073083b7aec",
+            "actorName": "Alex Admin",
+            "createdAt": "2026-11-26T09:18:16.444Z"
+          },
+          {
+            "id": "186",
+            "action": "role.permissions_updated",
+            "entityType": "role",
+            "entityId": "instructor",
+            "actorId": "5a1eba2b-b79d-44c7-898b-0073083b7aec",
+            "actorName": "Alex Admin",
+            "createdAt": "2026-11-26T09:18:16.432Z"
+          },
+          {
+            "id": "185",
+            "action": "role.permissions_updated",
+            "entityType": "role",
+            "entityId": "instructor",
+            "actorId": "5a1eba2b-b79d-44c7-898b-0073083b7aec",
+            "actorName": "Alex Admin",
+            "createdAt": "2026-11-26T09:18:16.420Z"
+          },
+          {
+            "id": "184",
+            "action": "role.permissions_updated",
+            "entityType": "role",
+            "entityId": "front_desk",
+            "actorId": "5a1eba2b-b79d-44c7-898b-0073083b7aec",
+            "actorName": "Alex Admin",
+            "createdAt": "2026-11-26T09:18:16.411Z"
+          },
+          {
+            "id": "183",
+            "action": "role.updated",
+            "entityType": "role",
+            "entityId": "front_desk",
+            "actorId": "5a1eba2b-b79d-44c7-898b-0073083b7aec",
+            "actorName": "Alex Admin",
+            "createdAt": "2026-11-26T09:18:16.406Z"
+          },
+          {
+            "id": "182",
+            "action": "role.created",
+            "entityType": "role",
+            "entityId": "senior_coach",
+            "actorId": "5a1eba2b-b79d-44c7-898b-0073083b7aec",
+            "actorName": "Alex Admin",
+            "createdAt": "2026-11-26T09:18:16.391Z"
+          },
+          {
+            "id": "181",
+            "action": "role.created",
+            "entityType": "role",
+            "entityId": "front_desk",
+            "actorId": "5a1eba2b-b79d-44c7-898b-0073083b7aec",
+            "actorName": "Alex Admin",
+            "createdAt": "2026-11-26T09:18:16.382Z"
+          },
+          {
+            "id": "180",
+            "action": "notification.exported",
+            "entityType": "notification",
+            "entityId": null,
+            "actorId": "5a1eba2b-b79d-44c7-898b-0073083b7aec",
+            "actorName": "Alex Admin",
+            "createdAt": "2026-11-26T09:18:16.375Z"
+          }
+        ]
+      }
+order: 1000

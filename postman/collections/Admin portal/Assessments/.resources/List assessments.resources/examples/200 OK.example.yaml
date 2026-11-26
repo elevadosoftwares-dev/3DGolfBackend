@@ -1,0 +1,121 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/assessments?courseId=728ee5c5-99d6-494f-8f5e-9915a32841a8&page=1&pageSize=20"
+  method: GET
+  queryParams:
+    - key: q
+      value: ""
+      disabled: true
+    - key: courseId
+      value: 728ee5c5-99d6-494f-8f5e-9915a32841a8
+    - key: status
+      value: ""
+      disabled: true
+    - key: page
+      value: "1"
+    - key: pageSize
+      value: "20"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "data": [
+          {
+            "id": "18325fd5-19c3-42ad-931f-43e5833e0873",
+            "title": "Final theory exam",
+            "instructions": null,
+            "status": "published",
+            "course": {
+              "id": "728ee5c5-99d6-494f-8f5e-9915a32841a8",
+              "slug": "putting-fundamentals",
+              "title": "Putting Fundamentals",
+              "status": "published"
+            },
+            "module": null,
+            "isRequired": true,
+            "unlockRule": "always",
+            "passingScore": 70,
+            "timeLimitMinutes": null,
+            "maxAttempts": null,
+            "questionsPerAttempt": null,
+            "shuffleQuestions": false,
+            "shuffleOptions": false,
+            "resultVisibility": "none",
+            "retake": {
+              "waitHours": null,
+              "windowDays": null,
+              "fee": null
+            },
+            "questionCount": 1,
+            "totalPoints": 1,
+            "stats": {
+              "attempts": 1,
+              "students": 1,
+              "graded": 1,
+              "passed": 1,
+              "pendingReview": 0,
+              "passRate": 100,
+              "averagePercent": 100
+            },
+            "publishedAt": "2026-11-26T09:18:15.325Z",
+            "createdAt": "2026-11-26T09:18:15.309Z",
+            "updatedAt": "2026-11-26T09:18:15.325Z"
+          },
+          {
+            "id": "0431a000-5a6c-4540-8956-cdfcdb4b70ea",
+            "title": "Set-up check",
+            "instructions": "Answer every question. You have 15 minutes.",
+            "status": "published",
+            "course": {
+              "id": "728ee5c5-99d6-494f-8f5e-9915a32841a8",
+              "slug": "putting-fundamentals",
+              "title": "Putting Fundamentals",
+              "status": "published"
+            },
+            "module": {
+              "id": "990b04c4-a145-4cc4-bab0-827ed7e0da97",
+              "title": "Set-up"
+            },
+            "isRequired": true,
+            "unlockRule": "always",
+            "passingScore": 75,
+            "timeLimitMinutes": 15,
+            "maxAttempts": 3,
+            "questionsPerAttempt": null,
+            "shuffleQuestions": true,
+            "shuffleOptions": false,
+            "resultVisibility": "feedback",
+            "retake": {
+              "waitHours": 24,
+              "windowDays": null,
+              "fee": null
+            },
+            "questionCount": 4,
+            "totalPoints": 11,
+            "stats": {
+              "attempts": 2,
+              "students": 1,
+              "graded": 2,
+              "passed": 0,
+              "pendingReview": 0,
+              "passRate": 0,
+              "averagePercent": 36.37
+            },
+            "publishedAt": "2026-11-26T09:18:15.050Z",
+            "createdAt": "2026-11-26T09:18:15.005Z",
+            "updatedAt": "2026-11-26T09:18:15.050Z"
+          }
+        ],
+        "pagination": {
+          "page": 1,
+          "pageSize": 20,
+          "total": 2,
+          "totalPages": 1
+        }
+      }
+order: 1000

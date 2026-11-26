@@ -1,0 +1,33 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/public/faqs?language=es"
+  method: GET
+  queryParams:
+    - key: language
+      value: es
+      description: preferred language
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "id": "3546cc4d-7aeb-4cba-8a54-e105e6e181bc",
+          "category": "Access",
+          "languageCode": "es",
+          "question": "¿Cuánto tiempo tengo acceso a un curso?",
+          "answer": "12 meses desde la inscripción."
+        },
+        {
+          "id": "dfae2b3c-5a31-4440-a93d-37f95b6a7496",
+          "category": "Certificates",
+          "languageCode": "en",
+          "question": "Do certificates expire?",
+          "answer": "Yes, after 2 years. You'll get a renewal reminder."
+        }
+      ]
+order: 1000

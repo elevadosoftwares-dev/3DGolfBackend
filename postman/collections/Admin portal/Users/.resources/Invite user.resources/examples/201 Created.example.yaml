@@ -1,0 +1,40 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/users"
+  method: POST
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "email": "coach@example.com",
+        "firstName": "Casey",
+        "lastName": "Coach",
+        "phone": "+44 20 7946 0000",
+        "role": "instructor"
+      }
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "id": "abe269ff-824f-4935-a966-13d6d00d7986",
+        "email": "coach@example.com",
+        "firstName": "Casey",
+        "lastName": "Coach",
+        "phone": "+44 20 7946 0000",
+        "avatarUrl": null,
+        "role": "instructor",
+        "roleLabel": "Instructor",
+        "status": "pending",
+        "emailVerified": false,
+        "lastLoginAt": null,
+        "createdAt": "2026-11-26T09:18:11.844Z",
+        "updatedAt": "2026-11-26T09:18:11.844Z"
+      }
+order: 1000

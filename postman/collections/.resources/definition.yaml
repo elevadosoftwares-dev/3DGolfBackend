@@ -1,0 +1,140 @@
+$kind: collection
+name: 3D Golf LMS API
+description: |
+  # 3D Golf LMS API — Phases 1-3
+
+  Backend for the **admin panel** (admins, instructors) and the **student portal**. **Phase 1:** accounts, login, sessions, settings, user management, roles and the audit log. **Phase 2:** languages, media library, courses (modules, lessons, translations, prices, publishing and versions), content pages and FAQs, profile photos. **Phase 3:** enrolments (manual grants, expiry, revoke/restore), the student's courses, lesson progress with resume points, and CSV exports of enrolments and students. Assessments, payments and certificates come in later phases.
+
+  Every example response in this collection was captured from the running API.
+
+  ## Getting started in Postman
+
+  1. Select the **Local** environment (or set `baseUrl`, default `http://localhost:3000`).
+  2. Run **Admin portal → Auth → Login** (seeded admin) or **Student portal → Auth → Login**. A test script stores the tokens in collection variables, so the other requests in that portal folder are authenticated automatically.
+  3. For requests with `:id`, set the `userId` / `sessionId` collection variables or edit the path variable.
+
+  ## Base paths
+
+  | Prefix | Used by | Auth |
+  |---|---|---|
+  | `/api/public` | anyone | none |
+  | `/api/app` | student portal | `Authorization: Bearer <accessToken>` from `/api/app/auth/login` |
+  | `/api/admin` | admin panel (admins + instructors) | `Authorization: Bearer <accessToken>` from `/api/admin/auth/login` |
+
+  `/me` endpoints behave the same under both portals.
+
+  ## Conventions
+
+  - JSON request and response bodies; send `Content-Type: application/json`. Max JSON body 1 MB. File uploads use `multipart/form-data` (see **Media library → Upload file**).
+  - Field names are camelCase. IDs are UUIDs. Timestamps are ISO 8601 in UTC; convert to the user's `preferences.timezone` for display.
+  - `PATCH` endpoints are partial updates: send only the fields that changed. Unknown fields are rejected.
+  - Lists return `{ data: [...], pagination: { page, pageSize, total, totalPages } }`.
+
+  ## Token lifecycle
+
+  1. **Login** returns `accessToken` (15 min), `refreshToken` (30 days) and `user`.
+  2. Send `Authorization: Bearer <accessToken>` on every authenticated request.
+  3. On `401 TOKEN_EXPIRED`, call **Refresh tokens** once, store **both** new tokens, and retry. Allow only one refresh at a time; queue other requests while it runs. Each refresh token works once.
+  4. On `401 SESSION_EXPIRED`, `UNAUTHENTICATED` or `INVALID_TOKEN`, clear tokens and go to the login page (show "Your session has ended").
+  5. Logout, password reset, password change (other devices), admin deactivation and admin "sign out everywhere" end sessions immediately.
+
+  ## Error format
+
+  ```json
+  { "error": { "code": "VALIDATION_ERROR", "message": "Invalid request",
+    "details": [ { "location": "body", "field": "password", "message": "Password must be at least 8 characters" } ] } }
+  ```
+
+  Switch on `error.code`, not on `message`. `details` appears only for `VALIDATION_ERROR`; use `field` to place messages next to form inputs.
+
+  | Status | Code | Frontend action |
+  |---|---|---|
+  | 400 | `VALIDATION_ERROR` | show `details[]` per field |
+  | 400 | `INVALID_JSON` | bug in the request body |
+  | 400 | `INVALID_TOKEN` | email link invalid/expired; offer to resend |
+  | 401 | `TOKEN_EXPIRED` | refresh, then retry |
+  | 401 | `SESSION_EXPIRED`, `UNAUTHENTICATED`, `INVALID_TOKEN` | go to login |
+  | 401 | `INVALID_CREDENTIALS` | "Incorrect email or password" |
+  | 403 | `EMAIL_NOT_VERIFIED` | prompt to verify; offer **Resend verification** |
+  | 403 | `ACCOUNT_INACTIVE` | "Account deactivated, contact support" |
+  | 403 | `FORBIDDEN` | hide/disable the feature; missing role or permission |
+  | 404 | `NOT_FOUND`, `ROUTE_NOT_FOUND` | not found |
+  | 409 | `EMAIL_TAKEN`, `INVITE_PENDING`, … | show `message` |
+  | 413 | `PAYLOAD_TOO_LARGE`, `FILE_TOO_LARGE` | JSON body over 1 MB, or a file over its size limit |
+  | 403 | `NOT_ENROLLED`, `ACCESS_REVOKED`, `ACCESS_EXPIRED` | student course access; `ACCESS_EXPIRED` carries `details.expiresAt` |
+  | 422 | `PUBLISH_BLOCKED` | show `details[lang].errors` next to the lessons they name |
+  | 429 | `RATE_LIMITED` | auth endpoints: 20 requests per IP per 15 min; show "try again later" |
+  | 500 | `INTERNAL_ERROR` | generic error message |
+
+  ## Roles and permissions
+
+  - **admin**: everything, always (can't be limited).
+  - **instructor**: built-in staff role; by default `courses.read`, `assessments.read`, `assessments.grade`, `announcements.manage`, `reports.read`.
+  - **custom roles** (e.g. "Front desk"): staff roles admins create under **Roles**. Every role except `student` signs in to the admin panel.
+  - **student**: student portal only.
+
+  Permissions are grouped into **areas** (Courses, Enrolments, Payments, …) with the levels **No access / View only / Can edit / Full access** (**Roles → List access areas**). People with `roles.manage` who aren't admins can't change their own role and can only give access they have themselves.
+
+  Use `permissions` from **Get my account** to decide which admin menu items and buttons to show, and `roleLabel` for the role's display name. The API enforces permissions regardless, returning `403 FORBIDDEN`.
+
+  ## Content model (Phase 2)
+
+  - **Structure is shared, content is per language.** A course has modules; modules have lessons (`video`, `document` = PDF, or `text`). Order and lesson type are the same in every language. Titles, text, the video or PDF, resources and captions are saved per language (`…/translations/:lang`). Saving text in a new language adds that language.
+  - **Draft vs published.** Everything under **Courses** edits the *draft*. **Publish course** freezes the draft into an immutable **version** per language and makes it live. Students only ever see live versions, so drafts can be edited safely. Old versions are kept forever; later phases link enrolments and exam attempts to the exact version.
+  - **Fallback language.** Each course has a `fallbackLanguageCode`. When publishing language X, a module or lesson not translated into X uses the fallback language's *published* content (`contentLanguage` shows which language each part is in). Students whose language isn't live get the fallback-language version.
+  - **Files.** Upload once to the **Media library**, then reference by id (`videoId`, `documentId`, `coverImageId`, resources, captions). Responses include signed `url`s that expire after a few hours; re-fetch to refresh. Files used by any draft or published version can't be deleted.
+  - **Money** is in minor units (`amountMinor: 49900` = 499.00) with an ISO currency code.
+
+  ## Enrolments and progress (Phase 3)
+
+  - **One enrolment per student and course.** Status is derived: `revoked` (an admin removed access), `expired` (`expiresAt` passed) or `active`. Granting access again reuses the enrolment and keeps the progress.
+  - **Access duration.** Leaving `expiresAt` out when enrolling uses the course's `accessDurationDays`; `null` means no expiry.
+  - **Progress** is stored per lesson id. Lesson ids are the same in every version and language, so progress survives republishing and language changes. Percentages are measured against the version the student is served.
+  - **Archived courses** take no new enrolments; students already enrolled keep access until their expiry (to be confirmed with the client).
+
+  ## Assessments (Phase 4)
+
+  - **Question banks** hold reusable questions (`single`, `multiple`, `true_false`, `text`). An **assessment** belongs to a course (optionally after a module) and lists questions from any bank.
+  - **Attempts are permanent.** Starting an attempt freezes the questions (drawn and shuffled), correct answers and points into it, so editing a question never changes a past result. Retakes are new attempts. Nothing is deleted.
+  - **Server-side timer and grading.** `deadlineAt` = start + time limit; answers are accepted until 30 s after it, then the attempt is submitted automatically. Choice questions are graded on submit (multiple choice is all-or-nothing); written answers wait for **Grade attempt**.
+  - **Result visibility** (`score`, `feedback`, `answers`, `none`) controls what students see; the student API never sends correct answers otherwise.
+  - **Retakes**: limit (`maxAttempts`), waiting period, window from the first fail, and an optional fee (blocked until payments arrive in Phase 5). An admin with `retakes.override` can grant a one-off override. The student API returns an `eligibility` object saying what the student may do now.
+
+  ## Email links the frontends must handle
+
+  | Page | Portal | API call |
+  |---|---|---|
+  | `/verify-email?token=` | student | Auth → Verify email |
+  | `/reset-password?token=` | both | Auth → Reset password |
+  | `/accept-invite?token=` | both | Auth → Accept invitation |
+  | `/confirm-email-change?token=` | both | Auth → Confirm email change |
+variables:
+  baseUrl: http://localhost:3000
+  adminAccessToken: ""
+  adminRefreshToken: ""
+  studentAccessToken: ""
+  studentRefreshToken: ""
+  userId: ""
+  sessionId: ""
+  courseId: ""
+  moduleId: ""
+  lessonId: ""
+  versionId: ""
+  assetId: ""
+  faqId: ""
+  enrolmentId: ""
+  bankId: ""
+  questionId: ""
+  assessmentId: ""
+  grantId: ""
+  attemptId: ""
+  attemptQuestionId: ""
+  attemptOptionId: ""
+  paymentId: ""
+  templateId: ""
+  certificateId: ""
+  certificateNumber: ""
+  notificationId: ""
+  announcementId: ""
+  roleName: instructor
+  gradeQuestionId: ""

@@ -1,0 +1,15 @@
+$kind: http-request
+description: |-
+  Every email the platform sends: `{ data: [Template] }`. **Permission:** `notifications.read`.
+
+  **How email works:** every email is saved to a queue in the same database transaction as the change that causes it, then a background worker sends it straight away (and re-checks every 30 s). A failed send is retried after 1, 5, 15, 60 and 240 minutes up to **max attempts** (setting, default 5), then the email is `failed` until staff retry it. Time-based reminders (course access ending/ended, certificate expiring/expired, retake available, retake deadline) are checked every `NOTIFICATION_REMINDER_MINUTES` (default 15) and never sent twice.
+
+  **Template (list item)**: `{ key, name, description, category (account | course | payment | assessment | certificate), preference, optional, sensitive, enabled, customLanguages [code], updatedAt }`.
+
+  - `preference`: the student setting that turns it off (`email_course_updates`, `email_assessment_reminders`, `email_certification_notices`) or `null` (always sent).
+  - `optional`: staff can switch the whole email off (`enabled`). Account emails, announcements and certificate issued/revoked can't be.
+  - `sensitive`: contains a one-time sign-in/reset link, so the log never shows its text and the text is deleted once sent.
+url: "{{baseUrl}}/api/admin/email-templates"
+method: GET
+examples: ./.resources/List email templates.resources/examples
+order: 1000

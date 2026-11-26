@@ -1,0 +1,23 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/notifications/:id/cancel"
+  method: POST
+  pathVariables:
+    - key: id
+      value: bb35f29e-268f-4486-9a31-a29df499d16f
+      description: email (notification) UUID
+response:
+  statusCode: 409
+  statusText: Conflict
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "code": "NOT_CANCELLABLE",
+          "message": "Only emails waiting to be sent can be cancelled"
+        }
+      }
+order: 2000

@@ -1,0 +1,10 @@
+$kind: http-request
+description: "For result visibility `none`: shows the score of every graded attempt not yet released. Later attempts need releasing again. Returns `{ released }` (count). **Permission:** `assessments.grade`."
+url: "{{baseUrl}}/api/admin/assessments/:id/release-results"
+method: POST
+pathVariables:
+  - key: id
+    value: "{{assessmentId}}"
+    description: assessment UUID
+examples: ./.resources/Release results.resources/examples
+order: 10000

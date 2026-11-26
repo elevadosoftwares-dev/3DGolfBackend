@@ -1,0 +1,130 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/courses/:id/modules/:moduleId/lessons"
+  method: POST
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: id
+      value: 5d757a49-b408-46e2-943a-6cb2312ca6da
+      description: course UUID
+    - key: moduleId
+      value: f0d0df8b-aeab-4c10-8a0f-862fc8378f43
+      description: module UUID
+  body:
+    type: json
+    content: |-
+      {
+        "type": "video",
+        "estimatedMinutes": 12,
+        "languageCode": "en",
+        "title": "The neutral grip",
+        "summary": "Hand placement for a square clubface.",
+        "videoId": "a8c49c4d-4f92-494f-a9dc-d9d20ade997f"
+      }
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "id": "0a9b94f5-2073-484f-b283-7538cdf06a47",
+        "course": {
+          "id": "5d757a49-b408-46e2-943a-6cb2312ca6da",
+          "slug": "level-1-coaching",
+          "status": "draft",
+          "fallbackLanguageCode": "en",
+          "accessDurationDays": 365,
+          "coverImage": {
+            "id": "a82da095-c5e5-4462-8331-50a51e67feea",
+            "kind": "image",
+            "title": "Course cover",
+            "originalName": "cover.png",
+            "mimeType": "image/png",
+            "sizeBytes": 520,
+            "url": "http://192.168.0.9:8001/api/media/a82da095-c5e5-4462-8331-50a51e67feea?exp=1795699800&dl=0&sig=<signature>",
+            "urlExpiresAt": "2026-11-26T13:30:00.000Z"
+          },
+          "firstPublishedAt": null,
+          "archivedAt": null,
+          "contentUpdatedAt": "2026-11-26T09:18:13.861Z",
+          "createdBy": "5a1eba2b-b79d-44c7-898b-0073083b7aec",
+          "createdAt": "2026-11-26T09:18:13.788Z",
+          "updatedAt": "2026-11-26T09:18:13.861Z",
+          "prices": [
+            {
+              "currency": "GBP",
+              "amountMinor": 49900
+            },
+            {
+              "currency": "USD",
+              "amountMinor": 59900
+            }
+          ],
+          "translations": {
+            "en": {
+              "title": "Level 1 Coaching Certificate",
+              "summary": "The foundations of coaching the golf swing.",
+              "description": "## What you'll learn\n\n- Grip, stance and alignment\n- Coaching beginners",
+              "updatedAt": "2026-11-26T09:18:13.788Z"
+            }
+          },
+          "liveVersions": [],
+          "modules": [
+            {
+              "id": "f0d0df8b-aeab-4c10-8a0f-862fc8378f43",
+              "position": 1,
+              "translations": {
+                "en": {
+                  "title": "The grip",
+                  "description": "How to hold the club."
+                }
+              },
+              "lessons": [
+                {
+                  "id": "0a9b94f5-2073-484f-b283-7538cdf06a47",
+                  "type": "video",
+                  "position": 1,
+                  "estimatedMinutes": 12,
+                  "translations": {
+                    "en": {
+                      "title": "The neutral grip",
+                      "summary": "Hand placement for a square clubface.",
+                      "body": null,
+                      "video": {
+                        "id": "a8c49c4d-4f92-494f-a9dc-d9d20ade997f",
+                        "kind": "video",
+                        "title": "Swing intro (final cut)",
+                        "originalName": "swing-intro.mp4",
+                        "mimeType": "video/mp4",
+                        "sizeBytes": 4108,
+                        "url": "http://192.168.0.9:8001/api/media/a8c49c4d-4f92-494f-a9dc-d9d20ade997f?exp=1795699800&dl=0&sig=<signature>",
+                        "urlExpiresAt": "2026-11-26T13:30:00.000Z"
+                      },
+                      "document": null,
+                      "resources": [],
+                      "captions": [],
+                      "updatedAt": "2026-11-26T09:18:13.874Z"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "id": "adc9820a-57a3-4fe8-8f35-5462e621b96b",
+              "position": 2,
+              "translations": {
+                "en": {
+                  "title": "Stance and alignment",
+                  "description": null
+                }
+              },
+              "lessons": []
+            }
+          ]
+        }
+      }
+order: 1000

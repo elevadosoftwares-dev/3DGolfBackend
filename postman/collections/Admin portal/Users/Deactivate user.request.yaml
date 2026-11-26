@@ -1,0 +1,18 @@
+$kind: http-request
+description: |-
+  Blocks login and **immediately signs the user out of every device**. Returns the user. **Permission:** `users.manage`.
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 400 | `CANNOT_CHANGE_OWN_STATUS` | your own account |
+  | 403 | `FORBIDDEN` | non-admin deactivating an admin |
+url: "{{baseUrl}}/api/admin/users/:id/deactivate"
+method: POST
+pathVariables:
+  - key: id
+    value: "{{userId}}"
+    description: user UUID
+examples: ./.resources/Deactivate user.resources/examples
+order: 7000

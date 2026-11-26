@@ -1,0 +1,31 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/users"
+  method: POST
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "email": "coach@example.com",
+        "firstName": "Casey",
+        "lastName": "Coach",
+        "phone": "+44 20 7946 0000",
+        "role": "instructor"
+      }
+response:
+  statusCode: 409
+  statusText: Conflict
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "code": "EMAIL_TAKEN",
+          "message": "An account with this email already exists"
+        }
+      }
+order: 2000

@@ -1,0 +1,40 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/courses"
+  method: POST
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "slug": "Level 1!",
+        "title": ""
+      }
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "code": "VALIDATION_ERROR",
+          "message": "Invalid request",
+          "details": [
+            {
+              "location": "body",
+              "field": "slug",
+              "message": "Use lowercase letters, numbers and single hyphens, e.g. level-1-coaching"
+            },
+            {
+              "location": "body",
+              "field": "title",
+              "message": "Required"
+            }
+          ]
+        }
+      }
+order: 3000

@@ -1,0 +1,30 @@
+$kind: http-request
+name: Switch email on/off
+description: |-
+  Stops (or restarts) sending an optional email to everyone. While off, these emails are logged as `skipped` (`template_off`). **Permission:** `notifications.manage`.
+
+  | Field | Type | Required | Rules |
+  |---|---|---|---|
+  | `enabled` | boolean | Yes |  |
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 409 | `ALWAYS_SENT` | the email is always sent (account emails, announcements, certificate issued/revoked) |
+url: "{{baseUrl}}/api/admin/email-templates/:key"
+method: PATCH
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: key
+    value: payment_received
+    description: template key, e.g. `verification`, `enrolment_confirmed`, `course_expiring`, `certificate_expiring` (see List email templates)
+body:
+  type: json
+  content: |-
+    {
+      "enabled": false
+    }
+examples: ./.resources/Switch email on-off.resources/examples
+order: 5000

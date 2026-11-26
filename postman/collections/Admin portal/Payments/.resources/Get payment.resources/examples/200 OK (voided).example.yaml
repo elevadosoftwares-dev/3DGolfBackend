@@ -1,0 +1,55 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/payments/:id"
+  method: GET
+  pathVariables:
+    - key: id
+      value: d8aee7cc-6bf2-46ee-99de-6db6a7570b0f
+      description: payment UUID
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "id": "d8aee7cc-6bf2-46ee-99de-6db6a7570b0f",
+        "purpose": "course",
+        "status": "voided",
+        "student": {
+          "id": "64543ffe-9099-47c4-85db-0e8ffd87d932",
+          "email": "alex.buyer@example.com",
+          "firstName": "Alex",
+          "lastName": "Buyer"
+        },
+        "course": {
+          "id": "728ee5c5-99d6-494f-8f5e-9915a32841a8",
+          "slug": "putting-fundamentals",
+          "title": "Putting Fundamentals"
+        },
+        "enrolmentId": "19170dcf-32a0-4e5a-9d8a-730b7b563bcc",
+        "assessment": null,
+        "amountMinor": 4900,
+        "currency": "GBP",
+        "method": "card",
+        "reference": null,
+        "note": null,
+        "paidAt": "2026-11-26T09:18:15.479Z",
+        "recordedBy": {
+          "id": "5a1eba2b-b79d-44c7-898b-0073083b7aec",
+          "name": "Alex Admin"
+        },
+        "createdAt": "2026-11-26T09:18:15.480Z",
+        "usedFor": null,
+        "voided": {
+          "at": "2026-11-26T09:18:15.492Z",
+          "by": {
+            "id": "5a1eba2b-b79d-44c7-898b-0073083b7aec",
+            "name": "Alex Admin"
+          },
+          "reason": "Entered twice"
+        }
+      }
+order: 2000

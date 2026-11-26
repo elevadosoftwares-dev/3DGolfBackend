@@ -1,0 +1,18 @@
+$kind: http-request
+description: |-
+  Only for languages nothing uses (no content, no user preferences). Otherwise deactivate it. **Permission:** `languages.manage`.
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 400 | `DEFAULT_LANGUAGE_REQUIRED` | it's the default |
+  | 409 | `LANGUAGE_IN_USE` | content or users reference it |
+url: "{{baseUrl}}/api/admin/languages/:code"
+method: DELETE
+pathVariables:
+  - key: code
+    value: fr
+    description: language code
+examples: ./.resources/Delete language.resources/examples
+order: 5000

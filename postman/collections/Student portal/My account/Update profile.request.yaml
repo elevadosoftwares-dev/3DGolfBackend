@@ -1,0 +1,29 @@
+$kind: http-request
+description: |-
+  Partial update: send only the fields that changed. Unknown fields (e.g. `email`, `role`) are rejected. Email has its own flow (**Change email**); the photo has **Upload profile photo**.
+
+  | Field | Type | Required | Rules |
+  |---|---|---|---|
+  | `firstName` | string | No | 1-100 chars, trimmed |
+  | `lastName` | string | No | 1-100 chars, trimmed |
+  | `phone` | string | No | max 30; digits, spaces, `+ ( ) -`; send `""` to clear |
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 400 | `VALIDATION_ERROR` | invalid or unknown field |
+url: "{{baseUrl}}/api/app/me"
+method: PATCH
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "firstName": "Samuel",
+      "lastName": "Player",
+      "phone": "+91 98765 43210"
+    }
+examples: ./.resources/Update profile.resources/examples
+order: 2000

@@ -1,0 +1,21 @@
+$kind: http-request
+description: |-
+  **Permission:** `notifications.read`.
+
+  **Template (detail)**: the list fields plus `variables [{ name, label, sample, required, common }]`, `defaultText { subject, body }` and `translations [{ languageCode, subject, body, updatedAt, updatedBy { id, name } }]`.
+
+  Text uses placeholders like `{{firstName}}`. Which text is used: the edited text in the student's language, else the edited English text, else the default.
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 404 | `NOT_FOUND` | unknown template key |
+url: "{{baseUrl}}/api/admin/email-templates/:key"
+method: GET
+pathVariables:
+  - key: key
+    value: payment_received
+    description: template key, e.g. `verification`, `enrolment_confirmed`, `course_expiring`, `certificate_expiring` (see List email templates)
+examples: ./.resources/Get email template.resources/examples
+order: 2000

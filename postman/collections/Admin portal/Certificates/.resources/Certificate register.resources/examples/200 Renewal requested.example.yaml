@@ -1,0 +1,103 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/certificates?page=1&pageSize=20"
+  method: GET
+  queryParams:
+    - key: q
+      value: ""
+      disabled: true
+    - key: courseId
+      value: ""
+      disabled: true
+    - key: userId
+      value: ""
+      disabled: true
+    - key: enrolmentId
+      value: ""
+      disabled: true
+    - key: status
+      value: ""
+      disabled: true
+    - key: issueType
+      value: ""
+      disabled: true
+    - key: override
+      value: ""
+      disabled: true
+    - key: from
+      value: ""
+      disabled: true
+    - key: to
+      value: ""
+      disabled: true
+    - key: sort
+      value: ""
+      disabled: true
+    - key: page
+      value: "1"
+    - key: pageSize
+      value: "20"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "data": [
+          {
+            "id": "988023d1-b0ca-488d-a417-baf8b39d1848",
+            "number": "3DG-6DSP-9EGZ",
+            "status": "active",
+            "student": {
+              "id": "6ba0d159-e619-4560-b8f7-7edd1eba4062",
+              "email": "sam.new@example.com",
+              "firstName": "Samuel",
+              "lastName": "Player"
+            },
+            "course": {
+              "id": "2f89ad0a-b388-4197-9124-ee288e05d6d3",
+              "slug": "putting-coach",
+              "title": "Putting Coach Programme"
+            },
+            "enrolmentId": "bd9088b5-8af4-4beb-b048-5d70b33e555f",
+            "studentName": "Samuel Player",
+            "credentialName": "3D Golf Certified Putting Coach",
+            "template": {
+              "id": "6faa6cc9-ed72-48c2-94df-e0704b263fe0",
+              "name": "Academy standard"
+            },
+            "issueType": "reissue",
+            "override": false,
+            "issueReason": "Surname corrected",
+            "issuedBy": {
+              "id": "5a1eba2b-b79d-44c7-898b-0073083b7aec",
+              "name": "Alex Admin"
+            },
+            "issuedAt": "2026-11-26T09:18:15.982Z",
+            "awardedAt": "2026-11-26T09:18:15.899Z",
+            "expiresAt": "2028-11-30T23:59:59.000Z",
+            "verifyUrl": "http://localhost:5173/student/verify/3DG-6DSP-9EGZ",
+            "replaces": {
+              "id": "d6022a3a-7b85-44f5-b842-e074682483ff",
+              "number": "3DG-SBKC-K2H7"
+            },
+            "replacedBy": null,
+            "revoked": null,
+            "renewalRequest": {
+              "id": "f245f5f4-e7f5-4774-825e-5e93ad1393b3",
+              "note": "I'd like to book the refresher course.",
+              "requestedAt": "2026-11-26T09:18:16.276Z"
+            }
+          }
+        ],
+        "pagination": {
+          "page": 1,
+          "pageSize": 20,
+          "total": 1,
+          "totalPages": 1
+        }
+      }
+order: 4000

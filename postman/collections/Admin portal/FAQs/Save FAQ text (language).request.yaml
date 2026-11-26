@@ -1,0 +1,22 @@
+$kind: http-request
+description: Creates or replaces the FAQ in one language. Changes are public immediately if the FAQ is published. **Permission:** `pages.manage`.
+url: "{{baseUrl}}/api/admin/faqs/:id/translations/:lang"
+method: PUT
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{faqId}}"
+    description: FAQ UUID
+  - key: lang
+    value: es
+    description: language code
+body:
+  type: json
+  content: |-
+    {
+      "question": "¿Cuánto tiempo tengo acceso a un curso?",
+      "answer": "12 meses desde la inscripción."
+    }
+examples: ./.resources/Save FAQ text (language).resources/examples
+order: 4000

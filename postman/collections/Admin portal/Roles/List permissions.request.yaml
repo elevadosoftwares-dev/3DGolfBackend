@@ -1,0 +1,6 @@
+$kind: http-request
+description: 'Every permission key with a description: `[{ key, description }]`. Use **List access areas** for the editor; this flat list is for the "individual permissions" view. **Permission:** `users.read`.'
+url: "{{baseUrl}}/api/admin/roles/permissions"
+method: GET
+examples: ./.resources/List permissions.resources/examples
+order: 3000

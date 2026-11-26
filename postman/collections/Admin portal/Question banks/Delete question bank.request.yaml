@@ -1,0 +1,17 @@
+$kind: http-request
+description: |-
+  Deletes the bank and its questions. **Permission:** `assessments.manage`.
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 409 | `BANK_IN_USE` | some of its questions are used in assessments |
+url: "{{baseUrl}}/api/admin/question-banks/:id"
+method: DELETE
+pathVariables:
+  - key: id
+    value: "{{bankId}}"
+    description: question bank UUID
+examples: ./.resources/Delete question bank.resources/examples
+order: 5000

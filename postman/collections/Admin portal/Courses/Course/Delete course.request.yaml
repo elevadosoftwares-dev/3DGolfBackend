@@ -1,0 +1,17 @@
+$kind: http-request
+description: |-
+  Only for courses that were **never published**. Published courses keep their history (students' results will point at it): archive them instead. **Permission:** `courses.manage`.
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 409 | `COURSE_HAS_VERSIONS` | offer **Archive** instead |
+url: "{{baseUrl}}/api/admin/courses/:id"
+method: DELETE
+pathVariables:
+  - key: id
+    value: "{{courseId}}"
+    description: course UUID
+examples: ./.resources/Delete course.resources/examples
+order: 9000

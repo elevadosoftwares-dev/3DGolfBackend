@@ -1,0 +1,18 @@
+$kind: http-request
+description: |-
+  Signs out one device. Returns **204** with no body.
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 400 | `VALIDATION_ERROR` | id is not a UUID |
+  | 404 | `NOT_FOUND` | not your session, or already signed out |
+url: "{{baseUrl}}/api/app/me/sessions/:id"
+method: DELETE
+pathVariables:
+  - key: id
+    value: "{{sessionId}}"
+    description: session id from **List my sessions**
+examples: ./.resources/Sign out a session.resources/examples
+order: 10000

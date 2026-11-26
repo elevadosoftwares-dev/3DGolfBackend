@@ -1,0 +1,47 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/certificates"
+  method: POST
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "enrolmentId": "bd9088b5-8af4-4beb-b048-5d70b33e555f",
+        "reason": "Assessed in person"
+      }
+response:
+  statusCode: 409
+  statusText: Conflict
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "code": "NOT_ELIGIBLE",
+          "message": "The student hasn't met the requirements. Confirm an override to issue anyway.",
+          "details": {
+            "eligibility": {
+              "certificatesEnabled": true,
+              "lessonsComplete": true,
+              "lessonsCompletedAt": "2026-11-26T09:18:15.867Z",
+              "accessRevoked": false,
+              "requiredAssessments": [
+                {
+                  "id": "f2787fe6-638f-4732-9e9a-cafee266e26e",
+                  "title": "Coaching check",
+                  "passed": false
+                }
+              ],
+              "eligible": false,
+              "missing": [
+                "assessments"
+              ]
+            }
+          }
+        }
+      }
+order: 1000

@@ -1,0 +1,28 @@
+$kind: http-request
+description: |-
+  Saves the draft only; the public page keeps the published copy until **Publish page**. **Permission:** `pages.manage`.
+
+  | Field | Type | Required | Rules |
+  |---|---|---|---|
+  | `title` | string | Yes | 1-200 |
+  | `body` | string | Yes | Markdown, max 200 000 |
+url: "{{baseUrl}}/api/admin/pages/:slug/translations/:lang"
+method: PUT
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: slug
+    value: privacy-policy
+    description: page slug
+  - key: lang
+    value: en
+    description: language code
+body:
+  type: json
+  content: |-
+    {
+      "title": "Privacy policy",
+      "body": "## Who we are\n\n3D Golf Decoded ... \n\n## What we collect\n\n..."
+    }
+examples: ./.resources/Save page draft (language).resources/examples
+order: 4000

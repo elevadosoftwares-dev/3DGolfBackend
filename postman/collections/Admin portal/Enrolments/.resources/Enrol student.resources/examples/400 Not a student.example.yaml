@@ -1,0 +1,35 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/enrolments"
+  method: POST
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "userId": "abe269ff-824f-4935-a966-13d6d00d7986",
+        "courseId": "728ee5c5-99d6-494f-8f5e-9915a32841a8"
+      }
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "code": "NOT_A_STUDENT",
+          "message": "Only students can be enrolled in courses",
+          "details": [
+            {
+              "location": "body",
+              "field": "userId",
+              "message": "Choose a student account"
+            }
+          ]
+        }
+      }
+order: 4000

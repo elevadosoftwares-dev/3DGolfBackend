@@ -1,0 +1,31 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/certificates/:id/reissue"
+  method: POST
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: id
+      value: d6022a3a-7b85-44f5-b842-e074682483ff
+      description: certificate UUID
+  body:
+    type: json
+    content: |-
+      {
+        "reason": "again"
+      }
+response:
+  statusCode: 409
+  statusText: Conflict
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "code": "NOT_CURRENT",
+          "message": "Only a current (or expired) certificate can be reissued"
+        }
+      }
+order: 2000

@@ -1,0 +1,39 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/courses/:courseId/announcements"
+  method: POST
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: courseId
+      value: 2f89ad0a-b388-4197-9124-ee288e05d6d3
+      description: course UUID
+  body:
+    type: json
+    content: |-
+      {
+        "title": "",
+        "body": "x"
+      }
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "code": "VALIDATION_ERROR",
+          "message": "Invalid request",
+          "details": [
+            {
+              "location": "body",
+              "field": "title",
+              "message": "Required"
+            }
+          ]
+        }
+      }
+order: 2000

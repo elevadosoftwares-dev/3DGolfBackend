@@ -1,0 +1,31 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/app/courses/:courseId"
+  method: GET
+  queryParams:
+    - key: lang
+      value: ""
+      disabled: true
+      description: "optional: read another live language"
+  pathVariables:
+    - key: courseId
+      value: 728ee5c5-99d6-494f-8f5e-9915a32841a8
+      description: course UUID
+response:
+  statusCode: 403
+  statusText: Forbidden
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "code": "ACCESS_EXPIRED",
+          "message": "Your access to this course has expired",
+          "details": {
+            "expiresAt": "2026-11-24T09:18:14.854Z"
+          }
+        }
+      }
+order: 5000

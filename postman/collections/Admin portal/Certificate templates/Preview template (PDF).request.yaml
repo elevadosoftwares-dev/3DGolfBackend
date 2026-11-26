@@ -1,0 +1,13 @@
+$kind: http-request
+description: |-
+  A sample certificate drawn with this template (sample names, marked **SAMPLE**), as `application/pdf` shown inline. **Permission:** `certificates.read`.
+
+  In Postman, use **Save response → Save to a file** to open it.
+url: "{{baseUrl}}/api/admin/certificate-templates/:id/preview"
+method: GET
+pathVariables:
+  - key: id
+    value: "{{templateId}}"
+    description: certificate template UUID
+examples: ./.resources/Preview template (PDF).resources/examples
+order: 4000

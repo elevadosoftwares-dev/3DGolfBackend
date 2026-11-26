@@ -1,0 +1,3 @@
+$kind: collection
+description: Course certificate settings, the certificate register, and issuing, reissuing and revoking certificates. Certificates are issued automatically when students meet a course's requirements.
+order: 18000

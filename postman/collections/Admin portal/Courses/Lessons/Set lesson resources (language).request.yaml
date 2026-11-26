@@ -1,0 +1,43 @@
+$kind: http-request
+description: |-
+  Replaces the lesson's extra files (worksheets, diagrams) in one language; array order is display order. Only `downloadable: true` resources get a `downloadUrl` for students. **Permission:** `courses.manage`. Returns the full **course detail** (same as **Get course**), so the editor can re-render from the response.
+
+  | Field | Type | Required | Rules |
+  |---|---|---|---|
+  | `resources[].assetId` | uuid | Yes | a `document`, `image` or `video` |
+  | `resources[].title` | string | Yes | 1-200, shown to students |
+  | `resources[].downloadable` | boolean | No | default `true` |
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 404 | `NOT_FOUND` | save the lesson content in this language first |
+url: "{{baseUrl}}/api/admin/courses/:id/lessons/:lessonId/translations/:lang/resources"
+method: PUT
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{courseId}}"
+    description: course UUID
+  - key: lessonId
+    value: "{{lessonId}}"
+    description: lesson UUID
+  - key: lang
+    value: en
+    description: language code
+body:
+  type: json
+  content: |-
+    {
+      "resources": [
+        {
+          "assetId": "<pdf asset id>",
+          "title": "Grip checklist (PDF)",
+          "downloadable": true
+        }
+      ]
+    }
+examples: ./.resources/Set lesson resources (language).resources/examples
+order: 5000

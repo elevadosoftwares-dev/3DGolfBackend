@@ -1,0 +1,48 @@
+$kind: http-request
+description: |-
+  Posts an announcement on a published course and emails it to its students. Students also see it in the app. **Permission:** `announcements.manage`.
+
+  | Field | Type | Required | Rules |
+  |---|---|---|---|
+  | `title` | string | Yes | 1-200 |
+  | `body` | string | Yes | 1-10,000, plain text |
+  | `audience` | string | No | `active` (default): students with access now; `all`: also students whose access expired. Revoked and deactivated accounts never |
+
+  Students who turned off course updates still see it in the app but get no email (`skipped`).
+
+  _The test script saves `{{announcementId}}`._
+
+  **Announcement**: `{ id, courseId, title, body, audience, recipientCount, createdBy { id, name }, createdAt, emails { sent, queued, failed, skipped } }`.
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 409 | `COURSE_NOT_PUBLISHED` | draft or archived course |
+  | 404 | `NOT_FOUND` | unknown course |
+url: "{{baseUrl}}/api/admin/courses/:courseId/announcements"
+method: POST
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: courseId
+    value: "{{courseId}}"
+    description: course UUID
+body:
+  type: json
+  content: |-
+    {
+      "title": "New putting drills",
+      "body": "Three new drills are in module 2. Try them before Saturday's session.",
+      "audience": "active"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      // Saves ids so the following requests can use them.
+      if (pm.response.code === 201) {
+        pm.collectionVariables.set('announcementId', pm.response.json().id);
+      }
+    language: text/javascript
+examples: ./.resources/Post announcement.resources/examples
+order: 2000

@@ -1,0 +1,31 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/users/export?role=student&sort=newest"
+  method: GET
+  queryParams:
+    - key: q
+      value: ""
+      disabled: true
+    - key: role
+      value: student
+    - key: status
+      value: ""
+      disabled: true
+    - key: sort
+      value: newest
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: text/csv; charset=utf-8
+    Content-Disposition: attachment; filename="students-2026-11-26.csv"
+  body:
+    type: text
+    content: "User ID,First name,Last name,Email,Phone,Role,Status,Email verified,Language,Enrolments,Courses completed,Last login,Created at\r
+
+      d27c724e-3ed9-43e7-aee4-3ec151c01c43,Alex,Birdie,alex@example.com,,student,active,yes,en,1,0,,2026-11-26T09:18:14.507Z\r
+
+      19c32298-194c-4c20-bfd9-53b5426b3163,Jo,Learner,jo@example.com,,student,active,yes,en,0,0,,2026-11-26T09:18:11.859Z\r
+
+      6ba0d159-e619-4560-b8f7-7edd1eba4062,Samuel,Player,sam.new@example.com,,student,active,yes,en,1,1,2026-11-26T09:18:13.342Z,2026-11-26T09:18:07.175Z\r\n"
+order: 1000

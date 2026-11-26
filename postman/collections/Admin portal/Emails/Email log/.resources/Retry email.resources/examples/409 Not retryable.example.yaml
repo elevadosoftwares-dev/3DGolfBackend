@@ -1,0 +1,23 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/notifications/:id/retry"
+  method: POST
+  pathVariables:
+    - key: id
+      value: c4d32717-82c1-438b-bda4-b6a54dbe631d
+      description: email (notification) UUID
+response:
+  statusCode: 409
+  statusText: Conflict
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "code": "NOT_RETRYABLE",
+          "message": "Only failed or cancelled emails can be retried"
+        }
+      }
+order: 2000

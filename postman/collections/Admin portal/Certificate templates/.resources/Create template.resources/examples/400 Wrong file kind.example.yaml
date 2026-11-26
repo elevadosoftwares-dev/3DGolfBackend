@@ -1,0 +1,35 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/certificate-templates"
+  method: POST
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "name": "Other",
+        "logoAssetId": "fa2ab251-9cdc-49a7-bc5e-fe314bdc3ed4"
+      }
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "code": "WRONG_FILE_KIND",
+          "message": "Use a PNG or JPEG image",
+          "details": [
+            {
+              "location": "body",
+              "field": "logoAssetId",
+              "message": "Use a PNG or JPEG image"
+            }
+          ]
+        }
+      }
+order: 3000

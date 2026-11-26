@@ -1,0 +1,20 @@
+$kind: http-request
+description: |-
+  Opens the assessment to enrolled students. **Permission:** `assessments.manage`.
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 409 | `NO_QUESTIONS` | add questions first |
+  | 409 | `NOT_ENOUGH_QUESTIONS` | `questionsPerAttempt` is larger than the question count |
+  | 409 | `ALREADY_PUBLISHED` | already published |
+  | 409 | `COURSE_ARCHIVED` | course archived |
+url: "{{baseUrl}}/api/admin/assessments/:id/publish"
+method: POST
+pathVariables:
+  - key: id
+    value: "{{assessmentId}}"
+    description: assessment UUID
+examples: ./.resources/Publish assessment.resources/examples
+order: 6000

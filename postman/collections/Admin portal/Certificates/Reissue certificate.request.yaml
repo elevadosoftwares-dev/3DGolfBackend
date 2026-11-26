@@ -1,0 +1,43 @@
+$kind: http-request
+description: |-
+  Replaces a current (or expired) certificate with a new one: new certificate ID, the student's current name, the course's current template and credential name. The old one becomes `superseded` and its verification page points to the new number. **Permission:** `certificates.issue`.
+
+  | Field | Type | Required | Rules |
+  |---|---|---|---|
+  | `reason` | string | Yes | 1-500 |
+  | `expiresAt` | string | null | No | ISO 8601. Omit to keep the old expiry; `null` = no expiry; a date sets a new one (use this to **renew** a certificate) |
+
+  The original award date (`awardedAt`) is kept. Returns **201** with the new certificate.
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 409 | `NOT_CURRENT` | the certificate was revoked or already replaced |
+  | 409 | `NO_TEMPLATE` | neither the course nor the certificate has a template |
+url: "{{baseUrl}}/api/admin/certificates/:id/reissue"
+method: POST
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{certificateId}}"
+    description: certificate UUID
+body:
+  type: json
+  content: |-
+    {
+      "reason": "Surname corrected",
+      "expiresAt": "2028-11-30T23:59:59Z"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      // Saves ids so the following requests can use them.
+      if (pm.response.code === 201) {
+        pm.collectionVariables.set('certificateId', pm.response.json().id);
+        pm.collectionVariables.set('certificateNumber', pm.response.json().number);
+      }
+    language: text/javascript
+examples: ./.resources/Reissue certificate.resources/examples
+order: 9000

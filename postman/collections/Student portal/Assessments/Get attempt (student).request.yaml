@@ -1,0 +1,25 @@
+$kind: http-request
+description: |-
+  Resume an open attempt (questions and saved answers) or view a result. If the time limit has passed the attempt is submitted automatically first (`timedOut: true`).
+
+  **Attempt (student view)**: `{ id, assessmentId, attemptNumber, status, startedAt, deadlineAt, submittedAt, timedOut, isRetake, questionCount, remainingSeconds }` plus:
+
+  - `in_progress`: `questions[]` `{ id, type, prompt, points, options: [{ id, label }], answer: { optionIds, text } | null }` in display order. **No correct answers.** Show a countdown from `remainingSeconds` (null = untimed).
+  - submitted, result hidden: `result: null` and `resultMessage` (`pending_review`, or visibility `none` until released).
+  - graded and visible: `result` `{ scorePoints, maxPoints, scorePercent, passingScore, passed, gradedAt }`. With visibility `feedback` or `answers` also `questions[]` with `answer`, `isCorrect`, `pointsAwarded`, `explanation`, `graderComment`; `answers` adds `correctOptionIds`.
+
+  The visibility in force when the attempt **started** applies.
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 404 | `NOT_FOUND` | not this student's attempt |
+url: "{{baseUrl}}/api/app/attempts/:id"
+method: GET
+pathVariables:
+  - key: id
+    value: "{{attemptId}}"
+    description: attempt UUID
+examples: ./.resources/Get attempt (student).resources/examples
+order: 4000

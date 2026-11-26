@@ -1,0 +1,3 @@
+$kind: collection
+description: Courses are edited as a **draft** and published per language as immutable versions. See the collection overview for the content model.
+order: 9000

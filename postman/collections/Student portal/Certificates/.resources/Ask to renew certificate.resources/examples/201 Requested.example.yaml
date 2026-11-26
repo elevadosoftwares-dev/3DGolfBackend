@@ -1,0 +1,44 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/app/certificates/:id/renewal-request"
+  method: POST
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: id
+      value: 988023d1-b0ca-488d-a417-baf8b39d1848
+      description: certificate UUID
+  body:
+    type: json
+    content: |-
+      {
+        "note": "I'd like to book the refresher course."
+      }
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "id": "988023d1-b0ca-488d-a417-baf8b39d1848",
+        "number": "3DG-6DSP-9EGZ",
+        "status": "active",
+        "course": {
+          "id": "2f89ad0a-b388-4197-9124-ee288e05d6d3",
+          "title": "Putting Coach Programme"
+        },
+        "studentName": "Samuel Player",
+        "credentialName": "3D Golf Certified Putting Coach",
+        "awardedAt": "2026-11-26T09:18:15.899Z",
+        "issuedAt": "2026-11-26T09:18:15.982Z",
+        "expiresAt": "2028-11-30T23:59:59.000Z",
+        "verifyUrl": "http://localhost:5173/student/verify/3DG-6DSP-9EGZ",
+        "canDownload": true,
+        "revokedAt": null,
+        "canRequestRenewal": false,
+        "renewalRequestedAt": "2026-11-26T09:18:16.276Z"
+      }
+order: 1000

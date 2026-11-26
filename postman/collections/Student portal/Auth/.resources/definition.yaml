@@ -1,0 +1,3 @@
+$kind: collection
+description: Registration, login, sessions and password flows for students.
+order: 1000

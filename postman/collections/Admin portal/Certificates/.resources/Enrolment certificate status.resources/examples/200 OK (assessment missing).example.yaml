@@ -1,0 +1,39 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/certificates/eligibility?enrolmentId=bd9088b5-8af4-4beb-b048-5d70b33e555f"
+  method: GET
+  queryParams:
+    - key: enrolmentId
+      value: bd9088b5-8af4-4beb-b048-5d70b33e555f
+      description: enrolment UUID
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "enrolmentId": "bd9088b5-8af4-4beb-b048-5d70b33e555f",
+        "eligibility": {
+          "certificatesEnabled": true,
+          "lessonsComplete": true,
+          "lessonsCompletedAt": "2026-11-26T09:18:15.867Z",
+          "accessRevoked": false,
+          "requiredAssessments": [
+            {
+              "id": "f2787fe6-638f-4732-9e9a-cafee266e26e",
+              "title": "Coaching check",
+              "passed": false
+            }
+          ],
+          "eligible": false,
+          "missing": [
+            "assessments"
+          ]
+        },
+        "current": null,
+        "certificates": []
+      }
+order: 1000

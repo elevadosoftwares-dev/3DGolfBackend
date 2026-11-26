@@ -1,0 +1,3 @@
+$kind: collection
+description: When reminders are sent, the certificate renewal link and how often failed emails are retried.
+order: 2000

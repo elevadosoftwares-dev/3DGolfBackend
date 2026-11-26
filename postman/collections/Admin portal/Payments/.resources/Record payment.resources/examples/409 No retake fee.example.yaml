@@ -1,0 +1,32 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/payments"
+  method: POST
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "purpose": "retake_fee",
+        "assessmentId": "0431a000-5a6c-4540-8956-cdfcdb4b70ea",
+        "userId": "6ba0d159-e619-4560-b8f7-7edd1eba4062",
+        "amountMinor": 1500,
+        "currency": "GBP",
+        "method": "cash"
+      }
+response:
+  statusCode: 409
+  statusText: Conflict
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "code": "NO_RETAKE_FEE",
+          "message": "This assessment has no retake fee. Set one under its Settings first."
+        }
+      }
+order: 5000

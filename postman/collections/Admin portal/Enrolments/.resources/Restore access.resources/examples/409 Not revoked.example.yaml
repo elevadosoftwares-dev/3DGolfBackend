@@ -1,0 +1,28 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/enrolments/:id/restore"
+  method: POST
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: id
+      value: d89c9407-68b9-46c2-80df-1257597af4e3
+      description: enrolment UUID
+  body:
+    type: json
+    content: "{}"
+response:
+  statusCode: 409
+  statusText: Conflict
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "code": "NOT_REVOKED",
+          "message": "Access has not been revoked"
+        }
+      }
+order: 2000

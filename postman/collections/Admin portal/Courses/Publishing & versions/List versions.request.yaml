@@ -1,0 +1,15 @@
+$kind: http-request
+description: "Publish history, newest first: `versionNumber` (per language), `isLive`, `changeNote`, `publishedBy`, `stats`. **Permission:** `courses.read`."
+url: "{{baseUrl}}/api/admin/courses/:id/versions"
+method: GET
+queryParams:
+  - key: language
+    value: ""
+    disabled: true
+    description: filter by language
+pathVariables:
+  - key: id
+    value: "{{courseId}}"
+    description: course UUID
+examples: ./.resources/List versions.resources/examples
+order: 4000

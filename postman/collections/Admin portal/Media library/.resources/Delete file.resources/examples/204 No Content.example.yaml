@@ -1,0 +1,15 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/media/:id"
+  method: DELETE
+  pathVariables:
+    - key: id
+      value: 8f9a6297-d75e-4c11-bbb7-341469f28054
+      description: asset UUID
+response:
+  statusCode: 204
+  statusText: No Content
+  body:
+    type: text
+    content: ""
+order: 2000

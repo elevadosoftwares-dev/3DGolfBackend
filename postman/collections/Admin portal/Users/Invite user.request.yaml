@@ -1,0 +1,34 @@
+$kind: http-request
+description: |-
+  Creates an account in `pending` status and emails an invitation link to set a password (admin app for admins/instructors, student app for students). Use this for manual student creation too. **Permission:** `users.manage`. Only admins can invite admins.
+
+  | Field | Type | Required | Rules |
+  |---|---|---|---|
+  | `email` | string | Yes | valid email, max 255; lower-cased by the server |
+  | `firstName` | string | Yes | 1-100 chars, trimmed |
+  | `lastName` | string | Yes | 1-100 chars, trimmed |
+  | `phone` | string | No | max 30; digits, spaces, `+ ( ) -`; send `""` to clear |
+  | `role` | string | Yes | `admin` \| `instructor` \| `student` |
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 409 | `EMAIL_TAKEN` | email already registered |
+  | 403 | `FORBIDDEN` | non-admin inviting an admin |
+url: "{{baseUrl}}/api/admin/users"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "email": "coach@example.com",
+      "firstName": "Casey",
+      "lastName": "Coach",
+      "phone": "+44 20 7946 0000",
+      "role": "instructor"
+    }
+examples: ./.resources/Invite user.resources/examples
+order: 4000

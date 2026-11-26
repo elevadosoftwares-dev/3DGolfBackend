@@ -1,0 +1,31 @@
+$kind: http-request
+description: |-
+  Sets the order of the bank's questions. **Permission:** `assessments.manage`.
+
+  | Field | Type | Required | Rules |
+  |---|---|---|---|
+  | `questionIds` | uuid[] | Yes | every question of the bank, once each, in the new order |
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 400 | `ORDER_MISMATCH` | missing, extra or repeated ids |
+url: "{{baseUrl}}/api/admin/question-banks/:id/questions/order"
+method: PUT
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{bankId}}"
+    description: question bank UUID
+body:
+  type: json
+  content: |-
+    {
+      "questionIds": [
+        "{{questionId}}"
+      ]
+    }
+examples: ./.resources/Reorder questions.resources/examples
+order: 8000

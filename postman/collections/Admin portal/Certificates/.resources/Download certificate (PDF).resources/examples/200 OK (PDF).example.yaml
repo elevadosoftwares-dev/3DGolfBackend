@@ -1,0 +1,18 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/certificates/:id/pdf"
+  method: GET
+  pathVariables:
+    - key: id
+      value: 988023d1-b0ca-488d-a417-baf8b39d1848
+      description: certificate UUID
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/pdf
+    Content-Disposition: attachment; filename="certificate-3DG-6DSP-9EGZ.pdf"
+  body:
+    type: text
+    content: <PDF document, 8560 bytes>
+order: 1000

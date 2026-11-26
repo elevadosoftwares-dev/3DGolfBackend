@@ -1,0 +1,50 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/app/courses/:courseId/certificate"
+  method: GET
+  pathVariables:
+    - key: courseId
+      value: 2f89ad0a-b388-4197-9124-ee288e05d6d3
+      description: course UUID
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "eligibility": {
+          "certificatesEnabled": true,
+          "lessonsComplete": true,
+          "requiredAssessments": [
+            {
+              "id": "f2787fe6-638f-4732-9e9a-cafee266e26e",
+              "title": "Coaching check",
+              "passed": true
+            }
+          ],
+          "eligible": true
+        },
+        "certificate": {
+          "id": "d6022a3a-7b85-44f5-b842-e074682483ff",
+          "number": "3DG-SBKC-K2H7",
+          "status": "active",
+          "course": {
+            "id": "2f89ad0a-b388-4197-9124-ee288e05d6d3",
+            "title": "Putting Coach Programme"
+          },
+          "studentName": "Samuel Player",
+          "credentialName": "3D Golf Certified Putting Coach",
+          "awardedAt": "2026-11-26T09:18:15.899Z",
+          "issuedAt": "2026-11-26T09:18:15.899Z",
+          "expiresAt": "2028-11-26T09:18:15.899Z",
+          "verifyUrl": "http://localhost:5173/student/verify/3DG-SBKC-K2H7",
+          "canDownload": true,
+          "revokedAt": null,
+          "canRequestRenewal": true,
+          "renewalRequestedAt": null
+        }
+      }
+order: 2000

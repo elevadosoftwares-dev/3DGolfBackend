@@ -1,0 +1,70 @@
+$kind: http-request
+description: |-
+  Records money received outside the system (bank transfer, cash, card machine…) or a free place. **Permission:** `payments.manage`.
+
+  Payments can't be edited or deleted. Fix a mistake with **Void payment** and record it again.
+
+  **`purpose: "course"`**: payment for a course enrolment. Several payments per enrolment are allowed (instalments). Recording a payment doesn't change access; access is given with **Enrol student** (which can record the payment in the same call).
+
+  | Field | Type | Required | Rules |
+  |---|---|---|---|
+  | `purpose` | string | Yes | `course` |
+  | `enrolmentId` | uuid | Yes | the enrolment paid for |
+  | `amountMinor` | integer | Yes | amount in minor units (pence/cents), 0-100000000. **0 only with `complimentary`** |
+  | `currency` | string | Yes | 3-letter code, e.g. `GBP` (lower case is accepted) |
+  | `method` | string | Yes | `bank_transfer`, `cash`, `card` (card machine), `cheque`, `complimentary` (free place, amount 0), `other` |
+  | `reference` | string | No | max 200; bank reference, receipt or invoice number |
+  | `note` | string | No | max 500; internal note |
+  | `paidAt` | string | No | ISO 8601 with time zone; when the money was received. Default now; can't be in the future |
+
+  **`purpose: "retake_fee"`**: the student paid the retake fee of an assessment. Each such payment unlocks **one** retake: the next retake the student starts uses it (`retakeFeeStatus: "paid"` on the attempt). The attempt limit, waiting period and retake deadline still apply. A retake override that waives the fee is used first and the payment is kept for a later retake.
+
+  | Field | Type | Required | Rules |
+  |---|---|---|---|
+  | `purpose` | string | Yes | `retake_fee` |
+  | `assessmentId` | uuid | Yes | an assessment with a retake fee |
+  | `userId` | uuid | Yes | a student enrolled in its course |
+  | `amountMinor` | integer | Yes | amount in minor units (pence/cents), 0-100000000. **0 only with `complimentary`** |
+  | `currency` | string | Yes | 3-letter code, e.g. `GBP` (lower case is accepted) |
+  | `method` | string | Yes | `bank_transfer`, `cash`, `card` (card machine), `cheque`, `complimentary` (free place, amount 0), `other` |
+  | `reference` | string | No | max 200; bank reference, receipt or invoice number |
+  | `note` | string | No | max 500; internal note |
+  | `paidAt` | string | No | ISO 8601 with time zone; when the money was received. Default now; can't be in the future |
+
+  The amount doesn't have to match the course price or fee (discounts, part payments). _The test script saves `{{paymentId}}`._
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 400 | `VALIDATION_ERROR` | `amountMinor` 0 without `complimentary` or the other way round, or `paidAt` in the future (see `details[].field`) |
+  | 400 | `ENROLMENT_NOT_FOUND` | unknown `enrolmentId` |
+  | 400 | `ASSESSMENT_NOT_FOUND` | unknown `assessmentId` |
+  | 400 | `NOT_ENROLLED` | the student has no enrolment in the assessment's course |
+  | 409 | `NO_RETAKE_FEE` | the assessment has no retake fee |
+url: "{{baseUrl}}/api/admin/payments"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "purpose": "course",
+      "enrolmentId": "{{enrolmentId}}",
+      "amountMinor": 4900,
+      "currency": "GBP",
+      "method": "bank_transfer",
+      "reference": "BT-20261125-1042",
+      "paidAt": "2026-11-24T10:30:00Z"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      // Saves the id so the following requests can use it.
+      if (pm.response.code === 201) {
+        pm.collectionVariables.set('paymentId', pm.response.json().id);
+      }
+    language: text/javascript
+examples: ./.resources/Record payment.resources/examples
+order: 4000

@@ -1,0 +1,20 @@
+$kind: http-request
+description: |-
+  The certificate as an `application/pdf` download (`certificate-<number>.pdf`). Expired certificates can still be downloaded (the PDF shows the expiry date).
+
+  The response needs the bearer token, so download it with `fetch` and save the blob rather than linking to it.
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 403 | `CERTIFICATE_REVOKED` | revoked |
+  | 404 | `NOT_FOUND` | not one of the student's certificates, or replaced |
+url: "{{baseUrl}}/api/app/certificates/:id/pdf"
+method: GET
+pathVariables:
+  - key: id
+    value: "{{certificateId}}"
+    description: certificate UUID
+examples: ./.resources/Download my certificate (PDF).resources/examples
+order: 3000

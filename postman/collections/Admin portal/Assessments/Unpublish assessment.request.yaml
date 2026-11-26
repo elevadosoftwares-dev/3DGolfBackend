@@ -1,0 +1,17 @@
+$kind: http-request
+description: |-
+  Back to draft (also restores an archived one). Students can't start new attempts; open attempts can still be submitted; results stay visible. **Permission:** `assessments.manage`.
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 409 | `NOT_PUBLISHED` | already a draft |
+url: "{{baseUrl}}/api/admin/assessments/:id/unpublish"
+method: POST
+pathVariables:
+  - key: id
+    value: "{{assessmentId}}"
+    description: assessment UUID
+examples: ./.resources/Unpublish assessment.resources/examples
+order: 7000

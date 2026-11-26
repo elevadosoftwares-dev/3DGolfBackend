@@ -1,0 +1,32 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/assessments/:id/retake-grants"
+  method: POST
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: id
+      value: 0431a000-5a6c-4540-8956-cdfcdb4b70ea
+      description: assessment UUID
+  body:
+    type: json
+    content: |-
+      {
+        "userId": "6ba0d159-e619-4560-b8f7-7edd1eba4062",
+        "reason": "again"
+      }
+response:
+  statusCode: 409
+  statusText: Conflict
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "code": "GRANT_EXISTS",
+          "message": "This student already has an unused retake override. Revoke it first."
+        }
+      }
+order: 2000

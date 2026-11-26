@@ -1,0 +1,31 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/users/:id"
+  method: PATCH
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: id
+      value: 5a1eba2b-b79d-44c7-898b-0073083b7aec
+      description: user UUID
+  body:
+    type: json
+    content: |-
+      {
+        "role": "student"
+      }
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "code": "CANNOT_CHANGE_OWN_ROLE",
+          "message": "You cannot change your own role"
+        }
+      }
+order: 2000

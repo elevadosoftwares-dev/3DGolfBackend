@@ -1,0 +1,45 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/courses/:id/publish"
+  method: POST
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: id
+      value: 5d757a49-b408-46e2-943a-6cb2312ca6da
+      description: course UUID
+  body:
+    type: json
+    content: |-
+      {
+        "languages": [
+          "en"
+        ]
+      }
+response:
+  statusCode: 422
+  statusText: Unprocessable Entity
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "code": "PUBLISH_BLOCKED",
+          "message": "Fix these problems before publishing",
+          "details": {
+            "en": {
+              "errors": [
+                {
+                  "code": "VIDEO_MISSING",
+                  "lessonId": "f88f5c3c-fa0c-4440-a3d8-247bf74f3f1b",
+                  "message": "Module 2, lesson 2 (\"Ball position\") is a video lesson without a video"
+                }
+              ],
+              "warnings": []
+            }
+          }
+        }
+      }
+order: 1000

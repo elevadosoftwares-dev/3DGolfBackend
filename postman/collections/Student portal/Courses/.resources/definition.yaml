@@ -1,0 +1,3 @@
+$kind: collection
+description: The student's enrolled courses, lessons and progress. Students only.
+order: 3000

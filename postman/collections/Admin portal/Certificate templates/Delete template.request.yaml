@@ -1,0 +1,17 @@
+$kind: http-request
+description: |-
+  Deletes a template that no course uses (204). Issued certificates keep their own copy. **Permission:** `certificates.templates`.
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 409 | `TEMPLATE_IN_USE` | courses use it; pick another template for them first |
+url: "{{baseUrl}}/api/admin/certificate-templates/:id"
+method: DELETE
+pathVariables:
+  - key: id
+    value: "{{templateId}}"
+    description: certificate template UUID
+examples: ./.resources/Delete template.resources/examples
+order: 6000

@@ -1,0 +1,75 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/assessments"
+  method: POST
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "courseId": "728ee5c5-99d6-494f-8f5e-9915a32841a8",
+        "moduleId": "990b04c4-a145-4cc4-bab0-827ed7e0da97",
+        "title": "Set-up check",
+        "instructions": "Answer every question. You have 15 minutes.",
+        "passingScore": 70,
+        "timeLimitMinutes": 15,
+        "maxAttempts": 3,
+        "resultVisibility": "feedback",
+        "retakeWaitHours": 24,
+        "unlockRule": "always"
+      }
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "id": "0431a000-5a6c-4540-8956-cdfcdb4b70ea",
+        "title": "Set-up check",
+        "instructions": "Answer every question. You have 15 minutes.",
+        "status": "draft",
+        "course": {
+          "id": "728ee5c5-99d6-494f-8f5e-9915a32841a8",
+          "slug": "putting-fundamentals",
+          "title": "Putting Fundamentals",
+          "status": "published"
+        },
+        "module": {
+          "id": "990b04c4-a145-4cc4-bab0-827ed7e0da97",
+          "title": "Set-up"
+        },
+        "isRequired": true,
+        "unlockRule": "always",
+        "passingScore": 70,
+        "timeLimitMinutes": 15,
+        "maxAttempts": 3,
+        "questionsPerAttempt": null,
+        "shuffleQuestions": false,
+        "shuffleOptions": false,
+        "resultVisibility": "feedback",
+        "retake": {
+          "waitHours": 24,
+          "windowDays": null,
+          "fee": null
+        },
+        "questionCount": 0,
+        "totalPoints": 0,
+        "stats": {
+          "attempts": 0,
+          "students": 0,
+          "graded": 0,
+          "passed": 0,
+          "pendingReview": 0,
+          "passRate": null,
+          "averagePercent": null
+        },
+        "publishedAt": null,
+        "createdAt": "2026-11-26T09:18:15.005Z",
+        "updatedAt": "2026-11-26T09:18:15.005Z",
+        "questions": []
+      }
+order: 1000

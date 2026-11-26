@@ -1,0 +1,30 @@
+$kind: http-request
+description: |-
+  **Permission:** `assessments.read`.
+
+  | Param | Type | Default | Rules |
+  |---|---|---|---|
+  | `q` | string | – | assessment or course title |
+  | `courseId` | uuid | – | one course (course page → Assessments) |
+  | `status` | string | all | `draft`, `published`, `archived` |
+  | `page` | integer | 1 | ≥ 1 |
+  | `pageSize` | integer | 20 | 1-100 |
+
+  Assessment: `{ id, title, instructions, status (draft | published | archived), course { id, slug, title, status }, module { id, title } | null, isRequired, unlockRule, passingScore, timeLimitMinutes, maxAttempts, questionsPerAttempt, shuffleQuestions, shuffleOptions, resultVisibility, retake { waitHours, windowDays, fee }, questionCount, totalPoints, stats { attempts, students, graded, passed, pendingReview, passRate, averagePercent }, publishedAt, createdAt, updatedAt }`. **Get** and changes also return `questions[]` in order.
+url: "{{baseUrl}}/api/admin/assessments?courseId={{courseId}}&page=1&pageSize=20"
+method: GET
+queryParams:
+  - key: q
+    value: ""
+    disabled: true
+  - key: courseId
+    value: "{{courseId}}"
+  - key: status
+    value: ""
+    disabled: true
+  - key: page
+    value: "1"
+  - key: pageSize
+    value: "20"
+examples: ./.resources/List assessments.resources/examples
+order: 1000

@@ -1,0 +1,26 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/faqs/:id/translations/:lang"
+  method: DELETE
+  pathVariables:
+    - key: id
+      value: 3546cc4d-7aeb-4cba-8a54-e105e6e181bc
+      description: FAQ UUID
+    - key: lang
+      value: en
+      description: language code
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "code": "LAST_TRANSLATION",
+          "message": "An FAQ needs at least one language. Delete the FAQ instead."
+        }
+      }
+order: 2000

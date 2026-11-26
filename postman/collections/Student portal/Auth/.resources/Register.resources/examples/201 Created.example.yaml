@@ -1,0 +1,46 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/app/auth/register"
+  method: POST
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "firstName": "Sam",
+        "lastName": "Player",
+        "email": "sam@example.com",
+        "password": "Passw0rd1",
+        "acceptTerms": true,
+        "marketingConsent": false,
+        "languageCode": "en",
+        "timezone": "Asia/Kolkata"
+      }
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "user": {
+          "id": "6ba0d159-e619-4560-b8f7-7edd1eba4062",
+          "email": "sam@example.com",
+          "firstName": "Sam",
+          "lastName": "Player",
+          "phone": null,
+          "avatarUrl": null,
+          "role": "student",
+          "roleLabel": "Student",
+          "status": "pending",
+          "emailVerified": false,
+          "lastLoginAt": null,
+          "createdAt": "2026-11-26T09:18:07.175Z",
+          "updatedAt": "2026-11-26T09:18:07.175Z"
+        },
+        "message": "Account created. Check your email to verify your address."
+      }
+order: 1000

@@ -1,0 +1,40 @@
+$kind: http-request
+description: |-
+  Send only what changes. Changing `type` or the answers needs the full `options` (or `correctAnswer` for true/false). **Permission:** `assessments.manage`.
+
+  **Safe for past results:** each attempt keeps its own copy of the questions it used, so an edit only affects attempts started afterwards.
+
+  | Field | Type | Required | Rules |
+  |---|---|---|---|
+  | `type` | string | No | `single`, `multiple`, `true_false`, `text` |
+  | `prompt` | string | No | Markdown, 1-10000 |
+  | `explanation` | string | null | No | Markdown, max 10000; shown after grading when result visibility is `feedback` or `answers` |
+  | `points` | integer | No | 1-100, default 1 |
+  | `options` | array | No | `[{ label (1-1000), isCorrect }]`, max 20; `single` and `multiple` only. Replaces all options when sent |
+  | `correctAnswer` | boolean | No | `true_false` only |
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 400 | `INVALID_OPTIONS` | see **Add question** |
+  | 404 | `NOT_FOUND` | question not in this bank |
+url: "{{baseUrl}}/api/admin/question-banks/:id/questions/:questionId"
+method: PATCH
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{bankId}}"
+    description: question bank UUID
+  - key: questionId
+    value: "{{questionId}}"
+    description: question UUID
+body:
+  type: json
+  content: |-
+    {
+      "points": 3
+    }
+examples: ./.resources/Edit question.resources/examples
+order: 7000

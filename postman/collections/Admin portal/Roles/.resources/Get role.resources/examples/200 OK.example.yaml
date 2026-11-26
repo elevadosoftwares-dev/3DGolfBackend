@@ -1,0 +1,39 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/roles/:name"
+  method: GET
+  pathVariables:
+    - key: name
+      value: front_desk
+      description: role key (`name` from List roles), e.g. `instructor` or a custom role such as `front_desk`
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "id": 4,
+        "name": "front_desk",
+        "label": "Front desk",
+        "description": "Enrols students and records payments",
+        "isSystem": false,
+        "fullAccess": false,
+        "portal": "admin",
+        "permissionsEditable": true,
+        "deletable": true,
+        "permissions": [
+          "users.read",
+          "enrolments.read",
+          "enrolments.manage",
+          "payments.read",
+          "payments.manage"
+        ],
+        "userCount": 0,
+        "activeUserCount": 0,
+        "createdAt": "2026-11-26T09:18:16.382Z",
+        "updatedAt": "2026-11-26T09:18:16.382Z"
+      }
+order: 1000

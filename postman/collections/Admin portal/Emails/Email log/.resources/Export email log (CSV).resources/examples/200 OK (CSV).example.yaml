@@ -1,0 +1,57 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/notifications/export?category=course"
+  method: GET
+  queryParams:
+    - key: q
+      value: ""
+      disabled: true
+    - key: status
+      value: ""
+      disabled: true
+    - key: templateKey
+      value: ""
+      disabled: true
+    - key: category
+      value: course
+    - key: userId
+      value: ""
+      disabled: true
+    - key: from
+      value: ""
+      disabled: true
+    - key: to
+      value: ""
+      disabled: true
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: text/csv; charset=utf-8
+    Content-Disposition: attachment; filename="emails-2026-11-26.csv"
+  body:
+    type: text
+    content: "Created,To,Student,Email,Category,Language,Subject,Status,Skip reason,Tries,Sent,Last error,Test\r
+
+      2026-11-26T09:18:16.238Z,sam.new@example.com,Samuel Player,Course announcement,course,en,Putting Coach Programme: Typo,sent,,1,2026-11-26T09:18:16.269Z,,\r
+
+      2026-11-26T09:18:16.238Z,robin.green@example.com,Robin Green,Course announcement,course,en,Putting Coach Programme: Typo,sent,,1,2026-11-26T09:18:16.268Z,,\r
+
+      2026-11-26T09:18:16.194Z,robin.green@example.com,Robin Green,Course announcement,course,en,Putting Coach Programme: New putting drills,cancelled,,1,,Connection refused,\r
+
+      2026-11-26T09:18:16.194Z,sam.new@example.com,Samuel Player,Course announcement,course,en,Putting Coach Programme: New putting drills,sent,,6,2026-11-26T09:18:16.335Z,,\r
+
+      2026-11-26T09:18:16.005Z,robin.green@example.com,Robin Green,Course enrolment,course,en,You're enrolled: Putting Coach Programme,sent,,1,2026-11-26T09:18:16.013Z,,\r
+
+      2026-11-26T09:18:15.845Z,sam.new@example.com,Samuel Player,Course enrolment,course,en,You're enrolled: Putting Coach Programme,sent,,1,2026-11-26T09:18:15.855Z,,\r
+
+      2026-11-26T09:18:15.419Z,alex.buyer@example.com,Alex Buyer,Course enrolment,course,en,You're enrolled: Putting Fundamentals,sent,,1,2026-11-26T09:18:15.441Z,,\r
+
+      2026-11-26T09:18:14.864Z,sam.new@example.com,Samuel Player,Course enrolment,course,en,You're enrolled: Putting Fundamentals,sent,,1,2026-11-26T09:18:14.873Z,,\r
+
+      2026-11-26T09:18:14.839Z,sam.new@example.com,Samuel Player,Course enrolment,course,en,You're enrolled: Putting Fundamentals,sent,,1,2026-11-26T09:18:14.849Z,,\r
+
+      2026-11-26T09:18:14.544Z,alex@example.com,Alex Birdie,Course enrolment,course,en,You're enrolled: Putting Fundamentals,sent,,1,2026-11-26T09:18:14.553Z,,\r
+
+      2026-11-26T09:18:14.511Z,sam.new@example.com,Samuel Player,Course enrolment,course,en,You're enrolled: Putting Fundamentals,sent,,1,2026-11-26T09:18:14.524Z,,\r\n"
+order: 1000

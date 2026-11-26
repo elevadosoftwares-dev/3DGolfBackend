@@ -1,0 +1,19 @@
+$kind: http-request
+description: |-
+  **Permission:** `assessments.read`.
+
+  Assessment: `{ id, title, instructions, status (draft | published | archived), course { id, slug, title, status }, module { id, title } | null, isRequired, unlockRule, passingScore, timeLimitMinutes, maxAttempts, questionsPerAttempt, shuffleQuestions, shuffleOptions, resultVisibility, retake { waitHours, windowDays, fee }, questionCount, totalPoints, stats { attempts, students, graded, passed, pendingReview, passRate, averagePercent }, publishedAt, createdAt, updatedAt }`. **Get** and changes also return `questions[]` in order.
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 404 | `NOT_FOUND` | unknown assessment |
+url: "{{baseUrl}}/api/admin/assessments/:id"
+method: GET
+pathVariables:
+  - key: id
+    value: "{{assessmentId}}"
+    description: assessment UUID
+examples: ./.resources/Get assessment.resources/examples
+order: 3000

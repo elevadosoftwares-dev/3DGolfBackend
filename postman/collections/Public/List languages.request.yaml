@@ -1,0 +1,8 @@
+$kind: http-request
+description: Active platform languages, default first. Use for the language picker on sign-up and in Settings (`languageCode` values).
+url: "{{baseUrl}}/api/public/languages"
+method: GET
+auth:
+  type: noauth
+examples: ./.resources/List languages.resources/examples
+order: 2000

@@ -1,0 +1,32 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/app/attempts/:id/submit"
+  method: POST
+  pathVariables:
+    - key: id
+      value: 01beef72-3945-47b5-a103-18286e200c9a
+      description: attempt UUID
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "id": "01beef72-3945-47b5-a103-18286e200c9a",
+        "assessmentId": "0431a000-5a6c-4540-8956-cdfcdb4b70ea",
+        "attemptNumber": 1,
+        "status": "pending_review",
+        "startedAt": "2026-11-26T09:18:15.091Z",
+        "deadlineAt": "2026-11-26T09:33:15.094Z",
+        "submittedAt": "2026-11-26T09:18:15.139Z",
+        "timedOut": false,
+        "isRetake": false,
+        "questionCount": 4,
+        "result": null,
+        "resultMessage": "Your answers are being marked.",
+        "remainingSeconds": null
+      }
+order: 1000

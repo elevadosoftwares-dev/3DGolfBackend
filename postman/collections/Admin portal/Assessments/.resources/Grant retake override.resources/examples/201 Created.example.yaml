@@ -1,0 +1,51 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/assessments/:id/retake-grants"
+  method: POST
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: id
+      value: 0431a000-5a6c-4540-8956-cdfcdb4b70ea
+      description: assessment UUID
+  body:
+    type: json
+    content: |-
+      {
+        "userId": "6ba0d159-e619-4560-b8f7-7edd1eba4062",
+        "reason": "Illness on exam day (doctor's note received)",
+        "waiveWait": true,
+        "waiveFee": false
+      }
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "id": "d1d7f5b7-b499-47c1-b34a-dfc67994e1dd",
+        "assessmentId": "0431a000-5a6c-4540-8956-cdfcdb4b70ea",
+        "student": {
+          "id": "6ba0d159-e619-4560-b8f7-7edd1eba4062",
+          "email": "sam.new@example.com",
+          "firstName": "Samuel",
+          "lastName": "Player"
+        },
+        "status": "active",
+        "waiveWait": true,
+        "waiveFee": false,
+        "expiresAt": null,
+        "reason": "Illness on exam day (doctor's note received)",
+        "grantedBy": {
+          "id": "5a1eba2b-b79d-44c7-898b-0073083b7aec",
+          "name": "Alex Admin"
+        },
+        "createdAt": "2026-11-26T09:18:15.216Z",
+        "usedAt": null,
+        "usedAttempt": null,
+        "revokedAt": null
+      }
+order: 1000

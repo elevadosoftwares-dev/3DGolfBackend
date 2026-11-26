@@ -1,0 +1,41 @@
+$kind: http-request
+description: |-
+  Every attempt is kept (retakes are separate records). Use `status=pending_review&sort=oldest` for the **Needs grading** queue, `userId` + `courseId` for a student's history. **Permission:** `assessments.read`.
+
+  | Param | Type | Default | Rules |
+  |---|---|---|---|
+  | `status` | string | all | `in_progress`, `pending_review`, `graded`, `passed`, `failed` |
+  | `assessmentId` | uuid | – |  |
+  | `userId` | uuid | – |  |
+  | `courseId` | uuid | – |  |
+  | `q` | string | – | student name/email or assessment title |
+  | `sort` | string | `newest` | `newest`, `oldest` (by submitted, else started) |
+  | `page` | integer | 1 | ≥ 1 |
+  | `pageSize` | integer | 20 | 1-100 |
+
+  Attempt: `{ id, assessment { id, title }, course { id, slug, title }, student { id, email, firstName, lastName }, enrolmentId, attemptNumber, isRetake, status (in_progress | pending_review | graded), startedAt, deadlineAt, submittedAt, timedOut, scorePoints, maxPoints, scorePercent, passingScore, passed, gradedAt, gradedBy { id, name } | null (null = automatic), resultVisibility, resultsReleasedAt, retakeFeeStatus (not_required | waived | paid | unpaid), retakeGrantId }`.
+url: "{{baseUrl}}/api/admin/attempts?status=pending_review&sort=oldest&page=1&pageSize=20"
+method: GET
+queryParams:
+  - key: status
+    value: pending_review
+  - key: assessmentId
+    value: ""
+    disabled: true
+  - key: userId
+    value: ""
+    disabled: true
+  - key: courseId
+    value: ""
+    disabled: true
+  - key: q
+    value: ""
+    disabled: true
+  - key: sort
+    value: oldest
+  - key: page
+    value: "1"
+  - key: pageSize
+    value: "20"
+examples: ./.resources/List attempts.resources/examples
+order: 1000

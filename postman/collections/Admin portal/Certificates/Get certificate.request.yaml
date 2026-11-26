@@ -1,0 +1,24 @@
+$kind: http-request
+description: |-
+  **Permission:** `certificates.read`.
+
+  **Certificate**: `{ id, number, status, student { id, email, firstName, lastName }, course { id, slug, title }, enrolmentId, studentName, credentialName, template { id, name } | null, issueType, override, issueReason, issuedBy { id, name } | null, issuedAt, awardedAt, expiresAt, verifyUrl, replaces { id, number } | null, replacedBy { id, number, at } | null, revoked { at, by { id, name }, reason } | null, renewalRequest { id, note, requestedAt } | null }`. `renewalRequest` is the student's open request to renew (from a certificate expiry email).
+
+  - `status`: `active` (valid), `expired` (`expiresAt` has passed), `revoked`, `superseded` (replaced by a reissue).
+  - `issueType`: `automatic` (the platform issued it when the student met the requirements), `manual` (staff; `override: true` when the student hadn't met them), `reissue`.
+  - `studentName` and `credentialName` are **as printed**: frozen when issued, so later name or course changes don't alter an issued certificate (reissue it to update).
+  - `awardedAt` is the first award date (kept by reissues); `issuedAt` is when this copy was issued.
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 404 | `NOT_FOUND` | unknown certificate |
+url: "{{baseUrl}}/api/admin/certificates/:id"
+method: GET
+pathVariables:
+  - key: id
+    value: "{{certificateId}}"
+    description: certificate UUID
+examples: ./.resources/Get certificate.resources/examples
+order: 6000

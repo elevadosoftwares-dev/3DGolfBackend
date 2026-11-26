@@ -1,0 +1,47 @@
+$kind: http-request
+description: |-
+  The emails matching the log filters as `text/csv` (`emails-YYYY-MM-DD.csv`), at most 10,000 rows. Columns: Created, To, Student, Email, Category, Language, Subject, Status, Skip reason, Tries, Sent, Last error, Test. Audited (`notification.exported`). **Permission:** `notifications.read`.
+
+  | Param | Type | Default | Rules |
+  |---|---|---|---|
+  | `q` | string | – | recipient address, subject or name; max 100 |
+  | `status` | string | all | `queued`, `sending`, `sent`, `failed`, `skipped`, `cancelled` |
+  | `templateKey` | string | all | one template, e.g. `course_expiring` |
+  | `category` | string | all | `account`, `course`, `payment`, `assessment`, `certificate` |
+  | `userId` | uuid | – | one recipient account |
+  | `relatedType` | string | – | with `relatedId`: emails about one thing, e.g. `announcement` |
+  | `relatedId` | uuid | – |  |
+  | `from` | ISO date/datetime | – | created on or after |
+  | `to` | ISO date/datetime | – | created before |
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 400 | `EXPORT_TOO_LARGE` | more than 10,000 match; narrow the filters |
+url: "{{baseUrl}}/api/admin/notifications/export"
+method: GET
+queryParams:
+  - key: q
+    value: ""
+    disabled: true
+  - key: status
+    value: ""
+    disabled: true
+  - key: templateKey
+    value: ""
+    disabled: true
+  - key: category
+    value: ""
+    disabled: true
+  - key: userId
+    value: ""
+    disabled: true
+  - key: from
+    value: ""
+    disabled: true
+  - key: to
+    value: ""
+    disabled: true
+examples: ./.resources/Export email log (CSV).resources/examples
+order: 3000

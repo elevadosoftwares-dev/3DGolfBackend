@@ -1,0 +1,21 @@
+$kind: http-request
+description: |-
+  **Permission:** `payments.read`.
+
+  **Payment**: `{ id, purpose (course | retake_fee), status (paid | voided), student { id, email, firstName, lastName }, course { id, slug, title }, enrolmentId, assessment { id, title } | null, amountMinor, currency, method, reference, note, paidAt, recordedBy { id, name }, createdAt, usedFor { attemptId, attemptNumber, usedAt } | null, voided { at, by { id, name }, reason } | null }`.
+
+  `usedFor` is set on a retake-fee payment once the retake it paid for has started.
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 404 | `NOT_FOUND` | unknown payment |
+url: "{{baseUrl}}/api/admin/payments/:id"
+method: GET
+pathVariables:
+  - key: id
+    value: "{{paymentId}}"
+    description: payment UUID
+examples: ./.resources/Get payment.resources/examples
+order: 3000

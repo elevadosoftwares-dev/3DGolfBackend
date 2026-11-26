@@ -1,0 +1,46 @@
+$kind: http-request
+description: |-
+  Logs in a **student**. Admin and instructor accounts are rejected here. A wrong portal returns the same error as a wrong password.
+
+  Returns `accessToken` (send as `Authorization: Bearer <token>`, valid `expiresIn` seconds = 15 min), `refreshToken` (valid 30 days, single use) and `user`.
+
+  _The Postman test script saves both tokens into collection variables._
+
+  | Field | Type | Required | Rules |
+  |---|---|---|---|
+  | `email` | string | Yes | case-insensitive |
+  | `password` | string | Yes | 1-200 chars |
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 401 | `INVALID_CREDENTIALS` | wrong email/password, or account belongs to the other portal |
+  | 403 | `EMAIL_NOT_VERIFIED` | show "verify your email" with a resend button |
+  | 403 | `ACCOUNT_INACTIVE` | account deactivated by an admin |
+  | 429 | `RATE_LIMITED` | too many auth requests from this IP |
+url: "{{baseUrl}}/api/app/auth/login"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "email": "sam@example.com",
+      "password": "Passw0rd1"
+    }
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: |-
+      // Saves the tokens so the other requests in this folder are authenticated.
+      if (pm.response.code === 200) {
+        const body = pm.response.json();
+        pm.collectionVariables.set('studentAccessToken', body.accessToken);
+        pm.collectionVariables.set('studentRefreshToken', body.refreshToken);
+      }
+    language: text/javascript
+examples: ./.resources/Login.resources/examples
+order: 4000

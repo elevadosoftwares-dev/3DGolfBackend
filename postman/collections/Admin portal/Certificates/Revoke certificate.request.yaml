@@ -1,0 +1,30 @@
+$kind: http-request
+description: |-
+  Withdraws a certificate. Its verification page then shows **revoked** (without the reason) and the student can no longer download it. It is never issued again automatically. **Permission:** `certificates.revoke`.
+
+  | Field | Type | Required | Rules |
+  |---|---|---|---|
+  | `reason` | string | Yes | 1-500, visible to staff only |
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 409 | `ALREADY_REVOKED` | revoked before |
+  | 409 | `NOT_CURRENT` | the certificate was replaced; revoke the current one |
+url: "{{baseUrl}}/api/admin/certificates/:id/revoke"
+method: POST
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{certificateId}}"
+    description: certificate UUID
+body:
+  type: json
+  content: |-
+    {
+      "reason": "Issued in error"
+    }
+examples: ./.resources/Revoke certificate.resources/examples
+order: 10000

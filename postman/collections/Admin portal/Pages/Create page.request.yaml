@@ -1,0 +1,31 @@
+$kind: http-request
+description: |-
+  Custom content page (draft). **Permission:** `pages.manage`.
+
+  | Field | Type | Required | Rules |
+  |---|---|---|---|
+  | `slug` | string | Yes | lowercase letters, numbers and single hyphens, max 120, unique, e.g. `level-1-coaching` |
+  | `languageCode` | string | Yes | language code from **Languages**, e.g. `en`, `es`, `pt-BR`; must be active |
+  | `title` | string | Yes | 1-200 |
+  | `body` | string | No | Markdown, max 200 000 |
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 409 | `SLUG_TAKEN` | slug in use |
+url: "{{baseUrl}}/api/admin/pages"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "slug": "about-us",
+      "languageCode": "en",
+      "title": "About 3D Golf",
+      "body": "We train golf coaches worldwide."
+    }
+examples: ./.resources/Create page.resources/examples
+order: 2000

@@ -1,0 +1,20 @@
+$kind: http-request
+description: |-
+  The student's courses, most recently studied first. Revoked enrolments are not listed; expired ones are (`status: expired`) so the app can offer renewal.
+
+  | Param | Type | Default | Rules |
+  |---|---|---|---|
+  | `status` | string | all | `active` or `expired` |
+
+  Each item: `courseId`, `title`, `summary`, `coverImage` (signed `url`), `languageCode` (language served), `status`, `expiresAt`, `completedAt`, `lastAccessedAt`, `lastLessonId`, `progress` `{ completedLessons, totalLessons, percent }`.
+
+  **Continue learning:** open the course (**Get course**) and use its `resume`.
+url: "{{baseUrl}}/api/app/courses"
+method: GET
+queryParams:
+  - key: status
+    value: ""
+    disabled: true
+    description: active | expired
+examples: ./.resources/My courses.resources/examples
+order: 1000

@@ -1,0 +1,49 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/roles/:name/permissions"
+  method: PUT
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: name
+      value: front_desk
+      description: role key (`name` from List roles), e.g. `instructor` or a custom role such as `front_desk`
+  body:
+    type: json
+    content: |-
+      {
+        "permissions": [
+          "enrolments.manage",
+          "payments.manage"
+        ]
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "id": 4,
+        "name": "front_desk",
+        "label": "Reception",
+        "description": "Enrols students, records payments and answers questions",
+        "isSystem": false,
+        "fullAccess": false,
+        "portal": "admin",
+        "permissionsEditable": true,
+        "deletable": true,
+        "permissions": [
+          "enrolments.read",
+          "enrolments.manage",
+          "payments.read",
+          "payments.manage"
+        ],
+        "userCount": 0,
+        "activeUserCount": 0,
+        "createdAt": "2026-11-26T09:18:16.382Z",
+        "updatedAt": "2026-11-26T09:18:16.411Z"
+      }
+order: 4000

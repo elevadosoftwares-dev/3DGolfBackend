@@ -1,0 +1,25 @@
+$kind: http-request
+description: |-
+  Public check that a certificate is genuine, for the verification page that certificates link to (`CERTIFICATE_VERIFY_URL/<number>`, by default `USER_APP_URL/verify/<number>`). No login. Limited to 60 requests per IP every 15 minutes.
+
+  Response: `{ number, status, studentName, credentialName, courseTitle, awardedAt, issuedAt, expiresAt, revokedAt, replacedBy }`.
+
+  - `status`: `valid`, `expired`, `revoked` or `replaced` (`replacedBy` gives the new certificate ID).
+  - Only what is printed on the certificate is shown: no email, no revocation reason.
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 404 | `CERTIFICATE_NOT_FOUND` | no certificate has this ID |
+  | 429 | `RATE_LIMITED` | too many checks |
+url: "{{baseUrl}}/api/public/certificates/:number"
+method: GET
+pathVariables:
+  - key: number
+    value: "{{certificateNumber}}"
+    description: certificate ID as printed, e.g. `3DG-7K2M-9QXP` (any letter case)
+auth:
+  type: noauth
+examples: ./.resources/Verify certificate.resources/examples
+order: 6000

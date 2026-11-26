@@ -1,0 +1,26 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/question-banks/:id/questions/:questionId"
+  method: DELETE
+  pathVariables:
+    - key: id
+      value: 558d9f10-ec30-4451-a978-67671b3e863c
+      description: question bank UUID
+    - key: questionId
+      value: 27e7ebcc-25a4-4d80-b880-dc85a64725ed
+      description: question UUID
+response:
+  statusCode: 409
+  statusText: Conflict
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "code": "QUESTION_IN_USE",
+          "message": "This question is used in an assessment. Remove it from the assessment first."
+        }
+      }
+order: 1000

@@ -1,0 +1,6 @@
+$kind: http-request
+description: "Counts by status, all time and for the last 7 days, plus when reminders last ran: `{ total { queued, sending, sent, failed, skipped, cancelled }, lastSevenDays { … }, remindersRanAt }`. **Permission:** `notifications.read`."
+url: "{{baseUrl}}/api/admin/notifications/summary"
+method: GET
+examples: ./.resources/Email counts.resources/examples
+order: 2000

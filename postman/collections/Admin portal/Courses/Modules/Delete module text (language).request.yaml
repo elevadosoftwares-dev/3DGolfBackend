@@ -1,0 +1,16 @@
+$kind: http-request
+description: "**Permission:** `courses.manage`. Returns the full **course detail** (same as **Get course**), so the editor can re-render from the response."
+url: "{{baseUrl}}/api/admin/courses/:id/modules/:moduleId/translations/:lang"
+method: DELETE
+pathVariables:
+  - key: id
+    value: "{{courseId}}"
+    description: course UUID
+  - key: moduleId
+    value: "{{moduleId}}"
+    description: module UUID
+  - key: lang
+    value: es
+    description: language code
+examples: ./.resources/Delete module text (language).resources/examples
+order: 3000

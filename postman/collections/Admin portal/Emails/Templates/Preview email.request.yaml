@@ -1,0 +1,25 @@
+$kind: http-request
+description: |-
+  The email filled in with sample values: `{ subject, body, problems [{ field, message }] }`. Send `subject` and `body` to preview text before saving; `problems` lists what saving would reject. **Permission:** `notifications.read`.
+
+  | Field | Type | Required | Rules |
+  |---|---|---|---|
+  | `language` | string | No | default `en`: which saved text to use |
+  | `subject` | string | No | unsaved text to use instead (send together with `body`) |
+  | `body` | string | No | unsaved text to use instead |
+url: "{{baseUrl}}/api/admin/email-templates/:key/preview"
+method: POST
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: key
+    value: payment_received
+    description: template key, e.g. `verification`, `enrolment_confirmed`, `course_expiring`, `certificate_expiring` (see List email templates)
+body:
+  type: json
+  content: |-
+    {
+      "language": "en"
+    }
+examples: ./.resources/Preview email.resources/examples
+order: 6000

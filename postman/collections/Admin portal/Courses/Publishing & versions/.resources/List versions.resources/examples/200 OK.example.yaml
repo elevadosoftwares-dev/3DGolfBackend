@@ -1,0 +1,78 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/courses/:id/versions"
+  method: GET
+  queryParams:
+    - key: language
+      value: ""
+      disabled: true
+      description: filter by language
+  pathVariables:
+    - key: id
+      value: 5d757a49-b408-46e2-943a-6cb2312ca6da
+      description: course UUID
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "id": "b2f0eda7-3b34-4ba1-9d09-f5d6b63459ed",
+          "languageCode": "en",
+          "versionNumber": 2,
+          "title": "Level 1 Coaching Certificate",
+          "changeNote": "Spanish translation",
+          "stats": {
+            "lessonCount": 4,
+            "moduleCount": 2,
+            "estimatedMinutes": 35
+          },
+          "isLive": true,
+          "publishedBy": {
+            "id": "5a1eba2b-b79d-44c7-898b-0073083b7aec",
+            "name": "Alex Admin"
+          },
+          "publishedAt": "2026-11-26T09:18:14.037Z"
+        },
+        {
+          "id": "8cedbdbe-0660-40da-99d8-cd61eeef2b6f",
+          "languageCode": "es",
+          "versionNumber": 1,
+          "title": "Certificado de Coaching Nivel 1",
+          "changeNote": "Spanish translation",
+          "stats": {
+            "lessonCount": 4,
+            "moduleCount": 2,
+            "estimatedMinutes": 35
+          },
+          "isLive": true,
+          "publishedBy": {
+            "id": "5a1eba2b-b79d-44c7-898b-0073083b7aec",
+            "name": "Alex Admin"
+          },
+          "publishedAt": "2026-11-26T09:18:14.037Z"
+        },
+        {
+          "id": "51121e8a-7ed1-44cb-bada-5adcb54f1db1",
+          "languageCode": "en",
+          "versionNumber": 1,
+          "title": "Level 1 Coaching Certificate",
+          "changeNote": "First release",
+          "stats": {
+            "lessonCount": 4,
+            "moduleCount": 2,
+            "estimatedMinutes": 35
+          },
+          "isLive": false,
+          "publishedBy": {
+            "id": "5a1eba2b-b79d-44c7-898b-0073083b7aec",
+            "name": "Alex Admin"
+          },
+          "publishedAt": "2026-11-26T09:18:13.981Z"
+        }
+      ]
+order: 1000

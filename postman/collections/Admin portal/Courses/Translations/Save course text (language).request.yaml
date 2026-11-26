@@ -1,0 +1,30 @@
+$kind: http-request
+description: |-
+  Creates or replaces the course title/summary/description in one language (this is how a language is added to a course). Draft only. **Permission:** `courses.manage`. Returns the full **course detail** (same as **Get course**), so the editor can re-render from the response.
+
+  | Field | Type | Required | Rules |
+  |---|---|---|---|
+  | `title` | string | Yes | 1-200 |
+  | `summary` | string | null | No | max 500 |
+  | `description` | string | null | No | Markdown, max 100 000 |
+url: "{{baseUrl}}/api/admin/courses/:id/translations/:lang"
+method: PUT
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{courseId}}"
+    description: course UUID
+  - key: lang
+    value: es
+    description: language code
+body:
+  type: json
+  content: |-
+    {
+      "title": "Certificado de Coaching Nivel 1",
+      "summary": "Los fundamentos para enseñar el swing.",
+      "description": "## Lo que aprenderás\n\n- Agarre, postura y alineación"
+    }
+examples: ./.resources/Save course text (language).resources/examples
+order: 1000

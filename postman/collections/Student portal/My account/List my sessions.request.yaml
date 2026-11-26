@@ -1,0 +1,6 @@
+$kind: http-request
+description: "Active login sessions (devices), most recently used first. `current: true` marks this device. Parse `userAgent` in the frontend to show browser/OS."
+url: "{{baseUrl}}/api/app/me/sessions"
+method: GET
+examples: ./.resources/List my sessions.resources/examples
+order: 9000

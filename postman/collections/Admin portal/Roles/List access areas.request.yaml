@@ -1,0 +1,17 @@
+$kind: http-request
+description: |-
+  The permissions grouped into areas with access levels, for a friendly role editor. **Permission:** `users.read`.
+
+  Response: `{ areas: [Area], implies: { [key]: [key] } }`.
+
+  **Area**: `{ key, label, description, levels: [{ key, label, permissions [key] }], extras: [{ key, label, description }], sensitive, available }`.
+
+  - `levels` are cumulative and in order, e.g. `view` (View only) → `edit` (Can edit) → `full` (Full access). Each level lists **all** the permissions it needs, so a role is at the highest level whose permissions it has. No access = none of them.
+  - `extras` are single permissions switched on separately (e.g. `announcements.manage`, `retakes.override`).
+  - `sensitive: true` (Users & roles): highlight it; it lets people manage accounts.
+  - `available: false`: the feature comes in a later phase, so the permissions have no effect yet.
+  - `implies`: permissions each permission needs; the API adds them when saving.
+url: "{{baseUrl}}/api/admin/roles/areas"
+method: GET
+examples: ./.resources/List access areas.resources/examples
+order: 2000

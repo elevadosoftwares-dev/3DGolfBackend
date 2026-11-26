@@ -1,0 +1,44 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/app/me/avatar"
+  method: POST
+  body:
+    type: formdata
+    content:
+      - type: file
+        key: file
+        src: cover.png
+        description: PNG, JPEG or WebP, max 10 MB
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "id": "6ba0d159-e619-4560-b8f7-7edd1eba4062",
+        "email": "sam.new@example.com",
+        "firstName": "Samuel",
+        "lastName": "Player",
+        "phone": null,
+        "avatarUrl": "http://192.168.0.9:8001/api/media/0b4b3915-dc10-4dbf-9ac8-8b63bf7c989c?exp=1795699800&dl=0&sig=<signature>",
+        "role": "student",
+        "roleLabel": "Student",
+        "status": "active",
+        "emailVerified": true,
+        "lastLoginAt": "2026-11-26T09:18:13.342Z",
+        "createdAt": "2026-11-26T09:18:07.175Z",
+        "updatedAt": "2026-11-26T09:18:13.641Z",
+        "permissions": [],
+        "preferences": {
+          "languageCode": "en",
+          "timezone": "Europe/London",
+          "captionsEnabled": true,
+          "emailCourseUpdates": true,
+          "emailAssessmentReminders": true,
+          "emailCertificationNotices": false
+        }
+      }
+order: 1000

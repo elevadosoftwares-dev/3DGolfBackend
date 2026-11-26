@@ -1,0 +1,120 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/email-templates/:key/translations/:lang"
+  method: PUT
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: key
+      value: payment_received
+      description: template key, e.g. `verification`, `enrolment_confirmed`, `course_expiring`, `certificate_expiring` (see List email templates)
+    - key: lang
+      value: en
+      description: language code (an active language)
+  body:
+    type: json
+    content: |-
+      {
+        "subject": "Receipt: {{amount}} received",
+        "body": "Hi {{firstName}},\n\nThank you, we received {{amount}} for {{paidFor}}.\n\nMethod: {{method}}\nReference: {{reference}}"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "key": "payment_received",
+        "name": "Payment confirmation",
+        "description": "Receipt sent when staff record a payment for a course or a retake fee.",
+        "category": "payment",
+        "preference": null,
+        "optional": true,
+        "sensitive": false,
+        "enabled": true,
+        "variables": [
+          {
+            "name": "firstName",
+            "label": "Recipient's first name",
+            "sample": "Sam",
+            "required": false,
+            "common": true
+          },
+          {
+            "name": "lastName",
+            "label": "Recipient's last name",
+            "sample": "Sand",
+            "required": false,
+            "common": true
+          },
+          {
+            "name": "email",
+            "label": "Recipient's email address",
+            "sample": "sam@example.com",
+            "required": false,
+            "common": true
+          },
+          {
+            "name": "appUrl",
+            "label": "Link to the recipient's app (student app or admin panel)",
+            "sample": "https://learn.example.com",
+            "required": false,
+            "common": true
+          },
+          {
+            "name": "amount",
+            "label": "Amount paid",
+            "sample": "£49.00",
+            "required": false,
+            "common": false
+          },
+          {
+            "name": "paidFor",
+            "label": "What it pays for",
+            "sample": "Short Game Skills",
+            "required": false,
+            "common": false
+          },
+          {
+            "name": "paidOn",
+            "label": "Date received",
+            "sample": "26 Nov 2026",
+            "required": false,
+            "common": false
+          },
+          {
+            "name": "method",
+            "label": "How it was paid",
+            "sample": "Bank transfer",
+            "required": false,
+            "common": false
+          },
+          {
+            "name": "reference",
+            "label": "Payment reference (or “–”)",
+            "sample": "INV-1042",
+            "required": false,
+            "common": false
+          }
+        ],
+        "defaultText": {
+          "subject": "Payment received: {{amount}}",
+          "body": "Hi {{firstName}},\n\nThank you. We received your payment.\n\nAmount: {{amount}}\nFor: {{paidFor}}\nDate: {{paidOn}}\nMethod: {{method}}\nReference: {{reference}}"
+        },
+        "translations": [
+          {
+            "languageCode": "en",
+            "subject": "Receipt: {{amount}} received",
+            "body": "Hi {{firstName}},\n\nThank you, we received {{amount}} for {{paidFor}}.\n\nMethod: {{method}}\nReference: {{reference}}",
+            "updatedAt": "2026-11-26T09:18:16.141Z",
+            "updatedBy": {
+              "id": "5a1eba2b-b79d-44c7-898b-0073083b7aec",
+              "name": "Alex Admin"
+            }
+          }
+        ]
+      }
+order: 3000

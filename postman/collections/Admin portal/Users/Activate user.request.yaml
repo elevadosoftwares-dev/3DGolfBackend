@@ -1,0 +1,18 @@
+$kind: http-request
+description: |-
+  Re-enables a deactivated account. Returns the user. **Permission:** `users.manage`.
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 409 | `INVITE_PENDING` | user has not accepted the invitation yet (use Resend invitation) |
+  | 400 | `CANNOT_CHANGE_OWN_STATUS` | your own account |
+url: "{{baseUrl}}/api/admin/users/:id/activate"
+method: POST
+pathVariables:
+  - key: id
+    value: "{{userId}}"
+    description: user UUID
+examples: ./.resources/Activate user.resources/examples
+order: 6000

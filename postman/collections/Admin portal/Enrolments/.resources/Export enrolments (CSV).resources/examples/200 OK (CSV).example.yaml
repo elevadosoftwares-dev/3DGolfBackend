@@ -1,0 +1,35 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/enrolments/export?courseId=728ee5c5-99d6-494f-8f5e-9915a32841a8&sort=newest"
+  method: GET
+  queryParams:
+    - key: q
+      value: ""
+      disabled: true
+    - key: courseId
+      value: 728ee5c5-99d6-494f-8f5e-9915a32841a8
+    - key: userId
+      value: ""
+      disabled: true
+    - key: status
+      value: ""
+      disabled: true
+    - key: payment
+      value: ""
+      disabled: true
+    - key: sort
+      value: newest
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: text/csv; charset=utf-8
+    Content-Disposition: attachment; filename="enrolments-2026-11-26.csv"
+  body:
+    type: text
+    content: "Enrolment ID,Student,Email,Course,Course slug,Status,Progress %,Lessons completed,Lessons total,Granted at,Granted by,Expires at,Completed at,Last accessed at,Revoked at,Revoke reason,Payment,Paid (minor units),Paid currency\r
+
+      d89c9407-68b9-46c2-80df-1257597af4e3,Samuel Player,sam.new@example.com,Putting Fundamentals,putting-fundamentals,active,100,3,3,2026-11-26T09:18:14.864Z,Alex Admin,2027-05-25T09:18:14.864Z,2026-11-26T09:18:14.876Z,2026-11-26T09:18:14.876Z,,,unpaid,0,\r
+
+      44d768b1-a3f2-432b-84c5-86c29c024f6f,Alex Birdie,alex@example.com,Putting Fundamentals,putting-fundamentals,active,0,0,3,2026-11-26T09:18:14.544Z,Alex Admin,,,,,,unpaid,0,\r\n"
+order: 1000

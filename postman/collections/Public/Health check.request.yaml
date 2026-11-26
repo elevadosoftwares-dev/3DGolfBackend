@@ -1,0 +1,8 @@
+$kind: http-request
+description: 'Returns `{ status: "ok" }` when the API process is up. Does not check the database.'
+url: "{{baseUrl}}/health"
+method: GET
+auth:
+  type: noauth
+examples: ./.resources/Health check.resources/examples
+order: 1000

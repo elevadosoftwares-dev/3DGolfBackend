@@ -1,0 +1,37 @@
+$kind: http-request
+description: |-
+  Marks answers by hand and finalises the attempt (score, pass/fail). For a `pending_review` attempt every written answer must get points. A `graded` attempt can be **re-marked** (any question, e.g. after an appeal); the score is recalculated and the change audited (`attempt.regraded`). **Permission:** `assessments.grade`.
+
+  | Field | Type | Required | Rules |
+  |---|---|---|---|
+  | `answers` | array | Yes | `[{ questionId, points (0 to the question's points), comment? (max 2000) }]` |
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 400 | `GRADING_INCOMPLETE` | `details.questionIds` still need points |
+  | 400 | `VALIDATION_ERROR` | unknown question or too many points |
+  | 409 | `ATTEMPT_IN_PROGRESS` | not submitted yet |
+url: "{{baseUrl}}/api/admin/attempts/:id/grade"
+method: POST
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{attemptId}}"
+    description: attempt UUID
+body:
+  type: json
+  content: |-
+    {
+      "answers": [
+        {
+          "questionId": "{{gradeQuestionId}}",
+          "points": 4,
+          "comment": "Good detail on alignment; mention tempo next time."
+        }
+      ]
+    }
+examples: ./.resources/Grade attempt.resources/examples
+order: 3000

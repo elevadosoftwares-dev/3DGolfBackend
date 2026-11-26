@@ -1,0 +1,30 @@
+$kind: http-request
+description: |-
+  Cancels a payment recorded by mistake. The payment stays in the list (status `voided`) with who voided it and why, and no longer counts in totals or payment status. **Permission:** `payments.manage`.
+
+  | Field | Type | Required | Rules |
+  |---|---|---|---|
+  | `reason` | string | Yes | 1-500 |
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 409 | `ALREADY_VOIDED` | voided before |
+  | 409 | `PAYMENT_USED` | a retake fee whose retake has started |
+url: "{{baseUrl}}/api/admin/payments/:id/void"
+method: POST
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{paymentId}}"
+    description: payment UUID
+body:
+  type: json
+  content: |-
+    {
+      "reason": "Recorded against the wrong student"
+    }
+examples: ./.resources/Void payment.resources/examples
+order: 5000

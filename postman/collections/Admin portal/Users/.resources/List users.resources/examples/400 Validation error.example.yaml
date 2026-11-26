@@ -1,0 +1,47 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/users?pageSize=500"
+  method: GET
+  queryParams:
+    - key: q
+      value: ""
+      disabled: true
+      description: search
+    - key: role
+      value: ""
+      disabled: true
+      description: filter
+    - key: status
+      value: ""
+      disabled: true
+      description: filter
+    - key: sort
+      value: ""
+      disabled: true
+    - key: page
+      value: ""
+      disabled: true
+    - key: pageSize
+      value: "500"
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "code": "VALIDATION_ERROR",
+          "message": "Invalid request",
+          "details": [
+            {
+              "location": "query",
+              "field": "pageSize",
+              "message": "Too big: expected number to be <=100"
+            }
+          ]
+        }
+      }
+order: 2000

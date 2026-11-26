@@ -1,0 +1,54 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/certificate-templates"
+  method: POST
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "name": "Academy standard",
+        "heading": "Certificate of Achievement",
+        "statement": "has successfully completed the requirements of",
+        "footerText": "3D Golf Academy · golf.example.com",
+        "signatoryName": "Jordan Lee",
+        "signatoryTitle": "Head Coach",
+        "logoAssetId": "bf7e27f8-853c-45b7-a19b-5d181963a3b0",
+        "accentColor": "#1F6FEB"
+      }
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "id": "6faa6cc9-ed72-48c2-94df-e0704b263fe0",
+        "name": "Academy standard",
+        "heading": "Certificate of Achievement",
+        "statement": "has successfully completed the requirements of",
+        "footerText": "3D Golf Academy · golf.example.com",
+        "signatoryName": "Jordan Lee",
+        "signatoryTitle": "Head Coach",
+        "logo": {
+          "id": "bf7e27f8-853c-45b7-a19b-5d181963a3b0",
+          "kind": "image",
+          "title": "Academy logo",
+          "mimeType": "image/png",
+          "originalName": "academy-logo.png",
+          "sizeBytes": 1185,
+          "url": "http://192.168.0.9:8001/api/media/bf7e27f8-853c-45b7-a19b-5d181963a3b0?exp=1795699800&dl=0&sig=<signature>"
+        },
+        "signature": null,
+        "accentColor": "#1F6FEB",
+        "usage": {
+          "courses": 0,
+          "certificates": 0
+        },
+        "createdAt": "2026-11-26T09:18:15.668Z",
+        "updatedAt": "2026-11-26T09:18:15.668Z"
+      }
+order: 1000

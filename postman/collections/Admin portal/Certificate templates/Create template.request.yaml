@@ -1,0 +1,54 @@
+$kind: http-request
+description: |-
+  A template is reusable branding: wording, colours, logo and signature. Each course then picks a template in **Course certificate settings**. **Permission:** `certificates.templates`.
+
+  | Field | Type | Required | Rules |
+  |---|---|---|---|
+  | `name` | string | Yes | 1-120, unique; for admins only |
+  | `heading` | string | No | 1-120, printed in capitals at the top. Default `Certificate of Completion` |
+  | `statement` | string | No | 1-300, printed between the student's name and the credential. Default `has successfully completed the requirements of` |
+  | `footerText` | string | null | No | max 500, small print at the bottom (company details…) |
+  | `signatoryName` | string | null | No | max 120, printed under the signature line |
+  | `signatoryTitle` | string | null | No | max 120, e.g. `Head Coach` |
+  | `logoAssetId` | uuid | null | No | a **PNG or JPEG** image from the media library, printed at the top |
+  | `signatureAssetId` | uuid | null | No | a **PNG or JPEG** image (scanned signature), printed above the signature line |
+  | `accentColor` | string | No | `#RRGGBB`, frame and heading colour. Default `#3F8F1F` |
+
+  _The test script saves `{{templateId}}`._
+
+  **Template**: `{ id, name, heading, statement, footerText, signatoryName, signatoryTitle, logo { id, mimeType, originalName, url } | null, signature { … } | null, accentColor, usage { courses, certificates }, createdAt, updatedAt }`. `url` is a signed, expiring link to show the image.
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 400 | `NAME_TAKEN` | another template has this name |
+  | 400 | `WRONG_FILE_KIND` | the logo or signature isn't a PNG/JPEG image |
+  | 400 | `ASSET_NOT_FOUND` | unknown file id |
+url: "{{baseUrl}}/api/admin/certificate-templates"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Academy standard",
+      "heading": "Certificate of Achievement",
+      "statement": "has successfully completed the requirements of",
+      "footerText": "3D Golf Academy · golf.example.com",
+      "signatoryName": "Jordan Lee",
+      "signatoryTitle": "Head Coach",
+      "logoAssetId": "{{assetId}}",
+      "accentColor": "#1F6FEB"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      // Saves ids so the following requests can use them.
+      if (pm.response.code === 201) {
+        pm.collectionVariables.set('templateId', pm.response.json().id);
+      }
+    language: text/javascript
+examples: ./.resources/Create template.resources/examples
+order: 2000

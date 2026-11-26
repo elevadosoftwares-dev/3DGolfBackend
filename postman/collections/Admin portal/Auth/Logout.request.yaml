@@ -1,0 +1,6 @@
+$kind: http-request
+description: Ends the current session (this device). Discard both tokens afterwards.
+url: "{{baseUrl}}/api/admin/auth/logout"
+method: POST
+examples: ./.resources/Logout.resources/examples
+order: 3000

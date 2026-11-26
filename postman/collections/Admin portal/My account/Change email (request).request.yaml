@@ -1,0 +1,29 @@
+$kind: http-request
+description: |-
+  Step 1: sends a confirmation link to the new address. The email does **not** change until **Confirm email change** is called with that link's token.
+
+  | Field | Type | Required | Rules |
+  |---|---|---|---|
+  | `newEmail` | string | Yes | valid email, max 255; lower-cased by the server |
+  | `password` | string | Yes | current password, for re-authentication |
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 400 | `INCORRECT_PASSWORD` | password is wrong |
+  | 400 | `SAME_EMAIL` | already the current email |
+  | 409 | `EMAIL_TAKEN` | address belongs to another account |
+url: "{{baseUrl}}/api/admin/me/change-email"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "newEmail": "sam.new@example.com",
+      "password": "Changed12345"
+    }
+examples: ./.resources/Change email (request).resources/examples
+order: 6000

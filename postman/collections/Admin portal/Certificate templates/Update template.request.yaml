@@ -1,0 +1,39 @@
+$kind: http-request
+description: |-
+  Changes any of the template fields (all optional; `null` clears an optional one). Certificates issued earlier keep what was printed on them. **Permission:** `certificates.templates`.
+
+  | Field | Type | Required | Rules |
+  |---|---|---|---|
+  | `name` | string | No | 1-120, unique; for admins only |
+  | `heading` | string | No | 1-120, printed in capitals at the top. Default `Certificate of Completion` |
+  | `statement` | string | No | 1-300, printed between the student's name and the credential. Default `has successfully completed the requirements of` |
+  | `footerText` | string | null | No | max 500, small print at the bottom (company details…) |
+  | `signatoryName` | string | null | No | max 120, printed under the signature line |
+  | `signatoryTitle` | string | null | No | max 120, e.g. `Head Coach` |
+  | `logoAssetId` | uuid | null | No | a **PNG or JPEG** image from the media library, printed at the top |
+  | `signatureAssetId` | uuid | null | No | a **PNG or JPEG** image (scanned signature), printed above the signature line |
+  | `accentColor` | string | No | `#RRGGBB`, frame and heading colour. Default `#3F8F1F` |
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 400 | `NAME_TAKEN` | another template has this name |
+  | 404 | `NOT_FOUND` | unknown template |
+url: "{{baseUrl}}/api/admin/certificate-templates/:id"
+method: PATCH
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{templateId}}"
+    description: certificate template UUID
+body:
+  type: json
+  content: |-
+    {
+      "signatoryName": "Dr Jordan Lee",
+      "signatureAssetId": null
+    }
+examples: ./.resources/Update template.resources/examples
+order: 5000

@@ -1,0 +1,57 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/payments"
+  method: POST
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "purpose": "course",
+        "enrolmentId": "19170dcf-32a0-4e5a-9d8a-730b7b563bcc",
+        "amountMinor": 0,
+        "currency": "GBP",
+        "method": "complimentary",
+        "note": "Prize from the club open day"
+      }
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "id": "47c1b342-d68a-4ef1-a96d-bc1825b75012",
+        "purpose": "course",
+        "status": "paid",
+        "student": {
+          "id": "64543ffe-9099-47c4-85db-0e8ffd87d932",
+          "email": "alex.buyer@example.com",
+          "firstName": "Alex",
+          "lastName": "Buyer"
+        },
+        "course": {
+          "id": "728ee5c5-99d6-494f-8f5e-9915a32841a8",
+          "slug": "putting-fundamentals",
+          "title": "Putting Fundamentals"
+        },
+        "enrolmentId": "19170dcf-32a0-4e5a-9d8a-730b7b563bcc",
+        "assessment": null,
+        "amountMinor": 0,
+        "currency": "GBP",
+        "method": "complimentary",
+        "reference": null,
+        "note": "Prize from the club open day",
+        "paidAt": "2026-11-26T09:18:15.466Z",
+        "recordedBy": {
+          "id": "5a1eba2b-b79d-44c7-898b-0073083b7aec",
+          "name": "Alex Admin"
+        },
+        "createdAt": "2026-11-26T09:18:15.467Z",
+        "usedFor": null,
+        "voided": null
+      }
+order: 2000

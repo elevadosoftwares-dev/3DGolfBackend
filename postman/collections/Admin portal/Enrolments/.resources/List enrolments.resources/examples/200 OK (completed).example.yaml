@@ -1,0 +1,86 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/enrolments?status=completed&page=1&pageSize=20"
+  method: GET
+  queryParams:
+    - key: q
+      value: ""
+      disabled: true
+    - key: courseId
+      value: ""
+      disabled: true
+    - key: userId
+      value: ""
+      disabled: true
+    - key: status
+      value: completed
+    - key: payment
+      value: ""
+      disabled: true
+    - key: sort
+      value: ""
+      disabled: true
+    - key: page
+      value: "1"
+    - key: pageSize
+      value: "20"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "data": [
+          {
+            "id": "d89c9407-68b9-46c2-80df-1257597af4e3",
+            "status": "active",
+            "source": "manual",
+            "grantedAt": "2026-11-26T09:18:14.864Z",
+            "grantedBy": {
+              "id": "5a1eba2b-b79d-44c7-898b-0073083b7aec",
+              "name": "Alex Admin"
+            },
+            "expiresAt": "2027-05-25T09:18:14.864Z",
+            "revokedAt": null,
+            "revokedBy": null,
+            "revokeReason": null,
+            "note": null,
+            "completedAt": "2026-11-26T09:18:14.876Z",
+            "lastAccessedAt": "2026-11-26T09:18:14.876Z",
+            "student": {
+              "id": "6ba0d159-e619-4560-b8f7-7edd1eba4062",
+              "email": "sam.new@example.com",
+              "firstName": "Samuel",
+              "lastName": "Player",
+              "status": "active"
+            },
+            "course": {
+              "id": "728ee5c5-99d6-494f-8f5e-9915a32841a8",
+              "slug": "putting-fundamentals",
+              "title": "Putting Fundamentals",
+              "status": "published"
+            },
+            "progress": {
+              "completedLessons": 3,
+              "totalLessons": 3,
+              "percent": 100
+            },
+            "payment": {
+              "status": "unpaid",
+              "totalMinor": 0,
+              "currency": null,
+              "lastPaidAt": null
+            }
+          }
+        ],
+        "pagination": {
+          "page": 1,
+          "pageSize": 20,
+          "total": 1,
+          "totalPages": 1
+        }
+      }
+order: 3000

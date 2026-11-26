@@ -1,0 +1,47 @@
+$kind: http-request
+description: |-
+  Adds a staff role. Start it empty, copy another role (`copyFrom`) or send `permissions`. Returns the Role (201). Audited (`role.created`). **Permission:** `roles.manage`.
+
+  | Field | Type | Required | Rules |
+  |---|---|---|---|
+  | `label` | string | Yes | 2-60, the display name; unique ignoring case. The key (`name`) is made from it, e.g. `front_desk` |
+  | `description` | string | null | No | max 300 |
+  | `copyFrom` | string | No | role key to copy the permissions of (ignored when `permissions` is sent) |
+  | `permissions` | string[] | No | permission keys, max 200 |
+
+  **Who may change what:** admins may do anything. Anyone else with `roles.manage` can't change their own role (`OWN_ROLE`) and can only give or take away permissions they have themselves (`PERMISSION_NOT_HELD`). Permissions another permission needs are added automatically (e.g. `courses.manage` adds `courses.read`), so the saved list may be longer than the one sent.
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 409 | `ROLE_EXISTS` | another role has this name |
+  | 400 | `UNKNOWN_PERMISSION` | a key does not exist |
+  | 403 | `PERMISSION_NOT_HELD` | non-admin giving a permission they don't have |
+  | 404 | `NOT_FOUND` | `copyFrom` role not found |
+url: "{{baseUrl}}/api/admin/roles"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "label": "Front desk",
+      "description": "Enrols students and records payments",
+      "permissions": [
+        "enrolments.manage",
+        "payments.manage",
+        "users.read"
+      ]
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      // Saves the role key so the following requests can use it.
+      if (pm.response.code === 201) {
+        pm.collectionVariables.set('roleName', pm.response.json().name);
+      }
+    language: text/javascript
+examples: ./.resources/Create role.resources/examples
+order: 5000

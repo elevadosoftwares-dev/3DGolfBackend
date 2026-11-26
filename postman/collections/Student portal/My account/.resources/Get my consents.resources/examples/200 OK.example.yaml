@@ -1,0 +1,39 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/app/me/consents"
+  method: GET
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "current": {
+          "terms": "1.0",
+          "privacyPolicy": "1.0"
+        },
+        "consents": [
+          {
+            "type": "marketing",
+            "version": null,
+            "granted": false,
+            "updatedAt": "2026-11-26T09:18:07.175Z"
+          },
+          {
+            "type": "privacy_policy",
+            "version": "1.0",
+            "granted": true,
+            "updatedAt": "2026-11-26T09:18:07.175Z"
+          },
+          {
+            "type": "terms",
+            "version": "1.0",
+            "granted": true,
+            "updatedAt": "2026-11-26T09:18:07.175Z"
+          }
+        ]
+      }
+order: 1000

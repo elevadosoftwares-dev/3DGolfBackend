@@ -1,0 +1,29 @@
+$kind: http-request
+description: |-
+  Removes access immediately (e.g. refund, chargeback, misconduct). Progress is kept. The course disappears from the student's **My courses**. **Permission:** `enrolments.manage`.
+
+  | Field | Type | Required | Rules |
+  |---|---|---|---|
+  | `reason` | string | No | max 500; shown to admins only |
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 409 | `ALREADY_REVOKED` | already revoked |
+url: "{{baseUrl}}/api/admin/enrolments/:id/revoke"
+method: POST
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{enrolmentId}}"
+    description: enrolment UUID
+body:
+  type: json
+  content: |-
+    {
+      "reason": "Refund issued"
+    }
+examples: ./.resources/Revoke access.resources/examples
+order: 5000

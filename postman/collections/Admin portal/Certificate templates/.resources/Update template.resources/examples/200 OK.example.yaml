@@ -1,0 +1,52 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/certificate-templates/:id"
+  method: PATCH
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: id
+      value: 6faa6cc9-ed72-48c2-94df-e0704b263fe0
+      description: certificate template UUID
+  body:
+    type: json
+    content: |-
+      {
+        "signatoryName": "Dr Jordan Lee",
+        "signatureAssetId": null
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "id": "6faa6cc9-ed72-48c2-94df-e0704b263fe0",
+        "name": "Academy standard",
+        "heading": "Certificate of Achievement",
+        "statement": "has successfully completed the requirements of",
+        "footerText": "3D Golf Academy · golf.example.com",
+        "signatoryName": "Dr Jordan Lee",
+        "signatoryTitle": "Head Coach",
+        "logo": {
+          "id": "bf7e27f8-853c-45b7-a19b-5d181963a3b0",
+          "kind": "image",
+          "title": "Academy logo",
+          "mimeType": "image/png",
+          "originalName": "academy-logo.png",
+          "sizeBytes": 1185,
+          "url": "http://192.168.0.9:8001/api/media/bf7e27f8-853c-45b7-a19b-5d181963a3b0?exp=1795699800&dl=0&sig=<signature>"
+        },
+        "signature": null,
+        "accentColor": "#1F6FEB",
+        "usage": {
+          "courses": 0,
+          "certificates": 0
+        },
+        "createdAt": "2026-11-26T09:18:15.668Z",
+        "updatedAt": "2026-11-26T09:18:15.683Z"
+      }
+order: 1000

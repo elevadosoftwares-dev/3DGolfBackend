@@ -1,0 +1,34 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/app/attempts/:id/answers/:questionId"
+  method: PUT
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: id
+      value: d4ef8f14-1782-46b1-843b-3d759ea2b47d
+      description: attempt UUID
+    - key: questionId
+      value: 27e7ebcc-25a4-4d80-b880-dc85a64725ed
+      description: question id from the attempt
+  body:
+    type: json
+    content: |-
+      {
+        "optionIds": []
+      }
+response:
+  statusCode: 409
+  statusText: Conflict
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "code": "ATTEMPT_TIME_UP",
+          "message": "Time is up; your attempt was submitted"
+        }
+      }
+order: 6000

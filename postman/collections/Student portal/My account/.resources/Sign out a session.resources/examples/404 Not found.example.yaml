@@ -1,0 +1,23 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/app/me/sessions/:id"
+  method: DELETE
+  pathVariables:
+    - key: id
+      value: 48353750-062e-41e0-98fa-d577797e76ac
+      description: session id from **List my sessions**
+response:
+  statusCode: 404
+  statusText: Not Found
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "code": "NOT_FOUND",
+          "message": "Session not found"
+        }
+      }
+order: 2000

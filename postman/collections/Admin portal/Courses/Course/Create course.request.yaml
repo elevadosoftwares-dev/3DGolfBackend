@@ -1,0 +1,45 @@
+$kind: http-request
+description: |-
+  Creates a **draft** course with its text in the fallback language. **Permission:** `courses.manage`.
+
+  | Field | Type | Required | Rules |
+  |---|---|---|---|
+  | `slug` | string | Yes | lowercase letters, numbers and single hyphens, max 120, unique, e.g. `level-1-coaching` |
+  | `title` | string | Yes | 1-200 |
+  | `summary` | string | No | max 500 |
+  | `description` | string | No | Markdown, max 100 000 chars |
+  | `fallbackLanguageCode` | string | No | default: the platform default language. Used when a translation is missing |
+  | `accessDurationDays` | integer | null | No | 1-3650; how long an enrolment gives access. `null`/omitted = no expiry |
+
+  _The test script saves the id as `{{courseId}}`._
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 409 | `SLUG_TAKEN` | slug used by another course (`details` points at `slug`) |
+  | 400 | `LANGUAGE_NOT_AVAILABLE` | fallback language unknown or inactive |
+url: "{{baseUrl}}/api/admin/courses"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "slug": "level-1-coaching",
+      "title": "Level 1 Coaching Certificate",
+      "summary": "The foundations of coaching the golf swing.",
+      "description": "## What you'll learn\n\n- Grip, stance and alignment\n- Coaching beginners",
+      "accessDurationDays": 365
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      // Saves the new id so the following requests can use {{courseId}}.
+      if (pm.response.code === 200 || pm.response.code === 201) {
+        pm.collectionVariables.set('courseId', pm.response.json().id);
+      }
+    language: text/javascript
+examples: ./.resources/Create course.resources/examples
+order: 2000

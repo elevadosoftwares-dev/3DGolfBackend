@@ -1,0 +1,31 @@
+$kind: http-request
+description: |-
+  Creates or replaces the module title/description in one language. **Permission:** `courses.manage`. Returns the full **course detail** (same as **Get course**), so the editor can re-render from the response.
+
+  | Field | Type | Required | Rules |
+  |---|---|---|---|
+  | `title` | string | Yes | 1-200 |
+  | `description` | string | null | No | Markdown |
+url: "{{baseUrl}}/api/admin/courses/:id/modules/:moduleId/translations/:lang"
+method: PUT
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{courseId}}"
+    description: course UUID
+  - key: moduleId
+    value: "{{moduleId}}"
+    description: module UUID
+  - key: lang
+    value: es
+    description: language code
+body:
+  type: json
+  content: |-
+    {
+      "title": "El agarre",
+      "description": "Cómo sujetar el palo."
+    }
+examples: ./.resources/Save module text (language).resources/examples
+order: 2000

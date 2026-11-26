@@ -1,0 +1,26 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/courses/:id/translations/:lang"
+  method: DELETE
+  pathVariables:
+    - key: id
+      value: 5d757a49-b408-46e2-943a-6cb2312ca6da
+      description: course UUID
+    - key: lang
+      value: en
+      description: language code
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "code": "CANNOT_REMOVE_FALLBACK",
+          "message": "The fallback language cannot be removed. Choose another fallback first."
+        }
+      }
+order: 2000

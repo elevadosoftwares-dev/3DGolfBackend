@@ -1,0 +1,9 @@
+$kind: http-request
+description: |-
+  All certificate templates by name: `{ data: [Template] }`. **Permission:** `certificates.read`.
+
+  **Template**: `{ id, name, heading, statement, footerText, signatoryName, signatoryTitle, logo { id, mimeType, originalName, url } | null, signature { … } | null, accentColor, usage { courses, certificates }, createdAt, updatedAt }`. `url` is a signed, expiring link to show the image.
+url: "{{baseUrl}}/api/admin/certificate-templates"
+method: GET
+examples: ./.resources/List templates.resources/examples
+order: 1000

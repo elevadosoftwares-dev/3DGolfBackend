@@ -1,0 +1,9 @@
+$kind: http-request
+description: |-
+  When reminders go out and how sending works. **Permission:** `notifications.read`.
+
+  Response: `{ courseExpiryDays, certificateExpiryDays, retakeDeadlineDays, renewalUrl, defaultRenewalUrl, maxAttempts, remindersRanAt, updatedAt, transport, backgroundWorker, reminderIntervalMinutes }`. `transport` is `console` when the server prints emails instead of sending them (development); `backgroundWorker: false` means `NOTIFICATIONS_WORKER=off` (run `npm run notifications:run` on a schedule).
+url: "{{baseUrl}}/api/admin/notification-settings"
+method: GET
+examples: ./.resources/Reminder settings.resources/examples
+order: 1000

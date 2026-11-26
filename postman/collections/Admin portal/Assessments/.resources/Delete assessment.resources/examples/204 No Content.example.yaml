@@ -1,0 +1,15 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/assessments/:id"
+  method: DELETE
+  pathVariables:
+    - key: id
+      value: 3a3c882b-4940-4652-b5d9-eab6a6c21b3d
+      description: assessment UUID
+response:
+  statusCode: 204
+  statusText: No Content
+  body:
+    type: text
+    content: ""
+order: 2000

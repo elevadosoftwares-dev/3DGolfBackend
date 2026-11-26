@@ -1,0 +1,3 @@
+$kind: collection
+description: "Course access for students: enrol, extend, revoke, restore, progress and CSV export. One enrolment per student and course."
+order: 12000

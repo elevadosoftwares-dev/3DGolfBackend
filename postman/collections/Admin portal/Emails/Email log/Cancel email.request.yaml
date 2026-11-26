@@ -1,0 +1,17 @@
+$kind: http-request
+description: |-
+  Stops a `queued` email (e.g. one waiting for its next retry). It can be retried later. Returns the email. **Permission:** `notifications.manage`.
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 409 | `NOT_CANCELLABLE` | the email isn't waiting to be sent |
+url: "{{baseUrl}}/api/admin/notifications/:id/cancel"
+method: POST
+pathVariables:
+  - key: id
+    value: "{{notificationId}}"
+    description: email (notification) UUID
+examples: ./.resources/Cancel email.resources/examples
+order: 7000

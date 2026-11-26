@@ -1,0 +1,28 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/app/certificates/:id/renewal-request"
+  method: POST
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: id
+      value: 988023d1-b0ca-488d-a417-baf8b39d1848
+      description: certificate UUID
+  body:
+    type: json
+    content: "{}"
+response:
+  statusCode: 409
+  statusText: Conflict
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "code": "RENEWAL_REQUESTED",
+          "message": "You have already asked to renew this certificate. The team will contact you."
+        }
+      }
+order: 2000

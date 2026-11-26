@@ -1,0 +1,13 @@
+$kind: http-request
+description: |-
+  The attempt with every question as served (with correct answers), the student's answers and marks. An open attempt past its time limit is submitted first. **Permission:** `assessments.read`.
+
+  `questions[]`: `{ id, type, prompt, explanation, points, options [{ id, label, isCorrect }], answer { optionIds, text, answeredAt } | null, isCorrect, pointsAwarded, needsGrading, graderComment, gradedBy, gradedAt }`.
+url: "{{baseUrl}}/api/admin/attempts/:id"
+method: GET
+pathVariables:
+  - key: id
+    value: "{{attemptId}}"
+    description: attempt UUID
+examples: ./.resources/Get attempt.resources/examples
+order: 2000

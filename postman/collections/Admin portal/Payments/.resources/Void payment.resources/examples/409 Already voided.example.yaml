@@ -1,0 +1,31 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/payments/:id/void"
+  method: POST
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: id
+      value: d8aee7cc-6bf2-46ee-99de-6db6a7570b0f
+      description: payment UUID
+  body:
+    type: json
+    content: |-
+      {
+        "reason": "again"
+      }
+response:
+  statusCode: 409
+  statusText: Conflict
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "code": "ALREADY_VOIDED",
+          "message": "This payment is already voided"
+        }
+      }
+order: 2000

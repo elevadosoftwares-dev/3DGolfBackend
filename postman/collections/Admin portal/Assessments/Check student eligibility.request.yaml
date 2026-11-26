@@ -1,0 +1,40 @@
+$kind: http-request
+description: |-
+  What the student sees right now: can they start an attempt, and if not, why. Use it before granting a retake override. **Permission:** `assessments.read`.
+
+  **`eligibility`**: `{ status, canStart, attemptsUsed, attemptsAllowed, nextAvailableAt, retakeDeadline, retakeFee, feeWaived, feePaid, feeCreditAvailable, grant }`. `feePaid`: the next retake is paid by a recorded retake-fee payment; `feeCreditAvailable`: such a payment is waiting to be used.
+
+  | `status` | Meaning | Show |
+  |---|---|---|
+  | `available` | first attempt can start | **Start** |
+  | `retake_available` | a retake can start | **Retake** |
+  | `in_progress` | an attempt is open | **Continue** (start returns it) |
+  | `awaiting_grading` | written answers being marked | "Being marked" |
+  | `passed` | passed | the result |
+  | `locked` | `after_lessons` and lessons unfinished | "Finish the lessons first" |
+  | `no_attempts_left` | `maxAttempts` used | "Contact support" |
+  | `waiting` | retake waiting period | "Available from `nextAvailableAt`" |
+  | `deadline_passed` | after `retakeDeadline` | "Retake period ended" |
+  | `fee_required` | retake costs `retakeFee` and no payment is recorded | price; staff record the payment to unlock |
+  | `no_access` | enrolment revoked or expired | renewal |
+  | `unavailable` | assessment unpublished or archived (history only) | – |
+
+  `grant` is the student's unused retake override, if any: it ignores the attempt limit and deadline (and the wait and fee if waived).
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 404 | `NOT_FOUND` | unknown assessment, or the student isn't enrolled |
+url: "{{baseUrl}}/api/admin/assessments/:id/eligibility?userId={{userId}}"
+method: GET
+queryParams:
+  - key: userId
+    value: "{{userId}}"
+    description: student UUID
+pathVariables:
+  - key: id
+    value: "{{assessmentId}}"
+    description: assessment UUID
+examples: ./.resources/Check student eligibility.resources/examples
+order: 11000

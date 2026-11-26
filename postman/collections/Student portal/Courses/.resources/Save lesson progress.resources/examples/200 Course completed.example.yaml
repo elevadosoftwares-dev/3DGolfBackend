@@ -1,0 +1,52 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/app/courses/:courseId/lessons/:lessonId/progress"
+  method: PUT
+  headers:
+    Content-Type: application/json
+  queryParams:
+    - key: lang
+      value: ""
+      disabled: true
+      description: "optional: read another live language"
+  pathVariables:
+    - key: courseId
+      value: 728ee5c5-99d6-494f-8f5e-9915a32841a8
+      description: course UUID
+    - key: lessonId
+      value: 0e13d156-922e-4b14-9375-2ccb91191e60
+      description: lesson UUID (stable across versions)
+  body:
+    type: json
+    content: |-
+      {
+        "completed": true
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "lesson": {
+          "id": "0e13d156-922e-4b14-9375-2ccb91191e60",
+          "progress": {
+            "status": "completed",
+            "positionSeconds": 0,
+            "durationSeconds": null,
+            "completedAt": "2026-11-26T09:18:14.876Z",
+            "lastViewedAt": "2026-11-26T09:18:14.876Z"
+          }
+        },
+        "progress": {
+          "completedLessons": 3,
+          "totalLessons": 3,
+          "percent": 100
+        },
+        "courseCompletedAt": "2026-11-26T09:18:14.876Z",
+        "certificateIssued": null
+      }
+order: 5000

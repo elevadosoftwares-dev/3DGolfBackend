@@ -1,0 +1,22 @@
+$kind: http-request
+description: |-
+  Builds exactly what students would see in `language` if the draft were published now, without publishing. **Permission:** `courses.read`.
+
+  - `snapshot`: the student view (same shape as a published version).
+  - `canPublish`: false when `errors` is not empty.
+  - `errors[]`: blocking problems (`COURSE_TITLE_MISSING`, `MODULE_TITLE_MISSING`, `VIDEO_MISSING`, `DOCUMENT_MISSING`, `BODY_MISSING`, `NO_LESSONS`), with `lessonId`/`moduleId` so the editor can link to them.
+  - `warnings[]`: fallbacks and omissions (`LESSON_FALLBACK`, `MODULE_TITLE_FALLBACK`, `COURSE_TEXT_FALLBACK`, `LESSON_OMITTED`, `MODULE_OMITTED`).
+
+  **Fallback rule:** a module or lesson not translated into `language` uses the fallback language's **published** content (`contentLanguage` tells you which). Lessons with neither are left out.
+url: "{{baseUrl}}/api/admin/courses/:id/preview?language=en"
+method: GET
+queryParams:
+  - key: language
+    value: en
+    description: language to preview
+pathVariables:
+  - key: id
+    value: "{{courseId}}"
+    description: course UUID
+examples: ./.resources/Preview course (language).resources/examples
+order: 1000

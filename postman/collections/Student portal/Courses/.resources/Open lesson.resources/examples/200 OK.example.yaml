@@ -1,0 +1,72 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/app/courses/:courseId/lessons/:lessonId"
+  method: GET
+  queryParams:
+    - key: lang
+      value: ""
+      disabled: true
+      description: "optional: read another live language"
+  pathVariables:
+    - key: courseId
+      value: 728ee5c5-99d6-494f-8f5e-9915a32841a8
+      description: course UUID
+    - key: lessonId
+      value: 94a22546-c661-4beb-bb2b-15f027673feb
+      description: lesson UUID (stable across versions)
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "version": {
+          "id": "2a213f71-732b-41f3-8eb5-ade7ad0273fd",
+          "versionNumber": 1,
+          "languageCode": "en",
+          "publishedAt": "2026-11-26T09:18:14.489Z"
+        },
+        "module": {
+          "id": "990b04c4-a145-4cc4-bab0-827ed7e0da97",
+          "title": "Set-up"
+        },
+        "lesson": {
+          "id": "94a22546-c661-4beb-bb2b-15f027673feb",
+          "body": null,
+          "type": "video",
+          "title": "Grip and posture",
+          "video": {
+            "id": "5a99f6e1-eefe-4f96-9e35-16cc1c5c5252",
+            "kind": "video",
+            "title": "Neutral grip",
+            "mimeType": "video/mp4",
+            "sizeBytes": 4108,
+            "originalName": "swing-intro.mp4",
+            "url": "http://192.168.0.9:8001/api/media/5a99f6e1-eefe-4f96-9e35-16cc1c5c5252?exp=1795699800&dl=0&sig=<signature>",
+            "urlExpiresAt": "2026-11-26T13:30:00.000Z"
+          },
+          "summary": null,
+          "captions": [],
+          "document": null,
+          "resources": [],
+          "contentLanguage": "en",
+          "estimatedMinutes": 10,
+          "progress": {
+            "status": "in_progress",
+            "positionSeconds": 0,
+            "durationSeconds": null,
+            "completedAt": null,
+            "lastViewedAt": "2026-11-26T09:18:14.571Z"
+          }
+        },
+        "previous": null,
+        "next": {
+          "id": "44cbc201-c738-47f1-865b-b92d27b4fcbd",
+          "title": "Eye line",
+          "moduleId": "990b04c4-a145-4cc4-bab0-827ed7e0da97"
+        }
+      }
+order: 1000

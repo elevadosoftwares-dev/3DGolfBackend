@@ -1,0 +1,18 @@
+$kind: http-request
+description: |-
+  Queues a `failed` or `cancelled` email again, with a fresh set of tries, and sends it straight away. Returns the email. **Permission:** `notifications.manage`.
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 409 | `NOT_RETRYABLE` | the email was sent, is still queued, or was skipped on purpose |
+  | 409 | `LINK_EXPIRED` | a one-time link email whose text was already deleted; the person must ask for a new link |
+url: "{{baseUrl}}/api/admin/notifications/:id/retry"
+method: POST
+pathVariables:
+  - key: id
+    value: "{{notificationId}}"
+    description: email (notification) UUID
+examples: ./.resources/Retry email.resources/examples
+order: 5000

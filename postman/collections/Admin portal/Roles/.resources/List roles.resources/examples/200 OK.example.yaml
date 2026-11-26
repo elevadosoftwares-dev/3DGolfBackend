@@ -1,0 +1,96 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/roles"
+  method: GET
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "id": 1,
+          "name": "admin",
+          "label": "Admin",
+          "description": "Full access to the platform",
+          "isSystem": true,
+          "fullAccess": true,
+          "portal": "admin",
+          "permissionsEditable": false,
+          "deletable": false,
+          "permissions": [
+            "users.read",
+            "users.manage",
+            "roles.manage",
+            "audit.read",
+            "languages.manage",
+            "settings.manage",
+            "courses.read",
+            "courses.manage",
+            "courses.publish",
+            "enrolments.read",
+            "enrolments.manage",
+            "assessments.read",
+            "assessments.manage",
+            "assessments.grade",
+            "retakes.override",
+            "certificates.read",
+            "certificates.templates",
+            "certificates.issue",
+            "certificates.revoke",
+            "payments.read",
+            "payments.manage",
+            "announcements.manage",
+            "notifications.read",
+            "notifications.manage",
+            "reports.read",
+            "support.manage",
+            "pages.manage"
+          ],
+          "userCount": 1,
+          "activeUserCount": 1,
+          "createdAt": "2026-11-26T09:18:05.241Z",
+          "updatedAt": "2026-11-26T09:18:05.241Z"
+        },
+        {
+          "id": 2,
+          "name": "instructor",
+          "label": "Instructor",
+          "description": "Teaches and grades; can do only what is switched on below",
+          "isSystem": true,
+          "fullAccess": false,
+          "portal": "admin",
+          "permissionsEditable": true,
+          "deletable": false,
+          "permissions": [
+            "courses.read",
+            "assessments.grade",
+            "announcements.manage",
+            "reports.read"
+          ],
+          "userCount": 1,
+          "activeUserCount": 1,
+          "createdAt": "2026-11-26T09:18:05.241Z",
+          "updatedAt": "2026-11-26T09:18:05.241Z"
+        },
+        {
+          "id": 3,
+          "name": "student",
+          "label": "Student",
+          "description": "Learner; access limited to own records",
+          "isSystem": true,
+          "fullAccess": false,
+          "portal": "app",
+          "permissionsEditable": false,
+          "deletable": false,
+          "permissions": [],
+          "userCount": 2,
+          "activeUserCount": 2,
+          "createdAt": "2026-11-26T09:18:05.241Z",
+          "updatedAt": "2026-11-26T09:18:05.241Z"
+        }
+      ]
+order: 1000

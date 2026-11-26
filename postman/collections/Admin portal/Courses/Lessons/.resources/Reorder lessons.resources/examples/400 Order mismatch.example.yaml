@@ -1,0 +1,36 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/courses/:id/modules/:moduleId/lessons/order"
+  method: PUT
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: id
+      value: 5d757a49-b408-46e2-943a-6cb2312ca6da
+      description: course UUID
+    - key: moduleId
+      value: f0d0df8b-aeab-4c10-8a0f-862fc8378f43
+      description: module UUID
+  body:
+    type: json
+    content: |-
+      {
+        "lessonIds": [
+          "7fa3c342-1f56-4ea9-8c45-1b14ea965182"
+        ]
+      }
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "code": "ORDER_MISMATCH",
+          "message": "Send every lesson id of this module exactly once"
+        }
+      }
+order: 2000

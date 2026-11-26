@@ -1,0 +1,44 @@
+$kind: http-request
+description: |-
+  Replaces the subtitle tracks for the lesson's video in this lesson language. `captions[].languageCode` is the language of the subtitles (e.g. Spanish captions on the English video). Video lessons only. **Permission:** `courses.manage`. Returns the full **course detail** (same as **Get course**), so the editor can re-render from the response.
+
+  Student player: add one `<track kind="subtitles" srclang="…" src="asset.url">` per caption; turn on the one matching the student's language when their **captions** preference is on.
+
+  | Field | Type | Required | Rules |
+  |---|---|---|---|
+  | `captions[].languageCode` | string | Yes | active language |
+  | `captions[].assetId` | uuid | Yes | a `caption` (.vtt) file |
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 400 | `NOT_A_VIDEO_LESSON` | lesson type isn't `video` |
+  | 400 | `DUPLICATE_CAPTION_LANGUAGE` | same language twice |
+url: "{{baseUrl}}/api/admin/courses/:id/lessons/:lessonId/translations/:lang/captions"
+method: PUT
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{courseId}}"
+    description: course UUID
+  - key: lessonId
+    value: "{{lessonId}}"
+    description: lesson UUID
+  - key: lang
+    value: en
+    description: language code
+body:
+  type: json
+  content: |-
+    {
+      "captions": [
+        {
+          "languageCode": "es",
+          "assetId": "<vtt asset id>"
+        }
+      ]
+    }
+examples: ./.resources/Set lesson captions (language).resources/examples
+order: 6000

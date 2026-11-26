@@ -1,0 +1,245 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/email-templates"
+  method: GET
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "data": [
+          {
+            "key": "verification",
+            "name": "Verify email address",
+            "description": "Sent when a student registers, and when they ask for a new link.",
+            "category": "account",
+            "preference": null,
+            "optional": false,
+            "sensitive": true,
+            "enabled": true,
+            "customLanguages": [],
+            "updatedAt": null
+          },
+          {
+            "key": "invitation",
+            "name": "Invitation",
+            "description": "Sent when staff create an account, and when they resend the invitation.",
+            "category": "account",
+            "preference": null,
+            "optional": false,
+            "sensitive": true,
+            "enabled": true,
+            "customLanguages": [],
+            "updatedAt": null
+          },
+          {
+            "key": "password_reset",
+            "name": "Password reset",
+            "description": "Sent when someone asks to reset their password, or staff send a reset link.",
+            "category": "account",
+            "preference": null,
+            "optional": false,
+            "sensitive": true,
+            "enabled": true,
+            "customLanguages": [],
+            "updatedAt": null
+          },
+          {
+            "key": "password_changed",
+            "name": "Password changed",
+            "description": "Security notice after a password change or reset.",
+            "category": "account",
+            "preference": null,
+            "optional": false,
+            "sensitive": false,
+            "enabled": true,
+            "customLanguages": [],
+            "updatedAt": null
+          },
+          {
+            "key": "email_change",
+            "name": "Confirm new email address",
+            "description": "Sent to the new address when someone changes their email.",
+            "category": "account",
+            "preference": null,
+            "optional": false,
+            "sensitive": true,
+            "enabled": true,
+            "customLanguages": [],
+            "updatedAt": null
+          },
+          {
+            "key": "email_changed",
+            "name": "Email address changed",
+            "description": "Security notice sent to the old address after an email change.",
+            "category": "account",
+            "preference": null,
+            "optional": false,
+            "sensitive": false,
+            "enabled": true,
+            "customLanguages": [],
+            "updatedAt": null
+          },
+          {
+            "key": "enrolment_confirmed",
+            "name": "Course enrolment",
+            "description": "Sent when a student is given access to a course (or their access is restored).",
+            "category": "course",
+            "preference": null,
+            "optional": true,
+            "sensitive": false,
+            "enabled": true,
+            "customLanguages": [],
+            "updatedAt": null
+          },
+          {
+            "key": "course_expiring",
+            "name": "Course access ending soon",
+            "description": "Reminder before a student's course access ends (timing in the reminder settings).",
+            "category": "course",
+            "preference": "email_course_updates",
+            "optional": true,
+            "sensitive": false,
+            "enabled": true,
+            "customLanguages": [],
+            "updatedAt": null
+          },
+          {
+            "key": "course_expired",
+            "name": "Course access ended",
+            "description": "Sent when a student's course access has ended.",
+            "category": "course",
+            "preference": "email_course_updates",
+            "optional": true,
+            "sensitive": false,
+            "enabled": true,
+            "customLanguages": [],
+            "updatedAt": null
+          },
+          {
+            "key": "course_announcement",
+            "name": "Course announcement",
+            "description": "An announcement posted by staff to a course's students.",
+            "category": "course",
+            "preference": "email_course_updates",
+            "optional": false,
+            "sensitive": false,
+            "enabled": true,
+            "customLanguages": [],
+            "updatedAt": null
+          },
+          {
+            "key": "payment_received",
+            "name": "Payment confirmation",
+            "description": "Receipt sent when staff record a payment for a course or a retake fee.",
+            "category": "payment",
+            "preference": null,
+            "optional": true,
+            "sensitive": false,
+            "enabled": true,
+            "customLanguages": [],
+            "updatedAt": null
+          },
+          {
+            "key": "assessment_result",
+            "name": "Assessment result",
+            "description": "Sent when a result the student couldn't see at submission becomes available (written answers marked, or hidden results released).",
+            "category": "assessment",
+            "preference": "email_assessment_reminders",
+            "optional": true,
+            "sensitive": false,
+            "enabled": true,
+            "customLanguages": [],
+            "updatedAt": null
+          },
+          {
+            "key": "retake_available",
+            "name": "Retake available",
+            "description": "Sent when the waiting period after a failed attempt is over.",
+            "category": "assessment",
+            "preference": "email_assessment_reminders",
+            "optional": true,
+            "sensitive": false,
+            "enabled": true,
+            "customLanguages": [],
+            "updatedAt": null
+          },
+          {
+            "key": "retake_deadline",
+            "name": "Retake deadline reminder",
+            "description": "Reminder before the deadline for retakes (timing in the reminder settings).",
+            "category": "assessment",
+            "preference": "email_assessment_reminders",
+            "optional": true,
+            "sensitive": false,
+            "enabled": true,
+            "customLanguages": [],
+            "updatedAt": null
+          },
+          {
+            "key": "retake_granted",
+            "name": "Extra attempt given",
+            "description": "Sent when staff give a student an extra attempt (retake override).",
+            "category": "assessment",
+            "preference": "email_assessment_reminders",
+            "optional": true,
+            "sensitive": false,
+            "enabled": true,
+            "customLanguages": [],
+            "updatedAt": null
+          },
+          {
+            "key": "certificate_issued",
+            "name": "Certificate issued",
+            "description": "Sent when a certificate is issued or reissued. Always sent: it is a record, not a reminder.",
+            "category": "certificate",
+            "preference": null,
+            "optional": false,
+            "sensitive": false,
+            "enabled": true,
+            "customLanguages": [],
+            "updatedAt": null
+          },
+          {
+            "key": "certificate_revoked",
+            "name": "Certificate revoked",
+            "description": "Sent when staff revoke a certificate.",
+            "category": "certificate",
+            "preference": null,
+            "optional": false,
+            "sensitive": false,
+            "enabled": true,
+            "customLanguages": [],
+            "updatedAt": null
+          },
+          {
+            "key": "certificate_expiring",
+            "name": "Certificate expiring soon",
+            "description": "Reminder before a certificate expires, with a link to renew (timing and link in the reminder settings).",
+            "category": "certificate",
+            "preference": "email_certification_notices",
+            "optional": true,
+            "sensitive": false,
+            "enabled": true,
+            "customLanguages": [],
+            "updatedAt": null
+          },
+          {
+            "key": "certificate_expired",
+            "name": "Certificate expired",
+            "description": "Sent when a certificate has expired, with a link to renew.",
+            "category": "certificate",
+            "preference": "email_certification_notices",
+            "optional": true,
+            "sensitive": false,
+            "enabled": true,
+            "customLanguages": [],
+            "updatedAt": null
+          }
+        ]
+      }
+order: 1000

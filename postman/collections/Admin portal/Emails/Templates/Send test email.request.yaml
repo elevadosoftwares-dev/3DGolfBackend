@@ -1,0 +1,32 @@
+$kind: http-request
+description: |-
+  Queues the email, filled with sample values and the subject prefixed `[Test]`, to **your own** address. Returns **202** `{ id, status, to }`; follow it in the email log. Test emails are never skipped. **Permission:** `notifications.manage`.
+
+  | Field | Type | Required | Rules |
+  |---|---|---|---|
+  | `language` | string | No | default `en`: which saved text to use |
+  | `subject` | string | No | unsaved text to use instead (send together with `body`) |
+  | `body` | string | No | unsaved text to use instead |
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 400 | `TEMPLATE_INVALID` | the unsaved text has problems |
+  | 400 | `LANGUAGE_NOT_FOUND` | the language isn't active |
+url: "{{baseUrl}}/api/admin/email-templates/:key/test"
+method: POST
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: key
+    value: payment_received
+    description: template key, e.g. `verification`, `enrolment_confirmed`, `course_expiring`, `certificate_expiring` (see List email templates)
+body:
+  type: json
+  content: |-
+    {
+      "language": "en"
+    }
+examples: ./.resources/Send test email.resources/examples
+order: 7000

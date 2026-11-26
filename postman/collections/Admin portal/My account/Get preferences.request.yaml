@@ -1,0 +1,6 @@
+$kind: http-request
+description: Language, time zone, captions and email notification choices. Format all dates for display in `timezone`; the API always returns UTC ISO timestamps.
+url: "{{baseUrl}}/api/admin/me/preferences"
+method: GET
+examples: ./.resources/Get preferences.resources/examples
+order: 7000

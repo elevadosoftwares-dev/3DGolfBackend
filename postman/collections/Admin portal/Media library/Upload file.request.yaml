@@ -1,0 +1,53 @@
+$kind: http-request
+description: |-
+  `multipart/form-data` upload into the media library. **Permission:** `courses.manage`.
+
+  The type is detected from the **file content**, not the name or browser MIME type:
+
+  | kind | Formats | Max size |
+  |---|---|---|
+  | `video` | MP4, MOV, WebM | 2048 MB |
+  | `document` | PDF | 50 MB |
+  | `caption` | WebVTT (`.vtt`) | 2 MB |
+  | `image` | PNG, JPEG, WebP | 10 MB |
+
+  Show upload progress with `XMLHttpRequest.upload.onprogress` (or axios `onUploadProgress`); large videos can take minutes. Returns the asset with a signed `url`.
+
+  _The test script saves the id as `{{assetId}}`._
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 400 | `FILE_REQUIRED` | no field named `file` |
+  | 400 | `UNSUPPORTED_FILE_TYPE` | format not in the table |
+  | 400 | `WRONG_FILE_KIND` | `kind` was sent and doesn't match |
+  | 413 | `FILE_TOO_LARGE` | over the limit for its kind |
+url: "{{baseUrl}}/api/admin/media"
+method: POST
+body:
+  type: formdata
+  content:
+    - type: file
+      key: file
+      src: []
+      description: the file
+    - type: text
+      key: title
+      value: Swing intro
+      description: optional library name, max 200
+    - type: text
+      key: kind
+      value: video
+      description: "optional: reject anything that isn't this kind"
+      disabled: true
+scripts:
+  - type: afterResponse
+    code: |-
+      // Saves the new id so the following requests can use {{assetId}}.
+      if (pm.response.code === 200 || pm.response.code === 201) {
+        pm.collectionVariables.set('assetId', pm.response.json().id);
+      }
+    language: text/javascript
+examples: ./.resources/Upload file.resources/examples
+order: 1000

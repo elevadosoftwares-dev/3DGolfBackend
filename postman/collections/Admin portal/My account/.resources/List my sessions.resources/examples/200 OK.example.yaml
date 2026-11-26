@@ -1,0 +1,24 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/me/sessions"
+  method: GET
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "id": "480db80a-4c04-4eff-a253-56385ae7e052",
+          "userAgent": "node",
+          "ipAddress": "::ffff:127.0.0.1",
+          "createdAt": "2026-11-26T09:18:11.806Z",
+          "lastUsedAt": "2026-11-26T09:18:11.806Z",
+          "expiresAt": "2026-12-26T09:18:11.806Z",
+          "current": true
+        }
+      ]
+order: 1000

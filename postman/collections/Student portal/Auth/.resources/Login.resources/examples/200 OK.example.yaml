@@ -1,0 +1,42 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/app/auth/login"
+  method: POST
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "email": "sam@example.com",
+        "password": "Passw0rd1"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.<payload>.<signature>",
+        "refreshToken": "8a93f085-0d51-46b3-9751-d4110c1fc297.<secret>",
+        "expiresIn": 900,
+        "user": {
+          "id": "6ba0d159-e619-4560-b8f7-7edd1eba4062",
+          "email": "sam@example.com",
+          "firstName": "Sam",
+          "lastName": "Player",
+          "phone": null,
+          "avatarUrl": null,
+          "role": "student",
+          "roleLabel": "Student",
+          "status": "active",
+          "emailVerified": true,
+          "lastLoginAt": null,
+          "createdAt": "2026-11-26T09:18:07.175Z",
+          "updatedAt": "2026-11-26T09:18:07.793Z"
+        }
+      }
+order: 3000

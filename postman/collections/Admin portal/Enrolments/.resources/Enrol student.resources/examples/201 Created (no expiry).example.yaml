@@ -1,0 +1,65 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/enrolments"
+  method: POST
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "userId": "d27c724e-3ed9-43e7-aee4-3ec151c01c43",
+        "courseId": "728ee5c5-99d6-494f-8f5e-9915a32841a8",
+        "expiresAt": null
+      }
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "id": "44d768b1-a3f2-432b-84c5-86c29c024f6f",
+        "status": "active",
+        "source": "manual",
+        "grantedAt": "2026-11-26T09:18:14.544Z",
+        "grantedBy": {
+          "id": "5a1eba2b-b79d-44c7-898b-0073083b7aec",
+          "name": "Alex Admin"
+        },
+        "expiresAt": null,
+        "revokedAt": null,
+        "revokedBy": null,
+        "revokeReason": null,
+        "note": null,
+        "completedAt": null,
+        "lastAccessedAt": null,
+        "student": {
+          "id": "d27c724e-3ed9-43e7-aee4-3ec151c01c43",
+          "email": "alex@example.com",
+          "firstName": "Alex",
+          "lastName": "Birdie",
+          "status": "active"
+        },
+        "course": {
+          "id": "728ee5c5-99d6-494f-8f5e-9915a32841a8",
+          "slug": "putting-fundamentals",
+          "title": "Putting Fundamentals",
+          "status": "published"
+        },
+        "progress": {
+          "completedLessons": 0,
+          "totalLessons": 3,
+          "percent": 0
+        },
+        "payment": {
+          "status": "unpaid",
+          "totalMinor": 0,
+          "currency": null,
+          "lastPaidAt": null
+        },
+        "reactivated": false
+      }
+order: 6000

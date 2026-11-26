@@ -1,0 +1,43 @@
+$kind: http-example
+name: "200 OK (instructor: sections without permission are null)"
+request:
+  url: "{{baseUrl}}/api/admin/dashboard?days=7&tz=UTC"
+  method: GET
+  queryParams:
+    - key: days
+      value: "7"
+      description: "period: `7`, `30` (default) or `90` days up to today"
+    - key: tz
+      value: UTC
+      description: IANA time zone for the daily series (default `UTC`)
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "days": 7,
+        "timeZone": "UTC",
+        "generatedAt": "2026-11-26T09:18:16.626Z",
+        "courses": {
+          "published": 3,
+          "draft": 1,
+          "archived": 0
+        },
+        "students": null,
+        "enrolments": null,
+        "assessments": {
+          "pendingReview": 0,
+          "attempts": 5,
+          "passRate": 40,
+          "previousPassRate": null
+        },
+        "payments": null,
+        "certificates": null,
+        "emails": null,
+        "activity": null
+      }
+order: 2000

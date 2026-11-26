@@ -1,0 +1,23 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/public/certificates/:number"
+  method: GET
+  pathVariables:
+    - key: number
+      value: 3DG-0000-0000
+      description: certificate ID as printed, e.g. `3DG-7K2M-9QXP` (any letter case)
+response:
+  statusCode: 404
+  statusText: Not Found
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "code": "CERTIFICATE_NOT_FOUND",
+          "message": "No certificate has this ID. Check it and try again."
+        }
+      }
+order: 2000

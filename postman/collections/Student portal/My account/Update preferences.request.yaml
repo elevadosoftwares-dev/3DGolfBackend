@@ -1,0 +1,39 @@
+$kind: http-request
+description: |-
+  Partial update: send only changed fields. Returns the full preferences.
+
+  | Field | Type | Required | Rules |
+  |---|---|---|---|
+  | `languageCode` | string | No | an active code from **List languages** |
+  | `timezone` | string | No | IANA zone, e.g. `Europe/London` |
+  | `captionsEnabled` | boolean | No | show video captions by default |
+  | `emailCourseUpdates` | boolean | No | course announcements and updates |
+  | `emailAssessmentReminders` | boolean | No | assessment and retake reminders |
+  | `emailCertificationNotices` | boolean | No | certificate and renewal notices |
+
+  Transactional emails (verification, password, payment receipts) are always sent.
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 400 | `INVALID_LANGUAGE` | language missing or disabled |
+  | 400 | `INVALID_TIMEZONE` | unknown time zone |
+  | 400 | `VALIDATION_ERROR` | wrong type or unknown field |
+url: "{{baseUrl}}/api/app/me/preferences"
+method: PATCH
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "languageCode": "en",
+      "timezone": "Europe/London",
+      "captionsEnabled": true,
+      "emailCourseUpdates": true,
+      "emailAssessmentReminders": true,
+      "emailCertificationNotices": false
+    }
+examples: ./.resources/Update preferences.resources/examples
+order: 8000

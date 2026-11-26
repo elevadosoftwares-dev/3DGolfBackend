@@ -1,0 +1,13 @@
+$kind: http-request
+description: "The start screen: details, `retake { waitHours, windowDays, fee }`, `eligibility`, `bestResult` and `attempts[]` (newest first: `{ id, attemptNumber, status, isRetake, startedAt, deadlineAt, submittedAt, timedOut, result | null }`)."
+url: "{{baseUrl}}/api/app/courses/:courseId/assessments/:assessmentId"
+method: GET
+pathVariables:
+  - key: courseId
+    value: "{{courseId}}"
+    description: course UUID
+  - key: assessmentId
+    value: "{{assessmentId}}"
+    description: assessment UUID
+examples: ./.resources/Get assessment (student).resources/examples
+order: 2000

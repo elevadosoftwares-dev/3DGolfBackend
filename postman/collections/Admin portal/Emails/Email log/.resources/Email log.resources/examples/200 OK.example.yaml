@@ -1,0 +1,701 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/notifications?page=1&pageSize=20"
+  method: GET
+  queryParams:
+    - key: q
+      value: ""
+      disabled: true
+    - key: status
+      value: ""
+      disabled: true
+    - key: templateKey
+      value: ""
+      disabled: true
+    - key: category
+      value: ""
+      disabled: true
+    - key: userId
+      value: ""
+      disabled: true
+    - key: from
+      value: ""
+      disabled: true
+    - key: to
+      value: ""
+      disabled: true
+    - key: page
+      value: "1"
+    - key: pageSize
+      value: "20"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "data": [
+          {
+            "id": "4a079fb3-c261-481f-81fe-3eefae297c23",
+            "to": "sam.new@example.com",
+            "user": {
+              "id": "6ba0d159-e619-4560-b8f7-7edd1eba4062",
+              "name": "Samuel Player"
+            },
+            "templateKey": "course_announcement",
+            "templateName": "Course announcement",
+            "category": "course",
+            "languageCode": "en",
+            "subject": "Putting Coach Programme: Typo",
+            "status": "sent",
+            "skipReason": null,
+            "skipReasonText": null,
+            "attempts": 1,
+            "maxAttempts": 5,
+            "nextAttemptAt": null,
+            "lastError": null,
+            "sentAt": "2026-11-26T09:18:16.269Z",
+            "isTest": false,
+            "sensitive": false,
+            "related": {
+              "type": "announcement",
+              "id": "8eda00e0-43bc-4200-be30-2e0add52960f"
+            },
+            "createdBy": {
+              "id": "5a1eba2b-b79d-44c7-898b-0073083b7aec",
+              "name": "Alex Admin"
+            },
+            "createdAt": "2026-11-26T09:18:16.238Z",
+            "updatedAt": "2026-11-26T09:18:16.269Z",
+            "canRetry": false,
+            "canCancel": false
+          },
+          {
+            "id": "abbc85f6-d2f9-4bb2-9812-9973bd3e56a8",
+            "to": "robin.green@example.com",
+            "user": {
+              "id": "ddc896c8-7630-448d-b7f2-89401ec53176",
+              "name": "Robin Green"
+            },
+            "templateKey": "course_announcement",
+            "templateName": "Course announcement",
+            "category": "course",
+            "languageCode": "en",
+            "subject": "Putting Coach Programme: Typo",
+            "status": "sent",
+            "skipReason": null,
+            "skipReasonText": null,
+            "attempts": 1,
+            "maxAttempts": 5,
+            "nextAttemptAt": null,
+            "lastError": null,
+            "sentAt": "2026-11-26T09:18:16.268Z",
+            "isTest": false,
+            "sensitive": false,
+            "related": {
+              "type": "announcement",
+              "id": "8eda00e0-43bc-4200-be30-2e0add52960f"
+            },
+            "createdBy": {
+              "id": "5a1eba2b-b79d-44c7-898b-0073083b7aec",
+              "name": "Alex Admin"
+            },
+            "createdAt": "2026-11-26T09:18:16.238Z",
+            "updatedAt": "2026-11-26T09:18:16.268Z",
+            "canRetry": false,
+            "canCancel": false
+          },
+          {
+            "id": "bb35f29e-268f-4486-9a31-a29df499d16f",
+            "to": "robin.green@example.com",
+            "user": {
+              "id": "ddc896c8-7630-448d-b7f2-89401ec53176",
+              "name": "Robin Green"
+            },
+            "templateKey": "course_announcement",
+            "templateName": "Course announcement",
+            "category": "course",
+            "languageCode": "en",
+            "subject": "Putting Coach Programme: New putting drills",
+            "status": "cancelled",
+            "skipReason": null,
+            "skipReasonText": null,
+            "attempts": 1,
+            "maxAttempts": 5,
+            "nextAttemptAt": null,
+            "lastError": "Connection refused",
+            "sentAt": null,
+            "isTest": false,
+            "sensitive": false,
+            "related": {
+              "type": "announcement",
+              "id": "959759b4-a0d4-4bd7-97db-9dc6caff9e90"
+            },
+            "createdBy": {
+              "id": "abe269ff-824f-4935-a966-13d6d00d7986",
+              "name": "Casey Coach"
+            },
+            "createdAt": "2026-11-26T09:18:16.194Z",
+            "updatedAt": "2026-11-26T09:18:16.351Z",
+            "canRetry": true,
+            "canCancel": false
+          },
+          {
+            "id": "c4d32717-82c1-438b-bda4-b6a54dbe631d",
+            "to": "sam.new@example.com",
+            "user": {
+              "id": "6ba0d159-e619-4560-b8f7-7edd1eba4062",
+              "name": "Samuel Player"
+            },
+            "templateKey": "course_announcement",
+            "templateName": "Course announcement",
+            "category": "course",
+            "languageCode": "en",
+            "subject": "Putting Coach Programme: New putting drills",
+            "status": "sent",
+            "skipReason": null,
+            "skipReasonText": null,
+            "attempts": 6,
+            "maxAttempts": 10,
+            "nextAttemptAt": null,
+            "lastError": null,
+            "sentAt": "2026-11-26T09:18:16.335Z",
+            "isTest": false,
+            "sensitive": false,
+            "related": {
+              "type": "announcement",
+              "id": "959759b4-a0d4-4bd7-97db-9dc6caff9e90"
+            },
+            "createdBy": {
+              "id": "abe269ff-824f-4935-a966-13d6d00d7986",
+              "name": "Casey Coach"
+            },
+            "createdAt": "2026-11-26T09:18:16.194Z",
+            "updatedAt": "2026-11-26T09:18:16.335Z",
+            "canRetry": false,
+            "canCancel": false
+          },
+          {
+            "id": "b161ad29-652e-45c7-9973-0a3ac0a0af88",
+            "to": "admin@example.com",
+            "user": {
+              "id": "5a1eba2b-b79d-44c7-898b-0073083b7aec",
+              "name": "Alex Admin"
+            },
+            "templateKey": "payment_received",
+            "templateName": "Payment confirmation",
+            "category": "payment",
+            "languageCode": "en",
+            "subject": "[Test] Receipt: £49.00 received",
+            "status": "sent",
+            "skipReason": null,
+            "skipReasonText": null,
+            "attempts": 1,
+            "maxAttempts": 5,
+            "nextAttemptAt": null,
+            "lastError": null,
+            "sentAt": "2026-11-26T09:18:16.163Z",
+            "isTest": true,
+            "sensitive": false,
+            "related": null,
+            "createdBy": {
+              "id": "5a1eba2b-b79d-44c7-898b-0073083b7aec",
+              "name": "Alex Admin"
+            },
+            "createdAt": "2026-11-26T09:18:16.159Z",
+            "updatedAt": "2026-11-26T09:18:16.163Z",
+            "canRetry": false,
+            "canCancel": false
+          },
+          {
+            "id": "a8c6e399-daf5-4f99-9f6c-6a8699d64d3b",
+            "to": "robin.green@example.com",
+            "user": {
+              "id": "ddc896c8-7630-448d-b7f2-89401ec53176",
+              "name": "Robin Green"
+            },
+            "templateKey": "certificate_revoked",
+            "templateName": "Certificate revoked",
+            "category": "certificate",
+            "languageCode": "en",
+            "subject": "Your certificate was revoked",
+            "status": "sent",
+            "skipReason": null,
+            "skipReasonText": null,
+            "attempts": 1,
+            "maxAttempts": 5,
+            "nextAttemptAt": null,
+            "lastError": null,
+            "sentAt": "2026-11-26T09:18:16.037Z",
+            "isTest": false,
+            "sensitive": false,
+            "related": {
+              "type": "certificate",
+              "id": "a1d17f4a-8f1c-49fe-b8b0-c1b534d3c145"
+            },
+            "createdBy": null,
+            "createdAt": "2026-11-26T09:18:16.030Z",
+            "updatedAt": "2026-11-26T09:18:16.037Z",
+            "canRetry": false,
+            "canCancel": false
+          },
+          {
+            "id": "5b0697bd-bf75-4a51-a29c-c96c02ceb633",
+            "to": "robin.green@example.com",
+            "user": {
+              "id": "ddc896c8-7630-448d-b7f2-89401ec53176",
+              "name": "Robin Green"
+            },
+            "templateKey": "certificate_issued",
+            "templateName": "Certificate issued",
+            "category": "certificate",
+            "languageCode": "en",
+            "subject": "Your certificate: 3D Golf Certified Putting Coach",
+            "status": "sent",
+            "skipReason": null,
+            "skipReasonText": null,
+            "attempts": 1,
+            "maxAttempts": 5,
+            "nextAttemptAt": null,
+            "lastError": null,
+            "sentAt": "2026-11-26T09:18:16.024Z",
+            "isTest": false,
+            "sensitive": false,
+            "related": {
+              "type": "certificate",
+              "id": "a1d17f4a-8f1c-49fe-b8b0-c1b534d3c145"
+            },
+            "createdBy": null,
+            "createdAt": "2026-11-26T09:18:16.016Z",
+            "updatedAt": "2026-11-26T09:18:16.024Z",
+            "canRetry": false,
+            "canCancel": false
+          },
+          {
+            "id": "36647238-4341-442e-83af-668305455484",
+            "to": "robin.green@example.com",
+            "user": {
+              "id": "ddc896c8-7630-448d-b7f2-89401ec53176",
+              "name": "Robin Green"
+            },
+            "templateKey": "enrolment_confirmed",
+            "templateName": "Course enrolment",
+            "category": "course",
+            "languageCode": "en",
+            "subject": "You're enrolled: Putting Coach Programme",
+            "status": "sent",
+            "skipReason": null,
+            "skipReasonText": null,
+            "attempts": 1,
+            "maxAttempts": 5,
+            "nextAttemptAt": null,
+            "lastError": null,
+            "sentAt": "2026-11-26T09:18:16.013Z",
+            "isTest": false,
+            "sensitive": false,
+            "related": {
+              "type": "enrolment",
+              "id": "79b44f94-897b-4383-9003-d4afc2ecf180"
+            },
+            "createdBy": null,
+            "createdAt": "2026-11-26T09:18:16.005Z",
+            "updatedAt": "2026-11-26T09:18:16.013Z",
+            "canRetry": false,
+            "canCancel": false
+          },
+          {
+            "id": "a5d92aa9-3932-4bbd-97e2-0d680fc570e9",
+            "to": "sam.new@example.com",
+            "user": {
+              "id": "6ba0d159-e619-4560-b8f7-7edd1eba4062",
+              "name": "Samuel Player"
+            },
+            "templateKey": "certificate_issued",
+            "templateName": "Certificate issued",
+            "category": "certificate",
+            "languageCode": "en",
+            "subject": "Your certificate: 3D Golf Certified Putting Coach",
+            "status": "sent",
+            "skipReason": null,
+            "skipReasonText": null,
+            "attempts": 1,
+            "maxAttempts": 5,
+            "nextAttemptAt": null,
+            "lastError": null,
+            "sentAt": "2026-11-26T09:18:15.992Z",
+            "isTest": false,
+            "sensitive": false,
+            "related": {
+              "type": "certificate",
+              "id": "988023d1-b0ca-488d-a417-baf8b39d1848"
+            },
+            "createdBy": null,
+            "createdAt": "2026-11-26T09:18:15.982Z",
+            "updatedAt": "2026-11-26T09:18:15.992Z",
+            "canRetry": false,
+            "canCancel": false
+          },
+          {
+            "id": "df8283a9-a8e1-492a-bb00-2c4fc1fdf0f8",
+            "to": "sam.new@example.com",
+            "user": {
+              "id": "6ba0d159-e619-4560-b8f7-7edd1eba4062",
+              "name": "Samuel Player"
+            },
+            "templateKey": "certificate_issued",
+            "templateName": "Certificate issued",
+            "category": "certificate",
+            "languageCode": "en",
+            "subject": "Your certificate: 3D Golf Certified Putting Coach",
+            "status": "sent",
+            "skipReason": null,
+            "skipReasonText": null,
+            "attempts": 1,
+            "maxAttempts": 5,
+            "nextAttemptAt": null,
+            "lastError": null,
+            "sentAt": "2026-11-26T09:18:15.912Z",
+            "isTest": false,
+            "sensitive": false,
+            "related": {
+              "type": "certificate",
+              "id": "d6022a3a-7b85-44f5-b842-e074682483ff"
+            },
+            "createdBy": null,
+            "createdAt": "2026-11-26T09:18:15.899Z",
+            "updatedAt": "2026-11-26T09:18:15.912Z",
+            "canRetry": false,
+            "canCancel": false
+          },
+          {
+            "id": "0e2e8006-ea3b-432f-9f58-18a293e2ee0f",
+            "to": "sam.new@example.com",
+            "user": {
+              "id": "6ba0d159-e619-4560-b8f7-7edd1eba4062",
+              "name": "Samuel Player"
+            },
+            "templateKey": "enrolment_confirmed",
+            "templateName": "Course enrolment",
+            "category": "course",
+            "languageCode": "en",
+            "subject": "You're enrolled: Putting Coach Programme",
+            "status": "sent",
+            "skipReason": null,
+            "skipReasonText": null,
+            "attempts": 1,
+            "maxAttempts": 5,
+            "nextAttemptAt": null,
+            "lastError": null,
+            "sentAt": "2026-11-26T09:18:15.855Z",
+            "isTest": false,
+            "sensitive": false,
+            "related": {
+              "type": "enrolment",
+              "id": "bd9088b5-8af4-4beb-b048-5d70b33e555f"
+            },
+            "createdBy": null,
+            "createdAt": "2026-11-26T09:18:15.845Z",
+            "updatedAt": "2026-11-26T09:18:15.855Z",
+            "canRetry": false,
+            "canCancel": false
+          },
+          {
+            "id": "c79feda0-9cb5-4303-a8d1-84e164a81440",
+            "to": "sam.new@example.com",
+            "user": {
+              "id": "6ba0d159-e619-4560-b8f7-7edd1eba4062",
+              "name": "Samuel Player"
+            },
+            "templateKey": "payment_received",
+            "templateName": "Payment confirmation",
+            "category": "payment",
+            "languageCode": "en",
+            "subject": "Payment received: £15.00",
+            "status": "sent",
+            "skipReason": null,
+            "skipReasonText": null,
+            "attempts": 1,
+            "maxAttempts": 5,
+            "nextAttemptAt": null,
+            "lastError": null,
+            "sentAt": "2026-11-26T09:18:15.570Z",
+            "isTest": false,
+            "sensitive": false,
+            "related": {
+              "type": "payment",
+              "id": "3b3ba367-f4d0-4cd7-8686-97596b1a057b"
+            },
+            "createdBy": null,
+            "createdAt": "2026-11-26T09:18:15.560Z",
+            "updatedAt": "2026-11-26T09:18:15.570Z",
+            "canRetry": false,
+            "canCancel": false
+          },
+          {
+            "id": "b1cbef33-2a98-4653-8243-e310a2869724",
+            "to": "alex.buyer@example.com",
+            "user": {
+              "id": "64543ffe-9099-47c4-85db-0e8ffd87d932",
+              "name": "Alex Buyer"
+            },
+            "templateKey": "payment_received",
+            "templateName": "Payment confirmation",
+            "category": "payment",
+            "languageCode": "en",
+            "subject": "Payment received: £49.00",
+            "status": "sent",
+            "skipReason": null,
+            "skipReasonText": null,
+            "attempts": 1,
+            "maxAttempts": 5,
+            "nextAttemptAt": null,
+            "lastError": null,
+            "sentAt": "2026-11-26T09:18:15.489Z",
+            "isTest": false,
+            "sensitive": false,
+            "related": {
+              "type": "payment",
+              "id": "d8aee7cc-6bf2-46ee-99de-6db6a7570b0f"
+            },
+            "createdBy": null,
+            "createdAt": "2026-11-26T09:18:15.480Z",
+            "updatedAt": "2026-11-26T09:18:15.489Z",
+            "canRetry": false,
+            "canCancel": false
+          },
+          {
+            "id": "8fcb5643-ac8a-400f-9a06-5188fa39505a",
+            "to": "sam.new@example.com",
+            "user": {
+              "id": "6ba0d159-e619-4560-b8f7-7edd1eba4062",
+              "name": "Samuel Player"
+            },
+            "templateKey": "payment_received",
+            "templateName": "Payment confirmation",
+            "category": "payment",
+            "languageCode": "en",
+            "subject": "Payment received: £25.00",
+            "status": "sent",
+            "skipReason": null,
+            "skipReasonText": null,
+            "attempts": 1,
+            "maxAttempts": 5,
+            "nextAttemptAt": null,
+            "lastError": null,
+            "sentAt": "2026-11-26T09:18:15.464Z",
+            "isTest": false,
+            "sensitive": false,
+            "related": {
+              "type": "payment",
+              "id": "fee364c3-d0a7-408e-a194-5a198d8b39ee"
+            },
+            "createdBy": null,
+            "createdAt": "2026-11-26T09:18:15.454Z",
+            "updatedAt": "2026-11-26T09:18:15.464Z",
+            "canRetry": false,
+            "canCancel": false
+          },
+          {
+            "id": "50e85003-6842-45a2-b51d-38f47622bf9c",
+            "to": "alex.buyer@example.com",
+            "user": {
+              "id": "64543ffe-9099-47c4-85db-0e8ffd87d932",
+              "name": "Alex Buyer"
+            },
+            "templateKey": "payment_received",
+            "templateName": "Payment confirmation",
+            "category": "payment",
+            "languageCode": "en",
+            "subject": "Payment received: £49.00",
+            "status": "sent",
+            "skipReason": null,
+            "skipReasonText": null,
+            "attempts": 1,
+            "maxAttempts": 5,
+            "nextAttemptAt": null,
+            "lastError": null,
+            "sentAt": "2026-11-26T09:18:15.440Z",
+            "isTest": false,
+            "sensitive": false,
+            "related": {
+              "type": "payment",
+              "id": "143be70f-9cb2-4cea-b788-b6c2de1ae329"
+            },
+            "createdBy": null,
+            "createdAt": "2026-11-26T09:18:15.419Z",
+            "updatedAt": "2026-11-26T09:18:15.440Z",
+            "canRetry": false,
+            "canCancel": false
+          },
+          {
+            "id": "61b08d68-56a7-4c70-aa4f-8d3a5851c820",
+            "to": "alex.buyer@example.com",
+            "user": {
+              "id": "64543ffe-9099-47c4-85db-0e8ffd87d932",
+              "name": "Alex Buyer"
+            },
+            "templateKey": "enrolment_confirmed",
+            "templateName": "Course enrolment",
+            "category": "course",
+            "languageCode": "en",
+            "subject": "You're enrolled: Putting Fundamentals",
+            "status": "sent",
+            "skipReason": null,
+            "skipReasonText": null,
+            "attempts": 1,
+            "maxAttempts": 5,
+            "nextAttemptAt": null,
+            "lastError": null,
+            "sentAt": "2026-11-26T09:18:15.441Z",
+            "isTest": false,
+            "sensitive": false,
+            "related": {
+              "type": "enrolment",
+              "id": "19170dcf-32a0-4e5a-9d8a-730b7b563bcc"
+            },
+            "createdBy": null,
+            "createdAt": "2026-11-26T09:18:15.419Z",
+            "updatedAt": "2026-11-26T09:18:15.441Z",
+            "canRetry": false,
+            "canCancel": false
+          },
+          {
+            "id": "ea52bd98-2e72-4a65-870a-f7049b05cc11",
+            "to": "sam.new@example.com",
+            "user": {
+              "id": "6ba0d159-e619-4560-b8f7-7edd1eba4062",
+              "name": "Samuel Player"
+            },
+            "templateKey": "assessment_result",
+            "templateName": "Assessment result",
+            "category": "assessment",
+            "languageCode": "en",
+            "subject": "Your result: Final theory exam",
+            "status": "sent",
+            "skipReason": null,
+            "skipReasonText": null,
+            "attempts": 1,
+            "maxAttempts": 5,
+            "nextAttemptAt": null,
+            "lastError": null,
+            "sentAt": "2026-11-26T09:18:15.360Z",
+            "isTest": false,
+            "sensitive": false,
+            "related": {
+              "type": "attempt",
+              "id": "0df77511-03cb-40aa-ab4a-16fe8b039f34"
+            },
+            "createdBy": null,
+            "createdAt": "2026-11-26T09:18:15.349Z",
+            "updatedAt": "2026-11-26T09:18:15.360Z",
+            "canRetry": false,
+            "canCancel": false
+          },
+          {
+            "id": "d6a5ea28-ae80-4c1f-b492-5893b08cb888",
+            "to": "sam.new@example.com",
+            "user": {
+              "id": "6ba0d159-e619-4560-b8f7-7edd1eba4062",
+              "name": "Samuel Player"
+            },
+            "templateKey": "retake_granted",
+            "templateName": "Extra attempt given",
+            "category": "assessment",
+            "languageCode": "en",
+            "subject": "Another attempt at Set-up check",
+            "status": "sent",
+            "skipReason": null,
+            "skipReasonText": null,
+            "attempts": 1,
+            "maxAttempts": 5,
+            "nextAttemptAt": null,
+            "lastError": null,
+            "sentAt": "2026-11-26T09:18:15.256Z",
+            "isTest": false,
+            "sensitive": false,
+            "related": {
+              "type": "retake_grant",
+              "id": "eac07369-cce7-4fa0-af75-a59111f93f1b"
+            },
+            "createdBy": null,
+            "createdAt": "2026-11-26T09:18:15.247Z",
+            "updatedAt": "2026-11-26T09:18:15.256Z",
+            "canRetry": false,
+            "canCancel": false
+          },
+          {
+            "id": "bdd519d7-8ca5-4449-9cdd-f9ea4fb28709",
+            "to": "sam.new@example.com",
+            "user": {
+              "id": "6ba0d159-e619-4560-b8f7-7edd1eba4062",
+              "name": "Samuel Player"
+            },
+            "templateKey": "retake_granted",
+            "templateName": "Extra attempt given",
+            "category": "assessment",
+            "languageCode": "en",
+            "subject": "Another attempt at Set-up check",
+            "status": "sent",
+            "skipReason": null,
+            "skipReasonText": null,
+            "attempts": 1,
+            "maxAttempts": 5,
+            "nextAttemptAt": null,
+            "lastError": null,
+            "sentAt": "2026-11-26T09:18:15.226Z",
+            "isTest": false,
+            "sensitive": false,
+            "related": {
+              "type": "retake_grant",
+              "id": "d1d7f5b7-b499-47c1-b34a-dfc67994e1dd"
+            },
+            "createdBy": null,
+            "createdAt": "2026-11-26T09:18:15.216Z",
+            "updatedAt": "2026-11-26T09:18:15.226Z",
+            "canRetry": false,
+            "canCancel": false
+          },
+          {
+            "id": "d1c9bf6b-577e-4c8c-a789-57aec045c1dd",
+            "to": "sam.new@example.com",
+            "user": {
+              "id": "6ba0d159-e619-4560-b8f7-7edd1eba4062",
+              "name": "Samuel Player"
+            },
+            "templateKey": "assessment_result",
+            "templateName": "Assessment result",
+            "category": "assessment",
+            "languageCode": "en",
+            "subject": "Your result: Set-up check",
+            "status": "sent",
+            "skipReason": null,
+            "skipReasonText": null,
+            "attempts": 1,
+            "maxAttempts": 5,
+            "nextAttemptAt": null,
+            "lastError": null,
+            "sentAt": "2026-11-26T09:18:15.189Z",
+            "isTest": false,
+            "sensitive": false,
+            "related": {
+              "type": "attempt",
+              "id": "01beef72-3945-47b5-a103-18286e200c9a"
+            },
+            "createdBy": null,
+            "createdAt": "2026-11-26T09:18:15.176Z",
+            "updatedAt": "2026-11-26T09:18:15.189Z",
+            "canRetry": false,
+            "canCancel": false
+          }
+        ],
+        "pagination": {
+          "page": 1,
+          "pageSize": 20,
+          "total": 35,
+          "totalPages": 2
+        }
+      }
+order: 2000

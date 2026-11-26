@@ -1,0 +1,35 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/media"
+  method: POST
+  body:
+    type: formdata
+    content:
+      - type: file
+        key: file
+        src: notes.txt
+        description: the file
+      - type: text
+        key: title
+        value: Swing intro
+        description: optional library name, max 200
+      - type: text
+        key: kind
+        value: video
+        description: "optional: reject anything that isn't this kind"
+        disabled: true
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "code": "UNSUPPORTED_FILE_TYPE",
+          "message": "This file type is not supported. Upload MP4, MOV or WebM video, PDF, WebVTT captions, or PNG, JPEG or WebP images."
+        }
+      }
+order: 2000

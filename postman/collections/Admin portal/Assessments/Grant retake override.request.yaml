@@ -1,0 +1,46 @@
+$kind: http-request
+description: |-
+  Lets one student take **one more attempt** outside the rules: it ignores the attempt limit and retake deadline, and optionally the waiting period and the fee. Used up when that attempt starts (`retakeGrantId` on the attempt). **Permission:** `retakes.override`.
+
+  | Field | Type | Required | Rules |
+  |---|---|---|---|
+  | `userId` | uuid | Yes | a student enrolled in the course |
+  | `reason` | string | Yes | 1-500; kept in the audit log |
+  | `waiveWait` | boolean | No | default `false` |
+  | `waiveFee` | boolean | No | default `false` |
+  | `expiresAt` | string | null | No | ISO 8601 with time zone, e.g. `2027-01-31T23:59:59Z`; must be used before this |
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 400 | `NOT_ENROLLED` | student not enrolled in the course |
+  | 409 | `GRANT_EXISTS` | student already has an unused override |
+url: "{{baseUrl}}/api/admin/assessments/:id/retake-grants"
+method: POST
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{assessmentId}}"
+    description: assessment UUID
+body:
+  type: json
+  content: |-
+    {
+      "userId": "{{userId}}",
+      "reason": "Illness on exam day (doctor's note received)",
+      "waiveWait": true,
+      "waiveFee": false
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      // Saves ids so the following requests can use them.
+      if (pm.response.code === 200 || pm.response.code === 201) {
+        const body = pm.response.json();
+        pm.collectionVariables.set('grantId', body.id);
+      }
+    language: text/javascript
+examples: ./.resources/Grant retake override.resources/examples
+order: 13000

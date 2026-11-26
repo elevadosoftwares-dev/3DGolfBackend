@@ -1,0 +1,32 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/users/:id"
+  method: GET
+  pathVariables:
+    - key: id
+      value: 6ba0d159-e619-4560-b8f7-7edd1eba4062
+      description: user UUID
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "id": "6ba0d159-e619-4560-b8f7-7edd1eba4062",
+        "email": "sam.new@example.com",
+        "firstName": "Samuel",
+        "lastName": "Player",
+        "phone": "+91 98765 43210",
+        "avatarUrl": null,
+        "role": "student",
+        "roleLabel": "Student",
+        "status": "active",
+        "emailVerified": true,
+        "lastLoginAt": "2026-11-26T09:18:11.249Z",
+        "createdAt": "2026-11-26T09:18:07.175Z",
+        "updatedAt": "2026-11-26T09:18:11.249Z"
+      }
+order: 1000

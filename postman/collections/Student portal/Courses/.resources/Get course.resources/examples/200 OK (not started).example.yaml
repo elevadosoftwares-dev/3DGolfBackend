@@ -1,0 +1,162 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/app/courses/:courseId"
+  method: GET
+  queryParams:
+    - key: lang
+      value: ""
+      disabled: true
+      description: "optional: read another live language"
+  pathVariables:
+    - key: courseId
+      value: 728ee5c5-99d6-494f-8f5e-9915a32841a8
+      description: course UUID
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "enrolment": {
+          "id": "d89c9407-68b9-46c2-80df-1257597af4e3",
+          "expiresAt": "2027-05-25T09:18:14.511Z",
+          "completedAt": null,
+          "grantedAt": "2026-11-26T09:18:14.511Z"
+        },
+        "version": {
+          "id": "2a213f71-732b-41f3-8eb5-ade7ad0273fd",
+          "versionNumber": 1,
+          "languageCode": "en",
+          "publishedAt": "2026-11-26T09:18:14.489Z"
+        },
+        "course": {
+          "slug": "putting-fundamentals",
+          "stats": {
+            "lessonCount": 3,
+            "moduleCount": 2,
+            "estimatedMinutes": 23
+          },
+          "title": "Putting Fundamentals",
+          "schema": 1,
+          "modules": [
+            {
+              "id": "990b04c4-a145-4cc4-bab0-827ed7e0da97",
+              "title": "Set-up",
+              "lessons": [
+                {
+                  "id": "94a22546-c661-4beb-bb2b-15f027673feb",
+                  "body": null,
+                  "type": "video",
+                  "title": "Grip and posture",
+                  "video": {
+                    "id": "5a99f6e1-eefe-4f96-9e35-16cc1c5c5252",
+                    "kind": "video",
+                    "title": "Neutral grip",
+                    "mimeType": "video/mp4",
+                    "sizeBytes": 4108,
+                    "originalName": "swing-intro.mp4",
+                    "url": "http://192.168.0.9:8001/api/media/5a99f6e1-eefe-4f96-9e35-16cc1c5c5252?exp=1795699800&dl=0&sig=<signature>",
+                    "urlExpiresAt": "2026-11-26T13:30:00.000Z"
+                  },
+                  "summary": null,
+                  "captions": [],
+                  "document": null,
+                  "resources": [],
+                  "contentLanguage": "en",
+                  "estimatedMinutes": 10,
+                  "progress": {
+                    "status": "not_started",
+                    "positionSeconds": 0,
+                    "durationSeconds": null,
+                    "completedAt": null,
+                    "lastViewedAt": null
+                  }
+                },
+                {
+                  "id": "44cbc201-c738-47f1-865b-b92d27b4fcbd",
+                  "body": "Keep your eyes **over the ball**.",
+                  "type": "text",
+                  "title": "Eye line",
+                  "video": null,
+                  "summary": null,
+                  "captions": [],
+                  "document": null,
+                  "resources": [],
+                  "contentLanguage": "en",
+                  "estimatedMinutes": 5,
+                  "progress": {
+                    "status": "not_started",
+                    "positionSeconds": 0,
+                    "durationSeconds": null,
+                    "completedAt": null,
+                    "lastViewedAt": null
+                  }
+                }
+              ],
+              "description": null,
+              "contentLanguage": "en"
+            },
+            {
+              "id": "495a5601-6a8f-4c2c-96a3-565b4158e498",
+              "title": "Green reading",
+              "lessons": [
+                {
+                  "id": "0e13d156-922e-4b14-9375-2ccb91191e60",
+                  "body": null,
+                  "type": "document",
+                  "title": "Reading slopes",
+                  "video": null,
+                  "summary": null,
+                  "captions": [],
+                  "document": {
+                    "id": "ae06b9b5-d491-462b-94ce-048edefe97c7",
+                    "kind": "document",
+                    "title": "Grip checklist",
+                    "mimeType": "application/pdf",
+                    "sizeBytes": 2019,
+                    "originalName": "grip-checklist.pdf",
+                    "url": "http://192.168.0.9:8001/api/media/ae06b9b5-d491-462b-94ce-048edefe97c7?exp=1795699800&dl=0&sig=<signature>",
+                    "urlExpiresAt": "2026-11-26T13:30:00.000Z"
+                  },
+                  "resources": [],
+                  "contentLanguage": "en",
+                  "estimatedMinutes": 8,
+                  "progress": {
+                    "status": "not_started",
+                    "positionSeconds": 0,
+                    "durationSeconds": null,
+                    "completedAt": null,
+                    "lastViewedAt": null
+                  }
+                }
+              ],
+              "description": null,
+              "contentLanguage": "en"
+            }
+          ],
+          "summary": "Read greens and roll the ball on line.",
+          "courseId": "728ee5c5-99d6-494f-8f5e-9915a32841a8",
+          "coverImage": null,
+          "description": null,
+          "languageCode": "en",
+          "versionNumber": 1,
+          "contentLanguage": "en",
+          "accessDurationDays": 180,
+          "fallbackLanguageCode": "en"
+        },
+        "progress": {
+          "completedLessons": 0,
+          "totalLessons": 3,
+          "percent": 0
+        },
+        "resume": {
+          "lessonId": "94a22546-c661-4beb-bb2b-15f027673feb",
+          "lessonTitle": "Grip and posture",
+          "moduleId": "990b04c4-a145-4cc4-bab0-827ed7e0da97",
+          "positionSeconds": 0
+        }
+      }
+order: 1000

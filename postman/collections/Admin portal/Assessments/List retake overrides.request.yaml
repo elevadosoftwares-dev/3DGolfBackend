@@ -1,0 +1,18 @@
+$kind: http-request
+description: |-
+  Newest first. **Permission:** `assessments.read`.
+
+  Override: `{ id, assessmentId, student { id, email, firstName, lastName }, status (active | used | revoked | expired), waiveWait, waiveFee, expiresAt, reason, grantedBy { id, name }, createdAt, usedAt, usedAttempt { id, attemptNumber }, revokedAt }`.
+url: "{{baseUrl}}/api/admin/assessments/:id/retake-grants"
+method: GET
+queryParams:
+  - key: userId
+    value: ""
+    disabled: true
+    description: "optional: one student"
+pathVariables:
+  - key: id
+    value: "{{assessmentId}}"
+    description: assessment UUID
+examples: ./.resources/List retake overrides.resources/examples
+order: 12000

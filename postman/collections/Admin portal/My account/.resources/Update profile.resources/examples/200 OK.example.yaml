@@ -1,0 +1,75 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/me"
+  method: PATCH
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "firstName": "Alex",
+        "lastName": "Admin",
+        "phone": "+44 20 7946 0001"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "id": "5a1eba2b-b79d-44c7-898b-0073083b7aec",
+        "email": "admin@example.com",
+        "firstName": "Alex",
+        "lastName": "Admin",
+        "phone": "+44 20 7946 0001",
+        "avatarUrl": null,
+        "role": "admin",
+        "roleLabel": "Admin",
+        "status": "active",
+        "emailVerified": true,
+        "lastLoginAt": "2026-11-26T09:18:11.806Z",
+        "createdAt": "2026-11-26T09:18:07.095Z",
+        "updatedAt": "2026-11-26T09:18:11.815Z",
+        "permissions": [
+          "announcements.manage",
+          "assessments.grade",
+          "assessments.manage",
+          "assessments.read",
+          "audit.read",
+          "certificates.issue",
+          "certificates.read",
+          "certificates.revoke",
+          "certificates.templates",
+          "courses.manage",
+          "courses.publish",
+          "courses.read",
+          "enrolments.manage",
+          "enrolments.read",
+          "languages.manage",
+          "notifications.manage",
+          "notifications.read",
+          "pages.manage",
+          "payments.manage",
+          "payments.read",
+          "reports.read",
+          "retakes.override",
+          "roles.manage",
+          "settings.manage",
+          "support.manage",
+          "users.manage",
+          "users.read"
+        ],
+        "preferences": {
+          "languageCode": "en",
+          "timezone": "UTC",
+          "captionsEnabled": false,
+          "emailCourseUpdates": true,
+          "emailAssessmentReminders": true,
+          "emailCertificationNotices": true
+        }
+      }
+order: 1000

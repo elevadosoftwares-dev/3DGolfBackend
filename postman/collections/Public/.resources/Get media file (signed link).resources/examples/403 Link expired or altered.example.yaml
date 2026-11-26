@@ -1,0 +1,33 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/media/:id?exp=1700000000&dl=0&sig=invalid"
+  method: GET
+  queryParams:
+    - key: exp
+      value: "1700000000"
+      description: expiry, unix seconds
+    - key: dl
+      value: "0"
+      description: 1 = download
+    - key: sig
+      value: invalid
+      description: signature
+  pathVariables:
+    - key: id
+      value: a8c49c4d-4f92-494f-a9dc-d9d20ade997f
+      description: asset UUID
+response:
+  statusCode: 403
+  statusText: Forbidden
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "code": "MEDIA_LINK_EXPIRED",
+          "message": "This link has expired. Reload the page to get a new one."
+        }
+      }
+order: 1000

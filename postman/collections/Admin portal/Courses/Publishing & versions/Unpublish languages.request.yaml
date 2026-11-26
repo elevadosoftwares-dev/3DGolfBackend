@@ -1,0 +1,27 @@
+$kind: http-request
+description: |-
+  Takes languages offline (versions stay in the history). When no language is left live, the course goes back to `draft`. **Permission:** `courses.publish`. Returns the full **course detail** (same as **Get course**), so the editor can re-render from the response.
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 400 | `NOT_PUBLISHED` | none of the languages were live |
+url: "{{baseUrl}}/api/admin/courses/:id/unpublish"
+method: POST
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{courseId}}"
+    description: course UUID
+body:
+  type: json
+  content: |-
+    {
+      "languages": [
+        "es"
+      ]
+    }
+examples: ./.resources/Unpublish languages.resources/examples
+order: 3000

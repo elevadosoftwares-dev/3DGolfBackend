@@ -1,0 +1,64 @@
+$kind: http-request
+description: |-
+  Every certificate ever issued, including revoked and replaced ones. **Permission:** `certificates.read`.
+
+  | Param | Type | Default | Rules |
+  |---|---|---|---|
+  | `q` | string | – | certificate ID, student name/email, course, credential; max 100 |
+  | `courseId` | uuid | – | one course |
+  | `userId` | uuid | – | one student |
+  | `enrolmentId` | uuid | – | one enrolment |
+  | `status` | string | all | `active` (valid now), `expired`, `revoked`, `superseded` |
+  | `issueType` | string | all | `automatic`, `manual`, `reissue` |
+  | `override` | boolean | – | `true`: only certificates issued to students who hadn't met the requirements |
+  | `renewal` | string | – | `requested`: only certificates the student asked to renew |
+  | `from` | ISO datetime | – | `issuedAt` on or after, with offset |
+  | `to` | ISO datetime | – | `issuedAt` before |
+  | `sort` | string | `newest` | `newest`, `oldest` (by `issuedAt`), `expiring` (soonest expiry first) |
+  | `page` | integer | 1 | ≥ 1 |
+  | `pageSize` | integer | 20 | 1-100 |
+
+  **Certificate**: `{ id, number, status, student { id, email, firstName, lastName }, course { id, slug, title }, enrolmentId, studentName, credentialName, template { id, name } | null, issueType, override, issueReason, issuedBy { id, name } | null, issuedAt, awardedAt, expiresAt, verifyUrl, replaces { id, number } | null, replacedBy { id, number, at } | null, revoked { at, by { id, name }, reason } | null, renewalRequest { id, note, requestedAt } | null }`. `renewalRequest` is the student's open request to renew (from a certificate expiry email).
+
+  - `status`: `active` (valid), `expired` (`expiresAt` has passed), `revoked`, `superseded` (replaced by a reissue).
+  - `issueType`: `automatic` (the platform issued it when the student met the requirements), `manual` (staff; `override: true` when the student hadn't met them), `reissue`.
+  - `studentName` and `credentialName` are **as printed**: frozen when issued, so later name or course changes don't alter an issued certificate (reissue it to update).
+  - `awardedAt` is the first award date (kept by reissues); `issuedAt` is when this copy was issued.
+url: "{{baseUrl}}/api/admin/certificates?sort=newest&page=1&pageSize=20"
+method: GET
+queryParams:
+  - key: q
+    value: ""
+    disabled: true
+  - key: courseId
+    value: ""
+    disabled: true
+  - key: userId
+    value: ""
+    disabled: true
+  - key: enrolmentId
+    value: ""
+    disabled: true
+  - key: status
+    value: ""
+    disabled: true
+  - key: issueType
+    value: ""
+    disabled: true
+  - key: override
+    value: ""
+    disabled: true
+  - key: from
+    value: ""
+    disabled: true
+  - key: to
+    value: ""
+    disabled: true
+  - key: sort
+    value: newest
+  - key: page
+    value: "1"
+  - key: pageSize
+    value: "20"
+examples: ./.resources/Certificate register.resources/examples
+order: 3000

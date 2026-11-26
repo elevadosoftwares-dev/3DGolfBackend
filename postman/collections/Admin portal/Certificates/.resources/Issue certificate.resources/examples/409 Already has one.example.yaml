@@ -1,0 +1,28 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/certificates"
+  method: POST
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "enrolmentId": "bd9088b5-8af4-4beb-b048-5d70b33e555f",
+        "reason": "Duplicate"
+      }
+response:
+  statusCode: 409
+  statusText: Conflict
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "code": "CERTIFICATE_EXISTS",
+          "message": "This student already has certificate 3DG-SBKC-K2H7 for this course. Reissue it instead."
+        }
+      }
+order: 2000

@@ -1,0 +1,34 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/faqs/:id/translations/:lang"
+  method: DELETE
+  pathVariables:
+    - key: id
+      value: 3546cc4d-7aeb-4cba-8a54-e105e6e181bc
+      description: FAQ UUID
+    - key: lang
+      value: es
+      description: language code
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "id": "3546cc4d-7aeb-4cba-8a54-e105e6e181bc",
+        "category": "Access",
+        "position": 2,
+        "isPublished": true,
+        "translations": {
+          "en": {
+            "question": "How long can I access a course?",
+            "answer": "12 months from enrolment, unless the course says otherwise."
+          }
+        },
+        "createdAt": "2026-11-26T09:18:14.371Z",
+        "updatedAt": "2026-11-26T09:18:14.400Z"
+      }
+order: 1000

@@ -1,0 +1,53 @@
+$kind: http-request
+description: |-
+  The certificates matching the same filters as **Certificate register** as `text/csv` (`certificates-YYYY-MM-DD.csv`), at most 10,000 rows. **Permission:** `certificates.read`.
+
+  Columns: Certificate ID, Status (Valid / Expired / Revoked / Replaced), Student, Email, Course, Credential, Awarded, Issued, Expires, Issued how, Override, Reason, Issued by, Replaces, Replaced by, Revoked, Revoke reason. Written to the audit log (`certificate.exported`).
+
+  | Param | Type | Default | Rules |
+  |---|---|---|---|
+  | `q` | string | – | certificate ID, student name/email, course, credential; max 100 |
+  | `courseId` | uuid | – | one course |
+  | `userId` | uuid | – | one student |
+  | `enrolmentId` | uuid | – | one enrolment |
+  | `status` | string | all | `active` (valid now), `expired`, `revoked`, `superseded` |
+  | `issueType` | string | all | `automatic`, `manual`, `reissue` |
+  | `override` | boolean | – | `true`: only certificates issued to students who hadn't met the requirements |
+  | `renewal` | string | – | `requested`: only certificates the student asked to renew |
+  | `from` | ISO datetime | – | `issuedAt` on or after, with offset |
+  | `to` | ISO datetime | – | `issuedAt` before |
+  | `sort` | string | `newest` | `newest`, `oldest` (by `issuedAt`), `expiring` (soonest expiry first) |
+url: "{{baseUrl}}/api/admin/certificates/export?sort=newest"
+method: GET
+queryParams:
+  - key: q
+    value: ""
+    disabled: true
+  - key: courseId
+    value: ""
+    disabled: true
+  - key: userId
+    value: ""
+    disabled: true
+  - key: enrolmentId
+    value: ""
+    disabled: true
+  - key: status
+    value: ""
+    disabled: true
+  - key: issueType
+    value: ""
+    disabled: true
+  - key: override
+    value: ""
+    disabled: true
+  - key: from
+    value: ""
+    disabled: true
+  - key: to
+    value: ""
+    disabled: true
+  - key: sort
+    value: newest
+examples: ./.resources/Export register (CSV).resources/examples
+order: 4000

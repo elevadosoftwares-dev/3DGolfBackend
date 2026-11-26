@@ -1,0 +1,43 @@
+$kind: http-request
+description: |-
+  Who has access to which course, with progress. **Permission:** `enrolments.read`.
+
+  | Param | Type | Default | Rules |
+  |---|---|---|---|
+  | `q` | string | – | student name/email, course title/slug; max 100 |
+  | `courseId` | uuid | – | one course (course page → Students) |
+  | `userId` | uuid | – | one student (user page → Courses) |
+  | `status` | string | all | `active`, `expired`, `revoked`, `completed` (finished, any access state), `in_progress` (active, not finished) |
+  | `payment` | string | all | `paid` (has a non-voided payment with an amount), `free` (only complimentary), `unpaid` (no non-voided course payment) |
+  | `sort` | string | `newest` | `newest`, `oldest` (by grant date), `expiresSoon`, `lastActive`, `student` |
+  | `page` | integer | 1 | ≥ 1 |
+  | `pageSize` | integer | 20 | 1-100 |
+
+  Each row has `student` `{ id, email, firstName, lastName, status }` and `course` `{ id, slug, title, status }`.
+
+  **Enrolment fields:** `status` is `active`, `expired` or `revoked` (derived: revoked wins, then `expiresAt` in the past). `completedAt` is set the first time every lesson is complete (it stays set). `progress` = `{ completedLessons, totalLessons, percent }` measured against the published version the student is served (their language, or the fallback). `source` is `manual` (online purchase is not built yet). `payment` = `{ status: paid | free | unpaid, totalMinor, currency, lastPaidAt }` summarises the non-voided course payments (see **Payments**). `grantedBy` / `revokedBy` are `{ id, name }` or null.
+url: "{{baseUrl}}/api/admin/enrolments?status=active&sort=newest&page=1&pageSize=20"
+method: GET
+queryParams:
+  - key: q
+    value: ""
+    disabled: true
+  - key: courseId
+    value: ""
+    disabled: true
+  - key: userId
+    value: ""
+    disabled: true
+  - key: status
+    value: active
+  - key: payment
+    value: ""
+    disabled: true
+  - key: sort
+    value: newest
+  - key: page
+    value: "1"
+  - key: pageSize
+    value: "20"
+examples: ./.resources/List enrolments.resources/examples
+order: 1000

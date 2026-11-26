@@ -1,0 +1,21 @@
+$kind: http-request
+description: |-
+  Deletes the course, module and lesson text (with their resources and captions) in that language from the **draft**. A published version in that language stays live until you unpublish it. **Permission:** `courses.manage`.
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 400 | `CANNOT_REMOVE_FALLBACK` | change the fallback language first |
+  | 404 | `NOT_FOUND` | no content in that language |
+url: "{{baseUrl}}/api/admin/courses/:id/translations/:lang"
+method: DELETE
+pathVariables:
+  - key: id
+    value: "{{courseId}}"
+    description: course UUID
+  - key: lang
+    value: es
+    description: language code
+examples: ./.resources/Remove language from course.resources/examples
+order: 2000

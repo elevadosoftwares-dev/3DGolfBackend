@@ -1,0 +1,10 @@
+$kind: http-request
+description: Ends all of the user's sessions (e.g. suspected compromise). The account stays active. **Permission:** `users.manage`.
+url: "{{baseUrl}}/api/admin/users/:id/revoke-sessions"
+method: POST
+pathVariables:
+  - key: id
+    value: "{{userId}}"
+    description: user UUID
+examples: ./.resources/Sign user out everywhere.resources/examples
+order: 10000

@@ -1,0 +1,20 @@
+$kind: http-request
+description: |-
+  **Permission:** `pages.manage`.
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 400 | `LAST_TRANSLATION` | an FAQ needs at least one language: delete the FAQ instead |
+url: "{{baseUrl}}/api/admin/faqs/:id/translations/:lang"
+method: DELETE
+pathVariables:
+  - key: id
+    value: "{{faqId}}"
+    description: FAQ UUID
+  - key: lang
+    value: es
+    description: language code
+examples: ./.resources/Delete FAQ text (language).resources/examples
+order: 5000

@@ -1,0 +1,21 @@
+$kind: http-request
+description: |-
+  What a student with this language preference gets right now: the live version in their language, else the course's fallback language. `servedLanguage` says which. The student portal uses the same rule from Phase 3. **Permission:** `courses.read`.
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 404 | `NOT_PUBLISHED` | no live version in either language |
+url: "{{baseUrl}}/api/admin/courses/:id/live?language=es"
+method: GET
+queryParams:
+  - key: language
+    value: es
+    description: the student's preferred language
+pathVariables:
+  - key: id
+    value: "{{courseId}}"
+    description: course UUID
+examples: ./.resources/View as student (live).resources/examples
+order: 6000

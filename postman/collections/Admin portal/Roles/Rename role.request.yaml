@@ -1,0 +1,33 @@
+$kind: http-request
+description: |-
+  Changes the display name and/or description (any role, including built-in ones). The key (`name`) never changes. Returns the Role. Audited (`role.updated`). **Permission:** `roles.manage`.
+
+  | Field | Type | Required | Rules |
+  |---|---|---|---|
+  | `label` | string | No | 2-60, unique ignoring case |
+  | `description` | string | null | No | max 300; `null` or empty clears it |
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 409 | `ROLE_EXISTS` | another role has this name |
+  | 403 | `OWN_ROLE` | non-admin editing their own role |
+  | 404 | `NOT_FOUND` | no such role |
+url: "{{baseUrl}}/api/admin/roles/:name"
+method: PATCH
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: name
+    value: "{{roleName}}"
+    description: role key (`name` from List roles), e.g. `instructor` or a custom role such as `front_desk`
+body:
+  type: json
+  content: |-
+    {
+      "label": "Reception",
+      "description": "Enrols students, records payments and answers questions"
+    }
+examples: ./.resources/Rename role.resources/examples
+order: 6000

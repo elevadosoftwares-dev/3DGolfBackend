@@ -1,0 +1,23 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/certificate-templates/:id"
+  method: DELETE
+  pathVariables:
+    - key: id
+      value: 6faa6cc9-ed72-48c2-94df-e0704b263fe0
+      description: certificate template UUID
+response:
+  statusCode: 409
+  statusText: Conflict
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "code": "TEMPLATE_IN_USE",
+          "message": "1 course(s) use this template. Choose another template for them first."
+        }
+      }
+order: 2000

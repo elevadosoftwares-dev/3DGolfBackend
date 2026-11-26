@@ -1,0 +1,123 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/roles/permissions"
+  method: GET
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "key": "announcements.manage",
+          "description": "Post course announcements"
+        },
+        {
+          "key": "assessments.grade",
+          "description": "Grade assessment attempts manually"
+        },
+        {
+          "key": "assessments.manage",
+          "description": "Create assessments and change assessment rules"
+        },
+        {
+          "key": "assessments.read",
+          "description": "View assessments, question banks and results"
+        },
+        {
+          "key": "audit.read",
+          "description": "View audit logs"
+        },
+        {
+          "key": "certificates.issue",
+          "description": "Issue and reissue certificates"
+        },
+        {
+          "key": "certificates.read",
+          "description": "View certificates and the certificate register"
+        },
+        {
+          "key": "certificates.revoke",
+          "description": "Revoke certificates"
+        },
+        {
+          "key": "certificates.templates",
+          "description": "Manage certificate templates and course certificate settings"
+        },
+        {
+          "key": "courses.manage",
+          "description": "Create and edit courses and content"
+        },
+        {
+          "key": "courses.publish",
+          "description": "Publish and archive courses"
+        },
+        {
+          "key": "courses.read",
+          "description": "View courses and content"
+        },
+        {
+          "key": "enrolments.manage",
+          "description": "Enrol students and change course access"
+        },
+        {
+          "key": "enrolments.read",
+          "description": "View enrolments and learning progress"
+        },
+        {
+          "key": "languages.manage",
+          "description": "Manage platform languages"
+        },
+        {
+          "key": "notifications.manage",
+          "description": "Edit email templates and reminder settings, retry failed emails"
+        },
+        {
+          "key": "notifications.read",
+          "description": "View the email log"
+        },
+        {
+          "key": "pages.manage",
+          "description": "Edit FAQs and policy pages"
+        },
+        {
+          "key": "payments.manage",
+          "description": "Record and void payments"
+        },
+        {
+          "key": "payments.read",
+          "description": "View payments"
+        },
+        {
+          "key": "reports.read",
+          "description": "View reports and analytics"
+        },
+        {
+          "key": "retakes.override",
+          "description": "Override retake rules"
+        },
+        {
+          "key": "roles.manage",
+          "description": "Change role permissions"
+        },
+        {
+          "key": "settings.manage",
+          "description": "Change platform settings"
+        },
+        {
+          "key": "support.manage",
+          "description": "Handle support tickets"
+        },
+        {
+          "key": "users.manage",
+          "description": "Invite, edit, activate and deactivate users"
+        },
+        {
+          "key": "users.read",
+          "description": "View user accounts"
+        }
+      ]
+order: 1000

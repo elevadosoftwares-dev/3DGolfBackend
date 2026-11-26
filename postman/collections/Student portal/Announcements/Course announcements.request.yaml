@@ -1,0 +1,20 @@
+$kind: http-request
+description: |-
+  Announcements of one of the student's courses, newest first: `{ data: [{ id, title, body, createdAt }], pagination }`. Shown whatever the student's email settings, also after access expires.
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 403 | `NOT_ENROLLED` | not enrolled, or access revoked |
+url: "{{baseUrl}}/api/app/courses/:courseId/announcements?page=1&pageSize=20"
+method: GET
+queryParams:
+  page: "1"
+  pageSize: "20"
+pathVariables:
+  - key: courseId
+    value: "{{courseId}}"
+    description: course UUID
+examples: ./.resources/Course announcements.resources/examples
+order: 1000

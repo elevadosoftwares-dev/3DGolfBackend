@@ -1,0 +1,42 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/courses/:id/lessons/:lessonId/translations/:lang/captions"
+  method: PUT
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: id
+      value: 5d757a49-b408-46e2-943a-6cb2312ca6da
+      description: course UUID
+    - key: lessonId
+      value: 7fa3c342-1f56-4ea9-8c45-1b14ea965182
+      description: lesson UUID
+    - key: lang
+      value: en
+      description: language code
+  body:
+    type: json
+    content: |-
+      {
+        "captions": [
+          {
+            "languageCode": "es",
+            "assetId": "cb12d9f5-a852-481b-a87f-82a36eda1045"
+          }
+        ]
+      }
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "code": "NOT_A_VIDEO_LESSON",
+          "message": "Captions can only be added to video lessons"
+        }
+      }
+order: 2000

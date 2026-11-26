@@ -1,0 +1,27 @@
+$kind: http-request
+description: |-
+  Submits the attempt. Unanswered questions score 0. Choice questions are graded at once; with written answers the attempt waits for a person (`pending_review`).
+
+  The server is the clock: answers are accepted until `deadlineAt` + 30 s; after that the attempt is submitted automatically with the answers saved so far.
+
+  **Attempt (student view)**: `{ id, assessmentId, attemptNumber, status, startedAt, deadlineAt, submittedAt, timedOut, isRetake, questionCount, remainingSeconds }` plus:
+
+  - `in_progress`: `questions[]` `{ id, type, prompt, points, options: [{ id, label }], answer: { optionIds, text } | null }` in display order. **No correct answers.** Show a countdown from `remainingSeconds` (null = untimed).
+  - submitted, result hidden: `result: null` and `resultMessage` (`pending_review`, or visibility `none` until released).
+  - graded and visible: `result` `{ scorePoints, maxPoints, scorePercent, passingScore, passed, gradedAt }`. With visibility `feedback` or `answers` also `questions[]` with `answer`, `isCorrect`, `pointsAwarded`, `explanation`, `graderComment`; `answers` adds `correctOptionIds`.
+
+  The visibility in force when the attempt **started** applies.
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 409 | `ATTEMPT_SUBMITTED` | already submitted |
+url: "{{baseUrl}}/api/app/attempts/:id/submit"
+method: POST
+pathVariables:
+  - key: id
+    value: "{{attemptId}}"
+    description: attempt UUID
+examples: ./.resources/Submit attempt.resources/examples
+order: 6000

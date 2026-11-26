@@ -1,0 +1,40 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/pages/:slug/translations/:lang/unpublish"
+  method: POST
+  pathVariables:
+    - key: slug
+      value: about-us
+      description: page slug
+    - key: lang
+      value: en
+      description: language code
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "id": "3c6943a0-6df1-4ce7-98d6-3e25a6b02c87",
+        "slug": "about-us",
+        "isSystem": false,
+        "translations": [
+          {
+            "languageCode": "en",
+            "draftTitle": "About 3D Golf",
+            "draftBody": "We train golf coaches worldwide.",
+            "publishedTitle": null,
+            "publishedBody": null,
+            "publishedAt": null,
+            "isPublished": false,
+            "hasUnpublishedChanges": true,
+            "updatedAt": "2026-11-26T09:18:14.359Z"
+          }
+        ],
+        "createdAt": "2026-11-26T09:18:14.333Z",
+        "updatedAt": "2026-11-26T09:18:14.333Z"
+      }
+order: 2000

@@ -1,0 +1,32 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/app/attempts/:id/submit"
+  method: POST
+  pathVariables:
+    - key: id
+      value: 0df77511-03cb-40aa-ab4a-16fe8b039f34
+      description: attempt UUID
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "id": "0df77511-03cb-40aa-ab4a-16fe8b039f34",
+        "assessmentId": "18325fd5-19c3-42ad-931f-43e5833e0873",
+        "attemptNumber": 1,
+        "status": "graded",
+        "startedAt": "2026-11-26T09:18:15.333Z",
+        "deadlineAt": null,
+        "submittedAt": "2026-11-26T09:18:15.344Z",
+        "timedOut": false,
+        "isRetake": false,
+        "questionCount": 1,
+        "result": null,
+        "resultMessage": "Your result will be shown when it is released.",
+        "remainingSeconds": null
+      }
+order: 3000

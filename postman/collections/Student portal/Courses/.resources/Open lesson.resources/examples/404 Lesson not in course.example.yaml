@@ -1,0 +1,31 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/app/courses/:courseId/lessons/:lessonId"
+  method: GET
+  queryParams:
+    - key: lang
+      value: ""
+      disabled: true
+      description: "optional: read another live language"
+  pathVariables:
+    - key: courseId
+      value: 728ee5c5-99d6-494f-8f5e-9915a32841a8
+      description: course UUID
+    - key: lessonId
+      value: cb6d7716-f88c-471e-b4ce-34599a0476e4
+      description: lesson UUID (stable across versions)
+response:
+  statusCode: 404
+  statusText: Not Found
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "code": "NOT_FOUND",
+          "message": "Lesson not found"
+        }
+      }
+order: 2000

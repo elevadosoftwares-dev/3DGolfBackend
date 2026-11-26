@@ -1,0 +1,19 @@
+$kind: http-request
+description: |-
+  Shows one hidden result (visibility `none`) to the student. **Permission:** `assessments.grade`.
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 409 | `NOT_GRADED` | grade it first |
+  | 409 | `ALREADY_VISIBLE` | visibility isn't `none` |
+  | 409 | `ALREADY_RELEASED` | released before |
+url: "{{baseUrl}}/api/admin/attempts/:id/release"
+method: POST
+pathVariables:
+  - key: id
+    value: "{{attemptId}}"
+    description: attempt UUID
+examples: ./.resources/Release attempt result.resources/examples
+order: 4000

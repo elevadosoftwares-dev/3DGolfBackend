@@ -1,0 +1,28 @@
+$kind: http-request
+description: |-
+  Send **every** module id of the course once, in the new order (e.g. after drag and drop). **Permission:** `courses.manage`. Returns the full **course detail** (same as **Get course**), so the editor can re-render from the response.
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 400 | `ORDER_MISMATCH` | ids missing, duplicated or from another course: reload and retry |
+url: "{{baseUrl}}/api/admin/courses/:id/modules/order"
+method: PUT
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{courseId}}"
+    description: course UUID
+body:
+  type: json
+  content: |-
+    {
+      "moduleIds": [
+        "{{moduleId}}",
+        "<other module id>"
+      ]
+    }
+examples: ./.resources/Reorder modules.resources/examples
+order: 4000

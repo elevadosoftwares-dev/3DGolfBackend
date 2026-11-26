@@ -1,0 +1,236 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/payments?sort=newest&page=1&pageSize=20"
+  method: GET
+  queryParams:
+    - key: q
+      value: ""
+      disabled: true
+    - key: purpose
+      value: ""
+      disabled: true
+    - key: method
+      value: ""
+      disabled: true
+    - key: status
+      value: ""
+      disabled: true
+    - key: courseId
+      value: ""
+      disabled: true
+    - key: userId
+      value: ""
+      disabled: true
+    - key: enrolmentId
+      value: ""
+      disabled: true
+    - key: assessmentId
+      value: ""
+      disabled: true
+    - key: from
+      value: ""
+      disabled: true
+    - key: to
+      value: ""
+      disabled: true
+    - key: sort
+      value: newest
+    - key: page
+      value: "1"
+    - key: pageSize
+      value: "20"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "data": [
+          {
+            "id": "3b3ba367-f4d0-4cd7-8686-97596b1a057b",
+            "purpose": "retake_fee",
+            "status": "paid",
+            "student": {
+              "id": "6ba0d159-e619-4560-b8f7-7edd1eba4062",
+              "email": "sam.new@example.com",
+              "firstName": "Samuel",
+              "lastName": "Player"
+            },
+            "course": {
+              "id": "728ee5c5-99d6-494f-8f5e-9915a32841a8",
+              "slug": "putting-fundamentals",
+              "title": "Putting Fundamentals"
+            },
+            "enrolmentId": "d89c9407-68b9-46c2-80df-1257597af4e3",
+            "assessment": {
+              "id": "f89417a0-6754-4807-8878-0a1e067e89e3",
+              "title": "Putting exam"
+            },
+            "amountMinor": 1500,
+            "currency": "GBP",
+            "method": "card",
+            "reference": "POS-5531",
+            "note": null,
+            "paidAt": "2026-11-26T09:18:15.559Z",
+            "recordedBy": {
+              "id": "5a1eba2b-b79d-44c7-898b-0073083b7aec",
+              "name": "Alex Admin"
+            },
+            "createdAt": "2026-11-26T09:18:15.560Z",
+            "usedFor": {
+              "attemptId": "87bb5234-1758-4c8a-a557-58ed17bccf94",
+              "attemptNumber": 2,
+              "usedAt": "2026-11-26T09:18:15.575Z"
+            },
+            "voided": null
+          },
+          {
+            "id": "d8aee7cc-6bf2-46ee-99de-6db6a7570b0f",
+            "purpose": "course",
+            "status": "voided",
+            "student": {
+              "id": "64543ffe-9099-47c4-85db-0e8ffd87d932",
+              "email": "alex.buyer@example.com",
+              "firstName": "Alex",
+              "lastName": "Buyer"
+            },
+            "course": {
+              "id": "728ee5c5-99d6-494f-8f5e-9915a32841a8",
+              "slug": "putting-fundamentals",
+              "title": "Putting Fundamentals"
+            },
+            "enrolmentId": "19170dcf-32a0-4e5a-9d8a-730b7b563bcc",
+            "assessment": null,
+            "amountMinor": 4900,
+            "currency": "GBP",
+            "method": "card",
+            "reference": null,
+            "note": null,
+            "paidAt": "2026-11-26T09:18:15.479Z",
+            "recordedBy": {
+              "id": "5a1eba2b-b79d-44c7-898b-0073083b7aec",
+              "name": "Alex Admin"
+            },
+            "createdAt": "2026-11-26T09:18:15.480Z",
+            "usedFor": null,
+            "voided": {
+              "at": "2026-11-26T09:18:15.492Z",
+              "by": {
+                "id": "5a1eba2b-b79d-44c7-898b-0073083b7aec",
+                "name": "Alex Admin"
+              },
+              "reason": "Entered twice"
+            }
+          },
+          {
+            "id": "47c1b342-d68a-4ef1-a96d-bc1825b75012",
+            "purpose": "course",
+            "status": "paid",
+            "student": {
+              "id": "64543ffe-9099-47c4-85db-0e8ffd87d932",
+              "email": "alex.buyer@example.com",
+              "firstName": "Alex",
+              "lastName": "Buyer"
+            },
+            "course": {
+              "id": "728ee5c5-99d6-494f-8f5e-9915a32841a8",
+              "slug": "putting-fundamentals",
+              "title": "Putting Fundamentals"
+            },
+            "enrolmentId": "19170dcf-32a0-4e5a-9d8a-730b7b563bcc",
+            "assessment": null,
+            "amountMinor": 0,
+            "currency": "GBP",
+            "method": "complimentary",
+            "reference": null,
+            "note": "Prize from the club open day",
+            "paidAt": "2026-11-26T09:18:15.466Z",
+            "recordedBy": {
+              "id": "5a1eba2b-b79d-44c7-898b-0073083b7aec",
+              "name": "Alex Admin"
+            },
+            "createdAt": "2026-11-26T09:18:15.467Z",
+            "usedFor": null,
+            "voided": null
+          },
+          {
+            "id": "fee364c3-d0a7-408e-a194-5a198d8b39ee",
+            "purpose": "course",
+            "status": "paid",
+            "student": {
+              "id": "6ba0d159-e619-4560-b8f7-7edd1eba4062",
+              "email": "sam.new@example.com",
+              "firstName": "Samuel",
+              "lastName": "Player"
+            },
+            "course": {
+              "id": "728ee5c5-99d6-494f-8f5e-9915a32841a8",
+              "slug": "putting-fundamentals",
+              "title": "Putting Fundamentals"
+            },
+            "enrolmentId": "d89c9407-68b9-46c2-80df-1257597af4e3",
+            "assessment": null,
+            "amountMinor": 2500,
+            "currency": "GBP",
+            "method": "cash",
+            "reference": "RCPT-0071",
+            "note": "First instalment",
+            "paidAt": "2026-11-26T09:18:15.454Z",
+            "recordedBy": {
+              "id": "5a1eba2b-b79d-44c7-898b-0073083b7aec",
+              "name": "Alex Admin"
+            },
+            "createdAt": "2026-11-26T09:18:15.454Z",
+            "usedFor": null,
+            "voided": null
+          },
+          {
+            "id": "143be70f-9cb2-4cea-b788-b6c2de1ae329",
+            "purpose": "course",
+            "status": "paid",
+            "student": {
+              "id": "64543ffe-9099-47c4-85db-0e8ffd87d932",
+              "email": "alex.buyer@example.com",
+              "firstName": "Alex",
+              "lastName": "Buyer"
+            },
+            "course": {
+              "id": "728ee5c5-99d6-494f-8f5e-9915a32841a8",
+              "slug": "putting-fundamentals",
+              "title": "Putting Fundamentals"
+            },
+            "enrolmentId": "19170dcf-32a0-4e5a-9d8a-730b7b563bcc",
+            "assessment": null,
+            "amountMinor": 4900,
+            "currency": "GBP",
+            "method": "bank_transfer",
+            "reference": "BT-20261125-1042",
+            "note": null,
+            "paidAt": "2026-11-24T10:30:00.000Z",
+            "recordedBy": {
+              "id": "5a1eba2b-b79d-44c7-898b-0073083b7aec",
+              "name": "Alex Admin"
+            },
+            "createdAt": "2026-11-26T09:18:15.419Z",
+            "usedFor": null,
+            "voided": null
+          }
+        ],
+        "pagination": {
+          "page": 1,
+          "pageSize": 20,
+          "total": 5,
+          "totalPages": 1
+        },
+        "totals": [
+          {
+            "currency": "GBP",
+            "amountMinor": 8900,
+            "count": 4
+          }
+        ]
+      }
+order: 1000

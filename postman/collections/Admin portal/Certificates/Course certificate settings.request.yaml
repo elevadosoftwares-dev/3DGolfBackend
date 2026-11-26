@@ -1,0 +1,19 @@
+$kind: http-request
+description: |-
+  Whether a course awards a certificate and how. Courses without settings don't. **Permission:** `certificates.read`.
+
+  Response: `{ courseId, enabled, template { id, name } | null, credentialName, defaultCredentialName, validityMonths, updatedAt, certificates { active, expired, revoked } }`. `defaultCredentialName` (the course title) is printed when `credentialName` is empty.
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 404 | `NOT_FOUND` | unknown course |
+url: "{{baseUrl}}/api/admin/courses/:courseId/certificate-settings"
+method: GET
+pathVariables:
+  - key: courseId
+    value: "{{courseId}}"
+    description: course UUID
+examples: ./.resources/Course certificate settings.resources/examples
+order: 1000

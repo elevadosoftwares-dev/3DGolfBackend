@@ -1,0 +1,34 @@
+$kind: http-request
+description: |-
+  Figures for the admin home page over the last `days` days, compared with the `days` before. Every staff member may call it; **each section is `null` when the caller lacks its permission**, so show only the sections that are present.
+
+  Response: `{ days, timeZone, generatedAt, courses, students, enrolments, assessments, payments, certificates, emails, activity }`. Daily `series` have one entry per day, oldest first, with `date` as `YYYY-MM-DD`.
+
+  | Section | Needs | Shape |
+  |---|---|---|
+  | `courses` | `courses.read` | `{ published, draft, archived }`: course counts |
+  | `students` | `users.read` or `enrolments.read` | `{ active, new, previous }`: active student accounts; accounts created in the period and in the period before |
+  | `enrolments` | `enrolments.read` | `{ active, new, previous, completed, previousCompleted, expiringSoon, series [{ date, enrolments, completions }], topCourses [{ id, title, status, active, total, completed, completionRate }] }`; expiringSoon = active access ending within 14 days; topCourses = up to 5 non-draft courses with the most active students, completionRate a whole percentage |
+  | `assessments` | `assessments.read` | `{ pendingReview, attempts, passRate, previousPassRate }`: answers waiting to be marked; marked attempts in the period; whole percentages, null with no marked attempts |
+  | `payments` | `payments.read` | `{ totals [{ currency, amountMinor, count, previousMinor }], currency, series [{ date, amountMinor }] }`: amounts in minor units (pence/cents), voided payments left out; currency is the main one (most received) and series is for it |
+  | `certificates` | `certificates.read` | `{ issued, previous, valid, expiringSoon, renewalRequests }`; expiringSoon = valid certificates expiring within 60 days; renewalRequests = open requests |
+  | `emails` | `notifications.read` | `{ failed, waiting, sent }`: failed and waiting (queued or sending) now; sent within the period |
+  | `activity` | `audit.read` | the 8 latest audit entries `[{ id, action, entityType, entityId, actorId, actorName, createdAt }]` |
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 400 | `VALIDATION_ERROR` | `days` isn't 7, 30 or 90, or `tz` is unknown |
+  | 403 | `FORBIDDEN` | students |
+url: "{{baseUrl}}/api/admin/dashboard?days=30&tz=Europe/London"
+method: GET
+queryParams:
+  - key: days
+    value: "30"
+    description: "period: `7`, `30` (default) or `90` days up to today"
+  - key: tz
+    value: Europe/London
+    description: IANA time zone for the daily series (default `UTC`)
+examples: ./.resources/Get dashboard.resources/examples
+order: 1000

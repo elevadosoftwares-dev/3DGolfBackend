@@ -1,0 +1,53 @@
+$kind: http-request
+description: |-
+  Newest first. Use `entityType=user&entityId=<id>` for a user's history tab. **Permission:** `audit.read`.
+
+  | Param | Type | Default | Rules |
+  |---|---|---|---|
+  | `actorId` | uuid | – | who did it |
+  | `action` | string | – | exact action, e.g. `user.deactivated` |
+  | `entityType` | string | – | e.g. `user`, `role`, `session` |
+  | `entityId` | string | – | id of the changed record |
+  | `from` | ISO datetime | – | inclusive, with offset, e.g. `2026-11-01T00:00:00Z` |
+  | `to` | ISO datetime | – | exclusive |
+  | `page` | integer | 1 | ≥ 1 |
+  | `pageSize` | integer | 20 | 1-100 |
+
+  Actions so far: `user.invited`, `user.updated`, `user.activated`, `user.deactivated`, `user.invitation_resent`, `user.invitation_accepted`, `user.password_reset_sent`, `user.password_reset`, `user.password_changed`, `user.email_changed`, `user.sessions_revoked`, `user.avatar_changed`, `user.avatar_removed`, `role.permissions_updated`, `session.refresh_token_reuse`, `language.*`, `media.uploaded|updated|deleted`, `course.*` (created, updated, translation_saved, language_removed, prices_changed, duplicated, archived, restored, deleted, module_*, lesson_*, published, unpublished), `page.*`, `faq.*`, `enrolment.*` (granted, reactivated, expiry_changed, revoked, restored, exported), `user.exported`, `question_bank.*` (created, updated, deleted, reordered), `question.*` (created, updated, deleted), `assessment.*` (created, updated, questions_changed, published, unpublished, archived, deleted, results_released), `retake.granted`, `retake.grant_revoked`, `attempt.graded`, `attempt.regraded`, `attempt.result_released`, `payment.recorded`, `payment.voided`, `payment.exported`, `certificate_template.*` (created, updated, deleted), `certificate_settings.updated` (entity type `course`), `certificate.*` (issued, issued_override, reissued, revoked, exported, renewal_requested, renewal_dismissed; automatic issues have no actor), `email_template.*` (saved, reset, enabled, disabled, test_sent; entity id = template key), `notification_settings.updated`, `notification.*` (retried, bulk_retried, cancelled, exported, run), `announcement.created`, `announcement.deleted` (entity type `course`).
+
+  For one certificate use `entityType=certificate&entityId=<certificateId>`.
+
+  For one payment use `entityType=payment&entityId=<paymentId>`.
+
+  For an attempt use `entityType=attempt&entityId=<attemptId>`; for an assessment `entityType=assessment`.
+
+  For one enrolment's history use `entityType=enrolment&entityId=<enrolmentId>`.
+
+  For a course's change history use `entityType=course&entityId=<courseId>`.
+
+  `before` / `after` hold the changed values (may be null). `actor` is null if the user was deleted.
+url: "{{baseUrl}}/api/admin/audit-logs?entityType=user&entityId={{userId}}&page=1&pageSize=20"
+method: GET
+queryParams:
+  - key: entityType
+    value: user
+  - key: entityId
+    value: "{{userId}}"
+  - key: action
+    value: ""
+    disabled: true
+  - key: actorId
+    value: ""
+    disabled: true
+  - key: from
+    value: ""
+    disabled: true
+  - key: to
+    value: ""
+    disabled: true
+  - key: page
+    value: "1"
+  - key: pageSize
+    value: "20"
+examples: ./.resources/List audit logs.resources/examples
+order: 1000

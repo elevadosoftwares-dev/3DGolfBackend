@@ -1,0 +1,43 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/app/courses/:courseId/lessons/:lessonId/progress"
+  method: PUT
+  headers:
+    Content-Type: application/json
+  queryParams:
+    - key: lang
+      value: ""
+      disabled: true
+      description: "optional: read another live language"
+  pathVariables:
+    - key: courseId
+      value: 728ee5c5-99d6-494f-8f5e-9915a32841a8
+      description: course UUID
+    - key: lessonId
+      value: 44cbc201-c738-47f1-865b-b92d27b4fcbd
+      description: lesson UUID (stable across versions)
+  body:
+    type: json
+    content: "{}"
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "code": "VALIDATION_ERROR",
+          "message": "Invalid request",
+          "details": [
+            {
+              "location": "body",
+              "field": "",
+              "message": "Send positionSeconds, durationSeconds or completed"
+            }
+          ]
+        }
+      }
+order: 4000

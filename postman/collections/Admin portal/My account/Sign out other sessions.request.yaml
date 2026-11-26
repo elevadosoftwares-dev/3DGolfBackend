@@ -1,0 +1,6 @@
+$kind: http-request
+description: Signs out every device except this one.
+url: "{{baseUrl}}/api/admin/me/sessions/revoke-others"
+method: POST
+examples: ./.resources/Sign out other sessions.resources/examples
+order: 11000

@@ -1,0 +1,63 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/notifications/:id/cancel"
+  method: POST
+  pathVariables:
+    - key: id
+      value: bb35f29e-268f-4486-9a31-a29df499d16f
+      description: email (notification) UUID
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "id": "bb35f29e-268f-4486-9a31-a29df499d16f",
+        "to": "robin.green@example.com",
+        "user": {
+          "id": "ddc896c8-7630-448d-b7f2-89401ec53176",
+          "name": "Robin Green"
+        },
+        "templateKey": "course_announcement",
+        "templateName": "Course announcement",
+        "category": "course",
+        "languageCode": "en",
+        "subject": "Putting Coach Programme: New putting drills",
+        "status": "cancelled",
+        "skipReason": null,
+        "skipReasonText": null,
+        "attempts": 1,
+        "maxAttempts": 5,
+        "nextAttemptAt": null,
+        "lastError": "Connection refused",
+        "sentAt": null,
+        "isTest": false,
+        "sensitive": false,
+        "related": {
+          "type": "announcement",
+          "id": "959759b4-a0d4-4bd7-97db-9dc6caff9e90"
+        },
+        "createdBy": {
+          "id": "abe269ff-824f-4935-a966-13d6d00d7986",
+          "name": "Casey Coach"
+        },
+        "createdAt": "2026-11-26T09:18:16.194Z",
+        "updatedAt": "2026-11-26T09:18:16.351Z",
+        "canRetry": true,
+        "canCancel": false,
+        "body": "Hi Robin,\n\nThree new drills are in module 2. Try them before Saturday's session.\n\nOpen the course: http://localhost:5173/student/courses/2f89ad0a-b388-4197-9124-ee288e05d6d3\n\nYou can turn off course updates in your account settings.",
+        "bodyHidden": false,
+        "deliveries": [
+          {
+            "id": 33,
+            "attemptedAt": "2026-11-26T09:18:16.213Z",
+            "success": true,
+            "error": null,
+            "response": null
+          }
+        ]
+      }
+order: 1000

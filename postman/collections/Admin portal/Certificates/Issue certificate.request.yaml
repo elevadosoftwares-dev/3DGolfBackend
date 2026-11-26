@@ -1,0 +1,54 @@
+$kind: http-request
+description: |-
+  Issues a certificate by hand. **Permission:** `certificates.issue`.
+
+  | Field | Type | Required | Rules |
+  |---|---|---|---|
+  | `enrolmentId` | uuid | Yes | the student's enrolment in the course |
+  | `reason` | string | Yes | 1-500, kept on the certificate and in the audit log |
+  | `override` | boolean | No | default `false`. Must be `true` to issue to a student who **hasn't** met the requirements; such certificates are marked `override: true` and logged as `certificate.issued_override` |
+
+  The course must have certificates switched on. A student can only have one current certificate per course; to change one, **Reissue** it.
+
+  **When certificates are issued automatically:** when a student finishes the last lesson, passes the last required assessment (automatic marking, manual grading or a result release), or when certificates are switched on for a course that students have already finished. A student gets at most **one automatic certificate per course**: a revoked certificate is never issued again automatically; staff can issue a new one by hand. The student is emailed when a certificate is issued, reissued or revoked.
+
+  _The test script saves `{{certificateId}}` and `{{certificateNumber}}`._
+
+  **Certificate**: `{ id, number, status, student { id, email, firstName, lastName }, course { id, slug, title }, enrolmentId, studentName, credentialName, template { id, name } | null, issueType, override, issueReason, issuedBy { id, name } | null, issuedAt, awardedAt, expiresAt, verifyUrl, replaces { id, number } | null, replacedBy { id, number, at } | null, revoked { at, by { id, name }, reason } | null, renewalRequest { id, note, requestedAt } | null }`. `renewalRequest` is the student's open request to renew (from a certificate expiry email).
+
+  - `status`: `active` (valid), `expired` (`expiresAt` has passed), `revoked`, `superseded` (replaced by a reissue).
+  - `issueType`: `automatic` (the platform issued it when the student met the requirements), `manual` (staff; `override: true` when the student hadn't met them), `reissue`.
+  - `studentName` and `credentialName` are **as printed**: frozen when issued, so later name or course changes don't alter an issued certificate (reissue it to update).
+  - `awardedAt` is the first award date (kept by reissues); `issuedAt` is when this copy was issued.
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 409 | `NOT_ELIGIBLE` | requirements not met and no `override`; `details.eligibility` says what's missing |
+  | 409 | `CERTIFICATE_EXISTS` | the student already has a current certificate for the course |
+  | 409 | `CERTIFICATES_OFF` | the course doesn't award certificates |
+  | 400 | `ENROLMENT_NOT_FOUND` | unknown enrolment |
+url: "{{baseUrl}}/api/admin/certificates"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "enrolmentId": "{{enrolmentId}}",
+      "reason": "Practical assessment passed in person at the academy",
+      "override": true
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      // Saves ids so the following requests can use them.
+      if (pm.response.code === 201) {
+        pm.collectionVariables.set('certificateId', pm.response.json().id);
+        pm.collectionVariables.set('certificateNumber', pm.response.json().number);
+      }
+    language: text/javascript
+examples: ./.resources/Issue certificate.resources/examples
+order: 8000

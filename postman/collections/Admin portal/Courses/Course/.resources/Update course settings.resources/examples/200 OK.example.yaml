@@ -1,0 +1,60 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/courses/:id"
+  method: PATCH
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: id
+      value: 5d757a49-b408-46e2-943a-6cb2312ca6da
+      description: course UUID
+  body:
+    type: json
+    content: |-
+      {
+        "accessDurationDays": 365,
+        "coverImageId": "a82da095-c5e5-4462-8331-50a51e67feea"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "id": "5d757a49-b408-46e2-943a-6cb2312ca6da",
+        "slug": "level-1-coaching",
+        "status": "draft",
+        "fallbackLanguageCode": "en",
+        "accessDurationDays": 365,
+        "coverImage": {
+          "id": "a82da095-c5e5-4462-8331-50a51e67feea",
+          "kind": "image",
+          "title": "Course cover",
+          "originalName": "cover.png",
+          "mimeType": "image/png",
+          "sizeBytes": 520,
+          "url": "http://192.168.0.9:8001/api/media/a82da095-c5e5-4462-8331-50a51e67feea?exp=1795699800&dl=0&sig=<signature>",
+          "urlExpiresAt": "2026-11-26T13:30:00.000Z"
+        },
+        "firstPublishedAt": null,
+        "archivedAt": null,
+        "contentUpdatedAt": "2026-11-26T09:18:13.812Z",
+        "createdBy": "5a1eba2b-b79d-44c7-898b-0073083b7aec",
+        "createdAt": "2026-11-26T09:18:13.788Z",
+        "updatedAt": "2026-11-26T09:18:13.812Z",
+        "prices": [],
+        "translations": {
+          "en": {
+            "title": "Level 1 Coaching Certificate",
+            "summary": "The foundations of coaching the golf swing.",
+            "description": "## What you'll learn\n\n- Grip, stance and alignment\n- Coaching beginners",
+            "updatedAt": "2026-11-26T09:18:13.788Z"
+          }
+        },
+        "liveVersions": [],
+        "modules": []
+      }
+order: 1000

@@ -1,0 +1,25 @@
+$kind: http-request
+description: |-
+  `multipart/form-data` with the image in the field **`file`**. Replaces the previous photo (which is deleted). Returns the account (same as **Get my account**) with a new `avatarUrl`.
+
+  `avatarUrl` is a signed link that expires (see **Public → Get media file**); it is refreshed every time the user is fetched.
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 400 | `FILE_REQUIRED` | no field named `file` |
+  | 400 | `UNSUPPORTED_FILE_TYPE` | not a PNG/JPEG/WebP (checked from the file content, not the name) |
+  | 400 | `WRONG_FILE_KIND` | a supported file that isn't an image (e.g. a PDF) |
+  | 413 | `FILE_TOO_LARGE` | over 10 MB |
+url: "{{baseUrl}}/api/app/me/avatar"
+method: POST
+body:
+  type: formdata
+  content:
+    - type: file
+      key: file
+      src: []
+      description: PNG, JPEG or WebP, max 10 MB
+examples: ./.resources/Upload profile photo.resources/examples
+order: 3000

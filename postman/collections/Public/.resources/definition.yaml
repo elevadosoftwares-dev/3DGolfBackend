@@ -1,0 +1,7 @@
+$kind: collection
+description: No authentication.
+auth:
+  - id: ""
+    type: noauth
+    name: No Auth
+order: 1000

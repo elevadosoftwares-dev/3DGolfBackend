@@ -1,0 +1,29 @@
+$kind: http-request
+description: |-
+  Closes the student's open renewal request without reissuing (to renew, use **Reissue certificate** with a new `expiresAt`, which closes it as renewed). Returns the certificate. **Permission:** `certificates.issue`.
+
+  | Field | Type | Required | Rules |
+  |---|---|---|---|
+  | `note` | string | null | No | max 500, staff only |
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 409 | `NO_RENEWAL_REQUEST` | nothing open for this certificate |
+url: "{{baseUrl}}/api/admin/certificates/:id/renewal-request/dismiss"
+method: POST
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{certificateId}}"
+    description: certificate UUID
+body:
+  type: json
+  content: |-
+    {
+      "note": "Booked onto the March refresher; will reissue after it."
+    }
+examples: ./.resources/Dismiss renewal request.resources/examples
+order: 11000

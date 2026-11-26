@@ -1,0 +1,37 @@
+$kind: http-request
+description: |-
+  Partial update; send only changed fields. Role changes apply on the user's next request. Recorded in the audit log with before/after values. **Permission:** `users.manage`.
+
+  | Field | Type | Required | Rules |
+  |---|---|---|---|
+  | `firstName` | string | No | 1-100 chars, trimmed |
+  | `lastName` | string | No | 1-100 chars, trimmed |
+  | `phone` | string | No | max 30; digits, spaces, `+ ( ) -`; send `""` to clear |
+  | `role` | string | No | `admin` \| `instructor` \| `student` |
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 400 | `CANNOT_CHANGE_OWN_ROLE` | editing your own role |
+  | 403 | `FORBIDDEN` | non-admin editing an admin or granting admin |
+  | 404 | `NOT_FOUND` | no such user |
+url: "{{baseUrl}}/api/admin/users/:id"
+method: PATCH
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{userId}}"
+    description: user UUID
+body:
+  type: json
+  content: |-
+    {
+      "firstName": "Samuel",
+      "lastName": "Player",
+      "phone": "",
+      "role": "student"
+    }
+examples: ./.resources/Update user.resources/examples
+order: 5000

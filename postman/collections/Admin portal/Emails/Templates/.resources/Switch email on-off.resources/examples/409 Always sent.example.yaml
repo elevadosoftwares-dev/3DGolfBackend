@@ -1,0 +1,31 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/email-templates/:key"
+  method: PATCH
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: key
+      value: certificate_issued
+      description: template key, e.g. `verification`, `enrolment_confirmed`, `course_expiring`, `certificate_expiring` (see List email templates)
+  body:
+    type: json
+    content: |-
+      {
+        "enabled": false
+      }
+response:
+  statusCode: 409
+  statusText: Conflict
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "code": "ALWAYS_SENT",
+          "message": "This email is always sent and can't be switched off"
+        }
+      }
+order: 2000

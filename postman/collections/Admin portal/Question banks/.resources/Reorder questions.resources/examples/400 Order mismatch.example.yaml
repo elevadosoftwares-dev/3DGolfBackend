@@ -1,0 +1,40 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/question-banks/:id/questions/order"
+  method: PUT
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: id
+      value: 558d9f10-ec30-4451-a978-67671b3e863c
+      description: question bank UUID
+  body:
+    type: json
+    content: |-
+      {
+        "questionIds": [
+          "27e7ebcc-25a4-4d80-b880-dc85a64725ed"
+        ]
+      }
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "code": "ORDER_MISMATCH",
+          "message": "List every question of the bank exactly once",
+          "details": [
+            {
+              "location": "body",
+              "field": "questionIds",
+              "message": "List every question of the bank exactly once"
+            }
+          ]
+        }
+      }
+order: 2000

@@ -1,0 +1,27 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/public/pages/:slug?language=en"
+  method: GET
+  queryParams:
+    - key: language
+      value: en
+      description: preferred language
+  pathVariables:
+    - key: slug
+      value: privacy-policy
+      description: "`privacy-policy`, `terms`, `refund-policy` or a custom page slug"
+response:
+  statusCode: 404
+  statusText: Not Found
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "code": "NOT_FOUND",
+          "message": "Page not found"
+        }
+      }
+order: 1000

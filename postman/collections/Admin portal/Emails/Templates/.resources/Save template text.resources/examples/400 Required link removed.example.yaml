@@ -1,0 +1,42 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/email-templates/:key/translations/:lang"
+  method: PUT
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: key
+      value: verification
+      description: template key, e.g. `verification`, `enrolment_confirmed`, `course_expiring`, `certificate_expiring` (see List email templates)
+    - key: lang
+      value: en
+      description: language code (an active language)
+  body:
+    type: json
+    content: |-
+      {
+        "subject": "Verify your email",
+        "body": "Hi {{firstName}}, welcome!"
+      }
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "code": "TEMPLATE_INVALID",
+          "message": "Keep {{link}}: the email doesn't work without it",
+          "details": [
+            {
+              "location": "body",
+              "field": "body",
+              "message": "Keep {{link}}: the email doesn't work without it"
+            }
+          ]
+        }
+      }
+order: 1000

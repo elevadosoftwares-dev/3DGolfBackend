@@ -1,0 +1,49 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/app/courses/:courseId/assessments"
+  method: GET
+  pathVariables:
+    - key: courseId
+      value: 728ee5c5-99d6-494f-8f5e-9915a32841a8
+      description: course UUID
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "data": [
+          {
+            "id": "0431a000-5a6c-4540-8956-cdfcdb4b70ea",
+            "moduleId": "990b04c4-a145-4cc4-bab0-827ed7e0da97",
+            "title": "Set-up check",
+            "instructions": "Answer every question. You have 15 minutes.",
+            "isRequired": true,
+            "unlockRule": "always",
+            "passingScore": 75,
+            "timeLimitMinutes": 15,
+            "maxAttempts": 3,
+            "questionCount": 4,
+            "resultVisibility": "feedback",
+            "eligibility": {
+              "status": "available",
+              "canStart": true,
+              "attemptsUsed": 0,
+              "attemptsAllowed": 3,
+              "nextAvailableAt": null,
+              "retakeDeadline": null,
+              "retakeFee": null,
+              "feeWaived": false,
+              "feePaid": false,
+              "feeCreditAvailable": false,
+              "grant": null
+            },
+            "attemptsCount": 0,
+            "bestResult": null
+          }
+        ]
+      }
+order: 1000

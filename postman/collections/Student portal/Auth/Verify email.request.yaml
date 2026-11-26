@@ -1,0 +1,27 @@
+$kind: http-request
+description: |-
+  Called by the `/verify-email` page of the student app with the token from the link. Activates the account.
+
+  | Field | Type | Required | Rules |
+  |---|---|---|---|
+  | `token` | string | Yes | the `token` query param from the email link |
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 400 | `INVALID_TOKEN` | unknown, expired (24 h) or already used |
+url: "{{baseUrl}}/api/app/auth/verify-email"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "token": "<token from email link>"
+    }
+auth:
+  type: noauth
+examples: ./.resources/Verify email.resources/examples
+order: 2000

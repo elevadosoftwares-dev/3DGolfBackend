@@ -1,0 +1,26 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/assessments/:id/retake-grants/:grantId/revoke"
+  method: POST
+  pathVariables:
+    - key: id
+      value: 0431a000-5a6c-4540-8956-cdfcdb4b70ea
+      description: assessment UUID
+    - key: grantId
+      value: d1d7f5b7-b499-47c1-b34a-dfc67994e1dd
+      description: override UUID
+response:
+  statusCode: 409
+  statusText: Conflict
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "code": "GRANT_REVOKED",
+          "message": "This override was already revoked"
+        }
+      }
+order: 2000

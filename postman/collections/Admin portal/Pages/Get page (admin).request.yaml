@@ -1,0 +1,10 @@
+$kind: http-request
+description: Every translation with both the **draft** (`draftTitle`, `draftBody`) and the **published** copy (`publishedTitle`, `publishedBody`, `publishedAt`). **Permission:** `pages.manage`.
+url: "{{baseUrl}}/api/admin/pages/:slug"
+method: GET
+pathVariables:
+  - key: slug
+    value: privacy-policy
+    description: page slug
+examples: ./.resources/Get page (admin).resources/examples
+order: 3000

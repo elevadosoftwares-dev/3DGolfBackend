@@ -1,0 +1,61 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/payments"
+  method: POST
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "purpose": "retake_fee",
+        "assessmentId": "f89417a0-6754-4807-8878-0a1e067e89e3",
+        "userId": "6ba0d159-e619-4560-b8f7-7edd1eba4062",
+        "amountMinor": 1500,
+        "currency": "GBP",
+        "method": "card",
+        "reference": "POS-5531"
+      }
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "id": "3b3ba367-f4d0-4cd7-8686-97596b1a057b",
+        "purpose": "retake_fee",
+        "status": "paid",
+        "student": {
+          "id": "6ba0d159-e619-4560-b8f7-7edd1eba4062",
+          "email": "sam.new@example.com",
+          "firstName": "Samuel",
+          "lastName": "Player"
+        },
+        "course": {
+          "id": "728ee5c5-99d6-494f-8f5e-9915a32841a8",
+          "slug": "putting-fundamentals",
+          "title": "Putting Fundamentals"
+        },
+        "enrolmentId": "d89c9407-68b9-46c2-80df-1257597af4e3",
+        "assessment": {
+          "id": "f89417a0-6754-4807-8878-0a1e067e89e3",
+          "title": "Putting exam"
+        },
+        "amountMinor": 1500,
+        "currency": "GBP",
+        "method": "card",
+        "reference": "POS-5531",
+        "note": null,
+        "paidAt": "2026-11-26T09:18:15.559Z",
+        "recordedBy": {
+          "id": "5a1eba2b-b79d-44c7-898b-0073083b7aec",
+          "name": "Alex Admin"
+        },
+        "createdAt": "2026-11-26T09:18:15.560Z",
+        "usedFor": null,
+        "voided": null
+      }
+order: 6000

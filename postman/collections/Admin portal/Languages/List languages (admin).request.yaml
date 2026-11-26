@@ -1,0 +1,9 @@
+$kind: http-request
+description: |-
+  All languages including inactive ones, default first. **Permission:** `courses.read`.
+
+  The public **List languages** returns active ones only.
+url: "{{baseUrl}}/api/admin/languages"
+method: GET
+examples: ./.resources/List languages (admin).resources/examples
+order: 1000

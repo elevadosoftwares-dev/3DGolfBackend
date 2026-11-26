@@ -1,0 +1,36 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/email-templates/:key/preview"
+  method: POST
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: key
+      value: payment_received
+      description: template key, e.g. `verification`, `enrolment_confirmed`, `course_expiring`, `certificate_expiring` (see List email templates)
+  body:
+    type: json
+    content: |-
+      {
+        "subject": "Paid {{amount}}",
+        "body": "Thanks {{firstName}} {{oops"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "subject": "Paid £49.00",
+        "body": "Thanks Sam {{oops",
+        "problems": [
+          {
+            "field": "body",
+            "message": "A placeholder is not closed: use {{name}}"
+          }
+        ]
+      }
+order: 2000

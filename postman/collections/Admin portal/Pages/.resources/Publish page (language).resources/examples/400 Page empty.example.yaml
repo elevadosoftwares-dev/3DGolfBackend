@@ -1,0 +1,26 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/pages/:slug/translations/:lang/publish"
+  method: POST
+  pathVariables:
+    - key: slug
+      value: terms
+      description: page slug
+    - key: lang
+      value: en
+      description: language code
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "code": "PAGE_EMPTY",
+          "message": "Add some content before publishing"
+        }
+      }
+order: 2000

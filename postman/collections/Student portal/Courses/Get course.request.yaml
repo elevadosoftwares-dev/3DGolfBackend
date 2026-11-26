@@ -1,0 +1,39 @@
+$kind: http-request
+description: |-
+  The published course in the student's profile language (or the course's fallback language when that isn't live), with progress on every lesson.
+
+  | Param | Type | Default | Rules |
+  |---|---|---|---|
+  | `lang` | string | profile language | another language code, if that language is live for the course |
+
+  Response:
+
+  - `course`: the published snapshot (`title`, `description` Markdown, `coverImage`, `modules[]` → `lessons[]` with `type`, media with signed `url`s, `resources`, `captions`, and `progress` per lesson). `contentLanguage` on each part says which language it is in.
+  - `progress`: `{ completedLessons, totalLessons, percent }`.
+  - `resume`: `{ lessonId, lessonTitle, moduleId, positionSeconds }`: the last lesson opened if unfinished, else the next unfinished one; `null` when the course is complete.
+  - `enrolment`: `{ id, expiresAt, completedAt, grantedAt }`; `version`: `{ id, versionNumber, languageCode, publishedAt }`.
+
+  Media links expire after a few hours; re-fetch on a `403` from a media URL.
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 403 | `NOT_ENROLLED` | no enrolment: show the course page with a buy/contact option |
+  | 403 | `ACCESS_REVOKED` | an admin removed access: "contact support" |
+  | 403 | `ACCESS_EXPIRED` | `details.expiresAt` says when; offer renewal |
+  | 403 | `FORBIDDEN` | not a student account |
+  | 404 | `NOT_FOUND` | course has no live version (or the lesson isn't in it) |
+url: "{{baseUrl}}/api/app/courses/:courseId"
+method: GET
+queryParams:
+  - key: lang
+    value: ""
+    disabled: true
+    description: "optional: read another live language"
+pathVariables:
+  - key: courseId
+    value: "{{courseId}}"
+    description: course UUID
+examples: ./.resources/Get course.resources/examples
+order: 2000

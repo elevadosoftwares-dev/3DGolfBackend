@@ -1,0 +1,32 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/languages"
+  method: POST
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "code": "es",
+        "name": "Spanish",
+        "nativeName": "Español",
+        "isActive": true
+      }
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "code": "es",
+        "name": "Spanish",
+        "nativeName": "Español",
+        "isActive": true,
+        "isDefault": false,
+        "createdAt": "2026-11-26T09:18:13.689Z"
+      }
+order: 1000

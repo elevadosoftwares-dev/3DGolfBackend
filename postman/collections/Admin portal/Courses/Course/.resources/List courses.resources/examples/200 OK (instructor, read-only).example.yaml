@@ -1,0 +1,76 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/courses?page=1&pageSize=5"
+  method: GET
+  queryParams:
+    - key: q
+      value: ""
+      disabled: true
+    - key: status
+      value: ""
+      disabled: true
+    - key: language
+      value: ""
+      disabled: true
+    - key: sort
+      value: ""
+      disabled: true
+    - key: page
+      value: "1"
+    - key: pageSize
+      value: "5"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "data": [
+          {
+            "id": "5d757a49-b408-46e2-943a-6cb2312ca6da",
+            "slug": "level-1-coaching",
+            "status": "published",
+            "title": "Level 1 Coaching Certificate",
+            "fallbackLanguageCode": "en",
+            "languages": [
+              "en"
+            ],
+            "liveVersions": [
+              {
+                "languageCode": "en",
+                "versionNumber": 2,
+                "publishedAt": "2026-11-26T14:48:14.037976+05:30",
+                "hasUnpublishedChanges": true
+              }
+            ],
+            "moduleCount": 2,
+            "lessonCount": 4,
+            "accessDurationDays": 365,
+            "prices": [
+              {
+                "currency": "GBP",
+                "amountMinor": 49900
+              },
+              {
+                "currency": "USD",
+                "amountMinor": 59900
+              }
+            ],
+            "contentUpdatedAt": "2026-11-26T09:18:14.271Z",
+            "firstPublishedAt": "2026-11-26T09:18:13.981Z",
+            "archivedAt": null,
+            "createdAt": "2026-11-26T09:18:13.788Z",
+            "updatedAt": "2026-11-26T09:18:14.271Z"
+          }
+        ],
+        "pagination": {
+          "page": 1,
+          "pageSize": 5,
+          "total": 1,
+          "totalPages": 1
+        }
+      }
+order: 2000

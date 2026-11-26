@@ -1,0 +1,51 @@
+$kind: http-request
+description: |-
+  Starts a new attempt (`201`, `resumed: false`), or returns the open one (`200`, `resumed: true`), so a reload or second tab continues the same attempt. Questions are drawn and shuffled once and fixed for the attempt.
+
+  **Attempt (student view)**: `{ id, assessmentId, attemptNumber, status, startedAt, deadlineAt, submittedAt, timedOut, isRetake, questionCount, remainingSeconds }` plus:
+
+  - `in_progress`: `questions[]` `{ id, type, prompt, points, options: [{ id, label }], answer: { optionIds, text } | null }` in display order. **No correct answers.** Show a countdown from `remainingSeconds` (null = untimed).
+  - submitted, result hidden: `result: null` and `resultMessage` (`pending_review`, or visibility `none` until released).
+  - graded and visible: `result` `{ scorePoints, maxPoints, scorePercent, passingScore, passed, gradedAt }`. With visibility `feedback` or `answers` also `questions[]` with `answer`, `isCorrect`, `pointsAwarded`, `explanation`, `graderComment`; `answers` adds `correctOptionIds`.
+
+  The visibility in force when the attempt **started** applies.
+
+  _The test script saves `{{attemptId}}` and the first question/option._
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 403 | `NOT_ENROLLED` | no enrolment for the course |
+  | 403 | `ACCESS_REVOKED / ACCESS_EXPIRED` | access ended (`details.expiresAt`) |
+  | 404 | `NOT_FOUND` | assessment not in this course |
+  | 409 | `ASSESSMENT_LOCKED` | lessons unfinished |
+  | 409 | `AWAITING_GRADING` | last attempt still being marked |
+  | 409 | `ALREADY_PASSED` | passed already |
+  | 409 | `NO_ATTEMPTS_LEFT` | attempt limit reached |
+  | 409 | `RETAKE_WAITING` | `details.eligibility.nextAvailableAt` |
+  | 409 | `RETAKE_DEADLINE_PASSED` | retake window over |
+  | 409 | `RETAKE_FEE_REQUIRED` | `details.eligibility.retakeFee` |
+  | 409 | `ASSESSMENT_UNAVAILABLE` | not published |
+url: "{{baseUrl}}/api/app/courses/:courseId/assessments/:assessmentId/attempts"
+method: POST
+pathVariables:
+  - key: courseId
+    value: "{{courseId}}"
+    description: course UUID
+  - key: assessmentId
+    value: "{{assessmentId}}"
+    description: assessment UUID
+scripts:
+  - type: afterResponse
+    code: |-
+      // Saves ids so the following requests can use them.
+      if (pm.response.code === 200 || pm.response.code === 201) {
+        const body = pm.response.json();
+        pm.collectionVariables.set('attemptId', body.id);
+        pm.collectionVariables.set('attemptQuestionId', body.questions[0].id);
+        pm.collectionVariables.set('attemptOptionId', body.questions[0].options.length ? body.questions[0].options[0].id : '');
+      }
+    language: text/javascript
+examples: ./.resources/Start attempt.resources/examples
+order: 3000

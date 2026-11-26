@@ -1,0 +1,32 @@
+$kind: http-request
+description: |-
+  The student asks for a certificate to be renewed (the button the certificate expiry emails lead to). Staff see it in the certificate register (filter `renewal=requested`); reissuing the certificate with a new expiry closes it as renewed. Returns the student certificate (`canRequestRenewal: false`, `renewalRequestedAt`).
+
+  | Field | Type | Required | Rules |
+  |---|---|---|---|
+  | `note` | string | null | No | max 1,000 |
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 409 | `RENEWAL_REQUESTED` | already asked; staff haven't answered yet |
+  | 409 | `NO_EXPIRY` | the certificate never expires |
+  | 403 | `CERTIFICATE_REVOKED` | revoked |
+  | 404 | `NOT_FOUND` | not the student's certificate, or replaced |
+url: "{{baseUrl}}/api/app/certificates/:id/renewal-request"
+method: POST
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{certificateId}}"
+    description: certificate UUID
+body:
+  type: json
+  content: |-
+    {
+      "note": "I'd like to book the refresher course."
+    }
+examples: ./.resources/Ask to renew certificate.resources/examples
+order: 4000

@@ -1,0 +1,36 @@
+$kind: http-request
+description: |-
+  **You never build this URL yourself.** Every file in API responses comes with a ready-made `url` (and `downloadUrl` for downloadable lesson resources). Use them directly in `<video src>`, `<track src>`, `<img src>`, `<a href download>`.
+
+  Links expire after about 4 hours (`urlExpiresAt`). If a file fails to load with **403**, re-fetch the course/lesson to get fresh links.
+
+  Supports HTTP `Range` requests, so videos can seek. No `Authorization` header is needed: the signature is the permission.
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 403 | `MEDIA_LINK_EXPIRED` | link expired or was altered; re-fetch the parent resource |
+  | 404 | `NOT_FOUND` | file was deleted |
+url: "{{baseUrl}}/api/media/:id?dl=0"
+method: GET
+queryParams:
+  - key: exp
+    value: ""
+    disabled: true
+    description: expiry, unix seconds
+  - key: dl
+    value: "0"
+    description: 1 = download
+  - key: sig
+    value: ""
+    disabled: true
+    description: signature
+pathVariables:
+  - key: id
+    value: "{{assetId}}"
+    description: asset UUID
+auth:
+  type: noauth
+examples: ./.resources/Get media file (signed link).resources/examples
+order: 5000

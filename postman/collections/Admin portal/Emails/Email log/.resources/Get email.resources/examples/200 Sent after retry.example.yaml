@@ -1,0 +1,98 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/notifications/:id"
+  method: GET
+  pathVariables:
+    - key: id
+      value: c4d32717-82c1-438b-bda4-b6a54dbe631d
+      description: email (notification) UUID
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "id": "c4d32717-82c1-438b-bda4-b6a54dbe631d",
+        "to": "sam.new@example.com",
+        "user": {
+          "id": "6ba0d159-e619-4560-b8f7-7edd1eba4062",
+          "name": "Samuel Player"
+        },
+        "templateKey": "course_announcement",
+        "templateName": "Course announcement",
+        "category": "course",
+        "languageCode": "en",
+        "subject": "Putting Coach Programme: New putting drills",
+        "status": "sent",
+        "skipReason": null,
+        "skipReasonText": null,
+        "attempts": 6,
+        "maxAttempts": 10,
+        "nextAttemptAt": null,
+        "lastError": null,
+        "sentAt": "2026-11-26T09:18:16.335Z",
+        "isTest": false,
+        "sensitive": false,
+        "related": {
+          "type": "announcement",
+          "id": "959759b4-a0d4-4bd7-97db-9dc6caff9e90"
+        },
+        "createdBy": {
+          "id": "abe269ff-824f-4935-a966-13d6d00d7986",
+          "name": "Casey Coach"
+        },
+        "createdAt": "2026-11-26T09:18:16.194Z",
+        "updatedAt": "2026-11-26T09:18:16.335Z",
+        "canRetry": false,
+        "canCancel": false,
+        "body": "Hi Samuel,\n\nThree new drills are in module 2. Try them before Saturday's session.\n\nOpen the course: http://localhost:5173/student/courses/2f89ad0a-b388-4197-9124-ee288e05d6d3\n\nYou can turn off course updates in your account settings.",
+        "bodyHidden": false,
+        "deliveries": [
+          {
+            "id": 36,
+            "attemptedAt": "2026-11-26T08:18:16.321Z",
+            "success": false,
+            "error": "Connection timeout: 421 4.7.0 Try again later",
+            "response": null
+          },
+          {
+            "id": 37,
+            "attemptedAt": "2026-11-26T08:28:16.322Z",
+            "success": false,
+            "error": "Connection timeout: 421 4.7.0 Try again later",
+            "response": null
+          },
+          {
+            "id": 38,
+            "attemptedAt": "2026-11-26T08:38:16.322Z",
+            "success": false,
+            "error": "Connection timeout: 421 4.7.0 Try again later",
+            "response": null
+          },
+          {
+            "id": 39,
+            "attemptedAt": "2026-11-26T08:48:16.322Z",
+            "success": false,
+            "error": "Connection timeout: 421 4.7.0 Try again later",
+            "response": null
+          },
+          {
+            "id": 40,
+            "attemptedAt": "2026-11-26T08:58:16.322Z",
+            "success": false,
+            "error": "Connection timeout: 421 4.7.0 Try again later",
+            "response": null
+          },
+          {
+            "id": 41,
+            "attemptedAt": "2026-11-26T09:18:16.336Z",
+            "success": true,
+            "error": null,
+            "response": null
+          }
+        ]
+      }
+order: 2000

@@ -1,0 +1,10 @@
+$kind: http-request
+description: "**Permission:** `pages.manage`."
+url: "{{baseUrl}}/api/admin/faqs/:id"
+method: DELETE
+pathVariables:
+  - key: id
+    value: "{{faqId}}"
+    description: FAQ UUID
+examples: ./.resources/Delete FAQ.resources/examples
+order: 7000

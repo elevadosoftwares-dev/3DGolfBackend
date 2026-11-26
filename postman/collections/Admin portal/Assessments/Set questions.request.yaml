@@ -1,0 +1,33 @@
+$kind: http-request
+description: |-
+  Replaces the assessment's question list, in order. Questions can come from any bank. **Permission:** `assessments.manage`.
+
+  | Field | Type | Required | Rules |
+  |---|---|---|---|
+  | `questionIds` | uuid[] | Yes | max 500, no repeats |
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 400 | `DUPLICATE_QUESTIONS` | an id appears twice |
+  | 400 | `QUESTION_NOT_FOUND` | unknown ids |
+  | 409 | `NO_QUESTIONS / NOT_ENOUGH_QUESTIONS` | would leave a published assessment unusable |
+url: "{{baseUrl}}/api/admin/assessments/:id/questions"
+method: PUT
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{assessmentId}}"
+    description: assessment UUID
+body:
+  type: json
+  content: |-
+    {
+      "questionIds": [
+        "{{questionId}}"
+      ]
+    }
+examples: ./.resources/Set questions.resources/examples
+order: 5000

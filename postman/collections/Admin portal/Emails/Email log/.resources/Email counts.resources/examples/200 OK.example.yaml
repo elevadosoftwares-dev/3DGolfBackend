@@ -1,0 +1,32 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/notifications/summary"
+  method: GET
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "total": {
+          "queued": 0,
+          "sending": 0,
+          "sent": 34,
+          "failed": 0,
+          "skipped": 0,
+          "cancelled": 1
+        },
+        "lastSevenDays": {
+          "queued": 0,
+          "sending": 0,
+          "sent": 34,
+          "failed": 0,
+          "skipped": 0,
+          "cancelled": 1
+        },
+        "remindersRanAt": "2026-11-26T09:18:16.313Z"
+      }
+order: 1000

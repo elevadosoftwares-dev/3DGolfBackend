@@ -1,0 +1,34 @@
+$kind: http-request
+description: |-
+  Changes when access ends. Works for active and expired enrolments (an expired one becomes active again). **Permission:** `enrolments.manage`.
+
+  Send **exactly one** of:
+
+  | Field | Type | Required | Rules |
+  |---|---|---|---|
+  | `days` | integer | No | 1-3650; added to the current expiry, or to now if it has already passed |
+  | `expiresAt` | string | null | No | ISO 8601 with time zone, e.g. `2027-01-31T23:59:59Z` in the future, or `null` for no expiry |
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 400 | `VALIDATION_ERROR` | both or neither field, or a date in the past |
+  | 409 | `NO_EXPIRY` | `days` on an enrolment that never expires |
+  | 409 | `ENROLMENT_REVOKED` | use **Restore access** |
+url: "{{baseUrl}}/api/admin/enrolments/:id/extend"
+method: POST
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{enrolmentId}}"
+    description: enrolment UUID
+body:
+  type: json
+  content: |-
+    {
+      "days": 30
+    }
+examples: ./.resources/Extend access.resources/examples
+order: 4000

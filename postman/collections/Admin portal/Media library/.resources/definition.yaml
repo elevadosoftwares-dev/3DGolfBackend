@@ -1,0 +1,3 @@
+$kind: collection
+description: Upload and manage videos, PDFs, captions and images. Files are referenced by id from courses and lessons, and served through expiring signed links.
+order: 8000

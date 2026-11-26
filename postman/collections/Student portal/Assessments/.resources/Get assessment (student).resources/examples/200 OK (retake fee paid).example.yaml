@@ -1,0 +1,81 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/app/courses/:courseId/assessments/:assessmentId"
+  method: GET
+  pathVariables:
+    - key: courseId
+      value: 728ee5c5-99d6-494f-8f5e-9915a32841a8
+      description: course UUID
+    - key: assessmentId
+      value: f89417a0-6754-4807-8878-0a1e067e89e3
+      description: assessment UUID
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "id": "f89417a0-6754-4807-8878-0a1e067e89e3",
+        "moduleId": null,
+        "title": "Putting exam",
+        "instructions": null,
+        "isRequired": true,
+        "unlockRule": "always",
+        "passingScore": 70,
+        "timeLimitMinutes": null,
+        "maxAttempts": 3,
+        "questionCount": 1,
+        "resultVisibility": "score",
+        "retake": {
+          "waitHours": null,
+          "windowDays": null,
+          "fee": {
+            "amountMinor": 1500,
+            "currency": "GBP"
+          }
+        },
+        "eligibility": {
+          "status": "retake_available",
+          "canStart": true,
+          "attemptsUsed": 1,
+          "attemptsAllowed": 3,
+          "nextAvailableAt": null,
+          "retakeDeadline": null,
+          "retakeFee": {
+            "amountMinor": 1500,
+            "currency": "GBP"
+          },
+          "feeWaived": false,
+          "feePaid": true,
+          "feeCreditAvailable": true,
+          "grant": null
+        },
+        "bestResult": {
+          "attemptId": "570be0eb-479e-47ff-967b-75814ab0ec1a",
+          "scorePercent": 0,
+          "passed": false
+        },
+        "attempts": [
+          {
+            "id": "570be0eb-479e-47ff-967b-75814ab0ec1a",
+            "attemptNumber": 1,
+            "status": "graded",
+            "isRetake": false,
+            "startedAt": "2026-11-26T09:18:15.539Z",
+            "deadlineAt": null,
+            "submittedAt": "2026-11-26T09:18:15.551Z",
+            "timedOut": false,
+            "result": {
+              "scorePoints": 0,
+              "maxPoints": 1,
+              "scorePercent": 0,
+              "passed": false,
+              "gradedAt": "2026-11-26T09:18:15.550Z"
+            }
+          }
+        ]
+      }
+order: 3000

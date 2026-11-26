@@ -1,0 +1,90 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/attempts/:id/release"
+  method: POST
+  pathVariables:
+    - key: id
+      value: 0df77511-03cb-40aa-ab4a-16fe8b039f34
+      description: attempt UUID
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "id": "0df77511-03cb-40aa-ab4a-16fe8b039f34",
+        "assessment": {
+          "id": "18325fd5-19c3-42ad-931f-43e5833e0873",
+          "title": "Final theory exam",
+          "resultVisibility": "none"
+        },
+        "course": {
+          "id": "728ee5c5-99d6-494f-8f5e-9915a32841a8",
+          "slug": "putting-fundamentals",
+          "title": "Putting Fundamentals"
+        },
+        "student": {
+          "id": "6ba0d159-e619-4560-b8f7-7edd1eba4062",
+          "email": "sam.new@example.com",
+          "firstName": "Samuel",
+          "lastName": "Player"
+        },
+        "enrolmentId": "d89c9407-68b9-46c2-80df-1257597af4e3",
+        "attemptNumber": 1,
+        "isRetake": false,
+        "status": "graded",
+        "startedAt": "2026-11-26T09:18:15.333Z",
+        "deadlineAt": null,
+        "submittedAt": "2026-11-26T09:18:15.344Z",
+        "timedOut": false,
+        "scorePoints": 1,
+        "maxPoints": 1,
+        "scorePercent": 100,
+        "passingScore": 70,
+        "passed": true,
+        "gradedAt": "2026-11-26T09:18:15.344Z",
+        "gradedBy": null,
+        "resultVisibility": "none",
+        "resultsReleasedAt": "2026-11-26T09:18:15.349Z",
+        "retakeFeeStatus": "not_required",
+        "retakeGrantId": null,
+        "retakePaymentId": null,
+        "questions": [
+          {
+            "id": "c797f8b4-776a-468c-b683-a32f8034bca2",
+            "type": "true_false",
+            "prompt": "Grip pressure should be light.",
+            "explanation": null,
+            "points": 1,
+            "options": [
+              {
+                "id": "c00c0c1a-c0cc-48a2-89df-cc8d4bf0af00",
+                "label": "True",
+                "isCorrect": true
+              },
+              {
+                "id": "4ede036e-f172-4ed2-a664-b3288528381b",
+                "label": "False",
+                "isCorrect": false
+              }
+            ],
+            "answer": {
+              "optionIds": [
+                "c00c0c1a-c0cc-48a2-89df-cc8d4bf0af00"
+              ],
+              "text": null,
+              "answeredAt": "2026-11-26T09:18:15.340Z"
+            },
+            "isCorrect": true,
+            "pointsAwarded": 1,
+            "needsGrading": false,
+            "graderComment": null,
+            "gradedBy": null,
+            "gradedAt": "2026-11-26T09:18:15.344Z"
+          }
+        ]
+      }
+order: 1000

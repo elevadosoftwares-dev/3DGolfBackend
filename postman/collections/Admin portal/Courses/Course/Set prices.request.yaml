@@ -1,0 +1,40 @@
+$kind: http-request
+description: |-
+  Replaces all prices. Amounts are integers in **minor units** (pence/cents): 49900 = 499.00. An empty array removes all prices. Prices are not part of published versions; changes apply immediately. **Permission:** `courses.manage`.
+
+  | Field | Type | Required | Rules |
+  |---|---|---|---|
+  | `prices[].currency` | string | Yes | ISO 4217, one of: `GBP`, `USD`, `EUR` (`SUPPORTED_CURRENCIES`) |
+  | `prices[].amountMinor` | integer | Yes | 0-100 000 000 |
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 400 | `UNSUPPORTED_CURRENCY` | currency not enabled |
+  | 400 | `DUPLICATE_CURRENCY` | same currency twice |
+url: "{{baseUrl}}/api/admin/courses/:id/prices"
+method: PUT
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{courseId}}"
+    description: course UUID
+body:
+  type: json
+  content: |-
+    {
+      "prices": [
+        {
+          "currency": "GBP",
+          "amountMinor": 49900
+        },
+        {
+          "currency": "USD",
+          "amountMinor": 59900
+        }
+      ]
+    }
+examples: ./.resources/Set prices.resources/examples
+order: 5000

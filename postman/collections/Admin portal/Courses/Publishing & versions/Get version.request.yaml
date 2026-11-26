@@ -1,0 +1,13 @@
+$kind: http-request
+description: A published version exactly as students saw it, with fresh signed file links. Use it to show "what changed" or to check what a student studied. **Permission:** `courses.read`.
+url: "{{baseUrl}}/api/admin/courses/:id/versions/:versionId"
+method: GET
+pathVariables:
+  - key: id
+    value: "{{courseId}}"
+    description: course UUID
+  - key: versionId
+    value: "{{versionId}}"
+    description: version UUID
+examples: ./.resources/Get version.resources/examples
+order: 5000

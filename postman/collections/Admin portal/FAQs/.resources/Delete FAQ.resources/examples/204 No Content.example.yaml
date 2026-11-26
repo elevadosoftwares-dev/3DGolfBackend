@@ -1,0 +1,15 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/faqs/:id"
+  method: DELETE
+  pathVariables:
+    - key: id
+      value: dfae2b3c-5a31-4440-a93d-37f95b6a7496
+      description: FAQ UUID
+response:
+  statusCode: 204
+  statusText: No Content
+  body:
+    type: text
+    content: ""
+order: 1000

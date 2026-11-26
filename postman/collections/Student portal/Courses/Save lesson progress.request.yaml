@@ -1,0 +1,51 @@
+$kind: http-request
+description: |-
+  Saves where the student is and/or marks the lesson complete. Send at least one field:
+
+  | Field | Type | Required | Rules |
+  |---|---|---|---|
+  | `positionSeconds` | integer | No | 0-86400; current video position |
+  | `durationSeconds` | integer | No | 0-86400; video length from the player |
+  | `completed` | true | No | mark complete (text and PDF lessons have a **Mark as complete** button). `false` is not accepted: completion is never undone |
+
+  **Video lessons complete automatically** once `positionSeconds` reaches 90% of `durationSeconds`. Rewatching later keeps them complete and still saves the position.
+
+  Suggested player behaviour: save every 15-30 s while playing, on pause, on seek and on `pagehide` (`navigator.sendBeacon` cannot send the auth header, so use `fetch(..., { keepalive: true })`).
+
+  Response: `lesson` `{ id, progress }`, the course `progress`, `courseCompletedAt` (set when the last lesson is completed: show the completion screen), and `certificateIssued` (`{ id, number }` when this save earned the course certificate, otherwise `null`).
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 400 | `VALIDATION_ERROR` | no fields, or out of range |
+  | 403 | `NOT_ENROLLED` | no enrolment: show the course page with a buy/contact option |
+  | 403 | `ACCESS_REVOKED` | an admin removed access: "contact support" |
+  | 403 | `ACCESS_EXPIRED` | `details.expiresAt` says when; offer renewal |
+  | 403 | `FORBIDDEN` | not a student account |
+  | 404 | `NOT_FOUND` | course has no live version (or the lesson isn't in it) |
+url: "{{baseUrl}}/api/app/courses/:courseId/lessons/:lessonId/progress"
+method: PUT
+headers:
+  Content-Type: application/json
+queryParams:
+  - key: lang
+    value: ""
+    disabled: true
+    description: "optional: read another live language"
+pathVariables:
+  - key: courseId
+    value: "{{courseId}}"
+    description: course UUID
+  - key: lessonId
+    value: "{{lessonId}}"
+    description: lesson UUID (stable across versions)
+body:
+  type: json
+  content: |-
+    {
+      "positionSeconds": 312,
+      "durationSeconds": 600
+    }
+examples: ./.resources/Save lesson progress.resources/examples
+order: 4000

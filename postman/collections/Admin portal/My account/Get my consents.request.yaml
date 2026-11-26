@@ -1,0 +1,6 @@
+$kind: http-request
+description: Latest decision for each consent type, plus the `current` terms and privacy policy versions. If the accepted `version` of `terms` or `privacy_policy` is older than `current`, ask the user to accept the new version (**Record consent**).
+url: "{{baseUrl}}/api/admin/me/consents"
+method: GET
+examples: ./.resources/Get my consents.resources/examples
+order: 12000

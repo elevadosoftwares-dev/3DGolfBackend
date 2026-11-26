@@ -1,0 +1,24 @@
+$kind: http-request
+description: |-
+  Send every FAQ id once, in the new order. Returns the list. **Permission:** `pages.manage`.
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 400 | `ORDER_MISMATCH` | ids missing or duplicated |
+url: "{{baseUrl}}/api/admin/faqs/order"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "faqIds": [
+        "{{faqId}}",
+        "<other faq id>"
+      ]
+    }
+examples: ./.resources/Reorder FAQs.resources/examples
+order: 6000
