@@ -23,6 +23,8 @@ const assessmentModule = require("./modules/assessments/assessments.routes");
 const { paymentRoutes } = require("./modules/payments/payments.routes");
 const certificateModule = require("./modules/certificates/certificates.routes");
 const notificationModule = require("./modules/notifications/notifications.routes");
+const storeModule = require("./modules/store/store.routes");
+const { webhookRoutes } = require("./modules/store/webhook");
 
 const app = express();
 
@@ -32,12 +34,15 @@ app.use(helmet());
 // Expose the file name of CSV downloads to the admin panel.
 app.use(cors({ origin: env.corsOrigins, exposedHeaders: ["Content-Disposition"] }));
 // Pages and lessons can hold long Markdown, so allow up to 1 MB of JSON.
+// Stripe needs the raw body to check its signature, so the webhook comes before express.json.
+app.use("/api/webhooks/stripe", webhookRoutes);
 app.use(express.json({ limit: "1mb" }));
 
 app.get("/health", (req, res) => res.json({ status: "ok" }));
 
 // ---- Public (no login) ----------------------------------------------------
 app.use("/api/public/certificates", certificateModule.publicRoutes);
+app.use("/api/public/catalog", storeModule.publicRoutes);
 app.use("/api/public", publicRoutes);
 // Media files behind expiring signed links (the signature is the permission).
 app.use("/api/media", mediaServeRoutes);
@@ -52,6 +57,8 @@ app.use("/api/app/courses/:courseId/announcements", studentOnly, notificationMod
 app.use("/api/app/courses", studentOnly, learningRoutes);
 app.use("/api/app/certificates", studentOnly, certificateModule.studentRoutes);
 app.use("/api/app/attempts", studentOnly, assessmentModule.studentAttemptRoutes);
+app.use("/api/app/checkout", studentOnly, storeModule.checkoutRoutes);
+app.use("/api/app/orders", studentOnly, storeModule.studentOrderRoutes);
 
 // ---- Admin portal (admins and instructors) --------------------------------
 const adminOnly = [authenticate, requireStaff];
@@ -73,6 +80,8 @@ app.use("/api/admin/question-banks", adminOnly, assessmentModule.bankRoutes);
 app.use("/api/admin/assessments", adminOnly, assessmentModule.assessmentRoutes);
 app.use("/api/admin/attempts", adminOnly, assessmentModule.attemptRoutes);
 app.use("/api/admin/payments", adminOnly, paymentRoutes);
+app.use("/api/admin/orders", adminOnly, storeModule.adminOrderRoutes);
+app.use("/api/admin/coupons", adminOnly, storeModule.adminCouponRoutes);
 app.use("/api/admin/certificate-templates", adminOnly, certificateModule.templateRoutes);
 app.use("/api/admin/certificates", adminOnly, certificateModule.adminRoutes);
 app.use("/api/admin/email-templates", adminOnly, notificationModule.templateRoutes);

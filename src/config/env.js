@@ -44,6 +44,16 @@ const schema = z.object({
   // ISO 4217 codes admins may price courses in. Change once the payment gateway is chosen.
   SUPPORTED_CURRENCIES: z.string().default("GBP,USD,EUR"),
 
+  // Online payments (Stripe Checkout). Without a secret key the store shows courses but
+  // checkout is turned off. Use test keys (sk_test_…) outside production.
+  STRIPE_SECRET_KEY: z.string().optional(),
+  // Signing secret of the webhook endpoint (whsec_…): Stripe dashboard, or `stripe listen`.
+  STRIPE_WEBHOOK_SECRET: z.string().optional(),
+  // Let Stripe Tax calculate tax at checkout (needs Stripe Tax set up in the dashboard).
+  STRIPE_AUTOMATIC_TAX: z.enum(["true", "false"]).default("false"),
+  // Development only: checkout skips Stripe and marks the order paid at once. Ignored in production.
+  PAYMENTS_TEST_MODE: z.enum(["true", "false"]).default("false"),
+
   MAIL_TRANSPORT: z.enum(["console", "smtp"]).default("console"),
   MAIL_FROM: z.string().default("3D Golf <no-reply@example.com>"),
   SMTP_HOST: z.string().optional(),
@@ -70,6 +80,11 @@ const env = parsed.data;
 env.corsOrigins = env.CORS_ORIGINS.split(",").map((o) => o.trim()).filter(Boolean);
 env.isProduction = env.NODE_ENV === "production";
 env.supportedCurrencies = env.SUPPORTED_CURRENCIES.split(",").map((c) => c.trim().toUpperCase()).filter(Boolean);
+env.stripeEnabled = Boolean(env.STRIPE_SECRET_KEY);
+env.paymentsTestMode = env.PAYMENTS_TEST_MODE === "true" && !env.isProduction;
+if (env.PAYMENTS_TEST_MODE === "true" && env.isProduction) {
+  console.warn("PAYMENTS_TEST_MODE is ignored in production.");
+}
 env.certificateVerifyUrl = (env.CERTIFICATE_VERIFY_URL ?? `${env.USER_APP_URL}/verify`).replace(/\/+$/, "");
 env.storageLocalDir =path.resolve(__dirname, "../..", env.STORAGE_LOCAL_DIR);
 

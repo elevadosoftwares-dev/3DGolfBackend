@@ -136,6 +136,7 @@ async function loadDraft(db, courseId, { forUpdate = false } = {}) {
         type: l.type,
         position: l.position,
         estimatedMinutes: l.estimated_minutes,
+        isPreview: l.is_preview,
         translations: toObject(lessonTrBy.get(l.id), (t) => ({
           title: t.title,
           summary: t.summary,

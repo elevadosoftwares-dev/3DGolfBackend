@@ -246,7 +246,7 @@ router.patch(
   manage,
   validate({
     params: p.lesson,
-    body: z.object({ type: lessonType, estimatedMinutes, moduleId: f.uuid }).partial().strict(),
+    body: z.object({ type: lessonType, estimatedMinutes, moduleId: f.uuid, isPreview: z.boolean() }).partial().strict(),
   }),
   async (req, res) => {
     const { id, lessonId } = req.valid.params;
