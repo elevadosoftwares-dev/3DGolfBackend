@@ -3,6 +3,7 @@ const env = require("../../config/env");
 const { paginated } = require("../../lib/http");
 const { AppError, badRequest, conflict, notFound } = require("../../lib/errors");
 const { loadDraft } = require("./draft");
+const { catchUpCompletion } = require("../enrolments/completion");
 const { buildSnapshot, snapshotAssetIds, hydrateSnapshot } = require("./snapshot");
 const {
   assertLanguageActive,
@@ -433,6 +434,8 @@ async function publishCourse(actor, id, { languages, changeNote }, ctx) {
       "UPDATE courses SET status = 'published', first_published_at = COALESCE(first_published_at, NOW()) WHERE id = $1",
       [id]
     );
+    // Lessons removed in this version may leave students with everything done.
+    await catchUpCompletion(db, { courseId: id });
     await auditCourse(db, actor, "course.published", id, {
       before: { status: draft.status },
       after: {

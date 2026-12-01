@@ -1,0 +1,42 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/media/:id"
+  method: PATCH
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: id
+      value: 52391449-740d-4cde-828e-eb7e80c82235
+      description: asset UUID
+  body:
+    type: json
+    content: |-
+      {
+        "languageCode": "en"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "id": "52391449-740d-4cde-828e-eb7e80c82235",
+        "kind": "document",
+        "title": "Grip checklist",
+        "originalName": "grip-checklist.pdf",
+        "mimeType": "application/pdf",
+        "sizeBytes": 2019,
+        "languageCode": "en",
+        "folder": null,
+        "url": "http://192.168.0.11:8001/api/media/52391449-740d-4cde-828e-eb7e80c82235?exp=1796118300&dl=0&sig=<signature>",
+        "urlExpiresAt": "2026-12-01T09:45:00.000Z",
+        "uploadedBy": {
+          "id": "e0a4f678-68d8-45ae-89a7-1aa78ceb10ae",
+          "name": "Alex Admin"
+        },
+        "createdAt": "2026-12-01T05:40:54.413Z"
+      }
+order: 2000

@@ -38,11 +38,11 @@ response:
       {
         "data": [
           {
-            "id": "c4d32717-82c1-438b-bda4-b6a54dbe631d",
-            "to": "sam.new@example.com",
+            "id": "15294357-0109-4783-bda9-2a521670888f",
+            "to": "robin.green@example.com",
             "user": {
-              "id": "6ba0d159-e619-4560-b8f7-7edd1eba4062",
-              "name": "Samuel Player"
+              "id": "d74f3eb7-be12-48f9-9bcd-bb6ce123b251",
+              "name": "Robin Green"
             },
             "templateKey": "course_announcement",
             "templateName": "Course announcement",
@@ -61,14 +61,14 @@ response:
             "sensitive": false,
             "related": {
               "type": "announcement",
-              "id": "959759b4-a0d4-4bd7-97db-9dc6caff9e90"
+              "id": "27fd6082-6e5f-4d7f-94d0-1e8f56ec6c7f"
             },
             "createdBy": {
-              "id": "abe269ff-824f-4935-a966-13d6d00d7986",
+              "id": "35232450-d6e7-42e0-9ad0-430fdeb14138",
               "name": "Casey Coach"
             },
-            "createdAt": "2026-11-26T09:18:16.194Z",
-            "updatedAt": "2026-11-26T09:18:16.321Z",
+            "createdAt": "2026-12-01T05:40:56.731Z",
+            "updatedAt": "2026-12-01T05:40:56.856Z",
             "canRetry": true,
             "canCancel": false
           }

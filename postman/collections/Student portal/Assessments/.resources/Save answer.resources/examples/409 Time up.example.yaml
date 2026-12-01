@@ -6,10 +6,10 @@ request:
     Content-Type: application/json
   pathVariables:
     - key: id
-      value: d4ef8f14-1782-46b1-843b-3d759ea2b47d
+      value: 3a8d4d7b-b633-4986-bcb6-ea68f051936a
       description: attempt UUID
     - key: questionId
-      value: 27e7ebcc-25a4-4d80-b880-dc85a64725ed
+      value: 18a0bf95-e412-494f-9966-20500923c62f
       description: question id from the attempt
   body:
     type: json

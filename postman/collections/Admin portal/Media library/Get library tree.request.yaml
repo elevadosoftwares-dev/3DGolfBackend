@@ -1,0 +1,14 @@
+$kind: http-request
+description: |-
+  Every language place, Shared and all folders, with counts, for the library's side tree. **Permission:** `courses.read`.
+
+  **Where files live.** The library is filed by language: each language has its own place (`languageCode`), and **Shared** (`languageCode: null`) holds files for every language (logos, diagrams, course covers). Folders (up to 5 levels) sit inside a place and keep its language. A lesson in a language may only use files from that language or Shared (`WRONG_LANGUAGE`); caption files follow the **subtitle** language.
+
+  Response: `{ languages: [{ code, name, nativeName, isActive, isDefault, fileCount, rootFileCount, folderCount }], shared: { fileCount, rootFileCount, folderCount }, folders: [Folder] }`.
+
+  - `fileCount`: all files in the place; `rootFileCount`: files at its top level (in no folder); `folderCount`: top-level folders.
+  - **Folder**: `{ id, parentId, languageCode, name, fileCount, folderCount, createdAt, updatedAt }`. The list is flat; build the tree from `parentId` (null = top level of its language).
+url: "{{baseUrl}}/api/admin/media/folders"
+method: GET
+examples: ./.resources/Get library tree.resources/examples
+order: 1000

@@ -12,25 +12,25 @@ response:
     content: |-
       [
         {
-          "id": "5b58e945-eb97-4a17-9272-a879a682559c",
+          "id": "e1ca5634-f0aa-46c3-aef5-ddce767b392e",
           "slug": "privacy-policy",
           "isSystem": true,
           "translations": [],
-          "updatedAt": "2026-11-26T09:18:03.926Z"
+          "updatedAt": "2026-12-01T05:40:44.571Z"
         },
         {
-          "id": "b4ee5fed-41f4-47dc-a72d-42dc97efcbe5",
+          "id": "63379a0b-54eb-493d-b669-afdc3d681a3e",
           "slug": "refund-policy",
           "isSystem": true,
           "translations": [],
-          "updatedAt": "2026-11-26T09:18:03.926Z"
+          "updatedAt": "2026-12-01T05:40:44.571Z"
         },
         {
-          "id": "548fb5d0-f164-444f-a209-74c934addfe1",
+          "id": "93805247-e7ee-4d97-af4e-0fae85306249",
           "slug": "terms",
           "isSystem": true,
           "translations": [],
-          "updatedAt": "2026-11-26T09:18:03.926Z"
+          "updatedAt": "2026-12-01T05:40:44.571Z"
         }
       ]
 order: 1000

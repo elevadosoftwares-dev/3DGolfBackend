@@ -6,7 +6,7 @@ request:
     Content-Type: application/json
   pathVariables:
     - key: id
-      value: d8aee7cc-6bf2-46ee-99de-6db6a7570b0f
+      value: 652845c2-b4c0-495e-927f-1495c0b1e80e
       description: payment UUID
   body:
     type: json
@@ -23,38 +23,38 @@ response:
     type: json
     content: |-
       {
-        "id": "d8aee7cc-6bf2-46ee-99de-6db6a7570b0f",
+        "id": "652845c2-b4c0-495e-927f-1495c0b1e80e",
         "purpose": "course",
         "status": "voided",
         "student": {
-          "id": "64543ffe-9099-47c4-85db-0e8ffd87d932",
+          "id": "749833e4-1af2-47ca-9a58-4bd8db709ee8",
           "email": "alex.buyer@example.com",
           "firstName": "Alex",
           "lastName": "Buyer"
         },
         "course": {
-          "id": "728ee5c5-99d6-494f-8f5e-9915a32841a8",
+          "id": "1a24c351-9c2a-4635-9542-d5e76b1a6be1",
           "slug": "putting-fundamentals",
           "title": "Putting Fundamentals"
         },
-        "enrolmentId": "19170dcf-32a0-4e5a-9d8a-730b7b563bcc",
+        "enrolmentId": "746334db-f982-4a90-bbd0-624b11601cec",
         "assessment": null,
         "amountMinor": 4900,
         "currency": "GBP",
         "method": "card",
         "reference": null,
         "note": null,
-        "paidAt": "2026-11-26T09:18:15.479Z",
+        "paidAt": "2026-12-01T05:40:56.041Z",
         "recordedBy": {
-          "id": "5a1eba2b-b79d-44c7-898b-0073083b7aec",
+          "id": "e0a4f678-68d8-45ae-89a7-1aa78ceb10ae",
           "name": "Alex Admin"
         },
-        "createdAt": "2026-11-26T09:18:15.480Z",
+        "createdAt": "2026-12-01T05:40:56.041Z",
         "usedFor": null,
         "voided": {
-          "at": "2026-11-26T09:18:15.492Z",
+          "at": "2026-12-01T05:40:56.052Z",
           "by": {
-            "id": "5a1eba2b-b79d-44c7-898b-0073083b7aec",
+            "id": "e0a4f678-68d8-45ae-89a7-1aa78ceb10ae",
             "name": "Alex Admin"
           },
           "reason": "Entered twice"

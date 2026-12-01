@@ -1,6 +1,6 @@
 $kind: http-example
 request:
-  url: "{{baseUrl}}/api/admin/attempts?userId=6ba0d159-e619-4560-b8f7-7edd1eba4062&courseId=728ee5c5-99d6-494f-8f5e-9915a32841a8&sort=newest&page=1&pageSize=20"
+  url: "{{baseUrl}}/api/admin/attempts?userId=4cd3ddcb-2a99-4dd6-a6e8-0fcdacefd3f9&courseId=1a24c351-9c2a-4635-9542-d5e76b1a6be1&sort=newest&page=1&pageSize=20"
   method: GET
   queryParams:
     - key: status
@@ -10,9 +10,9 @@ request:
       value: ""
       disabled: true
     - key: userId
-      value: 6ba0d159-e619-4560-b8f7-7edd1eba4062
+      value: 4cd3ddcb-2a99-4dd6-a6e8-0fcdacefd3f9
     - key: courseId
-      value: 728ee5c5-99d6-494f-8f5e-9915a32841a8
+      value: 1a24c351-9c2a-4635-9542-d5e76b1a6be1
     - key: q
       value: ""
       disabled: true
@@ -33,39 +33,39 @@ response:
       {
         "data": [
           {
-            "id": "01beef72-3945-47b5-a103-18286e200c9a",
+            "id": "2b18bebe-b553-431b-9d0e-d81da8af04d4",
             "assessment": {
-              "id": "0431a000-5a6c-4540-8956-cdfcdb4b70ea",
+              "id": "86577ec4-86f8-4ebe-9487-024adbfd4953",
               "title": "Set-up check",
               "resultVisibility": "feedback"
             },
             "course": {
-              "id": "728ee5c5-99d6-494f-8f5e-9915a32841a8",
+              "id": "1a24c351-9c2a-4635-9542-d5e76b1a6be1",
               "slug": "putting-fundamentals",
               "title": "Putting Fundamentals"
             },
             "student": {
-              "id": "6ba0d159-e619-4560-b8f7-7edd1eba4062",
+              "id": "4cd3ddcb-2a99-4dd6-a6e8-0fcdacefd3f9",
               "email": "sam.new@example.com",
               "firstName": "Samuel",
               "lastName": "Player"
             },
-            "enrolmentId": "d89c9407-68b9-46c2-80df-1257597af4e3",
+            "enrolmentId": "7d0e9572-7738-40a9-8979-9c0d624d5545",
             "attemptNumber": 1,
             "isRetake": false,
             "status": "graded",
-            "startedAt": "2026-11-26T09:18:15.091Z",
-            "deadlineAt": "2026-11-26T09:33:15.094Z",
-            "submittedAt": "2026-11-26T09:18:15.139Z",
+            "startedAt": "2026-12-01T05:40:55.690Z",
+            "deadlineAt": "2026-12-01T05:55:55.691Z",
+            "submittedAt": "2026-12-01T05:40:55.732Z",
             "timedOut": false,
             "scorePoints": 8,
             "maxPoints": 11,
             "scorePercent": 72.73,
             "passingScore": 75,
             "passed": false,
-            "gradedAt": "2026-11-26T09:18:15.293Z",
+            "gradedAt": "2026-12-01T05:40:55.870Z",
             "gradedBy": {
-              "id": "5a1eba2b-b79d-44c7-898b-0073083b7aec",
+              "id": "e0a4f678-68d8-45ae-89a7-1aa78ceb10ae",
               "name": "Alex Admin"
             },
             "resultVisibility": "feedback",
@@ -75,42 +75,42 @@ response:
             "retakePaymentId": null
           },
           {
-            "id": "d4ef8f14-1782-46b1-843b-3d759ea2b47d",
+            "id": "3a8d4d7b-b633-4986-bcb6-ea68f051936a",
             "assessment": {
-              "id": "0431a000-5a6c-4540-8956-cdfcdb4b70ea",
+              "id": "86577ec4-86f8-4ebe-9487-024adbfd4953",
               "title": "Set-up check",
               "resultVisibility": "feedback"
             },
             "course": {
-              "id": "728ee5c5-99d6-494f-8f5e-9915a32841a8",
+              "id": "1a24c351-9c2a-4635-9542-d5e76b1a6be1",
               "slug": "putting-fundamentals",
               "title": "Putting Fundamentals"
             },
             "student": {
-              "id": "6ba0d159-e619-4560-b8f7-7edd1eba4062",
+              "id": "4cd3ddcb-2a99-4dd6-a6e8-0fcdacefd3f9",
               "email": "sam.new@example.com",
               "firstName": "Samuel",
               "lastName": "Player"
             },
-            "enrolmentId": "d89c9407-68b9-46c2-80df-1257597af4e3",
+            "enrolmentId": "7d0e9572-7738-40a9-8979-9c0d624d5545",
             "attemptNumber": 2,
             "isRetake": true,
             "status": "graded",
-            "startedAt": "2026-11-26T09:18:15.261Z",
-            "deadlineAt": "2026-11-26T09:13:15.274Z",
-            "submittedAt": "2026-11-26T09:13:15.274Z",
+            "startedAt": "2026-12-01T05:40:55.839Z",
+            "deadlineAt": "2026-12-01T05:35:55.852Z",
+            "submittedAt": "2026-12-01T05:35:55.852Z",
             "timedOut": true,
             "scorePoints": 0,
             "maxPoints": 11,
             "scorePercent": 0,
             "passingScore": 75,
             "passed": false,
-            "gradedAt": "2026-11-26T09:18:15.287Z",
+            "gradedAt": "2026-12-01T05:40:55.863Z",
             "gradedBy": null,
             "resultVisibility": "feedback",
             "resultsReleasedAt": null,
             "retakeFeeStatus": "not_required",
-            "retakeGrantId": "eac07369-cce7-4fa0-af75-a59111f93f1b",
+            "retakeGrantId": "c1ede5a5-13dd-47b4-b046-4acecb0ca38e",
             "retakePaymentId": null
           }
         ],

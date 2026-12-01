@@ -8,10 +8,13 @@ const { signedMediaUrl } = require("../../lib/mediaUrls");
 const { audit } = require("../../lib/audit");
 const { paginated } = require("../../lib/http");
 const { AppError, badRequest, notFound } = require("../../lib/errors");
+const { resolvePlace } = require("./folders.service");
 
 const COLUMNS = `a.id, a.kind, a.title, a.original_name, a.mime_type, a.size_bytes, a.storage_key,
-  a.created_at, u.id AS uploader_id, u.first_name || ' ' || u.last_name AS uploader_name`;
-const FROM = "FROM media_assets a LEFT JOIN users u ON u.id = a.uploaded_by";
+  a.created_at, a.language_code, a.folder_id, mf.name AS folder_name,
+  u.id AS uploader_id, u.first_name || ' ' || u.last_name AS uploader_name`;
+const FROM = `FROM media_assets a LEFT JOIN users u ON u.id = a.uploaded_by
+  LEFT JOIN media_folders mf ON mf.id = a.folder_id`;
 
 /** API shape of a media asset, with a short-lived link to view it. */
 function toAsset(row) {
@@ -23,6 +26,9 @@ function toAsset(row) {
     originalName: row.original_name,
     mimeType: row.mime_type,
     sizeBytes: Number(row.size_bytes),
+    // null = Shared (lessons in any language may use it)
+    languageCode: row.language_code ?? null,
+    folder: row.folder_id ? { id: row.folder_id, name: row.folder_name } : null,
     url: link.url,
     urlExpiresAt: link.expiresAt,
     uploadedBy: row.uploader_id ? { id: row.uploader_id, name: row.uploader_name } : null,
@@ -48,8 +54,11 @@ function cleanFileName(name) {
  * Stores an uploaded file. `file` comes from multer (already on disk in the temp folder).
  * The type is detected from the content; `expectedKind` optionally restricts it.
  */
-async function createAsset(actor, file, { title, expectedKind, purpose = "content" }, ctx) {
+async function createAsset(actor, file, { title, expectedKind, purpose = "content", languageCode = null, folderId = null }, ctx) {
   try {
+    // Where it goes in the library; checked before the file is stored.
+    const place =
+      purpose === "content" ? await resolvePlace({ query }, { languageCode, folderId }) : { languageCode: null, folderId: null };
     const type = await detectFileType(file.path);
     if (!type) {
       throw badRequest(
@@ -71,9 +80,9 @@ async function createAsset(actor, file, { title, expectedKind, purpose = "conten
 
     const insert = async (db) => {
       await db.query(
-        `INSERT INTO media_assets (id, kind, original_name, mime_type, size_bytes, storage_driver, storage_key, title, uploaded_by, purpose)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)`,
-        [id, type.kind, cleanFileName(file.originalname), type.mimeType, file.size, storage.name, key, title || null, actor.id, purpose]
+        `INSERT INTO media_assets (id, kind, original_name, mime_type, size_bytes, storage_driver, storage_key, title, uploaded_by, purpose, language_code, folder_id)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)`,
+        [id, type.kind, cleanFileName(file.originalname), type.mimeType, file.size, storage.name, key, title || null, actor.id, purpose, place.languageCode, place.folderId]
       );
       const asset = await getAssetRow(db, id);
       await audit(db, {
@@ -81,7 +90,7 @@ async function createAsset(actor, file, { title, expectedKind, purpose = "conten
         action: "media.uploaded",
         entityType: "media",
         entityId: id,
-        after: { kind: asset.kind, purpose, originalName: asset.original_name, sizeBytes: file.size },
+        after: { kind: asset.kind, purpose, originalName: asset.original_name, sizeBytes: file.size, languageCode: place.languageCode, folderId: place.folderId },
         ctx,
       });
       return toAsset(asset);
@@ -102,9 +111,29 @@ async function getAssetRow(db, id) {
   return rows[0];
 }
 
-async function listAssets({ kind, q, page, pageSize }) {
+/**
+ * Library files. `language`: a language code or "shared"; `folderId`: a folder, or "root"
+ * for files directly in the language (in no folder). Without `folderId`, files in every
+ * folder of the language are listed (e.g. a search). `usableIn`: only files a lesson in
+ * that language may use (that language or Shared).
+ */
+async function listAssets({ kind, q, language, folderId, usableIn, page, pageSize }) {
   const where = ["a.purpose = 'content'"];
   const values = [];
+  if (language === "shared") where.push("a.language_code IS NULL");
+  else if (language) {
+    values.push(language);
+    where.push(`a.language_code = $${values.length}`);
+  }
+  if (usableIn) {
+    values.push(usableIn);
+    where.push(`(a.language_code IS NULL OR a.language_code = $${values.length})`);
+  }
+  if (folderId === "root") where.push("a.folder_id IS NULL");
+  else if (folderId) {
+    values.push(folderId);
+    where.push(`a.folder_id = $${values.length}`);
+  }
   if (kind) {
     values.push(kind);
     where.push(`a.kind = $${values.length}`);
@@ -127,12 +156,12 @@ async function listAssets({ kind, q, page, pageSize }) {
 /** Where an asset is used: draft lessons, course covers and published versions. */
 async function getUsage(db, id) {
   const { rows } = await db.query(
-    `SELECT DISTINCT c.id AS course_id, c.slug, l.id AS lesson_id, x.language_code, x.role
+    `SELECT DISTINCT c.id AS course_id, c.slug, l.id AS lesson_id, x.language_code, x.role, x.caption_language_code
      FROM (
-       SELECT lesson_id, language_code, 'video' AS role FROM lesson_translations WHERE video_id = $1
-       UNION ALL SELECT lesson_id, language_code, 'document' FROM lesson_translations WHERE document_id = $1
-       UNION ALL SELECT lesson_id, language_code, 'resource' FROM lesson_resources WHERE asset_id = $1
-       UNION ALL SELECT lesson_id, language_code, 'caption' FROM lesson_captions WHERE asset_id = $1
+       SELECT lesson_id, language_code, 'video' AS role, NULL::varchar AS caption_language_code FROM lesson_translations WHERE video_id = $1
+       UNION ALL SELECT lesson_id, language_code, 'document', NULL FROM lesson_translations WHERE document_id = $1
+       UNION ALL SELECT lesson_id, language_code, 'resource', NULL FROM lesson_resources WHERE asset_id = $1
+       UNION ALL SELECT lesson_id, language_code, 'caption', caption_language_code FROM lesson_captions WHERE asset_id = $1
      ) x
      JOIN lessons l ON l.id = x.lesson_id
      JOIN course_modules m ON m.id = l.module_id
@@ -162,6 +191,7 @@ async function getUsage(db, id) {
       lessonId: r.lesson_id,
       languageCode: r.language_code,
       usedAs: r.role,
+      ...(r.role === "caption" && { captionLanguageCode: r.caption_language_code }),
     })),
     courseCovers: covers.rows.map((r) => ({ courseId: r.id, courseSlug: r.slug })),
     publishedVersions: versions.rows[0].n,
@@ -174,15 +204,59 @@ async function getAsset(id) {
   return { ...toAsset(row), usage: await getUsage({ query }, id) };
 }
 
-async function updateAsset(actor, id, { title }, ctx) {
+/**
+ * Draft lessons that use the file in a language other than `languageCode` (moving it
+ * there would break them). Published versions keep their own reference, so they don't count.
+ */
+async function lessonsInOtherLanguages(db, id, languageCode) {
+  const usage = await getUsage(db, id);
+  return usage.lessons.filter((l) => (l.usedAs === "caption" ? l.captionLanguageCode : l.languageCode) !== languageCode);
+}
+
+/** Renames (`title`) and/or moves a file (`folderId`, or `languageCode` for a language's top level). */
+async function updateAsset(actor, id, input, ctx) {
   return withTransaction(async (db) => {
     const before = await getAssetRow(db, id);
     if (!before) throw notFound("File not found");
-    await db.query("UPDATE media_assets SET title = $2 WHERE id = $1", [id, title || null]);
-    await audit(db, {
-      actor, action: "media.updated", entityType: "media", entityId: id,
-      before: { title: before.title }, after: { title: title || null }, ctx,
-    });
+    const changes = {};
+    if (input.title !== undefined) changes.title = input.title || null;
+    if (input.folderId !== undefined || input.languageCode !== undefined) {
+      const place = await resolvePlace(db, { languageCode: input.languageCode ?? null, folderId: input.folderId ?? null });
+      if (place.languageCode !== null && place.languageCode !== before.language_code) {
+        const blocking = await lessonsInOtherLanguages(db, id, place.languageCode);
+        if (blocking.length) {
+          throw new AppError(
+            409,
+            "ASSET_LANGUAGE_IN_USE",
+            "Lessons in another language use this file. Choose a different file in those lessons first, or move it to Shared.",
+            { lessons: blocking }
+          );
+        }
+      }
+      changes.language_code = place.languageCode;
+      changes.folder_id = place.folderId;
+    }
+    const keys = Object.keys(changes);
+    if (keys.length) {
+      await db.query(
+        `UPDATE media_assets SET ${keys.map((k, i) => `${k} = $${i + 2}`).join(", ")} WHERE id = $1`,
+        [id, ...keys.map((k) => changes[k])]
+      );
+      const moved = "folder_id" in changes;
+      await audit(db, {
+        actor,
+        action: moved ? "media.moved" : "media.updated",
+        entityType: "media",
+        entityId: id,
+        before: { title: before.title, languageCode: before.language_code, folderId: before.folder_id },
+        after: {
+          title: "title" in changes ? changes.title : before.title,
+          languageCode: moved ? changes.language_code : before.language_code,
+          folderId: moved ? changes.folder_id : before.folder_id,
+        },
+        ctx,
+      });
+    }
     return toAsset(await getAssetRow(db, id));
   });
 }

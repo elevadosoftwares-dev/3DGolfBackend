@@ -18,7 +18,7 @@ response:
     type: json
     content: |-
       {
-        "id": "5b58e945-eb97-4a17-9272-a879a682559c",
+        "id": "e1ca5634-f0aa-46c3-aef5-ddce767b392e",
         "slug": "privacy-policy",
         "isSystem": true,
         "translations": [
@@ -28,13 +28,13 @@ response:
             "draftBody": "## Who we are\n\n3D Golf Decoded ... \n\n## What we collect\n\n...",
             "publishedTitle": "Privacy policy",
             "publishedBody": "## Who we are\n\n3D Golf Decoded ... \n\n## What we collect\n\n...",
-            "publishedAt": "2026-11-26T09:18:14.305Z",
+            "publishedAt": "2026-12-01T05:40:55.121Z",
             "isPublished": true,
             "hasUnpublishedChanges": false,
-            "updatedAt": "2026-11-26T09:18:14.305Z"
+            "updatedAt": "2026-12-01T05:40:55.121Z"
           }
         ],
-        "createdAt": "2026-11-26T09:18:03.926Z",
-        "updatedAt": "2026-11-26T09:18:03.926Z"
+        "createdAt": "2026-12-01T05:40:44.571Z",
+        "updatedAt": "2026-12-01T05:40:44.571Z"
       }
 order: 1000

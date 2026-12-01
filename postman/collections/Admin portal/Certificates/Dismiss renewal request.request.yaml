@@ -4,7 +4,7 @@ description: |-
 
   | Field | Type | Required | Rules |
   |---|---|---|---|
-  | `note` | string | null | No | max 500, staff only |
+  | `note` | string \| null | No | max 500, staff only |
 
   **Errors**
 

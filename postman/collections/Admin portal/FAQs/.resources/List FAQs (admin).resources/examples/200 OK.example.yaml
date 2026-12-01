@@ -12,7 +12,7 @@ response:
     content: |-
       [
         {
-          "id": "3546cc4d-7aeb-4cba-8a54-e105e6e181bc",
+          "id": "77e82738-a064-42ae-8bb7-f8718d6c7717",
           "category": "Access",
           "position": 1,
           "isPublished": true,
@@ -26,11 +26,11 @@ response:
               "answer": "12 months from enrolment, unless the course says otherwise."
             }
           },
-          "createdAt": "2026-11-26T09:18:14.371Z",
-          "updatedAt": "2026-11-26T09:18:14.371Z"
+          "createdAt": "2026-12-01T05:40:55.180Z",
+          "updatedAt": "2026-12-01T05:40:55.180Z"
         },
         {
-          "id": "dfae2b3c-5a31-4440-a93d-37f95b6a7496",
+          "id": "b103bc4d-8cee-4918-a630-dfec7e8692fb",
           "category": "Certificates",
           "position": 2,
           "isPublished": true,
@@ -40,8 +40,8 @@ response:
               "answer": "Yes, after 2 years. You'll get a renewal reminder."
             }
           },
-          "createdAt": "2026-11-26T09:18:14.379Z",
-          "updatedAt": "2026-11-26T09:18:14.389Z"
+          "createdAt": "2026-12-01T05:40:55.187Z",
+          "updatedAt": "2026-12-01T05:40:55.198Z"
         }
       ]
 order: 1000

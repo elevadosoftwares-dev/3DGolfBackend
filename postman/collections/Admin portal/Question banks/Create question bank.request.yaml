@@ -5,8 +5,8 @@ description: |-
   | Field | Type | Required | Rules |
   |---|---|---|---|
   | `title` | string | Yes | 1-200 |
-  | `description` | string | null | No | max 1000 |
-  | `courseId` | uuid | null | No | optional grouping; any course's assessments can still use the questions |
+  | `description` | string \| null | No | max 1000 |
+  | `courseId` | uuid \| null | No | optional grouping; any course's assessments can still use the questions |
 
   _The test script saves `{{bankId}}`._
 

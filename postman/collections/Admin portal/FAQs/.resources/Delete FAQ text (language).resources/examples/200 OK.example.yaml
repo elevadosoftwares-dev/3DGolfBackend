@@ -4,7 +4,7 @@ request:
   method: DELETE
   pathVariables:
     - key: id
-      value: 3546cc4d-7aeb-4cba-8a54-e105e6e181bc
+      value: 77e82738-a064-42ae-8bb7-f8718d6c7717
       description: FAQ UUID
     - key: lang
       value: es
@@ -18,7 +18,7 @@ response:
     type: json
     content: |-
       {
-        "id": "3546cc4d-7aeb-4cba-8a54-e105e6e181bc",
+        "id": "77e82738-a064-42ae-8bb7-f8718d6c7717",
         "category": "Access",
         "position": 2,
         "isPublished": true,
@@ -28,7 +28,7 @@ response:
             "answer": "12 months from enrolment, unless the course says otherwise."
           }
         },
-        "createdAt": "2026-11-26T09:18:14.371Z",
-        "updatedAt": "2026-11-26T09:18:14.400Z"
+        "createdAt": "2026-12-01T05:40:55.180Z",
+        "updatedAt": "2026-12-01T05:40:55.207Z"
       }
 order: 1000

@@ -4,10 +4,10 @@ request:
   method: DELETE
   pathVariables:
     - key: courseId
-      value: 2f89ad0a-b388-4197-9124-ee288e05d6d3
+      value: b7c37f37-643b-44c2-b264-33bc07fc70ee
       description: course UUID
     - key: id
-      value: 8eda00e0-43bc-4200-be30-2e0add52960f
+      value: da04df59-0d3a-4b19-a74f-6cd36495d4af
       description: announcement UUID
 response:
   statusCode: 204

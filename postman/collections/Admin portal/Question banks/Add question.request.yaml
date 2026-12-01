@@ -6,7 +6,7 @@ description: |-
   |---|---|---|---|
   | `type` | string | Yes | `single`, `multiple`, `true_false`, `text` |
   | `prompt` | string | Yes | Markdown, 1-10000 |
-  | `explanation` | string | null | No | Markdown, max 10000; shown after grading when result visibility is `feedback` or `answers` |
+  | `explanation` | string \| null | No | Markdown, max 10000; shown after grading when result visibility is `feedback` or `answers` |
   | `points` | integer | No | 1-100, default 1 |
   | `options` | array | No | `[{ label (1-1000), isCorrect }]`, max 20; `single` and `multiple` only. Replaces all options when sent |
   | `correctAnswer` | boolean | No | `true_false` only |

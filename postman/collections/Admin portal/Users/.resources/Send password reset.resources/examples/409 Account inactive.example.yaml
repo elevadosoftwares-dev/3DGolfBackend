@@ -4,7 +4,7 @@ request:
   method: POST
   pathVariables:
     - key: id
-      value: 6ba0d159-e619-4560-b8f7-7edd1eba4062
+      value: 4cd3ddcb-2a99-4dd6-a6e8-0fcdacefd3f9
       description: user UUID
 response:
   statusCode: 409

@@ -7,7 +7,7 @@ description: |-
   | Field | Type | Required | Rules |
   |---|---|---|---|
   | `days` | integer | No | 1-3650; added to the current expiry, or to now if it has already passed |
-  | `expiresAt` | string | null | No | ISO 8601 with time zone, e.g. `2027-01-31T23:59:59Z` in the future, or `null` for no expiry |
+  | `expiresAt` | string \| null | No | ISO 8601 with time zone, e.g. `2027-01-31T23:59:59Z` in the future, or `null` for no expiry |
 
   **Errors**
 

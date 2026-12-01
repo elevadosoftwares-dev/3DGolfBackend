@@ -4,7 +4,7 @@ request:
   method: POST
   pathVariables:
     - key: id
-      value: 0df77511-03cb-40aa-ab4a-16fe8b039f34
+      value: 1da3c570-4251-4a4b-abb4-f7498f1eed9b
       description: attempt UUID
 response:
   statusCode: 200
@@ -15,75 +15,75 @@ response:
     type: json
     content: |-
       {
-        "id": "0df77511-03cb-40aa-ab4a-16fe8b039f34",
+        "id": "1da3c570-4251-4a4b-abb4-f7498f1eed9b",
         "assessment": {
-          "id": "18325fd5-19c3-42ad-931f-43e5833e0873",
+          "id": "d32751d3-c185-4cb4-8735-415729d93f98",
           "title": "Final theory exam",
           "resultVisibility": "none"
         },
         "course": {
-          "id": "728ee5c5-99d6-494f-8f5e-9915a32841a8",
+          "id": "1a24c351-9c2a-4635-9542-d5e76b1a6be1",
           "slug": "putting-fundamentals",
           "title": "Putting Fundamentals"
         },
         "student": {
-          "id": "6ba0d159-e619-4560-b8f7-7edd1eba4062",
+          "id": "4cd3ddcb-2a99-4dd6-a6e8-0fcdacefd3f9",
           "email": "sam.new@example.com",
           "firstName": "Samuel",
           "lastName": "Player"
         },
-        "enrolmentId": "d89c9407-68b9-46c2-80df-1257597af4e3",
+        "enrolmentId": "7d0e9572-7738-40a9-8979-9c0d624d5545",
         "attemptNumber": 1,
         "isRetake": false,
         "status": "graded",
-        "startedAt": "2026-11-26T09:18:15.333Z",
+        "startedAt": "2026-12-01T05:40:55.907Z",
         "deadlineAt": null,
-        "submittedAt": "2026-11-26T09:18:15.344Z",
+        "submittedAt": "2026-12-01T05:40:55.917Z",
         "timedOut": false,
         "scorePoints": 1,
         "maxPoints": 1,
         "scorePercent": 100,
         "passingScore": 70,
         "passed": true,
-        "gradedAt": "2026-11-26T09:18:15.344Z",
+        "gradedAt": "2026-12-01T05:40:55.917Z",
         "gradedBy": null,
         "resultVisibility": "none",
-        "resultsReleasedAt": "2026-11-26T09:18:15.349Z",
+        "resultsReleasedAt": "2026-12-01T05:40:55.921Z",
         "retakeFeeStatus": "not_required",
         "retakeGrantId": null,
         "retakePaymentId": null,
         "questions": [
           {
-            "id": "c797f8b4-776a-468c-b683-a32f8034bca2",
+            "id": "13352e41-32d9-48fa-a929-73ed5d997fcf",
             "type": "true_false",
             "prompt": "Grip pressure should be light.",
             "explanation": null,
             "points": 1,
             "options": [
               {
-                "id": "c00c0c1a-c0cc-48a2-89df-cc8d4bf0af00",
+                "id": "24d08246-59d5-4960-aacc-0c8d97a13f4d",
                 "label": "True",
                 "isCorrect": true
               },
               {
-                "id": "4ede036e-f172-4ed2-a664-b3288528381b",
+                "id": "08519c65-91c2-4839-9385-b163baf91717",
                 "label": "False",
                 "isCorrect": false
               }
             ],
             "answer": {
               "optionIds": [
-                "c00c0c1a-c0cc-48a2-89df-cc8d4bf0af00"
+                "24d08246-59d5-4960-aacc-0c8d97a13f4d"
               ],
               "text": null,
-              "answeredAt": "2026-11-26T09:18:15.340Z"
+              "answeredAt": "2026-12-01T05:40:55.913Z"
             },
             "isCorrect": true,
             "pointsAwarded": 1,
             "needsGrading": false,
             "graderComment": null,
             "gradedBy": null,
-            "gradedAt": "2026-11-26T09:18:15.344Z"
+            "gradedAt": "2026-12-01T05:40:55.917Z"
           }
         ]
       }

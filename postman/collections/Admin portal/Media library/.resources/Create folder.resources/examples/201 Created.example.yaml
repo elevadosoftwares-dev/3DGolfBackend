@@ -1,0 +1,32 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/media/folders"
+  method: POST
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "name": "Putting course",
+        "languageCode": "es"
+      }
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "id": "193c3f7b-e59b-465e-89cb-ddb63fcd8293",
+        "parentId": null,
+        "languageCode": "es",
+        "name": "Putting course",
+        "fileCount": 0,
+        "folderCount": 0,
+        "createdAt": "2026-12-01T05:40:54.458Z",
+        "updatedAt": "2026-12-01T05:40:54.458Z"
+      }
+order: 1000

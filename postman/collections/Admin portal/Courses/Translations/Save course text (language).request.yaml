@@ -5,8 +5,8 @@ description: |-
   | Field | Type | Required | Rules |
   |---|---|---|---|
   | `title` | string | Yes | 1-200 |
-  | `summary` | string | null | No | max 500 |
-  | `description` | string | null | No | Markdown, max 100 000 |
+  | `summary` | string \| null | No | max 500 |
+  | `description` | string \| null | No | Markdown, max 100 000 |
 url: "{{baseUrl}}/api/admin/courses/:id/translations/:lang"
 method: PUT
 headers:

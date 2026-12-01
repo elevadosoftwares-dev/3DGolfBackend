@@ -9,7 +9,7 @@ request:
     content: |-
       {
         "purpose": "course",
-        "enrolmentId": "19170dcf-32a0-4e5a-9d8a-730b7b563bcc",
+        "enrolmentId": "746334db-f982-4a90-bbd0-624b11601cec",
         "amountMinor": 0,
         "currency": "GBP",
         "method": "complimentary",
@@ -24,33 +24,33 @@ response:
     type: json
     content: |-
       {
-        "id": "47c1b342-d68a-4ef1-a96d-bc1825b75012",
+        "id": "96d07b32-e7a8-4a42-9b14-65fbd08dc822",
         "purpose": "course",
         "status": "paid",
         "student": {
-          "id": "64543ffe-9099-47c4-85db-0e8ffd87d932",
+          "id": "749833e4-1af2-47ca-9a58-4bd8db709ee8",
           "email": "alex.buyer@example.com",
           "firstName": "Alex",
           "lastName": "Buyer"
         },
         "course": {
-          "id": "728ee5c5-99d6-494f-8f5e-9915a32841a8",
+          "id": "1a24c351-9c2a-4635-9542-d5e76b1a6be1",
           "slug": "putting-fundamentals",
           "title": "Putting Fundamentals"
         },
-        "enrolmentId": "19170dcf-32a0-4e5a-9d8a-730b7b563bcc",
+        "enrolmentId": "746334db-f982-4a90-bbd0-624b11601cec",
         "assessment": null,
         "amountMinor": 0,
         "currency": "GBP",
         "method": "complimentary",
         "reference": null,
         "note": "Prize from the club open day",
-        "paidAt": "2026-11-26T09:18:15.466Z",
+        "paidAt": "2026-12-01T05:40:56.029Z",
         "recordedBy": {
-          "id": "5a1eba2b-b79d-44c7-898b-0073083b7aec",
+          "id": "e0a4f678-68d8-45ae-89a7-1aa78ceb10ae",
           "name": "Alex Admin"
         },
-        "createdAt": "2026-11-26T09:18:15.467Z",
+        "createdAt": "2026-12-01T05:40:56.030Z",
         "usedFor": null,
         "voided": null
       }

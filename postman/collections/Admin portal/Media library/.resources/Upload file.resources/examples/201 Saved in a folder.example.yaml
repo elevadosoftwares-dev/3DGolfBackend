@@ -1,0 +1,58 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/media"
+  method: POST
+  body:
+    type: formdata
+    content:
+      - type: file
+        key: file
+        src: swing-intro.mp4
+        description: the file
+      - type: text
+        key: title
+        value: Postura (ES)
+        description: optional library name, max 200
+      - type: text
+        key: kind
+        value: video
+        description: "optional: reject anything that isn't this kind"
+        disabled: true
+      - type: text
+        key: languageCode
+        value: es
+        description: "optional: save in this language's place; empty = Shared"
+        disabled: true
+      - type: text
+        key: folderId
+        value: 193c3f7b-e59b-465e-89cb-ddb63fcd8293
+        description: "optional: save in this folder (the file takes the folder's language)"
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "id": "78d43d12-dd7b-41f6-a9dd-3be49aac420e",
+        "kind": "video",
+        "title": "Postura (ES)",
+        "originalName": "swing-intro.mp4",
+        "mimeType": "video/mp4",
+        "sizeBytes": 4108,
+        "languageCode": "es",
+        "folder": {
+          "id": "193c3f7b-e59b-465e-89cb-ddb63fcd8293",
+          "name": "Putting course"
+        },
+        "url": "http://192.168.0.11:8001/api/media/78d43d12-dd7b-41f6-a9dd-3be49aac420e?exp=1796118300&dl=0&sig=<signature>",
+        "urlExpiresAt": "2026-12-01T09:45:00.000Z",
+        "uploadedBy": {
+          "id": "e0a4f678-68d8-45ae-89a7-1aa78ceb10ae",
+          "name": "Alex Admin"
+        },
+        "createdAt": "2026-12-01T05:40:54.478Z"
+      }
+order: 4000

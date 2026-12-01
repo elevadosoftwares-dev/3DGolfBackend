@@ -105,17 +105,17 @@ async function reorderModules(actor, courseId, moduleIds, ctx) {
 // Lessons
 // ---------------------------------------------------------------------------
 
-/** Validates the media of a lesson translation. */
-async function checkLessonMedia(db, { videoId, documentId }) {
-  await assertAsset(db, videoId, ["video"], "videoId");
-  await assertAsset(db, documentId, ["document"], "documentId");
+/** Validates the media of a lesson translation: the right kind, in this language or Shared. */
+async function checkLessonMedia(db, { videoId, documentId }, language) {
+  await assertAsset(db, videoId, ["video"], "videoId", { language });
+  await assertAsset(db, documentId, ["document"], "documentId", { language });
 }
 
 async function createLesson(actor, courseId, moduleId, input, ctx) {
   return edit(courseId, async (db) => {
     await getModuleRow(db, courseId, moduleId);
     await assertLanguageActive(db, input.languageCode);
-    await checkLessonMedia(db, input);
+    await checkLessonMedia(db, input, input.languageCode);
     const position = await nextPosition(db, "lessons", "module_id", moduleId);
     const { rows } = await db.query(
       "INSERT INTO lessons (module_id, type, position, estimated_minutes) VALUES ($1, $2, $3, $4) RETURNING id",
@@ -166,7 +166,7 @@ async function saveLessonTranslation(actor, courseId, lessonId, languageCode, in
   return edit(courseId, async (db) => {
     await getLessonRow(db, courseId, lessonId);
     await assertLanguageActive(db, languageCode);
-    await checkLessonMedia(db, input);
+    await checkLessonMedia(db, input, languageCode);
     const before = (
       await db.query(
         "SELECT title, summary, body, video_id, document_id FROM lesson_translations WHERE lesson_id = $1 AND language_code = $2",
@@ -243,7 +243,7 @@ async function setLessonResources(actor, courseId, lessonId, languageCode, resou
     await getLessonRow(db, courseId, lessonId);
     await assertLessonTranslation(db, lessonId, languageCode);
     for (const [i, r] of resources.entries()) {
-      await assertAsset(db, r.assetId, ["document", "image", "video"], `resources.${i}.assetId`);
+      await assertAsset(db, r.assetId, ["document", "image", "video"], `resources.${i}.assetId`, { language: languageCode });
     }
     const before = (
       await db.query(
@@ -279,7 +279,7 @@ async function setLessonCaptions(actor, courseId, lessonId, languageCode, captio
     await assertLessonTranslation(db, lessonId, languageCode);
     for (const [i, c] of captions.entries()) {
       await assertLanguageActive(db, c.languageCode, `captions.${i}.languageCode`);
-      await assertAsset(db, c.assetId, ["caption"], `captions.${i}.assetId`);
+      await assertAsset(db, c.assetId, ["caption"], `captions.${i}.assetId`, { language: c.languageCode });
     }
     const before = (
       await db.query(

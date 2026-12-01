@@ -4,7 +4,7 @@ request:
   method: GET
   pathVariables:
     - key: number
-      value: 3DG-SBKC-K2H7
+      value: 3DG-VC92-W6WN
       description: certificate ID as printed, e.g. `3DG-7K2M-9QXP` (any letter case)
 response:
   statusCode: 200
@@ -15,15 +15,15 @@ response:
     type: json
     content: |-
       {
-        "number": "3DG-SBKC-K2H7",
+        "number": "3DG-VC92-W6WN",
         "status": "replaced",
         "studentName": "Samuel Player",
         "credentialName": "3D Golf Certified Putting Coach",
         "courseTitle": "Putting Coach Programme",
-        "awardedAt": "2026-11-26T09:18:15.899Z",
-        "issuedAt": "2026-11-26T09:18:15.899Z",
-        "expiresAt": "2028-11-26T09:18:15.899Z",
+        "awardedAt": "2026-12-01T05:40:56.442Z",
+        "issuedAt": "2026-12-01T05:40:56.442Z",
+        "expiresAt": "2028-12-01T05:40:56.442Z",
         "revokedAt": null,
-        "replacedBy": "3DG-6DSP-9EGZ"
+        "replacedBy": "3DG-8S8Y-3ZG7"
       }
 order: 3000

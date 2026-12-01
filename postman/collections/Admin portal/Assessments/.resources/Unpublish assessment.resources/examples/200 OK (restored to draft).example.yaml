@@ -4,7 +4,7 @@ request:
   method: POST
   pathVariables:
     - key: id
-      value: 18325fd5-19c3-42ad-931f-43e5833e0873
+      value: d32751d3-c185-4cb4-8735-415729d93f98
       description: assessment UUID
 response:
   statusCode: 200
@@ -15,12 +15,12 @@ response:
     type: json
     content: |-
       {
-        "id": "18325fd5-19c3-42ad-931f-43e5833e0873",
+        "id": "d32751d3-c185-4cb4-8735-415729d93f98",
         "title": "Final theory exam",
         "instructions": null,
         "status": "draft",
         "course": {
-          "id": "728ee5c5-99d6-494f-8f5e-9915a32841a8",
+          "id": "1a24c351-9c2a-4635-9542-d5e76b1a6be1",
           "slug": "putting-fundamentals",
           "title": "Putting Fundamentals",
           "status": "published"
@@ -51,13 +51,13 @@ response:
           "passRate": 100,
           "averagePercent": 100
         },
-        "publishedAt": "2026-11-26T09:18:15.325Z",
-        "createdAt": "2026-11-26T09:18:15.309Z",
-        "updatedAt": "2026-11-26T09:18:15.394Z",
+        "publishedAt": "2026-12-01T05:40:55.900Z",
+        "createdAt": "2026-12-01T05:40:55.885Z",
+        "updatedAt": "2026-12-01T05:40:55.962Z",
         "questions": [
           {
-            "id": "c797f8b4-776a-468c-b683-a32f8034bca2",
-            "bankId": "558d9f10-ec30-4451-a978-67671b3e863c",
+            "id": "13352e41-32d9-48fa-a929-73ed5d997fcf",
+            "bankId": "da62c8f0-48ba-4c44-9d2a-5824df695be3",
             "bankTitle": "Putting fundamentals",
             "type": "true_false",
             "prompt": "Grip pressure should be light.",
@@ -66,19 +66,19 @@ response:
             "position": 1,
             "options": [
               {
-                "id": "c00c0c1a-c0cc-48a2-89df-cc8d4bf0af00",
+                "id": "24d08246-59d5-4960-aacc-0c8d97a13f4d",
                 "label": "True",
                 "isCorrect": true
               },
               {
-                "id": "4ede036e-f172-4ed2-a664-b3288528381b",
+                "id": "08519c65-91c2-4839-9385-b163baf91717",
                 "label": "False",
                 "isCorrect": false
               }
             ],
             "usedInAssessments": 2,
-            "createdAt": "2026-11-26T09:18:14.943Z",
-            "updatedAt": "2026-11-26T09:18:14.975Z"
+            "createdAt": "2026-12-01T05:40:55.557Z",
+            "updatedAt": "2026-12-01T05:40:55.585Z"
           }
         ]
       }

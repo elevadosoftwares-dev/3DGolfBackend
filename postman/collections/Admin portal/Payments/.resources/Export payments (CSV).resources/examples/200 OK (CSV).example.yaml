@@ -39,16 +39,16 @@ response:
   statusText: OK
   headers:
     Content-Type: text/csv; charset=utf-8
-    Content-Disposition: attachment; filename="payments-2026-11-26.csv"
+    Content-Disposition: attachment; filename="payments-2026-12-01.csv"
   body:
     type: text
     content: "Payment ID,Paid at,Student,Email,Course,For,Assessment,Amount,Currency,Method,Reference,Note,Recorded by,Status,Void reason\r
 
-      3b3ba367-f4d0-4cd7-8686-97596b1a057b,2026-11-26T09:18:15.559Z,Samuel Player,sam.new@example.com,Putting Fundamentals,Retake fee,Putting exam,15.00,GBP,card,POS-5531,,Alex Admin,paid,\r
+      5a9555b6-600e-45c7-a9b1-97769c813ccb,2026-12-01T05:40:56.115Z,Samuel Player,sam.new@example.com,Putting Fundamentals,Retake fee,Putting exam,15.00,GBP,card,POS-5531,,Alex Admin,paid,\r
 
-      47c1b342-d68a-4ef1-a96d-bc1825b75012,2026-11-26T09:18:15.466Z,Alex Buyer,alex.buyer@example.com,Putting Fundamentals,Course,,0.00,GBP,complimentary,,Prize from the club open day,Alex Admin,paid,\r
+      96d07b32-e7a8-4a42-9b14-65fbd08dc822,2026-12-01T05:40:56.029Z,Alex Buyer,alex.buyer@example.com,Putting Fundamentals,Course,,0.00,GBP,complimentary,,Prize from the club open day,Alex Admin,paid,\r
 
-      fee364c3-d0a7-408e-a194-5a198d8b39ee,2026-11-26T09:18:15.454Z,Samuel Player,sam.new@example.com,Putting Fundamentals,Course,,25.00,GBP,cash,RCPT-0071,First instalment,Alex Admin,paid,\r
+      c3a49e93-2ecc-4b98-8d5d-551fc3ac006b,2026-12-01T05:40:56.019Z,Samuel Player,sam.new@example.com,Putting Fundamentals,Course,,25.00,GBP,cash,RCPT-0071,First instalment,Alex Admin,paid,\r
 
-      143be70f-9cb2-4cea-b788-b6c2de1ae329,2026-11-24T10:30:00.000Z,Alex Buyer,alex.buyer@example.com,Putting Fundamentals,Course,,49.00,GBP,bank_transfer,BT-20261125-1042,,Alex Admin,paid,\r\n"
+      f1b4afca-4e2c-4cc7-b304-e0f5566bf1dd,2026-11-24T10:30:00.000Z,Alex Buyer,alex.buyer@example.com,Putting Fundamentals,Course,,49.00,GBP,bank_transfer,BT-20261125-1042,,Alex Admin,paid,\r\n"
 order: 1000

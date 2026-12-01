@@ -27,7 +27,7 @@ response:
     content: |-
       {
         "user": {
-          "id": "6ba0d159-e619-4560-b8f7-7edd1eba4062",
+          "id": "4cd3ddcb-2a99-4dd6-a6e8-0fcdacefd3f9",
           "email": "sam@example.com",
           "firstName": "Sam",
           "lastName": "Player",
@@ -38,8 +38,8 @@ response:
           "status": "pending",
           "emailVerified": false,
           "lastLoginAt": null,
-          "createdAt": "2026-11-26T09:18:07.175Z",
-          "updatedAt": "2026-11-26T09:18:07.175Z"
+          "createdAt": "2026-12-01T05:40:47.867Z",
+          "updatedAt": "2026-12-01T05:40:47.867Z"
         },
         "message": "Account created. Check your email to verify your address."
       }

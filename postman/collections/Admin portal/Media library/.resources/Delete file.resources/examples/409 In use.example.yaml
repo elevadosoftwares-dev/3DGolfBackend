@@ -4,7 +4,7 @@ request:
   method: DELETE
   pathVariables:
     - key: id
-      value: a8c49c4d-4f92-494f-a9dc-d9d20ade997f
+      value: f4cef2aa-813b-4364-89fc-8bb505e74ef3
       description: asset UUID
 response:
   statusCode: 409
@@ -23,23 +23,23 @@ response:
             "issuedCertificates": 0,
             "lessons": [
               {
-                "courseId": "5d757a49-b408-46e2-943a-6cb2312ca6da",
+                "courseId": "55fc3c33-f210-4ad6-91c1-beb09a5341df",
                 "courseSlug": "level-1-coaching",
-                "lessonId": "0a9b94f5-2073-484f-b283-7538cdf06a47",
+                "lessonId": "401ffc88-e3f6-42c6-8d68-1cc0d4d3b0d3",
                 "languageCode": "en",
                 "usedAs": "video"
               },
               {
-                "courseId": "5d757a49-b408-46e2-943a-6cb2312ca6da",
+                "courseId": "55fc3c33-f210-4ad6-91c1-beb09a5341df",
                 "courseSlug": "level-1-coaching",
-                "lessonId": "0a9b94f5-2073-484f-b283-7538cdf06a47",
+                "lessonId": "401ffc88-e3f6-42c6-8d68-1cc0d4d3b0d3",
                 "languageCode": "es",
                 "usedAs": "video"
               },
               {
-                "courseId": "5d757a49-b408-46e2-943a-6cb2312ca6da",
+                "courseId": "55fc3c33-f210-4ad6-91c1-beb09a5341df",
                 "courseSlug": "level-1-coaching",
-                "lessonId": "f88f5c3c-fa0c-4440-a3d8-247bf74f3f1b",
+                "lessonId": "f94c4c7e-5461-4932-ab25-c752f43eb562",
                 "languageCode": "en",
                 "usedAs": "video"
               }

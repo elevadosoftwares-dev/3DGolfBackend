@@ -4,7 +4,7 @@ request:
   method: GET
   pathVariables:
     - key: courseId
-      value: 2f89ad0a-b388-4197-9124-ee288e05d6d3
+      value: b7c37f37-643b-44c2-b264-33bc07fc70ee
       description: course UUID
 response:
   statusCode: 200
@@ -15,16 +15,16 @@ response:
     type: json
     content: |-
       {
-        "courseId": "2f89ad0a-b388-4197-9124-ee288e05d6d3",
+        "courseId": "b7c37f37-643b-44c2-b264-33bc07fc70ee",
         "enabled": true,
         "template": {
-          "id": "6faa6cc9-ed72-48c2-94df-e0704b263fe0",
+          "id": "ec35a827-5645-4c21-b30d-bd567d5d2c14",
           "name": "Academy standard"
         },
         "credentialName": "3D Golf Certified Putting Coach",
         "defaultCredentialName": "Putting Coach Programme",
         "validityMonths": 24,
-        "updatedAt": "2026-11-26T09:18:15.826Z",
+        "updatedAt": "2026-12-01T05:40:56.377Z",
         "certificates": {
           "active": 1,
           "expired": 0,

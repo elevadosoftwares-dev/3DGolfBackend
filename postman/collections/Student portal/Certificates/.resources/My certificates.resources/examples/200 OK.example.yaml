@@ -13,19 +13,19 @@ response:
       {
         "data": [
           {
-            "id": "d6022a3a-7b85-44f5-b842-e074682483ff",
-            "number": "3DG-SBKC-K2H7",
+            "id": "f352b646-7773-47b2-85ae-6741b702f736",
+            "number": "3DG-VC92-W6WN",
             "status": "active",
             "course": {
-              "id": "2f89ad0a-b388-4197-9124-ee288e05d6d3",
+              "id": "b7c37f37-643b-44c2-b264-33bc07fc70ee",
               "title": "Putting Coach Programme"
             },
             "studentName": "Samuel Player",
             "credentialName": "3D Golf Certified Putting Coach",
-            "awardedAt": "2026-11-26T09:18:15.899Z",
-            "issuedAt": "2026-11-26T09:18:15.899Z",
-            "expiresAt": "2028-11-26T09:18:15.899Z",
-            "verifyUrl": "http://localhost:5173/student/verify/3DG-SBKC-K2H7",
+            "awardedAt": "2026-12-01T05:40:56.442Z",
+            "issuedAt": "2026-12-01T05:40:56.442Z",
+            "expiresAt": "2028-12-01T05:40:56.442Z",
+            "verifyUrl": "http://localhost:5173/student/verify/3DG-VC92-W6WN",
             "canDownload": true,
             "revokedAt": null,
             "canRequestRenewal": true,

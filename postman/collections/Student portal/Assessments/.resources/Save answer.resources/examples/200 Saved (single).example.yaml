@@ -6,17 +6,17 @@ request:
     Content-Type: application/json
   pathVariables:
     - key: id
-      value: 01beef72-3945-47b5-a103-18286e200c9a
+      value: 2b18bebe-b553-431b-9d0e-d81da8af04d4
       description: attempt UUID
     - key: questionId
-      value: 27e7ebcc-25a4-4d80-b880-dc85a64725ed
+      value: 18a0bf95-e412-494f-9966-20500923c62f
       description: question id from the attempt
   body:
     type: json
     content: |-
       {
         "optionIds": [
-          "ac5453ae-8b36-4912-bc44-11e0ff0b3201"
+          "3113944d-0397-4106-9250-b65942f7bbbe"
         ]
       }
 response:
@@ -28,10 +28,10 @@ response:
     type: json
     content: |-
       {
-        "questionId": "27e7ebcc-25a4-4d80-b880-dc85a64725ed",
+        "questionId": "18a0bf95-e412-494f-9966-20500923c62f",
         "answer": {
           "optionIds": [
-            "ac5453ae-8b36-4912-bc44-11e0ff0b3201"
+            "3113944d-0397-4106-9250-b65942f7bbbe"
           ],
           "text": null
         },

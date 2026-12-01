@@ -6,7 +6,7 @@ request:
     Content-Type: application/json
   pathVariables:
     - key: id
-      value: 5d757a49-b408-46e2-943a-6cb2312ca6da
+      value: 55fc3c33-f210-4ad6-91c1-beb09a5341df
       description: course UUID
   body:
     type: json
@@ -33,7 +33,7 @@ response:
               "errors": [
                 {
                   "code": "VIDEO_MISSING",
-                  "lessonId": "f88f5c3c-fa0c-4440-a3d8-247bf74f3f1b",
+                  "lessonId": "f94c4c7e-5461-4932-ab25-c752f43eb562",
                   "message": "Module 2, lesson 2 (\"Ball position\") is a video lesson without a video"
                 }
               ],

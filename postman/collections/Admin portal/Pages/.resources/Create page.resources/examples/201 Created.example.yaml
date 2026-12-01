@@ -22,7 +22,7 @@ response:
     type: json
     content: |-
       {
-        "id": "3c6943a0-6df1-4ce7-98d6-3e25a6b02c87",
+        "id": "830d8ebd-15c6-4c84-8f9f-e3eca404b5d9",
         "slug": "about-us",
         "isSystem": false,
         "translations": [
@@ -35,10 +35,10 @@ response:
             "publishedAt": null,
             "isPublished": false,
             "hasUnpublishedChanges": true,
-            "updatedAt": "2026-11-26T09:18:14.333Z"
+            "updatedAt": "2026-12-01T05:40:55.147Z"
           }
         ],
-        "createdAt": "2026-11-26T09:18:14.333Z",
-        "updatedAt": "2026-11-26T09:18:14.333Z"
+        "createdAt": "2026-12-01T05:40:55.147Z",
+        "updatedAt": "2026-12-01T05:40:55.147Z"
       }
 order: 1000

@@ -6,7 +6,7 @@ request:
     Content-Type: application/json
   pathVariables:
     - key: id
-      value: 0431a000-5a6c-4540-8956-cdfcdb4b70ea
+      value: 86577ec4-86f8-4ebe-9487-024adbfd4953
       description: assessment UUID
   body:
     type: json

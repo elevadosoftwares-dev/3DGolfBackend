@@ -21,10 +21,10 @@ response:
     content: |-
       {
         "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.<payload>.<signature>",
-        "refreshToken": "8a93f085-0d51-46b3-9751-d4110c1fc297.<secret>",
+        "refreshToken": "cd7915de-c8ea-479d-bcc6-e1d5046e8ceb.<secret>",
         "expiresIn": 900,
         "user": {
-          "id": "6ba0d159-e619-4560-b8f7-7edd1eba4062",
+          "id": "4cd3ddcb-2a99-4dd6-a6e8-0fcdacefd3f9",
           "email": "sam@example.com",
           "firstName": "Sam",
           "lastName": "Player",
@@ -35,8 +35,8 @@ response:
           "status": "active",
           "emailVerified": true,
           "lastLoginAt": null,
-          "createdAt": "2026-11-26T09:18:07.175Z",
-          "updatedAt": "2026-11-26T09:18:07.793Z"
+          "createdAt": "2026-12-01T05:40:47.867Z",
+          "updatedAt": "2026-12-01T05:40:48.491Z"
         }
       }
 order: 3000

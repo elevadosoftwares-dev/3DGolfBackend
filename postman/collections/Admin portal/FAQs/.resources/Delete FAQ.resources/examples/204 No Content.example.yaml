@@ -4,7 +4,7 @@ request:
   method: DELETE
   pathVariables:
     - key: id
-      value: dfae2b3c-5a31-4440-a93d-37f95b6a7496
+      value: b103bc4d-8cee-4918-a630-dfec7e8692fb
       description: FAQ UUID
 response:
   statusCode: 204

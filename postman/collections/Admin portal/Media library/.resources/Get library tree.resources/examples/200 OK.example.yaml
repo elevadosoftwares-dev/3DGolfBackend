@@ -1,0 +1,64 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/media/folders"
+  method: GET
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "languages": [
+          {
+            "code": "en",
+            "name": "English",
+            "nativeName": "English",
+            "isActive": true,
+            "isDefault": true,
+            "fileCount": 0,
+            "rootFileCount": 0,
+            "folderCount": 0
+          },
+          {
+            "code": "es",
+            "name": "Spanish",
+            "nativeName": "Español",
+            "isActive": true,
+            "isDefault": false,
+            "fileCount": 1,
+            "rootFileCount": 0,
+            "folderCount": 2
+          }
+        ],
+        "shared": {
+          "fileCount": 4,
+          "rootFileCount": 4,
+          "folderCount": 0
+        },
+        "folders": [
+          {
+            "id": "d254a659-e962-4ae3-8b1d-f3a9d8f1ca97",
+            "parentId": "193c3f7b-e59b-465e-89cb-ddb63fcd8293",
+            "languageCode": "es",
+            "name": "Module 1",
+            "fileCount": 0,
+            "folderCount": 0,
+            "createdAt": "2026-12-01T05:40:54.464Z",
+            "updatedAt": "2026-12-01T05:40:54.464Z"
+          },
+          {
+            "id": "193c3f7b-e59b-465e-89cb-ddb63fcd8293",
+            "parentId": null,
+            "languageCode": "es",
+            "name": "Putting course",
+            "fileCount": 1,
+            "folderCount": 1,
+            "createdAt": "2026-12-01T05:40:54.458Z",
+            "updatedAt": "2026-12-01T05:40:54.458Z"
+          }
+        ]
+      }
+order: 1000

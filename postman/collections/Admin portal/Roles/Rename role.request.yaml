@@ -5,7 +5,7 @@ description: |-
   | Field | Type | Required | Rules |
   |---|---|---|---|
   | `label` | string | No | 2-60, unique ignoring case |
-  | `description` | string | null | No | max 300; `null` or empty clears it |
+  | `description` | string \| null | No | max 300; `null` or empty clears it |
 
   **Errors**
 

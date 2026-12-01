@@ -4,7 +4,7 @@ request:
   method: GET
   pathVariables:
     - key: id
-      value: 87bb5234-1758-4c8a-a557-58ed17bccf94
+      value: a5cf61a0-9ade-458a-9466-500f1af3c1d9
       description: attempt UUID
 response:
   statusCode: 200
@@ -15,28 +15,28 @@ response:
     type: json
     content: |-
       {
-        "id": "87bb5234-1758-4c8a-a557-58ed17bccf94",
+        "id": "a5cf61a0-9ade-458a-9466-500f1af3c1d9",
         "assessment": {
-          "id": "f89417a0-6754-4807-8878-0a1e067e89e3",
+          "id": "bfd88957-ff76-45eb-940e-dc8189615afa",
           "title": "Putting exam",
           "resultVisibility": "score"
         },
         "course": {
-          "id": "728ee5c5-99d6-494f-8f5e-9915a32841a8",
+          "id": "1a24c351-9c2a-4635-9542-d5e76b1a6be1",
           "slug": "putting-fundamentals",
           "title": "Putting Fundamentals"
         },
         "student": {
-          "id": "6ba0d159-e619-4560-b8f7-7edd1eba4062",
+          "id": "4cd3ddcb-2a99-4dd6-a6e8-0fcdacefd3f9",
           "email": "sam.new@example.com",
           "firstName": "Samuel",
           "lastName": "Player"
         },
-        "enrolmentId": "d89c9407-68b9-46c2-80df-1257597af4e3",
+        "enrolmentId": "7d0e9572-7738-40a9-8979-9c0d624d5545",
         "attemptNumber": 2,
         "isRetake": true,
         "status": "in_progress",
-        "startedAt": "2026-11-26T09:18:15.575Z",
+        "startedAt": "2026-12-01T05:40:56.130Z",
         "deadlineAt": null,
         "submittedAt": null,
         "timedOut": false,
@@ -51,22 +51,22 @@ response:
         "resultsReleasedAt": null,
         "retakeFeeStatus": "paid",
         "retakeGrantId": null,
-        "retakePaymentId": "3b3ba367-f4d0-4cd7-8686-97596b1a057b",
+        "retakePaymentId": "5a9555b6-600e-45c7-a9b1-97769c813ccb",
         "questions": [
           {
-            "id": "35089b48-7f58-477f-a170-b7cb0d05aae3",
+            "id": "ab190759-311b-4911-9e39-e61231a7d186",
             "type": "true_false",
             "prompt": "The putter face should be square at impact.",
             "explanation": null,
             "points": 1,
             "options": [
               {
-                "id": "e563823b-bcd2-4ccd-8e79-b23c2c16ff0e",
+                "id": "d62929c2-1ce3-4f51-b524-6ce31ae70499",
                 "label": "True",
                 "isCorrect": true
               },
               {
-                "id": "e7689447-e275-4fbf-9a20-02639f37f96b",
+                "id": "99f14c1f-1871-4a4a-a4b1-9350b1837a66",
                 "label": "False",
                 "isCorrect": false
               }

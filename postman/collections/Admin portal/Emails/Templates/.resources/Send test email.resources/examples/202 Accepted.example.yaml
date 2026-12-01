@@ -23,7 +23,7 @@ response:
     type: json
     content: |-
       {
-        "id": "b161ad29-652e-45c7-9973-0a3ac0a0af88",
+        "id": "02ee3e30-43bc-41f5-b3d1-b8584754600a",
         "status": "queued",
         "to": "admin@example.com"
       }

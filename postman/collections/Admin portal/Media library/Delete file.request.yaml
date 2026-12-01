@@ -14,4 +14,4 @@ pathVariables:
     value: "{{assetId}}"
     description: asset UUID
 examples: ./.resources/Delete file.resources/examples
-order: 5000
+order: 9000

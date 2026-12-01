@@ -6,7 +6,7 @@ description: |-
   |---|---|---|---|
   | `userId` | uuid | Yes | a **student** account (any status; inactive students still can't log in) |
   | `courseId` | uuid | Yes | a **published** course |
-  | `expiresAt` | string | null | No | ISO 8601 with time zone, e.g. `2027-01-31T23:59:59Z`; must be in the future. **Leave out** to use the course's `accessDurationDays` from today; send `null` for no expiry |
+  | `expiresAt` | string \| null | No | ISO 8601 with time zone, e.g. `2027-01-31T23:59:59Z`; must be in the future. **Leave out** to use the course's `accessDurationDays` from today; send `null` for no expiry |
   | `note` | string | No | max 500; internal note shown to admins |
   | `payment` | object | No | record a payment in the same step: `{ amountMinor, currency, method, reference?, note?, paidAt? }` (fields as in **Payments → Record payment**). Needs `payments.manage` as well. Leave out when the student hasn't paid yet; record it later |
 

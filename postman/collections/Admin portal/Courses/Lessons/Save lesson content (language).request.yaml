@@ -7,10 +7,10 @@ description: |-
   | Field | Type | Required | Rules |
   |---|---|---|---|
   | `title` | string | Yes | 1-200 |
-  | `summary` | string | null | No | max 500 |
-  | `body` | string | null | No | Markdown, max 100 000. Main content of `text` lessons; notes for the others |
-  | `videoId` | uuid | null | No | a `video` from the media library (required to publish `video` lessons) |
-  | `documentId` | uuid | null | No | a `document` (PDF) (required to publish `document` lessons) |
+  | `summary` | string \| null | No | max 500 |
+  | `body` | string \| null | No | Markdown, max 100 000. Main content of `text` lessons; notes for the others |
+  | `videoId` | uuid \| null | No | a `video` from the media library (required to publish `video` lessons) |
+  | `documentId` | uuid \| null | No | a `document` (PDF) (required to publish `document` lessons) |
 url: "{{baseUrl}}/api/admin/courses/:id/lessons/:lessonId/translations/:lang"
 method: PUT
 headers:

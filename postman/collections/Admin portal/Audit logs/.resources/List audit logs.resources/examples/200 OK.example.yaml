@@ -1,12 +1,12 @@
 $kind: http-example
 request:
-  url: "{{baseUrl}}/api/admin/audit-logs?entityType=user&entityId=6ba0d159-e619-4560-b8f7-7edd1eba4062&page=1&pageSize=5"
+  url: "{{baseUrl}}/api/admin/audit-logs?entityType=user&entityId=4cd3ddcb-2a99-4dd6-a6e8-0fcdacefd3f9&page=1&pageSize=5"
   method: GET
   queryParams:
     - key: entityType
       value: user
     - key: entityId
-      value: 6ba0d159-e619-4560-b8f7-7edd1eba4062
+      value: 4cd3ddcb-2a99-4dd6-a6e8-0fcdacefd3f9
     - key: action
       value: ""
       disabled: true
@@ -37,41 +37,41 @@ response:
             "id": 14,
             "action": "user.sessions_revoked",
             "entityType": "user",
-            "entityId": "6ba0d159-e619-4560-b8f7-7edd1eba4062",
+            "entityId": "4cd3ddcb-2a99-4dd6-a6e8-0fcdacefd3f9",
             "before": null,
             "after": null,
             "actor": {
-              "id": "5a1eba2b-b79d-44c7-898b-0073083b7aec",
+              "id": "e0a4f678-68d8-45ae-89a7-1aa78ceb10ae",
               "email": "admin@example.com",
               "name": "Alex Admin",
               "role": "admin"
             },
             "ipAddress": "::ffff:127.0.0.1",
             "userAgent": "node",
-            "createdAt": "2026-11-26T09:18:12.755Z"
+            "createdAt": "2026-12-01T05:40:53.420Z"
           },
           {
             "id": 13,
             "action": "user.password_reset_sent",
             "entityType": "user",
-            "entityId": "6ba0d159-e619-4560-b8f7-7edd1eba4062",
+            "entityId": "4cd3ddcb-2a99-4dd6-a6e8-0fcdacefd3f9",
             "before": null,
             "after": null,
             "actor": {
-              "id": "5a1eba2b-b79d-44c7-898b-0073083b7aec",
+              "id": "e0a4f678-68d8-45ae-89a7-1aa78ceb10ae",
               "email": "admin@example.com",
               "name": "Alex Admin",
               "role": "admin"
             },
             "ipAddress": "::ffff:127.0.0.1",
             "userAgent": "node",
-            "createdAt": "2026-11-26T09:18:12.747Z"
+            "createdAt": "2026-12-01T05:40:53.412Z"
           },
           {
             "id": 12,
             "action": "user.activated",
             "entityType": "user",
-            "entityId": "6ba0d159-e619-4560-b8f7-7edd1eba4062",
+            "entityId": "4cd3ddcb-2a99-4dd6-a6e8-0fcdacefd3f9",
             "before": {
               "status": "inactive"
             },
@@ -79,20 +79,20 @@ response:
               "status": "active"
             },
             "actor": {
-              "id": "5a1eba2b-b79d-44c7-898b-0073083b7aec",
+              "id": "e0a4f678-68d8-45ae-89a7-1aa78ceb10ae",
               "email": "admin@example.com",
               "name": "Alex Admin",
               "role": "admin"
             },
             "ipAddress": "::ffff:127.0.0.1",
             "userAgent": "node",
-            "createdAt": "2026-11-26T09:18:12.742Z"
+            "createdAt": "2026-12-01T05:40:53.407Z"
           },
           {
             "id": 11,
             "action": "user.deactivated",
             "entityType": "user",
-            "entityId": "6ba0d159-e619-4560-b8f7-7edd1eba4062",
+            "entityId": "4cd3ddcb-2a99-4dd6-a6e8-0fcdacefd3f9",
             "before": {
               "status": "active"
             },
@@ -100,20 +100,20 @@ response:
               "status": "inactive"
             },
             "actor": {
-              "id": "5a1eba2b-b79d-44c7-898b-0073083b7aec",
+              "id": "e0a4f678-68d8-45ae-89a7-1aa78ceb10ae",
               "email": "admin@example.com",
               "name": "Alex Admin",
               "role": "admin"
             },
             "ipAddress": "::ffff:127.0.0.1",
             "userAgent": "node",
-            "createdAt": "2026-11-26T09:18:12.451Z"
+            "createdAt": "2026-12-01T05:40:53.121Z"
           },
           {
             "id": 8,
             "action": "user.updated",
             "entityType": "user",
-            "entityId": "6ba0d159-e619-4560-b8f7-7edd1eba4062",
+            "entityId": "4cd3ddcb-2a99-4dd6-a6e8-0fcdacefd3f9",
             "before": {
               "role": "student",
               "email": "sam.new@example.com",
@@ -131,14 +131,14 @@ response:
               "firstName": "Samuel"
             },
             "actor": {
-              "id": "5a1eba2b-b79d-44c7-898b-0073083b7aec",
+              "id": "e0a4f678-68d8-45ae-89a7-1aa78ceb10ae",
               "email": "admin@example.com",
               "name": "Alex Admin",
               "role": "admin"
             },
             "ipAddress": "::ffff:127.0.0.1",
             "userAgent": "node",
-            "createdAt": "2026-11-26T09:18:12.149Z"
+            "createdAt": "2026-12-01T05:40:52.818Z"
           }
         ],
         "pagination": {

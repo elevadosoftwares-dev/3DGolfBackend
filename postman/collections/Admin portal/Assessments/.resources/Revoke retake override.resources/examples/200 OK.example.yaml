@@ -4,10 +4,10 @@ request:
   method: POST
   pathVariables:
     - key: id
-      value: 0431a000-5a6c-4540-8956-cdfcdb4b70ea
+      value: 86577ec4-86f8-4ebe-9487-024adbfd4953
       description: assessment UUID
     - key: grantId
-      value: d1d7f5b7-b499-47c1-b34a-dfc67994e1dd
+      value: bd437d78-c490-4e61-b952-68fdaffebdcd
       description: override UUID
 response:
   statusCode: 200
@@ -18,10 +18,10 @@ response:
     type: json
     content: |-
       {
-        "id": "d1d7f5b7-b499-47c1-b34a-dfc67994e1dd",
-        "assessmentId": "0431a000-5a6c-4540-8956-cdfcdb4b70ea",
+        "id": "bd437d78-c490-4e61-b952-68fdaffebdcd",
+        "assessmentId": "86577ec4-86f8-4ebe-9487-024adbfd4953",
         "student": {
-          "id": "6ba0d159-e619-4560-b8f7-7edd1eba4062",
+          "id": "4cd3ddcb-2a99-4dd6-a6e8-0fcdacefd3f9",
           "email": "sam.new@example.com",
           "firstName": "Samuel",
           "lastName": "Player"
@@ -32,12 +32,12 @@ response:
         "expiresAt": null,
         "reason": "Illness on exam day (doctor's note received)",
         "grantedBy": {
-          "id": "5a1eba2b-b79d-44c7-898b-0073083b7aec",
+          "id": "e0a4f678-68d8-45ae-89a7-1aa78ceb10ae",
           "name": "Alex Admin"
         },
-        "createdAt": "2026-11-26T09:18:15.216Z",
+        "createdAt": "2026-12-01T05:40:55.802Z",
         "usedAt": null,
         "usedAttempt": null,
-        "revokedAt": "2026-11-26T09:18:15.238Z"
+        "revokedAt": "2026-12-01T05:40:55.821Z"
       }
 order: 1000

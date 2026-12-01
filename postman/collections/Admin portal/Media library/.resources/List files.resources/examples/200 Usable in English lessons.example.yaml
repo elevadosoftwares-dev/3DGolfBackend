@@ -1,0 +1,60 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/media?kind=video&usableIn=en"
+  method: GET
+  queryParams:
+    - key: kind
+      value: video
+    - key: q
+      value: ""
+      disabled: true
+    - key: language
+      value: ""
+      disabled: true
+    - key: folderId
+      value: ""
+      disabled: true
+    - key: usableIn
+      value: en
+    - key: page
+      value: ""
+      disabled: true
+    - key: pageSize
+      value: ""
+      disabled: true
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "data": [
+          {
+            "id": "f4cef2aa-813b-4364-89fc-8bb505e74ef3",
+            "kind": "video",
+            "title": "Swing intro (final cut)",
+            "originalName": "swing-intro.mp4",
+            "mimeType": "video/mp4",
+            "sizeBytes": 4108,
+            "languageCode": null,
+            "folder": null,
+            "url": "http://192.168.0.11:8001/api/media/f4cef2aa-813b-4364-89fc-8bb505e74ef3?exp=1796118300&dl=0&sig=<signature>",
+            "urlExpiresAt": "2026-12-01T09:45:00.000Z",
+            "uploadedBy": {
+              "id": "e0a4f678-68d8-45ae-89a7-1aa78ceb10ae",
+              "name": "Alex Admin"
+            },
+            "createdAt": "2026-12-01T05:40:54.403Z"
+          }
+        ],
+        "pagination": {
+          "page": 1,
+          "pageSize": 20,
+          "total": 1,
+          "totalPages": 1
+        }
+      }
+order: 3000

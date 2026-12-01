@@ -6,7 +6,7 @@ request:
     Content-Type: application/json
   pathVariables:
     - key: courseId
-      value: 2f89ad0a-b388-4197-9124-ee288e05d6d3
+      value: b7c37f37-643b-44c2-b264-33bc07fc70ee
       description: course UUID
   body:
     type: json
@@ -25,17 +25,17 @@ response:
     type: json
     content: |-
       {
-        "id": "959759b4-a0d4-4bd7-97db-9dc6caff9e90",
-        "courseId": "2f89ad0a-b388-4197-9124-ee288e05d6d3",
+        "id": "27fd6082-6e5f-4d7f-94d0-1e8f56ec6c7f",
+        "courseId": "b7c37f37-643b-44c2-b264-33bc07fc70ee",
         "title": "New putting drills",
         "body": "Three new drills are in module 2. Try them before Saturday's session.",
         "audience": "active",
         "recipientCount": 2,
         "createdBy": {
-          "id": "abe269ff-824f-4935-a966-13d6d00d7986",
+          "id": "35232450-d6e7-42e0-9ad0-430fdeb14138",
           "name": "Casey Coach"
         },
-        "createdAt": "2026-11-26T09:18:16.194Z",
+        "createdAt": "2026-12-01T05:40:56.731Z",
         "emails": {
           "sent": 0,
           "queued": 2,

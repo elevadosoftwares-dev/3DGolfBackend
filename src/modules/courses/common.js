@@ -13,10 +13,18 @@ async function assertLanguageActive(db, code, field = "languageCode") {
   }
 }
 
-/** Checks that `id` is an uploaded file of one of `kinds`. */
-async function assertAsset(db, id, kinds, field) {
+/**
+ * Checks that `id` is an uploaded file of one of `kinds`. With `language`, the file must be
+ * filed under that language or Shared (each language has its own videos and documents).
+ */
+async function assertAsset(db, id, kinds, field, { language } = {}) {
   if (!id) return;
-  const { rows } = await db.query("SELECT kind FROM media_assets WHERE id = $1 AND purpose = 'content'", [id]);
+  const { rows } = await db.query(
+    `SELECT a.kind, a.language_code, l.name AS language_name
+     FROM media_assets a LEFT JOIN languages l ON l.code = a.language_code
+     WHERE a.id = $1 AND a.purpose = 'content'`,
+    [id]
+  );
   if (!rows[0]) {
     throw badRequest("ASSET_NOT_FOUND", "File not found in the media library", [{ location: "body", field, message: "File not found" }]);
   }
@@ -24,6 +32,10 @@ async function assertAsset(db, id, kinds, field) {
     throw badRequest("WRONG_FILE_KIND", `Expected a ${kinds.join(" or ")} file`, [
       { location: "body", field, message: `This is a ${rows[0].kind}; expected ${kinds.join(" or ")}` },
     ]);
+  }
+  if (language && rows[0].language_code && rows[0].language_code !== language) {
+    const message = `This file is in the ${rows[0].language_name} library. Choose a file in this language or in Shared, or move the file first.`;
+    throw badRequest("WRONG_LANGUAGE", message, [{ location: "body", field, message }]);
   }
 }
 

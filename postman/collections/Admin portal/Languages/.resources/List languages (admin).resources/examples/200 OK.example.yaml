@@ -17,7 +17,7 @@ response:
           "nativeName": "English",
           "isActive": true,
           "isDefault": true,
-          "createdAt": "2026-11-26T09:18:05.241Z"
+          "createdAt": "2026-12-01T05:40:45.897Z"
         },
         {
           "code": "fr",
@@ -25,7 +25,7 @@ response:
           "nativeName": "Français",
           "isActive": false,
           "isDefault": false,
-          "createdAt": "2026-11-26T09:18:13.696Z"
+          "createdAt": "2026-12-01T05:40:54.358Z"
         },
         {
           "code": "es",
@@ -33,7 +33,7 @@ response:
           "nativeName": "Español",
           "isActive": true,
           "isDefault": false,
-          "createdAt": "2026-11-26T09:18:13.689Z"
+          "createdAt": "2026-12-01T05:40:54.349Z"
         }
       ]
 order: 1000

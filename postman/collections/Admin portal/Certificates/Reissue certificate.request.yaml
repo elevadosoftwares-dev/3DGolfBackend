@@ -5,7 +5,7 @@ description: |-
   | Field | Type | Required | Rules |
   |---|---|---|---|
   | `reason` | string | Yes | 1-500 |
-  | `expiresAt` | string | null | No | ISO 8601. Omit to keep the old expiry; `null` = no expiry; a date sets a new one (use this to **renew** a certificate) |
+  | `expiresAt` | string \| null | No | ISO 8601. Omit to keep the old expiry; `null` = no expiry; a date sets a new one (use this to **renew** a certificate) |
 
   The original award date (`awardedAt`) is kept. Returns **201** with the new certificate.
 

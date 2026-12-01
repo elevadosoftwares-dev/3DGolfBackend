@@ -4,7 +4,7 @@ request:
   method: POST
   pathVariables:
     - key: id
-      value: c4d32717-82c1-438b-bda4-b6a54dbe631d
+      value: 15294357-0109-4783-bda9-2a521670888f
       description: email (notification) UUID
 response:
   statusCode: 409

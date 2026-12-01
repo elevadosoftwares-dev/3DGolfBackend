@@ -6,7 +6,7 @@ request:
     Content-Type: application/json
   pathVariables:
     - key: id
-      value: 5a1eba2b-b79d-44c7-898b-0073083b7aec
+      value: e0a4f678-68d8-45ae-89a7-1aa78ceb10ae
       description: user UUID
   body:
     type: json

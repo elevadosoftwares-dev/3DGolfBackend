@@ -5,9 +5,9 @@ description: |-
   | Field | Type | Required | Rules |
   |---|---|---|---|
   | `enabled` | boolean | Yes | award certificates for this course |
-  | `templateId` | uuid | null | Yes | required when `enabled` |
-  | `credentialName` | string | null | Yes | max 200; the qualification printed on the certificate. `null`/empty = the course title |
-  | `validityMonths` | integer | null | Yes | 1-600; certificates expire this many months after issue. `null` = never expire. Applies to certificates issued from now on |
+  | `templateId` | uuid \| null | Yes | required when `enabled` |
+  | `credentialName` | string \| null | Yes | max 200; the qualification printed on the certificate. `null`/empty = the course title |
+  | `validityMonths` | integer \| null | Yes | 1-600; certificates expire this many months after issue. `null` = never expire. Applies to certificates issued from now on |
 
   Switching certificates **on** also issues them to students who already meet the requirements; the response adds **`issuedNow`** (how many).
 

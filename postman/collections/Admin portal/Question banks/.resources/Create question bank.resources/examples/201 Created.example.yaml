@@ -10,7 +10,7 @@ request:
       {
         "title": "Putting fundamentals",
         "description": "Set-up and green reading",
-        "courseId": "728ee5c5-99d6-494f-8f5e-9915a32841a8"
+        "courseId": "1a24c351-9c2a-4635-9542-d5e76b1a6be1"
       }
 response:
   statusCode: 201
@@ -21,21 +21,21 @@ response:
     type: json
     content: |-
       {
-        "id": "558d9f10-ec30-4451-a978-67671b3e863c",
+        "id": "da62c8f0-48ba-4c44-9d2a-5824df695be3",
         "title": "Putting fundamentals",
         "description": "Set-up and green reading",
         "course": {
-          "id": "728ee5c5-99d6-494f-8f5e-9915a32841a8",
+          "id": "1a24c351-9c2a-4635-9542-d5e76b1a6be1",
           "slug": "putting-fundamentals",
           "title": "Putting Fundamentals"
         },
         "questionCount": 0,
         "createdBy": {
-          "id": "5a1eba2b-b79d-44c7-898b-0073083b7aec",
+          "id": "e0a4f678-68d8-45ae-89a7-1aa78ceb10ae",
           "name": "Alex Admin"
         },
-        "createdAt": "2026-11-26T09:18:14.912Z",
-        "updatedAt": "2026-11-26T09:18:14.912Z",
+        "createdAt": "2026-12-01T05:40:55.527Z",
+        "updatedAt": "2026-12-01T05:40:55.527Z",
         "questions": []
       }
 order: 1000

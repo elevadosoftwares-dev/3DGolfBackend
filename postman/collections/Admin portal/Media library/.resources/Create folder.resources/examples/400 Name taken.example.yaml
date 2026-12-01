@@ -1,0 +1,35 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/media/folders"
+  method: POST
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "name": "Putting course",
+        "languageCode": "es"
+      }
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "code": "FOLDER_EXISTS",
+          "message": "A folder with this name is already here",
+          "details": [
+            {
+              "location": "body",
+              "field": "name",
+              "message": "A folder with this name is already here"
+            }
+          ]
+        }
+      }
+order: 3000

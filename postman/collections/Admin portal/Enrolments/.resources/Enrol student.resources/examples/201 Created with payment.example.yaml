@@ -8,8 +8,8 @@ request:
     type: json
     content: |-
       {
-        "userId": "64543ffe-9099-47c4-85db-0e8ffd87d932",
-        "courseId": "728ee5c5-99d6-494f-8f5e-9915a32841a8",
+        "userId": "749833e4-1af2-47ca-9a58-4bd8db709ee8",
+        "courseId": "1a24c351-9c2a-4635-9542-d5e76b1a6be1",
         "payment": {
           "amountMinor": 4900,
           "currency": "GBP",
@@ -27,15 +27,15 @@ response:
     type: json
     content: |-
       {
-        "id": "19170dcf-32a0-4e5a-9d8a-730b7b563bcc",
+        "id": "746334db-f982-4a90-bbd0-624b11601cec",
         "status": "active",
         "source": "manual",
-        "grantedAt": "2026-11-26T09:18:15.419Z",
+        "grantedAt": "2026-12-01T05:40:55.986Z",
         "grantedBy": {
-          "id": "5a1eba2b-b79d-44c7-898b-0073083b7aec",
+          "id": "e0a4f678-68d8-45ae-89a7-1aa78ceb10ae",
           "name": "Alex Admin"
         },
-        "expiresAt": "2027-05-25T09:18:15.419Z",
+        "expiresAt": "2027-05-30T05:40:55.985Z",
         "revokedAt": null,
         "revokedBy": null,
         "revokeReason": null,
@@ -43,14 +43,14 @@ response:
         "completedAt": null,
         "lastAccessedAt": null,
         "student": {
-          "id": "64543ffe-9099-47c4-85db-0e8ffd87d932",
+          "id": "749833e4-1af2-47ca-9a58-4bd8db709ee8",
           "email": "alex.buyer@example.com",
           "firstName": "Alex",
           "lastName": "Buyer",
           "status": "active"
         },
         "course": {
-          "id": "728ee5c5-99d6-494f-8f5e-9915a32841a8",
+          "id": "1a24c351-9c2a-4635-9542-d5e76b1a6be1",
           "slug": "putting-fundamentals",
           "title": "Putting Fundamentals",
           "status": "published"

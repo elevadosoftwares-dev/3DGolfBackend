@@ -52,8 +52,8 @@ response:
           ],
           "userCount": 1,
           "activeUserCount": 1,
-          "createdAt": "2026-11-26T09:18:05.241Z",
-          "updatedAt": "2026-11-26T09:18:05.241Z"
+          "createdAt": "2026-12-01T05:40:45.897Z",
+          "updatedAt": "2026-12-01T05:40:45.897Z"
         },
         {
           "id": 2,
@@ -73,8 +73,8 @@ response:
           ],
           "userCount": 1,
           "activeUserCount": 1,
-          "createdAt": "2026-11-26T09:18:05.241Z",
-          "updatedAt": "2026-11-26T09:18:05.241Z"
+          "createdAt": "2026-12-01T05:40:45.897Z",
+          "updatedAt": "2026-12-01T05:40:45.897Z"
         },
         {
           "id": 3,
@@ -89,8 +89,8 @@ response:
           "permissions": [],
           "userCount": 2,
           "activeUserCount": 2,
-          "createdAt": "2026-11-26T09:18:05.241Z",
-          "updatedAt": "2026-11-26T09:18:05.241Z"
+          "createdAt": "2026-12-01T05:40:45.897Z",
+          "updatedAt": "2026-12-01T05:40:45.897Z"
         }
       ]
 order: 1000

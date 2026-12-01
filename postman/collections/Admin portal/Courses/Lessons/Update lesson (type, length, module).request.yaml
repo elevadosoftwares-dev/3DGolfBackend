@@ -5,7 +5,7 @@ description: |-
   | Field | Type | Required | Rules |
   |---|---|---|---|
   | `type` | string | No | `video`, `document`, `text` |
-  | `estimatedMinutes` | integer | null | No | 1-1440 |
+  | `estimatedMinutes` | integer \| null | No | 1-1440 |
   | `moduleId` | uuid | No | module of the same course |
 url: "{{baseUrl}}/api/admin/courses/:id/lessons/:lessonId"
 method: PATCH

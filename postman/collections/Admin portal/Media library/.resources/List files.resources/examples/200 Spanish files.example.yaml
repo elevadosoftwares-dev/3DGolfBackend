@@ -1,0 +1,62 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/media?language=es&page=1&pageSize=20"
+  method: GET
+  queryParams:
+    - key: kind
+      value: ""
+      disabled: true
+    - key: q
+      value: ""
+      disabled: true
+    - key: language
+      value: es
+    - key: folderId
+      value: ""
+      disabled: true
+    - key: usableIn
+      value: ""
+      disabled: true
+    - key: page
+      value: "1"
+    - key: pageSize
+      value: "20"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "data": [
+          {
+            "id": "78d43d12-dd7b-41f6-a9dd-3be49aac420e",
+            "kind": "video",
+            "title": "Postura (ES)",
+            "originalName": "swing-intro.mp4",
+            "mimeType": "video/mp4",
+            "sizeBytes": 4108,
+            "languageCode": "es",
+            "folder": {
+              "id": "193c3f7b-e59b-465e-89cb-ddb63fcd8293",
+              "name": "Putting course"
+            },
+            "url": "http://192.168.0.11:8001/api/media/78d43d12-dd7b-41f6-a9dd-3be49aac420e?exp=1796118300&dl=0&sig=<signature>",
+            "urlExpiresAt": "2026-12-01T09:45:00.000Z",
+            "uploadedBy": {
+              "id": "e0a4f678-68d8-45ae-89a7-1aa78ceb10ae",
+              "name": "Alex Admin"
+            },
+            "createdAt": "2026-12-01T05:40:54.478Z"
+          }
+        ],
+        "pagination": {
+          "page": 1,
+          "pageSize": 20,
+          "total": 1,
+          "totalPages": 1
+        }
+      }
+order: 2000

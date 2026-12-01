@@ -10,6 +10,7 @@ const { toCsv } = require("../../lib/csv");
 const { signedMediaUrl } = require("../../lib/mediaUrls");
 const notify = require("../notifications/notify");
 const { renderCertificatePdf } = require("./pdf");
+const { catchUpCompletion } = require("../enrolments/completion");
 
 const EXPORT_LIMIT = 10000;
 const fullName = (first, last) => [first, last].filter(Boolean).join(" ");
@@ -556,11 +557,23 @@ async function certificatePdf(id) {
   return { number: row.number, pdf: await renderCertificatePdf(pdfInput(row)) };
 }
 
+/**
+ * The enrolment with `completed_at` caught up: lessons removed in a newer course version
+ * can leave every lesson done but the enrolment not marked complete. May issue the
+ * certificate the student now qualifies for.
+ */
+async function caughtUp(enrolment) {
+  if (enrolment.completed_at || enrolment.revoked_at) return enrolment;
+  const [done] = await withTransaction((db) => catchUpCompletion(db, { enrolmentId: enrolment.id }));
+  return done ? { ...enrolment, completed_at: done.completedAt } : enrolment;
+}
+
 /** Eligibility and certificate history of one enrolment, for staff. */
 async function enrolmentCertificate(enrolmentId) {
   const db = { query };
-  const enrolment = (await query("SELECT * FROM enrolments WHERE id = $1", [enrolmentId])).rows[0];
-  if (!enrolment) throw notFound("Enrolment not found");
+  const found = (await query("SELECT * FROM enrolments WHERE id = $1", [enrolmentId])).rows[0];
+  if (!found) throw notFound("Enrolment not found");
+  const enrolment = await caughtUp(found);
   const { rows } = await query(`${SELECT_SQL} WHERE k.user_id = $1 AND k.course_id = $2 ORDER BY k.issued_at DESC`, [enrolment.user_id, enrolment.course_id]);
   const certificates = rows.map(toCertificate);
   return {
@@ -716,8 +729,9 @@ async function listMine(userId) {
 
 /** Certificate status of one of the student's courses: requirements and the certificate if any. */
 async function courseCertificateForStudent(userId, courseId) {
-  const enrolment = (await query("SELECT * FROM enrolments WHERE user_id = $1 AND course_id = $2", [userId, courseId])).rows[0];
-  if (!enrolment) throw new AppError(403, "NOT_ENROLLED", "You are not enrolled in this course");
+  const found = (await query("SELECT * FROM enrolments WHERE user_id = $1 AND course_id = $2", [userId, courseId])).rows[0];
+  if (!found) throw new AppError(403, "NOT_ENROLLED", "You are not enrolled in this course");
+  const enrolment = await caughtUp(found);
   const { rows } = await query(
     `${SELECT_SQL} WHERE k.user_id = $1 AND k.course_id = $2 AND k.status <> 'superseded' ORDER BY k.issued_at DESC LIMIT 1`,
     [userId, courseId]

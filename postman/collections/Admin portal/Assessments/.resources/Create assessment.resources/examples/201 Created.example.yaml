@@ -8,8 +8,8 @@ request:
     type: json
     content: |-
       {
-        "courseId": "728ee5c5-99d6-494f-8f5e-9915a32841a8",
-        "moduleId": "990b04c4-a145-4cc4-bab0-827ed7e0da97",
+        "courseId": "1a24c351-9c2a-4635-9542-d5e76b1a6be1",
+        "moduleId": "3f2cb9cb-4d59-466f-bf23-50d98a4d4cdb",
         "title": "Set-up check",
         "instructions": "Answer every question. You have 15 minutes.",
         "passingScore": 70,
@@ -28,18 +28,18 @@ response:
     type: json
     content: |-
       {
-        "id": "0431a000-5a6c-4540-8956-cdfcdb4b70ea",
+        "id": "86577ec4-86f8-4ebe-9487-024adbfd4953",
         "title": "Set-up check",
         "instructions": "Answer every question. You have 15 minutes.",
         "status": "draft",
         "course": {
-          "id": "728ee5c5-99d6-494f-8f5e-9915a32841a8",
+          "id": "1a24c351-9c2a-4635-9542-d5e76b1a6be1",
           "slug": "putting-fundamentals",
           "title": "Putting Fundamentals",
           "status": "published"
         },
         "module": {
-          "id": "990b04c4-a145-4cc4-bab0-827ed7e0da97",
+          "id": "3f2cb9cb-4d59-466f-bf23-50d98a4d4cdb",
           "title": "Set-up"
         },
         "isRequired": true,
@@ -68,8 +68,8 @@ response:
           "averagePercent": null
         },
         "publishedAt": null,
-        "createdAt": "2026-11-26T09:18:15.005Z",
-        "updatedAt": "2026-11-26T09:18:15.005Z",
+        "createdAt": "2026-12-01T05:40:55.612Z",
+        "updatedAt": "2026-12-01T05:40:55.612Z",
         "questions": []
       }
 order: 1000

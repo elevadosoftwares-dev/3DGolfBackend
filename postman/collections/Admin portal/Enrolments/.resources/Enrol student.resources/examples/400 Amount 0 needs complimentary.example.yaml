@@ -8,8 +8,8 @@ request:
     type: json
     content: |-
       {
-        "userId": "64543ffe-9099-47c4-85db-0e8ffd87d932",
-        "courseId": "728ee5c5-99d6-494f-8f5e-9915a32841a8",
+        "userId": "749833e4-1af2-47ca-9a58-4bd8db709ee8",
+        "courseId": "1a24c351-9c2a-4635-9542-d5e76b1a6be1",
         "payment": {
           "amountMinor": 0,
           "currency": "GBP",

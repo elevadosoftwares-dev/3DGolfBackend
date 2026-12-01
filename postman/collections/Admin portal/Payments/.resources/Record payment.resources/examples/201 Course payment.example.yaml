@@ -9,7 +9,7 @@ request:
     content: |-
       {
         "purpose": "course",
-        "enrolmentId": "d89c9407-68b9-46c2-80df-1257597af4e3",
+        "enrolmentId": "7d0e9572-7738-40a9-8979-9c0d624d5545",
         "amountMinor": 2500,
         "currency": "GBP",
         "method": "cash",
@@ -25,33 +25,33 @@ response:
     type: json
     content: |-
       {
-        "id": "fee364c3-d0a7-408e-a194-5a198d8b39ee",
+        "id": "c3a49e93-2ecc-4b98-8d5d-551fc3ac006b",
         "purpose": "course",
         "status": "paid",
         "student": {
-          "id": "6ba0d159-e619-4560-b8f7-7edd1eba4062",
+          "id": "4cd3ddcb-2a99-4dd6-a6e8-0fcdacefd3f9",
           "email": "sam.new@example.com",
           "firstName": "Samuel",
           "lastName": "Player"
         },
         "course": {
-          "id": "728ee5c5-99d6-494f-8f5e-9915a32841a8",
+          "id": "1a24c351-9c2a-4635-9542-d5e76b1a6be1",
           "slug": "putting-fundamentals",
           "title": "Putting Fundamentals"
         },
-        "enrolmentId": "d89c9407-68b9-46c2-80df-1257597af4e3",
+        "enrolmentId": "7d0e9572-7738-40a9-8979-9c0d624d5545",
         "assessment": null,
         "amountMinor": 2500,
         "currency": "GBP",
         "method": "cash",
         "reference": "RCPT-0071",
         "note": "First instalment",
-        "paidAt": "2026-11-26T09:18:15.454Z",
+        "paidAt": "2026-12-01T05:40:56.019Z",
         "recordedBy": {
-          "id": "5a1eba2b-b79d-44c7-898b-0073083b7aec",
+          "id": "e0a4f678-68d8-45ae-89a7-1aa78ceb10ae",
           "name": "Alex Admin"
         },
-        "createdAt": "2026-11-26T09:18:15.454Z",
+        "createdAt": "2026-12-01T05:40:56.019Z",
         "usedFor": null,
         "voided": null
       }

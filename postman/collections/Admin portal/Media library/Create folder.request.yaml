@@ -1,0 +1,42 @@
+$kind: http-request
+description: |-
+  Creates a folder at the top level of a language (`languageCode`, null = Shared) or inside another folder (`parentId`, it takes the parent's language). Returns the Folder (201). Audited (`media.folder_created`). **Permission:** `courses.manage`.
+
+  | Field | Type | Required | Rules |
+  |---|---|---|---|
+  | `name` | string | Yes | 1-100, no `/` or `\`; unique ignoring case among its siblings |
+  | `parentId` | uuid \| null | No | parent folder |
+  | `languageCode` | string \| null | No | language place for a top-level folder; null = Shared |
+
+  _The test script saves the id as `{{mediaFolderId}}`._
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 400 | `FOLDER_EXISTS` | a sibling has this name |
+  | 400 | `FOLDER_TOO_DEEP` | the parent is already 5 levels deep |
+  | 400 | `FOLDER_NOT_FOUND` | unknown `parentId` |
+  | 400 | `FOLDER_LANGUAGE_MISMATCH` | `languageCode` differs from the parent's |
+  | 400 | `LANGUAGE_NOT_AVAILABLE` | unknown or inactive language |
+url: "{{baseUrl}}/api/admin/media/folders"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Putting course",
+      "languageCode": "es"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      // Saves the new id so the following requests can use {{mediaFolderId}}.
+      if (pm.response.code === 200 || pm.response.code === 201) {
+        pm.collectionVariables.set('mediaFolderId', pm.response.json().id);
+      }
+    language: text/javascript
+examples: ./.resources/Create folder.resources/examples
+order: 2000

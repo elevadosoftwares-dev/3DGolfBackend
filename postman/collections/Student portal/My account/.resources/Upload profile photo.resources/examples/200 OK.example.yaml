@@ -18,19 +18,19 @@ response:
     type: json
     content: |-
       {
-        "id": "6ba0d159-e619-4560-b8f7-7edd1eba4062",
+        "id": "4cd3ddcb-2a99-4dd6-a6e8-0fcdacefd3f9",
         "email": "sam.new@example.com",
         "firstName": "Samuel",
         "lastName": "Player",
         "phone": null,
-        "avatarUrl": "http://192.168.0.9:8001/api/media/0b4b3915-dc10-4dbf-9ac8-8b63bf7c989c?exp=1795699800&dl=0&sig=<signature>",
+        "avatarUrl": "http://192.168.0.11:8001/api/media/40432ac5-e624-499c-89db-80d3a63f6f0f?exp=1796118300&dl=0&sig=<signature>",
         "role": "student",
         "roleLabel": "Student",
         "status": "active",
         "emailVerified": true,
-        "lastLoginAt": "2026-11-26T09:18:13.342Z",
-        "createdAt": "2026-11-26T09:18:07.175Z",
-        "updatedAt": "2026-11-26T09:18:13.641Z",
+        "lastLoginAt": "2026-12-01T05:40:53.998Z",
+        "createdAt": "2026-12-01T05:40:47.867Z",
+        "updatedAt": "2026-12-01T05:40:54.300Z",
         "permissions": [],
         "preferences": {
           "languageCode": "en",

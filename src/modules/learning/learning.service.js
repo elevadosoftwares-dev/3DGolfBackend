@@ -3,6 +3,7 @@ const { query, withTransaction } = require("../../config/db");
 const { hydrateSnapshot } = require("../courses/snapshot");
 const { notFound } = require("../../lib/errors");
 const { issueIfEligible } = require("../certificates/certificates.service");
+const { catchUpCompletion } = require("../enrolments/completion");
 const {
   STATUS_SQL,
   SERVED_PROGRESS_SQL,
@@ -94,6 +95,11 @@ async function getCourse(userId, courseId, { lang }) {
   await query("UPDATE enrolments SET last_accessed_at = NOW() WHERE id = $1", [enrolment.id]);
   const progressRows = (await query("SELECT * FROM lesson_progress WHERE enrolment_id = $1", [enrolment.id])).rows;
   const tree = progressTree(version.snapshot, progressRows, enrolment.last_lesson_id);
+  // Everything done but not marked complete (lessons removed in a newer version).
+  if (!enrolment.completed_at && tree.progress.totalLessons > 0 && tree.progress.percent === 100) {
+    const [done] = await withTransaction((tx) => catchUpCompletion(tx, { enrolmentId: enrolment.id }));
+    if (done) enrolment.completed_at = done.completedAt;
+  }
   const byLesson = new Map(tree.modules.flatMap((m) => m.lessons.map((l) => [l.id, l.progress])));
   const snapshot = hydrateSnapshot(version.snapshot);
   return {

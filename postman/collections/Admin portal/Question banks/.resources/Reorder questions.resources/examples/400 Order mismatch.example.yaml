@@ -6,14 +6,14 @@ request:
     Content-Type: application/json
   pathVariables:
     - key: id
-      value: 558d9f10-ec30-4451-a978-67671b3e863c
+      value: da62c8f0-48ba-4c44-9d2a-5824df695be3
       description: question bank UUID
   body:
     type: json
     content: |-
       {
         "questionIds": [
-          "27e7ebcc-25a4-4d80-b880-dc85a64725ed"
+          "18a0bf95-e412-494f-9966-20500923c62f"
         ]
       }
 response:

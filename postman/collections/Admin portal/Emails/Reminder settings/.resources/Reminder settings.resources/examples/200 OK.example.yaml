@@ -26,7 +26,7 @@ response:
         "defaultRenewalUrl": "http://localhost:5173/student/courses",
         "maxAttempts": 5,
         "remindersRanAt": null,
-        "updatedAt": "2026-11-26T09:18:07.484Z",
+        "updatedAt": "2026-12-01T05:40:48.176Z",
         "transport": "console",
         "backgroundWorker": true,
         "reminderIntervalMinutes": 15

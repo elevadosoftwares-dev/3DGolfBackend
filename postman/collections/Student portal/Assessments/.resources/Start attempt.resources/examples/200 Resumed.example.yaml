@@ -4,10 +4,10 @@ request:
   method: POST
   pathVariables:
     - key: courseId
-      value: 728ee5c5-99d6-494f-8f5e-9915a32841a8
+      value: 1a24c351-9c2a-4635-9542-d5e76b1a6be1
       description: course UUID
     - key: assessmentId
-      value: 0431a000-5a6c-4540-8956-cdfcdb4b70ea
+      value: 86577ec4-86f8-4ebe-9487-024adbfd4953
       description: assessment UUID
 response:
   statusCode: 200
@@ -18,61 +18,19 @@ response:
     type: json
     content: |-
       {
-        "id": "01beef72-3945-47b5-a103-18286e200c9a",
-        "assessmentId": "0431a000-5a6c-4540-8956-cdfcdb4b70ea",
+        "id": "2b18bebe-b553-431b-9d0e-d81da8af04d4",
+        "assessmentId": "86577ec4-86f8-4ebe-9487-024adbfd4953",
         "attemptNumber": 1,
         "status": "in_progress",
-        "startedAt": "2026-11-26T09:18:15.091Z",
-        "deadlineAt": "2026-11-26T09:33:15.094Z",
+        "startedAt": "2026-12-01T05:40:55.690Z",
+        "deadlineAt": "2026-12-01T05:55:55.691Z",
         "submittedAt": null,
         "timedOut": false,
         "isRetake": false,
         "questionCount": 4,
         "questions": [
           {
-            "id": "27e7ebcc-25a4-4d80-b880-dc85a64725ed",
-            "type": "single",
-            "prompt": "Where should your eyes be at address?",
-            "points": 3,
-            "options": [
-              {
-                "id": "ac5453ae-8b36-4912-bc44-11e0ff0b3201",
-                "label": "Over the ball"
-              },
-              {
-                "id": "e8a2fbd6-14cf-46b8-871c-e3973ac0d3a3",
-                "label": "Inside the ball"
-              },
-              {
-                "id": "d6d36e7e-994f-49dd-a320-7d81f2d97eb5",
-                "label": "On the hole"
-              }
-            ],
-            "answer": null
-          },
-          {
-            "id": "582b31a2-b7a3-4d6c-9fb6-d3b6097ea7c6",
-            "type": "multiple",
-            "prompt": "Which help you read a green?",
-            "points": 2,
-            "options": [
-              {
-                "id": "ae338055-dd69-4ca1-8f5f-200acae3101d",
-                "label": "Lowest point around the hole"
-              },
-              {
-                "id": "dd4317ef-fb22-4731-8255-2b998486d04a",
-                "label": "Grain direction"
-              },
-              {
-                "id": "ca954bc7-db18-417e-85b5-f13fc825562d",
-                "label": "Wind speed"
-              }
-            ],
-            "answer": null
-          },
-          {
-            "id": "7b30972e-5235-47b4-bfa7-6f81adf8608a",
+            "id": "b9b528fb-bd9d-447d-a4f4-5d047806da3b",
             "type": "text",
             "prompt": "Describe your pre-putt routine.",
             "points": 5,
@@ -80,18 +38,60 @@ response:
             "answer": null
           },
           {
-            "id": "c797f8b4-776a-468c-b683-a32f8034bca2",
+            "id": "69f5653a-9543-4d03-ab85-c2cf7b3a28dd",
+            "type": "multiple",
+            "prompt": "Which help you read a green?",
+            "points": 2,
+            "options": [
+              {
+                "id": "e614419b-1ecb-4296-a53c-4f4b9a99e8db",
+                "label": "Lowest point around the hole"
+              },
+              {
+                "id": "b9d85e2b-47a7-428b-9172-258b4ca7abd5",
+                "label": "Grain direction"
+              },
+              {
+                "id": "1d265616-0125-4edd-afb4-15c3f5c049a8",
+                "label": "Wind speed"
+              }
+            ],
+            "answer": null
+          },
+          {
+            "id": "13352e41-32d9-48fa-a929-73ed5d997fcf",
             "type": "true_false",
             "prompt": "Grip pressure should be light.",
             "points": 1,
             "options": [
               {
-                "id": "c00c0c1a-c0cc-48a2-89df-cc8d4bf0af00",
+                "id": "24d08246-59d5-4960-aacc-0c8d97a13f4d",
                 "label": "True"
               },
               {
-                "id": "4ede036e-f172-4ed2-a664-b3288528381b",
+                "id": "08519c65-91c2-4839-9385-b163baf91717",
                 "label": "False"
+              }
+            ],
+            "answer": null
+          },
+          {
+            "id": "18a0bf95-e412-494f-9966-20500923c62f",
+            "type": "single",
+            "prompt": "Where should your eyes be at address?",
+            "points": 3,
+            "options": [
+              {
+                "id": "3113944d-0397-4106-9250-b65942f7bbbe",
+                "label": "Over the ball"
+              },
+              {
+                "id": "9e98c2de-b77c-49c6-82fc-f68f281eac3b",
+                "label": "Inside the ball"
+              },
+              {
+                "id": "dc217e28-f30e-4662-9594-5dc59bc85bfd",
+                "label": "On the hole"
               }
             ],
             "answer": null

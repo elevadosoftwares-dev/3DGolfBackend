@@ -1,0 +1,30 @@
+$kind: http-request
+description: |-
+  A folder's language never changes. Audited (`media.folder_renamed`). **Permission:** `courses.manage`.
+
+  | Field | Type | Required | Rules |
+  |---|---|---|---|
+  | `name` | string | Yes | 1-100, no `/` or `\` |
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 400 | `FOLDER_EXISTS` | a sibling has this name |
+  | 404 | `NOT_FOUND` | unknown folder |
+url: "{{baseUrl}}/api/admin/media/folders/:id"
+method: PATCH
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{mediaFolderId}}"
+    description: folder UUID
+body:
+  type: json
+  content: |-
+    {
+      "name": "Putting"
+    }
+examples: ./.resources/Rename folder.resources/examples
+order: 3000

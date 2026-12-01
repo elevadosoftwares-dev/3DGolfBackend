@@ -6,8 +6,8 @@ description: |-
   |---|---|---|---|
   | `slug` | string | No | lowercase letters, numbers and single hyphens, max 120, unique, e.g. `level-1-coaching` |
   | `fallbackLanguageCode` | string | No | must already have course text in that language |
-  | `accessDurationDays` | integer | null | No | 1-3650, `null` = no expiry. Applies to new enrolments |
-  | `coverImageId` | uuid | null | No | an `image` from the media library; `null` removes it |
+  | `accessDurationDays` | integer \| null | No | 1-3650, `null` = no expiry. Applies to new enrolments |
+  | `coverImageId` | uuid \| null | No | an `image` from the media library; `null` removes it |
 
   **Errors**
 

@@ -4,7 +4,7 @@ request:
   method: GET
   pathVariables:
     - key: id
-      value: 6faa6cc9-ed72-48c2-94df-e0704b263fe0
+      value: ec35a827-5645-4c21-b30d-bd567d5d2c14
       description: certificate template UUID
 response:
   statusCode: 200
@@ -14,5 +14,5 @@ response:
     Content-Disposition: inline; filename="certificate-sample.pdf"
   body:
     type: text
-    content: <PDF document, 8690 bytes>
+    content: <PDF document, 8686 bytes>
 order: 1000

@@ -18,6 +18,16 @@ request:
         value: video
         description: "optional: reject anything that isn't this kind"
         disabled: true
+      - type: text
+        key: languageCode
+        value: es
+        description: "optional: save in this language's place; empty = Shared"
+        disabled: true
+      - type: text
+        key: folderId
+        value: "{{mediaFolderId}}"
+        description: "optional: save in this folder (the file takes the folder's language)"
+        disabled: true
 response:
   statusCode: 400
   statusText: Bad Request

@@ -11,10 +11,10 @@ request:
       description: "optional: read another live language"
   pathVariables:
     - key: courseId
-      value: 728ee5c5-99d6-494f-8f5e-9915a32841a8
+      value: 1a24c351-9c2a-4635-9542-d5e76b1a6be1
       description: course UUID
     - key: lessonId
-      value: 94a22546-c661-4beb-bb2b-15f027673feb
+      value: 0e4534c2-fd4d-4d79-92a6-429028caa90f
       description: lesson UUID (stable across versions)
   body:
     type: json
@@ -33,13 +33,13 @@ response:
     content: |-
       {
         "lesson": {
-          "id": "94a22546-c661-4beb-bb2b-15f027673feb",
+          "id": "0e4534c2-fd4d-4d79-92a6-429028caa90f",
           "progress": {
             "status": "in_progress",
             "positionSeconds": 312,
             "durationSeconds": 600,
             "completedAt": null,
-            "lastViewedAt": "2026-11-26T09:18:14.744Z"
+            "lastViewedAt": "2026-12-01T05:40:55.374Z"
           }
         },
         "progress": {

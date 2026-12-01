@@ -14,7 +14,7 @@ request:
         "footerText": "3D Golf Academy · golf.example.com",
         "signatoryName": "Jordan Lee",
         "signatoryTitle": "Head Coach",
-        "logoAssetId": "bf7e27f8-853c-45b7-a19b-5d181963a3b0",
+        "logoAssetId": "a09c1565-5ab1-4677-8c61-a7dd911452a8",
         "accentColor": "#1F6FEB"
       }
 response:
@@ -26,7 +26,7 @@ response:
     type: json
     content: |-
       {
-        "id": "6faa6cc9-ed72-48c2-94df-e0704b263fe0",
+        "id": "ec35a827-5645-4c21-b30d-bd567d5d2c14",
         "name": "Academy standard",
         "heading": "Certificate of Achievement",
         "statement": "has successfully completed the requirements of",
@@ -34,13 +34,13 @@ response:
         "signatoryName": "Jordan Lee",
         "signatoryTitle": "Head Coach",
         "logo": {
-          "id": "bf7e27f8-853c-45b7-a19b-5d181963a3b0",
+          "id": "a09c1565-5ab1-4677-8c61-a7dd911452a8",
           "kind": "image",
           "title": "Academy logo",
           "mimeType": "image/png",
           "originalName": "academy-logo.png",
           "sizeBytes": 1185,
-          "url": "http://192.168.0.9:8001/api/media/bf7e27f8-853c-45b7-a19b-5d181963a3b0?exp=1795699800&dl=0&sig=<signature>"
+          "url": "http://192.168.0.11:8001/api/media/a09c1565-5ab1-4677-8c61-a7dd911452a8?exp=1796118300&dl=0&sig=<signature>"
         },
         "signature": null,
         "accentColor": "#1F6FEB",
@@ -48,7 +48,7 @@ response:
           "courses": 0,
           "certificates": 0
         },
-        "createdAt": "2026-11-26T09:18:15.668Z",
-        "updatedAt": "2026-11-26T09:18:15.668Z"
+        "createdAt": "2026-12-01T05:40:56.220Z",
+        "updatedAt": "2026-12-01T05:40:56.220Z"
       }
 order: 1000

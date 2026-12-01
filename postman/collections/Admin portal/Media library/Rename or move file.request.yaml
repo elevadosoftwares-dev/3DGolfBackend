@@ -1,0 +1,38 @@
+$kind: http-request
+description: |-
+  Renames and/or moves a file. Send at least one field. Audited (`media.updated` or `media.moved`). **Permission:** `courses.manage`.
+
+  | Field | Type | Required | Rules |
+  |---|---|---|---|
+  | `title` | string \| null | No | max 200; `null` clears it |
+  | `folderId` | uuid \| null | No | move into this folder (the file takes its language) |
+  | `languageCode` | string \| null | No | move to the top level of this language; `null` = Shared |
+
+  To move, send `folderId` and/or `languageCode`; a field left out counts as `null`, so `{ "folderId": null, "languageCode": null }` (or just one of them) moves the file to Shared.
+
+  **Moving to another language is blocked while draft lessons in a different language use the file** (published versions keep their copy and are not affected). Moving to Shared is always allowed.
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 409 | `ASSET_LANGUAGE_IN_USE` | `details.lessons`: the lessons that use it `[{ courseId, courseTitle, lessonId, lessonTitle, languageCode, usedAs, captionLanguageCode? }]` |
+  | 400 | `FOLDER_NOT_FOUND` | unknown folder |
+  | 400 | `FOLDER_LANGUAGE_MISMATCH` | `languageCode` differs from the folder's language |
+  | 400 | `LANGUAGE_NOT_AVAILABLE` | unknown or inactive language |
+url: "{{baseUrl}}/api/admin/media/:id"
+method: PATCH
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{assetId}}"
+    description: asset UUID
+body:
+  type: json
+  content: |-
+    {
+      "title": "Swing intro (final cut)"
+    }
+examples: ./.resources/Rename or move file.resources/examples
+order: 8000

@@ -7,7 +7,7 @@ request:
     pageSize: "20"
   pathVariables:
     - key: courseId
-      value: 2f89ad0a-b388-4197-9124-ee288e05d6d3
+      value: b7c37f37-643b-44c2-b264-33bc07fc70ee
       description: course UUID
 response:
   statusCode: 200
@@ -20,10 +20,10 @@ response:
       {
         "data": [
           {
-            "id": "959759b4-a0d4-4bd7-97db-9dc6caff9e90",
+            "id": "27fd6082-6e5f-4d7f-94d0-1e8f56ec6c7f",
             "title": "New putting drills",
             "body": "Three new drills are in module 2. Try them before Saturday's session.",
-            "createdAt": "2026-11-26T09:18:16.194Z"
+            "createdAt": "2026-12-01T05:40:56.731Z"
           }
         ],
         "pagination": {

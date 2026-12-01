@@ -6,7 +6,7 @@ request:
     Content-Type: application/json
   pathVariables:
     - key: id
-      value: 558d9f10-ec30-4451-a978-67671b3e863c
+      value: da62c8f0-48ba-4c44-9d2a-5824df695be3
       description: question bank UUID
   body:
     type: json
@@ -40,8 +40,8 @@ response:
     type: json
     content: |-
       {
-        "id": "27e7ebcc-25a4-4d80-b880-dc85a64725ed",
-        "bankId": "558d9f10-ec30-4451-a978-67671b3e863c",
+        "id": "18a0bf95-e412-494f-9966-20500923c62f",
+        "bankId": "da62c8f0-48ba-4c44-9d2a-5824df695be3",
         "bankTitle": "Putting fundamentals",
         "type": "single",
         "prompt": "Where should your eyes be at address?",
@@ -50,23 +50,23 @@ response:
         "position": 0,
         "options": [
           {
-            "id": "ac5453ae-8b36-4912-bc44-11e0ff0b3201",
+            "id": "3113944d-0397-4106-9250-b65942f7bbbe",
             "label": "Over the ball",
             "isCorrect": true
           },
           {
-            "id": "e8a2fbd6-14cf-46b8-871c-e3973ac0d3a3",
+            "id": "9e98c2de-b77c-49c6-82fc-f68f281eac3b",
             "label": "Inside the ball",
             "isCorrect": false
           },
           {
-            "id": "d6d36e7e-994f-49dd-a320-7d81f2d97eb5",
+            "id": "dc217e28-f30e-4662-9594-5dc59bc85bfd",
             "label": "On the hole",
             "isCorrect": false
           }
         ],
         "usedInAssessments": 0,
-        "createdAt": "2026-11-26T09:18:14.924Z",
-        "updatedAt": "2026-11-26T09:18:14.924Z"
+        "createdAt": "2026-12-01T05:40:55.538Z",
+        "updatedAt": "2026-12-01T05:40:55.538Z"
       }
 order: 1000

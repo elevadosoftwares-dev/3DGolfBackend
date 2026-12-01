@@ -4,7 +4,7 @@ request:
   method: DELETE
   pathVariables:
     - key: id
-      value: 558d9f10-ec30-4451-a978-67671b3e863c
+      value: da62c8f0-48ba-4c44-9d2a-5824df695be3
       description: question bank UUID
 response:
   statusCode: 409

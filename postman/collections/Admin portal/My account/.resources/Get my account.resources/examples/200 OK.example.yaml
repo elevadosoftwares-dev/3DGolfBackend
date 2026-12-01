@@ -11,7 +11,7 @@ response:
     type: json
     content: |-
       {
-        "id": "5a1eba2b-b79d-44c7-898b-0073083b7aec",
+        "id": "e0a4f678-68d8-45ae-89a7-1aa78ceb10ae",
         "email": "admin@example.com",
         "firstName": "System",
         "lastName": "Admin",
@@ -21,9 +21,9 @@ response:
         "roleLabel": "Admin",
         "status": "active",
         "emailVerified": true,
-        "lastLoginAt": "2026-11-26T09:18:11.806Z",
-        "createdAt": "2026-11-26T09:18:07.095Z",
-        "updatedAt": "2026-11-26T09:18:11.806Z",
+        "lastLoginAt": "2026-12-01T05:40:52.475Z",
+        "createdAt": "2026-12-01T05:40:47.775Z",
+        "updatedAt": "2026-12-01T05:40:52.475Z",
         "permissions": [
           "announcements.manage",
           "assessments.grade",

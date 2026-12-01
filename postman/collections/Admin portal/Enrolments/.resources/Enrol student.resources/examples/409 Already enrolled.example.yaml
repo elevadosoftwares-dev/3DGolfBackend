@@ -8,8 +8,8 @@ request:
     type: json
     content: |-
       {
-        "userId": "6ba0d159-e619-4560-b8f7-7edd1eba4062",
-        "courseId": "728ee5c5-99d6-494f-8f5e-9915a32841a8"
+        "userId": "4cd3ddcb-2a99-4dd6-a6e8-0fcdacefd3f9",
+        "courseId": "1a24c351-9c2a-4635-9542-d5e76b1a6be1"
       }
 response:
   statusCode: 409

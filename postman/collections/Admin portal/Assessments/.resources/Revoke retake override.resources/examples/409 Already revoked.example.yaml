@@ -4,10 +4,10 @@ request:
   method: POST
   pathVariables:
     - key: id
-      value: 0431a000-5a6c-4540-8956-cdfcdb4b70ea
+      value: 86577ec4-86f8-4ebe-9487-024adbfd4953
       description: assessment UUID
     - key: grantId
-      value: d1d7f5b7-b499-47c1-b34a-dfc67994e1dd
+      value: bd437d78-c490-4e61-b952-68fdaffebdcd
       description: override UUID
 response:
   statusCode: 409

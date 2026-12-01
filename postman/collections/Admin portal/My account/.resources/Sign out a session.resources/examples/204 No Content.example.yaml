@@ -4,7 +4,7 @@ request:
   method: DELETE
   pathVariables:
     - key: id
-      value: cfcbca2c-0888-403b-96a3-617e6dd653ec
+      value: 30c286b1-4dba-4978-a2a2-61cb34ce7027
       description: session id from **List my sessions**
 response:
   statusCode: 204

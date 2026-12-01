@@ -9,7 +9,7 @@ request:
       description: "optional: one student"
   pathVariables:
     - key: id
-      value: 0431a000-5a6c-4540-8956-cdfcdb4b70ea
+      value: 86577ec4-86f8-4ebe-9487-024adbfd4953
       description: assessment UUID
 response:
   statusCode: 200
@@ -22,10 +22,10 @@ response:
       {
         "data": [
           {
-            "id": "eac07369-cce7-4fa0-af75-a59111f93f1b",
-            "assessmentId": "0431a000-5a6c-4540-8956-cdfcdb4b70ea",
+            "id": "c1ede5a5-13dd-47b4-b046-4acecb0ca38e",
+            "assessmentId": "86577ec4-86f8-4ebe-9487-024adbfd4953",
             "student": {
-              "id": "6ba0d159-e619-4560-b8f7-7edd1eba4062",
+              "id": "4cd3ddcb-2a99-4dd6-a6e8-0fcdacefd3f9",
               "email": "sam.new@example.com",
               "firstName": "Samuel",
               "lastName": "Player"
@@ -36,22 +36,22 @@ response:
             "expiresAt": null,
             "reason": "Illness on exam day (doctor's note received)",
             "grantedBy": {
-              "id": "5a1eba2b-b79d-44c7-898b-0073083b7aec",
+              "id": "e0a4f678-68d8-45ae-89a7-1aa78ceb10ae",
               "name": "Alex Admin"
             },
-            "createdAt": "2026-11-26T09:18:15.247Z",
-            "usedAt": "2026-11-26T09:18:15.261Z",
+            "createdAt": "2026-12-01T05:40:55.829Z",
+            "usedAt": "2026-12-01T05:40:55.839Z",
             "usedAttempt": {
-              "id": "d4ef8f14-1782-46b1-843b-3d759ea2b47d",
+              "id": "3a8d4d7b-b633-4986-bcb6-ea68f051936a",
               "attemptNumber": 2
             },
             "revokedAt": null
           },
           {
-            "id": "d1d7f5b7-b499-47c1-b34a-dfc67994e1dd",
-            "assessmentId": "0431a000-5a6c-4540-8956-cdfcdb4b70ea",
+            "id": "bd437d78-c490-4e61-b952-68fdaffebdcd",
+            "assessmentId": "86577ec4-86f8-4ebe-9487-024adbfd4953",
             "student": {
-              "id": "6ba0d159-e619-4560-b8f7-7edd1eba4062",
+              "id": "4cd3ddcb-2a99-4dd6-a6e8-0fcdacefd3f9",
               "email": "sam.new@example.com",
               "firstName": "Samuel",
               "lastName": "Player"
@@ -62,13 +62,13 @@ response:
             "expiresAt": null,
             "reason": "Illness on exam day (doctor's note received)",
             "grantedBy": {
-              "id": "5a1eba2b-b79d-44c7-898b-0073083b7aec",
+              "id": "e0a4f678-68d8-45ae-89a7-1aa78ceb10ae",
               "name": "Alex Admin"
             },
-            "createdAt": "2026-11-26T09:18:15.216Z",
+            "createdAt": "2026-12-01T05:40:55.802Z",
             "usedAt": null,
             "usedAttempt": null,
-            "revokedAt": "2026-11-26T09:18:15.238Z"
+            "revokedAt": "2026-12-01T05:40:55.821Z"
           }
         ]
       }

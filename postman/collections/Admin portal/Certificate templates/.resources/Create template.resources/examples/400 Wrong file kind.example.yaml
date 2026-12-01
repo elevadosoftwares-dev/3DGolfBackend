@@ -9,7 +9,7 @@ request:
     content: |-
       {
         "name": "Other",
-        "logoAssetId": "fa2ab251-9cdc-49a7-bc5e-fe314bdc3ed4"
+        "logoAssetId": "52391449-740d-4cde-828e-eb7e80c82235"
       }
 response:
   statusCode: 400

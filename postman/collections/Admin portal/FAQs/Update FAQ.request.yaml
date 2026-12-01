@@ -4,7 +4,7 @@ description: |-
 
   | Field | Type | Required | Rules |
   |---|---|---|---|
-  | `category` | string | null | No | max 100 |
+  | `category` | string \| null | No | max 100 |
   | `isPublished` | boolean | No | show/hide publicly |
 url: "{{baseUrl}}/api/admin/faqs/:id"
 method: PATCH

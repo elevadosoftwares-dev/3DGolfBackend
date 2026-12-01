@@ -9,8 +9,8 @@ request:
     content: |-
       {
         "purpose": "retake_fee",
-        "assessmentId": "0431a000-5a6c-4540-8956-cdfcdb4b70ea",
-        "userId": "6ba0d159-e619-4560-b8f7-7edd1eba4062",
+        "assessmentId": "86577ec4-86f8-4ebe-9487-024adbfd4953",
+        "userId": "4cd3ddcb-2a99-4dd6-a6e8-0fcdacefd3f9",
         "amountMinor": 1500,
         "currency": "GBP",
         "method": "cash"

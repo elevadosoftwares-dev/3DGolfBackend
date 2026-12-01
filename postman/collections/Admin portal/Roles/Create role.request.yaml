@@ -5,7 +5,7 @@ description: |-
   | Field | Type | Required | Rules |
   |---|---|---|---|
   | `label` | string | Yes | 2-60, the display name; unique ignoring case. The key (`name`) is made from it, e.g. `front_desk` |
-  | `description` | string | null | No | max 300 |
+  | `description` | string \| null | No | max 300 |
   | `copyFrom` | string | No | role key to copy the permissions of (ignored when `permissions` is sent) |
   | `permissions` | string[] | No | permission keys, max 200 |
 

@@ -4,7 +4,7 @@ request:
   method: GET
   pathVariables:
     - key: courseId
-      value: 728ee5c5-99d6-494f-8f5e-9915a32841a8
+      value: 1a24c351-9c2a-4635-9542-d5e76b1a6be1
       description: course UUID
 response:
   statusCode: 200
@@ -17,8 +17,8 @@ response:
       {
         "data": [
           {
-            "id": "0431a000-5a6c-4540-8956-cdfcdb4b70ea",
-            "moduleId": "990b04c4-a145-4cc4-bab0-827ed7e0da97",
+            "id": "86577ec4-86f8-4ebe-9487-024adbfd4953",
+            "moduleId": "3f2cb9cb-4d59-466f-bf23-50d98a4d4cdb",
             "title": "Set-up check",
             "instructions": "Answer every question. You have 15 minutes.",
             "isRequired": true,

@@ -8,7 +8,7 @@ description: |-
   | `reason` | string | Yes | 1-500; kept in the audit log |
   | `waiveWait` | boolean | No | default `false` |
   | `waiveFee` | boolean | No | default `false` |
-  | `expiresAt` | string | null | No | ISO 8601 with time zone, e.g. `2027-01-31T23:59:59Z`; must be used before this |
+  | `expiresAt` | string \| null | No | ISO 8601 with time zone, e.g. `2027-01-31T23:59:59Z`; must be used before this |
 
   **Errors**
 

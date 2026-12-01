@@ -4,7 +4,7 @@ request:
   method: DELETE
   pathVariables:
     - key: id
-      value: 8f9a6297-d75e-4c11-bbb7-341469f28054
+      value: 2c3ab8ab-6a95-48d6-8f51-fb20705a1a68
       description: asset UUID
 response:
   statusCode: 204

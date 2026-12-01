@@ -4,7 +4,7 @@ request:
   method: GET
   pathVariables:
     - key: courseId
-      value: 2f89ad0a-b388-4197-9124-ee288e05d6d3
+      value: b7c37f37-643b-44c2-b264-33bc07fc70ee
       description: course UUID
 response:
   statusCode: 200
@@ -20,7 +20,7 @@ response:
           "lessonsComplete": false,
           "requiredAssessments": [
             {
-              "id": "f2787fe6-638f-4732-9e9a-cafee266e26e",
+              "id": "aa1a9ac3-f18d-4e43-8f03-77d8c0be7093",
               "title": "Coaching check",
               "passed": false
             }

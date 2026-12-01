@@ -7,4 +7,4 @@ pathVariables:
     value: "{{assetId}}"
     description: asset UUID
 examples: ./.resources/Get file.resources/examples
-order: 3000
+order: 7000

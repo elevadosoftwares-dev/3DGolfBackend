@@ -1,0 +1,15 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/media/folders/:id"
+  method: DELETE
+  pathVariables:
+    - key: id
+      value: 4e9f4f52-4c86-4692-8f68-17966eb16d6e
+      description: folder UUID
+response:
+  statusCode: 204
+  statusText: No Content
+  body:
+    type: text
+    content: ""
+order: 2000

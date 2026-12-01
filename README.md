@@ -9,8 +9,8 @@ Requirements: Node.js 20+, PostgreSQL 13+.
 ```bash
 npm install
 cp .env.example .env        # then fill in DB credentials and JWT_ACCESS_SECRET
-createdb 3dg_admin          # or create the database in pgAdmin
-npm run db:migrate          # creates/updates tables
+# the database (DB_NAME) is created by db:migrate if it does not exist
+npm run db:migrate          # creates the database if missing, then creates/updates tables
 npm run db:seed             # languages, roles, permissions, first admin (SEED_ADMIN_*)
 npm run dev                 # start with auto-reload (or: npm start)
 ```
@@ -80,7 +80,8 @@ Run **Login** in either portal folder first; it saves the tokens the other reque
 | POST, PATCH, PUT, DELETE | `POST /roles`, `PATCH /roles/:name` (rename), `PUT /roles/:name/permissions`, `DELETE /roles/:name?moveTo=` | `roles.manage` |
 | GET | `/audit-logs?actorId=&action=&entityType=&entityId=&from=&to=` | `audit.read` |
 | GET, POST, PATCH, DELETE | `/languages`, `/languages/:code`, `POST /languages/:code/make-default` | read: `courses.read`; write: `languages.manage` |
-| GET, POST, PATCH, DELETE | `/media`, `/media/:id` (upload = multipart field `file`) | read: `courses.read`; write: `courses.manage` |
+| GET, POST, PATCH, DELETE | `/media`, `/media/:id` (upload = multipart field `file`, plus `languageCode` / `folderId`; list filters `kind`, `q`, `language`, `folderId`, `usableIn`; PATCH renames and/or moves) | read: `courses.read`; write: `courses.manage` |
+| GET, POST, PATCH, DELETE | `/media/folders`, `/media/folders/:id` (library tree with counts; create, rename, delete empty folders) | read: `courses.read`; write: `courses.manage` |
 | GET, POST, PATCH, DELETE | `/courses`, `/courses/:id`, plus `/translations/:lang`, `/prices`, `/duplicate`, `/modules…`, `/lessons…` | read: `courses.read`; write: `courses.manage` |
 | GET | `/courses/:id/preview?language=`, `/versions`, `/versions/:versionId`, `/live?language=` | `courses.read` |
 | POST | `/courses/:id/publish`, `/unpublish`, `/archive`, `/restore` | `courses.publish` |
@@ -141,7 +142,21 @@ After pulling the roles and dashboard update, run `npm run db:migrate` (migratio
 - **Drafts and versions.** Admins edit a draft. Publishing a language writes an immutable snapshot to `course_versions` (blocked from updates and deletes by a trigger) and points `course_live_versions` at it. Students only ever read snapshots, so draft edits never reach them until the next publish, and old versions stay available for results that refer to them.
 - **Fallback.** Untranslated modules and lessons use the course's fallback language's *published* content. Students whose language isn't published get the fallback language.
 - **Files.** Upload types are detected from file content (MP4/MOV/WebM, PDF, WebVTT, PNG/JPEG/WebP) with per-type size limits. Files are served from `/api/media/:id` through HMAC-signed links that expire (`MEDIA_URL_TTL_MINUTES`) and support range requests for video seeking. Only the API itself and the app origins (`CORS_ORIGINS`, `ADMIN_APP_URL`, `USER_APP_URL`) may show these files in a frame (`frame-ancestors`), so the apps can embed PDFs. Files used by a draft or any published version cannot be deleted (foreign keys with `ON DELETE RESTRICT`).
+- **Completion catch-up.** When a lesson is removed and the course republished, students who had done every remaining lesson are marked complete (and get their certificate if eligible) on publish, and again whenever their course or certificate status is read.
 - **Storage drivers.** Only `local` exists. To move to S3 or Cloudflare R2, add a driver in `src/lib/storage.js` and serve those files via presigned URLs instead of streaming them.
+
+## Media library by language
+
+Each language has its own videos and files, so the library is filed by language:
+
+- **Places.** Every file has a `language_code` (its language's library) or none (**Shared**: logos, diagrams, course covers, anything for every language). The languages list is the top level of the library; it isn't stored as folders.
+- **Folders** (`media_folders`) sit inside a place, nest up to 5 levels, and keep their place's language (it never changes). Names are unique ignoring case among siblings. Only empty folders can be deleted (`FOLDER_NOT_EMPTY`).
+- **Lesson rule.** A lesson's video, PDF and resources must be in the lesson's language or Shared; caption files must be in the subtitle language or Shared (`WRONG_LANGUAGE`). Course covers and certificate images can use any file.
+- **Moving.** A file can be moved to another folder or language. Moving it into a different language is refused while draft lessons in another language use it (`ASSET_LANGUAGE_IN_USE`, `details.lessons`); moving to Shared is always allowed. Published versions keep their files and are not affected.
+- **Pickers** call `GET /media?usableIn=<lesson language>`, which returns that language's files and Shared files.
+- **Existing files.** Migration `009_media_folders.sql` puts each video, PDF and caption file that lessons of only one language use into that language; everything else (images, unused or multi-language files) stays in Shared.
+
+After pulling this update, run `npm run db:migrate` (migration `009_media_folders.sql`) and restart the API (on IIS, recycle the app pool or touch `web.config`).
 
 ## Enrolments and progress (Phase 3)
 
@@ -235,6 +250,10 @@ Every error has the shape `{ "error": { "code": "...", "message": "...", "detail
 | `UNSUPPORTED_FILE_TYPE`, `WRONG_FILE_KIND` | 400 | Show the allowed file types |
 | `PUBLISH_BLOCKED` | 422 | `details[lang].errors` lists what to fix before publishing |
 | `ASSET_IN_USE` | 409 | File is used by a course or a certificate; `details` says where |
+| `WRONG_LANGUAGE` | 400 | The chosen file is in another language's library: pick one in the lesson's (or subtitle's) language or Shared, or move the file |
+| `ASSET_LANGUAGE_IN_USE` | 409 | Can't move the file to that language: `details.lessons` lists the lessons in other languages that use it |
+| `FOLDER_EXISTS`, `FOLDER_TOO_DEEP`, `FOLDER_NOT_FOUND`, `FOLDER_LANGUAGE_MISMATCH` | 400 | Folder form errors (see `details[].field`) |
+| `FOLDER_NOT_EMPTY` | 409 | Move or delete what's inside first; `details` has `fileCount` and `folderCount` |
 | `MEDIA_LINK_EXPIRED` | 403 | Re-fetch the resource to get fresh file links |
 | `NOT_ENROLLED`, `ACCESS_REVOKED` | 403 | Student has no access to the course |
 | `ACCESS_EXPIRED` | 403 | Access ended; `details.expiresAt` says when. Offer renewal. |

@@ -1,0 +1,18 @@
+$kind: http-request
+description: |-
+  Deletes an **empty** folder. Audited (`media.folder_deleted`). **Permission:** `courses.manage`.
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 409 | `FOLDER_NOT_EMPTY` | `details`: `{ fileCount, folderCount }`; move or delete them first |
+  | 404 | `NOT_FOUND` | unknown folder |
+url: "{{baseUrl}}/api/admin/media/folders/:id"
+method: DELETE
+pathVariables:
+  - key: id
+    value: "{{mediaFolderId}}"
+    description: folder UUID
+examples: ./.resources/Delete folder.resources/examples
+order: 4000

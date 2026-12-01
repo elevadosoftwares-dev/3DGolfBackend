@@ -2,13 +2,18 @@ $kind: http-request
 description: |-
   Media library, newest first, for pickers ("choose a video"). Profile photos are not included. **Permission:** `courses.read`.
 
+  Each file has `languageCode` (null = Shared) and `folder: { id, name } | null`.
+
   | Param | Type | Default | Rules |
   |---|---|---|---|
   | `kind` | string | all | `video`, `document`, `caption`, `image` |
   | `q` | string | – | searches file name and title |
+  | `language` | string | all | a language code, or `shared`: files in that place (any folder unless `folderId` is sent) |
+  | `folderId` | uuid \| `root` | – | files directly in this folder; `root` = files in no folder (combine with `language` to browse a place's top level) |
+  | `usableIn` | string | – | language code of a lesson: files in that language **or** Shared, i.e. what the lesson may use (for pickers) |
   | `page` | integer | 1 | ≥ 1 |
   | `pageSize` | integer | 20 | 1-100 |
-url: "{{baseUrl}}/api/admin/media?kind=video&page=1&pageSize=20"
+url: "{{baseUrl}}/api/admin/media?kind=video&language=es&page=1&pageSize=20"
 method: GET
 queryParams:
   - key: kind
@@ -16,9 +21,17 @@ queryParams:
   - key: q
     value: ""
     disabled: true
+  - key: language
+    value: es
+  - key: folderId
+    value: ""
+    disabled: true
+  - key: usableIn
+    value: ""
+    disabled: true
   - key: page
     value: "1"
   - key: pageSize
     value: "20"
 examples: ./.resources/List files.resources/examples
-order: 2000
+order: 6000

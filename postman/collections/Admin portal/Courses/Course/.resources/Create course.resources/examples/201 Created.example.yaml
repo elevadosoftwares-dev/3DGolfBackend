@@ -23,7 +23,7 @@ response:
     type: json
     content: |-
       {
-        "id": "5d757a49-b408-46e2-943a-6cb2312ca6da",
+        "id": "55fc3c33-f210-4ad6-91c1-beb09a5341df",
         "slug": "level-1-coaching",
         "status": "draft",
         "fallbackLanguageCode": "en",
@@ -31,17 +31,17 @@ response:
         "coverImage": null,
         "firstPublishedAt": null,
         "archivedAt": null,
-        "contentUpdatedAt": "2026-11-26T09:18:13.788Z",
-        "createdBy": "5a1eba2b-b79d-44c7-898b-0073083b7aec",
-        "createdAt": "2026-11-26T09:18:13.788Z",
-        "updatedAt": "2026-11-26T09:18:13.788Z",
+        "contentUpdatedAt": "2026-12-01T05:40:54.588Z",
+        "createdBy": "e0a4f678-68d8-45ae-89a7-1aa78ceb10ae",
+        "createdAt": "2026-12-01T05:40:54.588Z",
+        "updatedAt": "2026-12-01T05:40:54.588Z",
         "prices": [],
         "translations": {
           "en": {
             "title": "Level 1 Coaching Certificate",
             "summary": "The foundations of coaching the golf swing.",
             "description": "## What you'll learn\n\n- Grip, stance and alignment\n- Coaching beginners",
-            "updatedAt": "2026-11-26T09:18:13.788Z"
+            "updatedAt": "2026-12-01T05:40:54.588Z"
           }
         },
         "liveVersions": [],

@@ -9,7 +9,7 @@ description: |-
   | `summary` | string | No | max 500 |
   | `description` | string | No | Markdown, max 100 000 chars |
   | `fallbackLanguageCode` | string | No | default: the platform default language. Used when a translation is missing |
-  | `accessDurationDays` | integer | null | No | 1-3650; how long an enrolment gives access. `null`/omitted = no expiry |
+  | `accessDurationDays` | integer \| null | No | 1-3650; how long an enrolment gives access. `null`/omitted = no expiry |
 
   _The test script saves the id as `{{courseId}}`._
 

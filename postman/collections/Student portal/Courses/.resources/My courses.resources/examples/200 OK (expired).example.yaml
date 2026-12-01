@@ -17,18 +17,18 @@ response:
       {
         "data": [
           {
-            "enrolmentId": "d89c9407-68b9-46c2-80df-1257597af4e3",
-            "courseId": "728ee5c5-99d6-494f-8f5e-9915a32841a8",
+            "enrolmentId": "7d0e9572-7738-40a9-8979-9c0d624d5545",
+            "courseId": "1a24c351-9c2a-4635-9542-d5e76b1a6be1",
             "slug": "putting-fundamentals",
             "title": "Putting Fundamentals",
             "summary": "Read greens and roll the ball on line.",
             "coverImage": null,
             "languageCode": "en",
             "status": "expired",
-            "expiresAt": "2026-11-24T09:18:14.854Z",
+            "expiresAt": "2026-11-29T05:40:55.472Z",
             "completedAt": null,
-            "lastAccessedAt": "2026-11-26T09:18:14.771Z",
-            "lastLessonId": "44cbc201-c738-47f1-865b-b92d27b4fcbd",
+            "lastAccessedAt": "2026-12-01T05:40:55.397Z",
+            "lastLessonId": "28969df9-0934-4f1e-81bd-9403fb3ddfc1",
             "progress": {
               "completedLessons": 2,
               "totalLessons": 3,

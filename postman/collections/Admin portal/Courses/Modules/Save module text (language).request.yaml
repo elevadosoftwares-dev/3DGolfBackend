@@ -5,7 +5,7 @@ description: |-
   | Field | Type | Required | Rules |
   |---|---|---|---|
   | `title` | string | Yes | 1-200 |
-  | `description` | string | null | No | Markdown |
+  | `description` | string \| null | No | Markdown |
 url: "{{baseUrl}}/api/admin/courses/:id/modules/:moduleId/translations/:lang"
 method: PUT
 headers:

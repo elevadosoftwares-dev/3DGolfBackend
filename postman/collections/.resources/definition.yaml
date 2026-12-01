@@ -121,6 +121,7 @@ variables:
   lessonId: ""
   versionId: ""
   assetId: ""
+  mediaFolderId: ""
   faqId: ""
   enrolmentId: ""
   bankId: ""

@@ -7,7 +7,7 @@ description: |-
   | `courseExpiryDays` | integer[] | Yes | up to 5 values, 1-365: reminders this many days before course access ends. Default `[14, 3]` |
   | `certificateExpiryDays` | integer[] | Yes | same, before a certificate expires. Default `[30, 7]` |
   | `retakeDeadlineDays` | integer[] | Yes | same, before the last day to retake a failed assessment. Default `[3]` |
-  | `renewalUrl` | string | null | Yes | link in certificate expiry emails, `https://…`, max 500. `{certificateNumber}` is replaced by the certificate ID. `null`/empty = the student app's My courses page, where the student can ask to renew |
+  | `renewalUrl` | string \| null | Yes | link in certificate expiry emails, `https://…`, max 500. `{certificateNumber}` is replaced by the certificate ID. `null`/empty = the student app's My courses page, where the student can ask to renew |
   | `maxAttempts` | integer | Yes | 1-10 tries per email before it is marked failed. Default 5 |
 
   Each reminder is sent once per step: with `[14, 3]` a student gets an email 14 days and 3 days before access ends. A step is skipped when access was granted inside it (a course bought 2 days before it ends gets no "3 days left" email), and course reminders stop once the student has finished the course. Changing the expiry date (extend) starts the steps again.

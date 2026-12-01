@@ -2,6 +2,10 @@ $kind: http-request
 description: |-
   `multipart/form-data` upload into the media library. **Permission:** `courses.manage`.
 
+  **Where files live.** The library is filed by language: each language has its own place (`languageCode`), and **Shared** (`languageCode: null`) holds files for every language (logos, diagrams, course covers). Folders (up to 5 levels) sit inside a place and keep its language. A lesson in a language may only use files from that language or Shared (`WRONG_LANGUAGE`); caption files follow the **subtitle** language.
+
+  Send `folderId` to save in a folder, or `languageCode` for the top level of a language. Neither = Shared. Sending both is fine when they agree.
+
   The type is detected from the **file content**, not the name or browser MIME type:
 
   | kind | Formats | Max size |
@@ -23,6 +27,9 @@ description: |-
   | 400 | `UNSUPPORTED_FILE_TYPE` | format not in the table |
   | 400 | `WRONG_FILE_KIND` | `kind` was sent and doesn't match |
   | 413 | `FILE_TOO_LARGE` | over the limit for its kind |
+  | 400 | `FOLDER_NOT_FOUND` | unknown `folderId` |
+  | 400 | `FOLDER_LANGUAGE_MISMATCH` | `languageCode` differs from the folder's language |
+  | 400 | `LANGUAGE_NOT_AVAILABLE` | unknown or inactive `languageCode` |
 url: "{{baseUrl}}/api/admin/media"
 method: POST
 body:
@@ -41,6 +48,16 @@ body:
       value: video
       description: "optional: reject anything that isn't this kind"
       disabled: true
+    - type: text
+      key: languageCode
+      value: es
+      description: "optional: save in this language's place; empty = Shared"
+      disabled: true
+    - type: text
+      key: folderId
+      value: "{{mediaFolderId}}"
+      description: "optional: save in this folder (the file takes the folder's language)"
+      disabled: true
 scripts:
   - type: afterResponse
     code: |-
@@ -50,4 +67,4 @@ scripts:
       }
     language: text/javascript
 examples: ./.resources/Upload file.resources/examples
-order: 1000
+order: 5000
