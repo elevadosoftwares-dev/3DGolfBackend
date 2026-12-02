@@ -78,6 +78,33 @@ async function paymentReceived(db, payment) {
   });
 }
 
+/** One email for an order paid online (per-course enrolment emails are sent as well). */
+async function orderPaid(db, order, items) {
+  return enqueue(db, {
+    templateKey: "order_paid", userId: order.user_id, relatedType: "order", relatedId: order.id,
+    dedupeKey: `order_paid:${order.id}`,
+    data: {
+      orderNumber: order.number,
+      amount: fmt.money(order.total_minor, order.currency),
+      items: (ctx) => items.map((i) => `• ${i.title} – ${fmt.money(i.amount_minor, order.currency)(ctx)}`).join("\n"),
+      paidOn: fmt.date(order.paid_at),
+      ordersLink: `${env.USER_APP_URL}/orders`,
+    },
+  });
+}
+
+/** Refund notice; `amountMinor` is the amount refunded by this refund. */
+async function orderRefunded(db, order, amountMinor) {
+  return enqueue(db, {
+    templateKey: "order_refunded", userId: order.user_id, relatedType: "order", relatedId: order.id,
+    data: {
+      orderNumber: order.number,
+      amount: fmt.money(amountMinor, order.currency),
+      ordersLink: `${env.USER_APP_URL}/orders`,
+    },
+  });
+}
+
 // ---- Assessments -----------------------------------------------------------
 
 /**
@@ -149,6 +176,8 @@ module.exports = {
   account,
   enrolmentConfirmed,
   paymentReceived,
+  orderPaid,
+  orderRefunded,
   assessmentResult,
   retakeGranted,
   certificateIssued,

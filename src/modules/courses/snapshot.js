@@ -49,6 +49,7 @@ function buildSnapshot(draft, languageCode, fallbackSnapshot) {
           id: l.id,
           type: l.type,
           estimatedMinutes: l.estimatedMinutes,
+          isPreview: Boolean(l.isPreview),
           title: t.title,
           summary: t.summary,
           body: t.body,
@@ -69,8 +70,9 @@ function buildSnapshot(draft, languageCode, fallbackSnapshot) {
         }
         lessons.push(lesson);
       } else if (fbLessons.has(l.id)) {
-        // Copied exactly as published in the fallback language (type, media and text together).
-        lessons.push(fbLessons.get(l.id));
+        // Copied exactly as published in the fallback language (type, media and text together);
+        // the preview flag follows the current setting.
+        lessons.push({ ...fbLessons.get(l.id), isPreview: Boolean(l.isPreview) });
         warnings.push({ code: "LESSON_FALLBACK", lessonId: l.id, message: `${lessonLabel} is shown in ${fallbackLang}` });
       } else {
         warnings.push({ code: "LESSON_OMITTED", lessonId: l.id, message: `${lessonLabel} has no ${languageCode} translation and is left out` });

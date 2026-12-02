@@ -136,6 +136,33 @@ const TEMPLATES = {
     body: "Hi {{firstName}},\n\nThank you. We received your payment.\n\nAmount: {{amount}}\nFor: {{paidFor}}\nDate: {{paidOn}}\nMethod: {{method}}\nReference: {{reference}}",
   },
 
+  order_paid: {
+    name: "Order confirmation",
+    description: "Receipt sent when a student pays for an order online (one email for the whole order).",
+    category: "payment", preference: null, optional: true, sensitive: false, required: [],
+    variables: {
+      orderNumber: v("Order number", "ORD-1042"),
+      amount: v("Total paid", "£98.00"),
+      items: v("Courses bought, one per line", "• Short Game Skills – £49.00"),
+      paidOn: v("Date paid", "26 Nov 2026"),
+      ordersLink: v("Link to the student's orders", "https://learn.example.com/orders"),
+    },
+    subject: "Order {{orderNumber}} confirmed",
+    body: "Hi {{firstName}},\n\nThank you for your purchase. We received {{amount}} on {{paidOn}}.\n\n{{items}}\n\nYour courses are ready in My courses. Your receipt is in Orders:\n{{ordersLink}}",
+  },
+  order_refunded: {
+    name: "Refund confirmation",
+    description: "Sent when an online order is refunded in full or in part.",
+    category: "payment", preference: null, optional: true, sensitive: false, required: [],
+    variables: {
+      orderNumber: v("Order number", "ORD-1042"),
+      amount: v("Amount refunded", "£49.00"),
+      ordersLink: v("Link to the student's orders", "https://learn.example.com/orders"),
+    },
+    subject: "Refund for order {{orderNumber}}",
+    body: "Hi {{firstName}},\n\nWe have refunded {{amount}} for order {{orderNumber}}. It can take 5–10 days to appear on your statement.\n\nDetails are in Orders:\n{{ordersLink}}",
+  },
+
   // ---- Assessments ---------------------------------------------------------
   assessment_result: {
     name: "Assessment result",

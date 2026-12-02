@@ -135,12 +135,13 @@ async function createLesson(actor, courseId, moduleId, input, ctx) {
   });
 }
 
-/** Changes lesson type or duration, or moves it to the end of another module. */
+/** Changes lesson type, duration or free-preview flag, or moves it to the end of another module. */
 async function updateLesson(actor, courseId, lessonId, input, ctx) {
   return edit(courseId, async (db) => {
     const before = await getLessonRow(db, courseId, lessonId);
-    const after = { type: before.type, estimatedMinutes: before.estimated_minutes, moduleId: before.module_id };
+    const after = { type: before.type, estimatedMinutes: before.estimated_minutes, moduleId: before.module_id, isPreview: before.is_preview };
     if (input.type !== undefined) after.type = input.type;
+    if (input.isPreview !== undefined) after.isPreview = input.isPreview;
     if (input.estimatedMinutes !== undefined) after.estimatedMinutes = input.estimatedMinutes;
     let position = before.position;
     if (input.moduleId !== undefined && input.moduleId !== before.module_id) {
@@ -149,11 +150,11 @@ async function updateLesson(actor, courseId, lessonId, input, ctx) {
       position = await nextPosition(db, "lessons", "module_id", input.moduleId);
     }
     await db.query(
-      "UPDATE lessons SET type = $2, estimated_minutes = $3, module_id = $4, position = $5 WHERE id = $1",
-      [lessonId, after.type, after.estimatedMinutes, after.moduleId, position]
+      "UPDATE lessons SET type = $2, estimated_minutes = $3, module_id = $4, position = $5, is_preview = $6 WHERE id = $1",
+      [lessonId, after.type, after.estimatedMinutes, after.moduleId, position, after.isPreview]
     );
     await auditCourse(db, actor, "course.lesson_updated", courseId, {
-      before: { lessonId, type: before.type, estimatedMinutes: before.estimated_minutes, moduleId: before.module_id },
+      before: { lessonId, type: before.type, estimatedMinutes: before.estimated_minutes, moduleId: before.module_id, isPreview: before.is_preview },
       after: { lessonId, ...after },
       ctx,
     });
