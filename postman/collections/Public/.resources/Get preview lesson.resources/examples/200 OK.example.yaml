@@ -1,0 +1,54 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/public/catalog/:slug/preview/:lessonId?language=en"
+  method: GET
+  queryParams:
+    language: en
+  pathVariables:
+    - key: slug
+      value: putting-masterclass
+      description: course slug (or id)
+    - key: lessonId
+      value: 3ca9a48a-eecd-4f41-b46b-90b23620a79d
+      description: a lesson marked as free preview
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "course": {
+          "id": "6b29e67c-a783-4040-9273-83c19692a549",
+          "slug": "putting-masterclass",
+          "title": "Putting Masterclass"
+        },
+        "module": {
+          "id": "80b97edb-3eb1-47e3-9e95-f119f2909706",
+          "title": "Getting started"
+        },
+        "lesson": {
+          "id": "3ca9a48a-eecd-4f41-b46b-90b23620a79d",
+          "body": "What you will learn.",
+          "type": "text",
+          "title": "Welcome",
+          "video": null,
+          "summary": null,
+          "captions": [],
+          "document": null,
+          "isPreview": true,
+          "resources": [],
+          "contentLanguage": "en",
+          "estimatedMinutes": null
+        },
+        "previews": [
+          {
+            "id": "3ca9a48a-eecd-4f41-b46b-90b23620a79d",
+            "title": "Welcome",
+            "type": "text"
+          }
+        ]
+      }
+order: 1000

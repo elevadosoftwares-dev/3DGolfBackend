@@ -97,9 +97,9 @@ response:
             "languageCode": "en",
             "subject": "Receipt: {{amount}} received",
             "body": "Hi {{firstName}},\n\nThank you, we received {{amount}} for {{paidFor}}.\n\nMethod: {{method}}\nReference: {{reference}}",
-            "updatedAt": "2026-12-01T05:40:56.680Z",
+            "updatedAt": "2026-12-02T05:52:29.408Z",
             "updatedBy": {
-              "id": "e0a4f678-68d8-45ae-89a7-1aa78ceb10ae",
+              "id": "5a6af138-a7c8-418d-9a0f-b2f85ec593e1",
               "name": "Alex Admin"
             }
           }

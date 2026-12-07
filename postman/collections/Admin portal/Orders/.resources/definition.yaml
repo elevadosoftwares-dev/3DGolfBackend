@@ -1,0 +1,3 @@
+$kind: collection
+description: Courses bought online. Paying enrols the student in each course and records an `online` payment per course; refunds go back through Stripe.
+order: 17000

@@ -9,10 +9,10 @@ request:
       description: "optional: read another live language"
   pathVariables:
     - key: courseId
-      value: 1a24c351-9c2a-4635-9542-d5e76b1a6be1
+      value: 840260e2-ebc5-48bc-9cc8-7b7fd864898e
       description: course UUID
     - key: lessonId
-      value: 0e4534c2-fd4d-4d79-92a6-429028caa90f
+      value: 6e317ab2-f22a-4d6d-a28d-253c67e5f0f4
       description: lesson UUID (stable across versions)
 response:
   statusCode: 200
@@ -24,33 +24,34 @@ response:
     content: |-
       {
         "version": {
-          "id": "494fa8a3-5c1b-4322-962b-272ac17f48d2",
+          "id": "77e34302-f902-45d6-b779-aa5f8f4003a6",
           "versionNumber": 1,
           "languageCode": "en",
-          "publishedAt": "2026-12-01T05:40:55.290Z"
+          "publishedAt": "2026-12-02T05:52:27.388Z"
         },
         "module": {
-          "id": "3f2cb9cb-4d59-466f-bf23-50d98a4d4cdb",
+          "id": "f7279193-e51d-4cf2-99a8-1df6157951a7",
           "title": "Set-up"
         },
         "lesson": {
-          "id": "0e4534c2-fd4d-4d79-92a6-429028caa90f",
+          "id": "6e317ab2-f22a-4d6d-a28d-253c67e5f0f4",
           "body": null,
           "type": "video",
           "title": "Grip and posture",
           "video": {
-            "id": "7f8da782-b686-454c-96a2-d8387bb67dae",
+            "id": "a11796b1-928a-483b-9e48-eb470cd501a8",
             "kind": "video",
             "title": "Neutral grip",
             "mimeType": "video/mp4",
             "sizeBytes": 4108,
             "originalName": "swing-intro.mp4",
-            "url": "http://192.168.0.11:8001/api/media/7f8da782-b686-454c-96a2-d8387bb67dae?exp=1796118300&dl=0&sig=<signature>",
-            "urlExpiresAt": "2026-12-01T09:45:00.000Z"
+            "url": "http://192.168.0.11:8001/api/media/a11796b1-928a-483b-9e48-eb470cd501a8?exp=1796205600&dl=0&sig=<signature>",
+            "urlExpiresAt": "2026-12-02T10:00:00.000Z"
           },
           "summary": null,
           "captions": [],
           "document": null,
+          "isPreview": false,
           "resources": [],
           "contentLanguage": "en",
           "estimatedMinutes": 10,
@@ -59,14 +60,14 @@ response:
             "positionSeconds": 0,
             "durationSeconds": null,
             "completedAt": null,
-            "lastViewedAt": "2026-12-01T05:40:55.362Z"
+            "lastViewedAt": "2026-12-02T05:52:27.464Z"
           }
         },
         "previous": null,
         "next": {
-          "id": "28969df9-0934-4f1e-81bd-9403fb3ddfc1",
+          "id": "5c075147-5427-4aaf-8df3-9210bb118f9d",
           "title": "Eye line",
-          "moduleId": "3f2cb9cb-4d59-466f-bf23-50d98a4d4cdb"
+          "moduleId": "f7279193-e51d-4cf2-99a8-1df6157951a7"
         }
       }
 order: 1000

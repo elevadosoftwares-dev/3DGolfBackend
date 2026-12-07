@@ -30,7 +30,7 @@ response:
       {
         "data": [
           {
-            "id": "55fc3c33-f210-4ad6-91c1-beb09a5341df",
+            "id": "3e0da271-6b71-44f4-9fc3-898809b47fbc",
             "slug": "level-1-coaching",
             "status": "published",
             "title": "Level 1 Coaching Certificate",
@@ -42,7 +42,7 @@ response:
               {
                 "languageCode": "en",
                 "versionNumber": 2,
-                "publishedAt": "2026-12-01T11:10:54.852018+05:30",
+                "publishedAt": "2026-12-02T11:22:26.938748+05:30",
                 "hasUnpublishedChanges": true
               }
             ],
@@ -59,11 +59,11 @@ response:
                 "amountMinor": 59900
               }
             ],
-            "contentUpdatedAt": "2026-12-01T05:40:55.081Z",
-            "firstPublishedAt": "2026-12-01T05:40:54.796Z",
+            "contentUpdatedAt": "2026-12-02T05:52:27.175Z",
+            "firstPublishedAt": "2026-12-02T05:52:26.879Z",
             "archivedAt": null,
-            "createdAt": "2026-12-01T05:40:54.588Z",
-            "updatedAt": "2026-12-01T05:40:55.081Z"
+            "createdAt": "2026-12-02T05:52:26.665Z",
+            "updatedAt": "2026-12-02T05:52:27.175Z"
           }
         ],
         "pagination": {

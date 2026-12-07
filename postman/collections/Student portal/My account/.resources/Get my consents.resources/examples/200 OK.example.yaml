@@ -20,19 +20,19 @@ response:
             "type": "marketing",
             "version": null,
             "granted": false,
-            "updatedAt": "2026-12-01T05:40:47.867Z"
+            "updatedAt": "2026-12-02T05:52:19.704Z"
           },
           {
             "type": "privacy_policy",
             "version": "1.0",
             "granted": true,
-            "updatedAt": "2026-12-01T05:40:47.867Z"
+            "updatedAt": "2026-12-02T05:52:19.704Z"
           },
           {
             "type": "terms",
             "version": "1.0",
             "granted": true,
-            "updatedAt": "2026-12-01T05:40:47.867Z"
+            "updatedAt": "2026-12-02T05:52:19.704Z"
           }
         ]
       }

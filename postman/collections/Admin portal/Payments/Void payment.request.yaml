@@ -12,6 +12,7 @@ description: |-
   |---|---|---|
   | 409 | `ALREADY_VOIDED` | voided before |
   | 409 | `PAYMENT_USED` | a retake fee whose retake has started |
+  | 409 | `PAID_ONLINE` | a payment from an online order: use **Refund order** |
 url: "{{baseUrl}}/api/admin/payments/:id/void"
 method: POST
 headers:

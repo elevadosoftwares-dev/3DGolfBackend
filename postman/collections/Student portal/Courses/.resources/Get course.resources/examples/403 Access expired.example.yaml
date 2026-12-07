@@ -9,7 +9,7 @@ request:
       description: "optional: read another live language"
   pathVariables:
     - key: courseId
-      value: 1a24c351-9c2a-4635-9542-d5e76b1a6be1
+      value: 840260e2-ebc5-48bc-9cc8-7b7fd864898e
       description: course UUID
 response:
   statusCode: 403
@@ -24,7 +24,7 @@ response:
           "code": "ACCESS_EXPIRED",
           "message": "Your access to this course has expired",
           "details": {
-            "expiresAt": "2026-11-29T05:40:55.472Z"
+            "expiresAt": "2026-11-30T05:52:27.573Z"
           }
         }
       }

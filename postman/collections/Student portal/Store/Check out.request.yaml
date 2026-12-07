@@ -1,0 +1,50 @@
+$kind: http-request
+description: |-
+  Saves a pending order and opens a Stripe Checkout Session. Send the student to `checkoutUrl`; Stripe returns them to `USER_APP_URL/checkout/success?order=<id>` (or `/cart?cancelled=<id>`). The order is completed by the Stripe webhook; **Get my order** also checks Stripe, so the success page shows the real state even before the webhook arrives.
+
+  A free cart (100% coupon) and, in development, `PAYMENTS_TEST_MODE=true` complete at once: `{ status: "paid", checkoutUrl: null }`.
+
+  | Field | Type | Required | Rules |
+  |---|---|---|---|
+  | `courseIds` | uuid[] | Yes | 1-20 published courses |
+  | `currency` | string | Yes | one of the supported currencies, e.g. `GBP` |
+  | `couponCode` | string | No | any case |
+  | `language` | string | No | language for course titles |
+
+  Response (201): `{ orderId, status: pending | paid, checkoutUrl | null }`.
+
+  _The test script saves `{{orderId}}`._
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 409 | `CART_CHANGED` | some courses can't be bought; `details` lists them like `unavailable` in **Price a cart** |
+  | 400 | `CART_EMPTY` | nothing to buy |
+  | 400 | `COUPON_INVALID` | the coupon can't be used; `details[0].message` says why |
+  | 503 | `PAYMENTS_NOT_CONFIGURED` | no Stripe keys on the server |
+  | 502 | `PAYMENT_PROVIDER_ERROR` | Stripe refused the session; try again |
+url: "{{baseUrl}}/api/app/checkout"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "courseIds": [
+        "{{courseId}}"
+      ],
+      "currency": "GBP",
+      "couponCode": "WELCOME20"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      // Saves the id so the following requests can use {{orderId}}.
+      if (pm.response.code === 200 || pm.response.code === 201) {
+        pm.collectionVariables.set('orderId', pm.response.json().orderId);
+      }
+    language: text/javascript
+examples: ./.resources/Check out.resources/examples
+order: 2000

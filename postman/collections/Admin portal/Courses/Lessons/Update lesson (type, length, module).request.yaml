@@ -7,6 +7,7 @@ description: |-
   | `type` | string | No | `video`, `document`, `text` |
   | `estimatedMinutes` | integer \| null | No | 1-1440 |
   | `moduleId` | uuid | No | module of the same course |
+  | `isPreview` | boolean | No | free preview: anyone can open it from the public catalogue (**Get preview lesson**) before buying; takes effect when the course is published again |
 url: "{{baseUrl}}/api/admin/courses/:id/lessons/:lessonId"
 method: PATCH
 headers:
@@ -23,7 +24,8 @@ body:
   content: |-
     {
       "estimatedMinutes": 15,
-      "moduleId": "{{moduleId}}"
+      "moduleId": "{{moduleId}}",
+      "isPreview": true
     }
 examples: ./.resources/Update lesson (type, length, module).resources/examples
 order: 2000

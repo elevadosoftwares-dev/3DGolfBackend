@@ -6,10 +6,10 @@ request:
     Content-Type: application/json
   pathVariables:
     - key: id
-      value: 55fc3c33-f210-4ad6-91c1-beb09a5341df
+      value: 3e0da271-6b71-44f4-9fc3-898809b47fbc
       description: course UUID
     - key: lessonId
-      value: c62a1e33-f4ff-409d-90b5-e94b397bb9a3
+      value: 21cb0c7f-9260-433c-acee-e1516fdb7ddb
       description: lesson UUID
     - key: lang
       value: en
@@ -21,7 +21,7 @@ request:
         "captions": [
           {
             "languageCode": "es",
-            "assetId": "0f802a63-9bc7-4fed-8359-ede2586a5508"
+            "assetId": "2a4c3e6f-e003-4d19-9fe2-04a6401dce63"
           }
         ]
       }

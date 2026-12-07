@@ -6,7 +6,7 @@ request:
     Content-Type: application/json
   pathVariables:
     - key: id
-      value: 2b18bebe-b553-431b-9d0e-d81da8af04d4
+      value: b8ec5b3a-87b3-454d-add3-ab7dbc518b07
       description: attempt UUID
   body:
     type: json
@@ -14,7 +14,7 @@ request:
       {
         "answers": [
           {
-            "questionId": "b9b528fb-bd9d-447d-a4f4-5d047806da3b",
+            "questionId": "75dd1128-d30c-4764-9048-185c9dc2169b",
             "points": 5,
             "comment": "Re-marked after review."
           }
@@ -29,39 +29,39 @@ response:
     type: json
     content: |-
       {
-        "id": "2b18bebe-b553-431b-9d0e-d81da8af04d4",
+        "id": "b8ec5b3a-87b3-454d-add3-ab7dbc518b07",
         "assessment": {
-          "id": "86577ec4-86f8-4ebe-9487-024adbfd4953",
+          "id": "4f8c9b30-4417-41a5-880f-04648abb11bd",
           "title": "Set-up check",
           "resultVisibility": "feedback"
         },
         "course": {
-          "id": "1a24c351-9c2a-4635-9542-d5e76b1a6be1",
+          "id": "840260e2-ebc5-48bc-9cc8-7b7fd864898e",
           "slug": "putting-fundamentals",
           "title": "Putting Fundamentals"
         },
         "student": {
-          "id": "4cd3ddcb-2a99-4dd6-a6e8-0fcdacefd3f9",
+          "id": "f4c79322-9a40-4daa-8da1-607345a0da7f",
           "email": "sam.new@example.com",
           "firstName": "Samuel",
           "lastName": "Player"
         },
-        "enrolmentId": "7d0e9572-7738-40a9-8979-9c0d624d5545",
+        "enrolmentId": "89b10d33-86b8-4a21-baf4-49673c7a6647",
         "attemptNumber": 1,
         "isRetake": false,
         "status": "graded",
-        "startedAt": "2026-12-01T05:40:55.690Z",
-        "deadlineAt": "2026-12-01T05:55:55.691Z",
-        "submittedAt": "2026-12-01T05:40:55.732Z",
+        "startedAt": "2026-12-02T05:52:27.871Z",
+        "deadlineAt": "2026-12-02T06:07:27.877Z",
+        "submittedAt": "2026-12-02T05:52:27.950Z",
         "timedOut": false,
         "scorePoints": 8,
         "maxPoints": 11,
         "scorePercent": 72.73,
         "passingScore": 75,
         "passed": false,
-        "gradedAt": "2026-12-01T05:40:55.870Z",
+        "gradedAt": "2026-12-02T05:52:28.122Z",
         "gradedBy": {
-          "id": "e0a4f678-68d8-45ae-89a7-1aa78ceb10ae",
+          "id": "5a6af138-a7c8-418d-9a0f-b2f85ec593e1",
           "name": "Alex Admin"
         },
         "resultVisibility": "feedback",
@@ -71,7 +71,39 @@ response:
         "retakePaymentId": null,
         "questions": [
           {
-            "id": "b9b528fb-bd9d-447d-a4f4-5d047806da3b",
+            "id": "84a497d0-f3ef-43e0-ab35-dae951fbf008",
+            "type": "true_false",
+            "prompt": "Grip pressure should be light.",
+            "explanation": null,
+            "points": 1,
+            "options": [
+              {
+                "id": "ea1b36a0-cf70-41f1-ab11-e28249608ab5",
+                "label": "True",
+                "isCorrect": true
+              },
+              {
+                "id": "a65d44af-760b-4af5-9639-e76dcc452482",
+                "label": "False",
+                "isCorrect": false
+              }
+            ],
+            "answer": {
+              "optionIds": [
+                "a65d44af-760b-4af5-9639-e76dcc452482"
+              ],
+              "text": null,
+              "answeredAt": "2026-12-02T05:52:27.921Z"
+            },
+            "isCorrect": false,
+            "pointsAwarded": 0,
+            "needsGrading": false,
+            "graderComment": null,
+            "gradedBy": null,
+            "gradedAt": "2026-12-02T05:52:27.947Z"
+          },
+          {
+            "id": "75dd1128-d30c-4764-9048-185c9dc2169b",
             "type": "text",
             "prompt": "Describe your pre-putt routine.",
             "explanation": null,
@@ -80,125 +112,93 @@ response:
             "answer": {
               "optionIds": [],
               "text": "Read from behind the ball, two practice strokes, look at the hole, putt.",
-              "answeredAt": "2026-12-01T05:40:55.722Z"
+              "answeredAt": "2026-12-02T05:52:27.931Z"
             },
             "isCorrect": true,
             "pointsAwarded": 5,
             "needsGrading": false,
             "graderComment": "Re-marked after review.",
             "gradedBy": {
-              "id": "e0a4f678-68d8-45ae-89a7-1aa78ceb10ae",
+              "id": "5a6af138-a7c8-418d-9a0f-b2f85ec593e1",
               "name": "Alex Admin"
             },
-            "gradedAt": "2026-12-01T05:40:55.870Z"
+            "gradedAt": "2026-12-02T05:52:28.122Z"
           },
           {
-            "id": "69f5653a-9543-4d03-ab85-c2cf7b3a28dd",
+            "id": "3b94afdf-faaf-402e-a1fe-bf90526ef049",
             "type": "multiple",
             "prompt": "Which help you read a green?",
             "explanation": null,
             "points": 2,
             "options": [
               {
-                "id": "e614419b-1ecb-4296-a53c-4f4b9a99e8db",
+                "id": "4d1fbc2c-9427-4154-bc68-8713375a3e81",
                 "label": "Lowest point around the hole",
                 "isCorrect": true
               },
               {
-                "id": "b9d85e2b-47a7-428b-9172-258b4ca7abd5",
+                "id": "5ed0fdd2-4ced-4471-87f3-ef0088b1056b",
                 "label": "Grain direction",
                 "isCorrect": true
               },
               {
-                "id": "1d265616-0125-4edd-afb4-15c3f5c049a8",
+                "id": "1c14a22b-b5e4-4c55-9f07-6f9d6ba5d95c",
                 "label": "Wind speed",
                 "isCorrect": false
               }
             ],
             "answer": {
               "optionIds": [
-                "e614419b-1ecb-4296-a53c-4f4b9a99e8db",
-                "b9d85e2b-47a7-428b-9172-258b4ca7abd5",
-                "1d265616-0125-4edd-afb4-15c3f5c049a8"
+                "4d1fbc2c-9427-4154-bc68-8713375a3e81",
+                "5ed0fdd2-4ced-4471-87f3-ef0088b1056b",
+                "1c14a22b-b5e4-4c55-9f07-6f9d6ba5d95c"
               ],
               "text": null,
-              "answeredAt": "2026-12-01T05:40:55.714Z"
+              "answeredAt": "2026-12-02T05:52:27.913Z"
             },
             "isCorrect": false,
             "pointsAwarded": 0,
             "needsGrading": false,
             "graderComment": null,
             "gradedBy": null,
-            "gradedAt": "2026-12-01T05:40:55.730Z"
+            "gradedAt": "2026-12-02T05:52:27.947Z"
           },
           {
-            "id": "13352e41-32d9-48fa-a929-73ed5d997fcf",
-            "type": "true_false",
-            "prompt": "Grip pressure should be light.",
-            "explanation": null,
-            "points": 1,
-            "options": [
-              {
-                "id": "24d08246-59d5-4960-aacc-0c8d97a13f4d",
-                "label": "True",
-                "isCorrect": true
-              },
-              {
-                "id": "08519c65-91c2-4839-9385-b163baf91717",
-                "label": "False",
-                "isCorrect": false
-              }
-            ],
-            "answer": {
-              "optionIds": [
-                "08519c65-91c2-4839-9385-b163baf91717"
-              ],
-              "text": null,
-              "answeredAt": "2026-12-01T05:40:55.718Z"
-            },
-            "isCorrect": false,
-            "pointsAwarded": 0,
-            "needsGrading": false,
-            "graderComment": null,
-            "gradedBy": null,
-            "gradedAt": "2026-12-01T05:40:55.730Z"
-          },
-          {
-            "id": "18a0bf95-e412-494f-9966-20500923c62f",
+            "id": "4e6fc760-4fdf-400c-92b0-9cc5952c8215",
             "type": "single",
             "prompt": "Where should your eyes be at address?",
             "explanation": "Directly over the ball keeps the line true.",
             "points": 3,
             "options": [
               {
-                "id": "3113944d-0397-4106-9250-b65942f7bbbe",
+                "id": "59c050d6-b0bd-4e6c-9949-9f57b25dbadc",
                 "label": "Over the ball",
                 "isCorrect": true
               },
               {
-                "id": "9e98c2de-b77c-49c6-82fc-f68f281eac3b",
+                "id": "54216d81-9e8d-4164-95c7-df1f29282304",
                 "label": "Inside the ball",
                 "isCorrect": false
               },
               {
-                "id": "dc217e28-f30e-4662-9594-5dc59bc85bfd",
+                "id": "ecb7032a-7ad2-417d-b863-97d9948e74d1",
                 "label": "On the hole",
                 "isCorrect": false
               }
             ],
             "answer": {
               "optionIds": [
-                "3113944d-0397-4106-9250-b65942f7bbbe"
+                "59c050d6-b0bd-4e6c-9949-9f57b25dbadc"
               ],
               "text": null,
-              "answeredAt": "2026-12-01T05:40:55.705Z"
+              "answeredAt": "2026-12-02T05:52:27.896Z"
             },
             "isCorrect": true,
             "pointsAwarded": 3,
             "needsGrading": false,
             "graderComment": null,
             "gradedBy": null,
-            "gradedAt": "2026-12-01T05:40:55.730Z"
+            "gradedAt": "2026-12-02T05:52:27.947Z"
           }
         ]
       }

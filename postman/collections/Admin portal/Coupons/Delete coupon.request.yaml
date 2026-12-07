@@ -1,0 +1,18 @@
+$kind: http-request
+description: |-
+  Only coupons never used in an order; switch others off (`isActive: false`) so order history keeps them. Audited (`coupon.deleted`). **Permission:** `payments.manage`.
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 409 | `COUPON_USED` | used in orders |
+  | 404 | `NOT_FOUND` | no such coupon |
+url: "{{baseUrl}}/api/admin/coupons/:id"
+method: DELETE
+pathVariables:
+  - key: id
+    value: "{{couponId}}"
+    description: coupon UUID
+examples: ./.resources/Delete coupon.resources/examples
+order: 5000

@@ -1,0 +1,31 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/webhooks/stripe"
+  method: POST
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "id": "evt_test",
+        "type": "checkout.session.completed",
+        "data": {
+          "object": {}
+        }
+      }
+response:
+  statusCode: 503
+  statusText: Service Unavailable
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "code": "PAYMENTS_NOT_CONFIGURED",
+          "message": "Stripe webhooks are not configured"
+        }
+      }
+order: 1000

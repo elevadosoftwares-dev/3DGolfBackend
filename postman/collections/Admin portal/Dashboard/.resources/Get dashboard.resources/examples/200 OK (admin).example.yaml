@@ -20,7 +20,7 @@ response:
       {
         "days": 30,
         "timeZone": "Europe/London",
-        "generatedAt": "2026-12-01T05:40:57.142Z",
+        "generatedAt": "2026-12-02T05:52:29.929Z",
         "courses": {
           "published": 3,
           "draft": 1,
@@ -39,11 +39,6 @@ response:
           "previousCompleted": 0,
           "expiringSoon": 0,
           "series": [
-            {
-              "date": "2026-11-02",
-              "enrolments": 0,
-              "completions": 0
-            },
             {
               "date": "2026-11-03",
               "enrolments": 0,
@@ -186,13 +181,18 @@ response:
             },
             {
               "date": "2026-12-01",
+              "enrolments": 0,
+              "completions": 0
+            },
+            {
+              "date": "2026-12-02",
               "enrolments": 5,
               "completions": 2
             }
           ],
           "topCourses": [
             {
-              "id": "1a24c351-9c2a-4635-9542-d5e76b1a6be1",
+              "id": "840260e2-ebc5-48bc-9cc8-7b7fd864898e",
               "title": "Putting Fundamentals",
               "status": "published",
               "active": 3,
@@ -201,7 +201,7 @@ response:
               "completionRate": 33
             },
             {
-              "id": "b7c37f37-643b-44c2-b264-33bc07fc70ee",
+              "id": "ae8efbc6-6d73-45e4-ab6a-35145e58c7eb",
               "title": "Putting Coach Programme",
               "status": "published",
               "active": 2,
@@ -228,10 +228,6 @@ response:
           ],
           "currency": "GBP",
           "series": [
-            {
-              "date": "2026-11-02",
-              "amountMinor": 0
-            },
             {
               "date": "2026-11-03",
               "amountMinor": 0
@@ -346,6 +342,10 @@ response:
             },
             {
               "date": "2026-12-01",
+              "amountMinor": 0
+            },
+            {
+              "date": "2026-12-02",
               "amountMinor": 4000
             }
           ]
@@ -368,72 +368,72 @@ response:
             "action": "role.deleted",
             "entityType": "role",
             "entityId": "front_desk",
-            "actorId": "e0a4f678-68d8-45ae-89a7-1aa78ceb10ae",
+            "actorId": "5a6af138-a7c8-418d-9a0f-b2f85ec593e1",
             "actorName": "Alex Admin",
-            "createdAt": "2026-12-01T05:40:56.980Z"
+            "createdAt": "2026-12-02T05:52:29.766Z"
           },
           {
             "id": "194",
             "action": "role.permissions_updated",
             "entityType": "role",
             "entityId": "instructor",
-            "actorId": "e0a4f678-68d8-45ae-89a7-1aa78ceb10ae",
+            "actorId": "5a6af138-a7c8-418d-9a0f-b2f85ec593e1",
             "actorName": "Alex Admin",
-            "createdAt": "2026-12-01T05:40:56.968Z"
+            "createdAt": "2026-12-02T05:52:29.752Z"
           },
           {
             "id": "193",
             "action": "role.permissions_updated",
             "entityType": "role",
             "entityId": "instructor",
-            "actorId": "e0a4f678-68d8-45ae-89a7-1aa78ceb10ae",
+            "actorId": "5a6af138-a7c8-418d-9a0f-b2f85ec593e1",
             "actorName": "Alex Admin",
-            "createdAt": "2026-12-01T05:40:56.956Z"
+            "createdAt": "2026-12-02T05:52:29.738Z"
           },
           {
             "id": "192",
             "action": "role.permissions_updated",
             "entityType": "role",
             "entityId": "front_desk",
-            "actorId": "e0a4f678-68d8-45ae-89a7-1aa78ceb10ae",
+            "actorId": "5a6af138-a7c8-418d-9a0f-b2f85ec593e1",
             "actorName": "Alex Admin",
-            "createdAt": "2026-12-01T05:40:56.948Z"
+            "createdAt": "2026-12-02T05:52:29.730Z"
           },
           {
             "id": "191",
             "action": "role.updated",
             "entityType": "role",
             "entityId": "front_desk",
-            "actorId": "e0a4f678-68d8-45ae-89a7-1aa78ceb10ae",
+            "actorId": "5a6af138-a7c8-418d-9a0f-b2f85ec593e1",
             "actorName": "Alex Admin",
-            "createdAt": "2026-12-01T05:40:56.943Z"
+            "createdAt": "2026-12-02T05:52:29.724Z"
           },
           {
             "id": "190",
             "action": "role.created",
             "entityType": "role",
             "entityId": "senior_coach",
-            "actorId": "e0a4f678-68d8-45ae-89a7-1aa78ceb10ae",
+            "actorId": "5a6af138-a7c8-418d-9a0f-b2f85ec593e1",
             "actorName": "Alex Admin",
-            "createdAt": "2026-12-01T05:40:56.926Z"
+            "createdAt": "2026-12-02T05:52:29.705Z"
           },
           {
             "id": "189",
             "action": "role.created",
             "entityType": "role",
             "entityId": "front_desk",
-            "actorId": "e0a4f678-68d8-45ae-89a7-1aa78ceb10ae",
+            "actorId": "5a6af138-a7c8-418d-9a0f-b2f85ec593e1",
             "actorName": "Alex Admin",
-            "createdAt": "2026-12-01T05:40:56.918Z"
+            "createdAt": "2026-12-02T05:52:29.696Z"
           },
           {
             "id": "188",
             "action": "notification.exported",
             "entityType": "notification",
             "entityId": null,
-            "actorId": "e0a4f678-68d8-45ae-89a7-1aa78ceb10ae",
+            "actorId": "5a6af138-a7c8-418d-9a0f-b2f85ec593e1",
             "actorName": "Alex Admin",
-            "createdAt": "2026-12-01T05:40:56.911Z"
+            "createdAt": "2026-12-02T05:52:29.687Z"
           }
         ]
       }

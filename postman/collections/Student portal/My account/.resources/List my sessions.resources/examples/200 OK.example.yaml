@@ -12,21 +12,21 @@ response:
     content: |-
       [
         {
-          "id": "1644f293-37b9-4fbc-8656-7777158d9a89",
+          "id": "a222cf0a-4bb0-47c3-8d08-16bc25013a81",
           "userAgent": "node",
           "ipAddress": "::ffff:127.0.0.1",
-          "createdAt": "2026-12-01T05:40:49.384Z",
-          "lastUsedAt": "2026-12-01T05:40:49.384Z",
-          "expiresAt": "2026-12-31T05:40:49.384Z",
+          "createdAt": "2026-12-02T05:52:21.219Z",
+          "lastUsedAt": "2026-12-02T05:52:21.219Z",
+          "expiresAt": "2027-01-01T05:52:21.219Z",
           "current": false
         },
         {
-          "id": "cd7915de-c8ea-479d-bcc6-e1d5046e8ceb",
+          "id": "52275c89-008e-4794-be94-bd97fbf867db",
           "userAgent": "node",
           "ipAddress": "::ffff:127.0.0.1",
-          "createdAt": "2026-12-01T05:40:49.047Z",
-          "lastUsedAt": "2026-12-01T05:40:49.047Z",
-          "expiresAt": "2026-12-31T05:40:49.047Z",
+          "createdAt": "2026-12-02T05:52:20.879Z",
+          "lastUsedAt": "2026-12-02T05:52:20.879Z",
+          "expiresAt": "2027-01-01T05:52:20.879Z",
           "current": true
         }
       ]

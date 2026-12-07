@@ -2,9 +2,9 @@ $kind: http-request
 description: |-
   **Permission:** `payments.read`.
 
-  **Payment**: `{ id, purpose (course | retake_fee), status (paid | voided), student { id, email, firstName, lastName }, course { id, slug, title }, enrolmentId, assessment { id, title } | null, amountMinor, currency, method, reference, note, paidAt, recordedBy { id, name }, createdAt, usedFor { attemptId, attemptNumber, usedAt } | null, voided { at, by { id, name }, reason } | null }`.
+  **Payment**: `{ id, purpose (course | retake_fee), status (paid | voided), student { id, email, firstName, lastName }, course { id, slug, title }, enrolmentId, assessment { id, title } | null, amountMinor, currency, method, reference, note, paidAt, recordedBy { id, name }, createdAt, usedFor { attemptId, attemptNumber, usedAt } | null, voided { at, by { id, name }, reason } | null, order { id, number } | null }`.
 
-  `usedFor` is set on a retake-fee payment once the retake it paid for has started.
+  `usedFor` is set on a retake-fee payment once the retake it paid for has started. `order` is set on payments made online (`method: online`, or `complimentary` for a free order): refund the order instead of voiding them.
 
   **Errors**
 

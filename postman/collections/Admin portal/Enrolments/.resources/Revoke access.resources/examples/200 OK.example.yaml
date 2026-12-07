@@ -6,7 +6,7 @@ request:
     Content-Type: application/json
   pathVariables:
     - key: id
-      value: 7d0e9572-7738-40a9-8979-9c0d624d5545
+      value: 89b10d33-86b8-4a21-baf4-49673c7a6647
       description: enrolment UUID
   body:
     type: json
@@ -23,33 +23,33 @@ response:
     type: json
     content: |-
       {
-        "id": "7d0e9572-7738-40a9-8979-9c0d624d5545",
+        "id": "89b10d33-86b8-4a21-baf4-49673c7a6647",
         "status": "revoked",
         "source": "manual",
-        "grantedAt": "2026-12-01T05:40:55.311Z",
+        "grantedAt": "2026-12-02T05:52:27.409Z",
         "grantedBy": {
-          "id": "e0a4f678-68d8-45ae-89a7-1aa78ceb10ae",
+          "id": "5a6af138-a7c8-418d-9a0f-b2f85ec593e1",
           "name": "Alex Admin"
         },
-        "expiresAt": "2028-01-05T23:59:59.000Z",
-        "revokedAt": "2026-12-01T05:40:55.443Z",
+        "expiresAt": "2028-01-06T23:59:59.000Z",
+        "revokedAt": "2026-12-02T05:52:27.544Z",
         "revokedBy": {
-          "id": "e0a4f678-68d8-45ae-89a7-1aa78ceb10ae",
+          "id": "5a6af138-a7c8-418d-9a0f-b2f85ec593e1",
           "name": "Alex Admin"
         },
         "revokeReason": "Refund issued",
         "note": "Paid by bank transfer, invoice 1042",
         "completedAt": null,
-        "lastAccessedAt": "2026-12-01T05:40:55.397Z",
+        "lastAccessedAt": "2026-12-02T05:52:27.498Z",
         "student": {
-          "id": "4cd3ddcb-2a99-4dd6-a6e8-0fcdacefd3f9",
+          "id": "f4c79322-9a40-4daa-8da1-607345a0da7f",
           "email": "sam.new@example.com",
           "firstName": "Samuel",
           "lastName": "Player",
           "status": "active"
         },
         "course": {
-          "id": "1a24c351-9c2a-4635-9542-d5e76b1a6be1",
+          "id": "840260e2-ebc5-48bc-9cc8-7b7fd864898e",
           "slug": "putting-fundamentals",
           "title": "Putting Fundamentals",
           "status": "published"

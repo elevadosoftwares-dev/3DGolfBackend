@@ -39,10 +39,10 @@ response:
       {
         "data": [
           {
-            "id": "22f2f1cc-619c-47f9-baf8-378b6fc5555d",
+            "id": "b3b95285-73db-4fc1-8c98-5d0b860d105d",
             "to": "sam.new@example.com",
             "user": {
-              "id": "4cd3ddcb-2a99-4dd6-a6e8-0fcdacefd3f9",
+              "id": "f4c79322-9a40-4daa-8da1-607345a0da7f",
               "name": "Samuel Player"
             },
             "templateKey": "course_announcement",
@@ -57,27 +57,27 @@ response:
             "maxAttempts": 5,
             "nextAttemptAt": null,
             "lastError": null,
-            "sentAt": "2026-12-01T05:40:56.801Z",
+            "sentAt": "2026-12-02T05:52:29.558Z",
             "isTest": false,
             "sensitive": false,
             "related": {
               "type": "announcement",
-              "id": "da04df59-0d3a-4b19-a74f-6cd36495d4af"
+              "id": "67722f49-2032-4f8a-b425-1aa5982efab2"
             },
             "createdBy": {
-              "id": "e0a4f678-68d8-45ae-89a7-1aa78ceb10ae",
+              "id": "5a6af138-a7c8-418d-9a0f-b2f85ec593e1",
               "name": "Alex Admin"
             },
-            "createdAt": "2026-12-01T05:40:56.774Z",
-            "updatedAt": "2026-12-01T05:40:56.801Z",
+            "createdAt": "2026-12-02T05:52:29.532Z",
+            "updatedAt": "2026-12-02T05:52:29.558Z",
             "canRetry": false,
             "canCancel": false
           },
           {
-            "id": "6398ff8a-3deb-4980-bddb-845e4d7cbafe",
+            "id": "e4bfe40d-6802-435a-830b-5f6ff731af44",
             "to": "robin.green@example.com",
             "user": {
-              "id": "d74f3eb7-be12-48f9-9bcd-bb6ce123b251",
+              "id": "4239b53e-12b1-4edd-b8d2-32924d32a5ce",
               "name": "Robin Green"
             },
             "templateKey": "course_announcement",
@@ -92,62 +92,27 @@ response:
             "maxAttempts": 5,
             "nextAttemptAt": null,
             "lastError": null,
-            "sentAt": "2026-12-01T05:40:56.800Z",
+            "sentAt": "2026-12-02T05:52:29.559Z",
             "isTest": false,
             "sensitive": false,
             "related": {
               "type": "announcement",
-              "id": "da04df59-0d3a-4b19-a74f-6cd36495d4af"
+              "id": "67722f49-2032-4f8a-b425-1aa5982efab2"
             },
             "createdBy": {
-              "id": "e0a4f678-68d8-45ae-89a7-1aa78ceb10ae",
+              "id": "5a6af138-a7c8-418d-9a0f-b2f85ec593e1",
               "name": "Alex Admin"
             },
-            "createdAt": "2026-12-01T05:40:56.774Z",
-            "updatedAt": "2026-12-01T05:40:56.800Z",
+            "createdAt": "2026-12-02T05:52:29.532Z",
+            "updatedAt": "2026-12-02T05:52:29.559Z",
             "canRetry": false,
             "canCancel": false
           },
           {
-            "id": "15294357-0109-4783-bda9-2a521670888f",
-            "to": "robin.green@example.com",
-            "user": {
-              "id": "d74f3eb7-be12-48f9-9bcd-bb6ce123b251",
-              "name": "Robin Green"
-            },
-            "templateKey": "course_announcement",
-            "templateName": "Course announcement",
-            "category": "course",
-            "languageCode": "en",
-            "subject": "Putting Coach Programme: New putting drills",
-            "status": "sent",
-            "skipReason": null,
-            "skipReasonText": null,
-            "attempts": 6,
-            "maxAttempts": 10,
-            "nextAttemptAt": null,
-            "lastError": null,
-            "sentAt": "2026-12-01T05:40:56.873Z",
-            "isTest": false,
-            "sensitive": false,
-            "related": {
-              "type": "announcement",
-              "id": "27fd6082-6e5f-4d7f-94d0-1e8f56ec6c7f"
-            },
-            "createdBy": {
-              "id": "35232450-d6e7-42e0-9ad0-430fdeb14138",
-              "name": "Casey Coach"
-            },
-            "createdAt": "2026-12-01T05:40:56.731Z",
-            "updatedAt": "2026-12-01T05:40:56.873Z",
-            "canRetry": false,
-            "canCancel": false
-          },
-          {
-            "id": "6e32d6ad-6763-4bf4-a8c3-dd344480b134",
+            "id": "751b3a61-9365-4fd5-adaf-f28a598fe1b8",
             "to": "sam.new@example.com",
             "user": {
-              "id": "4cd3ddcb-2a99-4dd6-a6e8-0fcdacefd3f9",
+              "id": "f4c79322-9a40-4daa-8da1-607345a0da7f",
               "name": "Samuel Player"
             },
             "templateKey": "course_announcement",
@@ -167,22 +132,57 @@ response:
             "sensitive": false,
             "related": {
               "type": "announcement",
-              "id": "27fd6082-6e5f-4d7f-94d0-1e8f56ec6c7f"
+              "id": "59375603-0a79-43d1-946b-aaa9c93be3d7"
             },
             "createdBy": {
-              "id": "35232450-d6e7-42e0-9ad0-430fdeb14138",
+              "id": "e521b0d4-f853-442a-8b7a-6b3cbe91e7d2",
               "name": "Casey Coach"
             },
-            "createdAt": "2026-12-01T05:40:56.731Z",
-            "updatedAt": "2026-12-01T05:40:56.888Z",
+            "createdAt": "2026-12-02T05:52:29.478Z",
+            "updatedAt": "2026-12-02T05:52:29.656Z",
             "canRetry": true,
             "canCancel": false
           },
           {
-            "id": "02ee3e30-43bc-41f5-b3d1-b8584754600a",
+            "id": "928b0a5a-b560-43fa-b688-bbcd71c142b5",
+            "to": "robin.green@example.com",
+            "user": {
+              "id": "4239b53e-12b1-4edd-b8d2-32924d32a5ce",
+              "name": "Robin Green"
+            },
+            "templateKey": "course_announcement",
+            "templateName": "Course announcement",
+            "category": "course",
+            "languageCode": "en",
+            "subject": "Putting Coach Programme: New putting drills",
+            "status": "sent",
+            "skipReason": null,
+            "skipReasonText": null,
+            "attempts": 6,
+            "maxAttempts": 10,
+            "nextAttemptAt": null,
+            "lastError": null,
+            "sentAt": "2026-12-02T05:52:29.637Z",
+            "isTest": false,
+            "sensitive": false,
+            "related": {
+              "type": "announcement",
+              "id": "59375603-0a79-43d1-946b-aaa9c93be3d7"
+            },
+            "createdBy": {
+              "id": "e521b0d4-f853-442a-8b7a-6b3cbe91e7d2",
+              "name": "Casey Coach"
+            },
+            "createdAt": "2026-12-02T05:52:29.478Z",
+            "updatedAt": "2026-12-02T05:52:29.637Z",
+            "canRetry": false,
+            "canCancel": false
+          },
+          {
+            "id": "20ce2d8d-fbd7-4fbd-aeb3-514997a9b843",
             "to": "admin@example.com",
             "user": {
-              "id": "e0a4f678-68d8-45ae-89a7-1aa78ceb10ae",
+              "id": "5a6af138-a7c8-418d-9a0f-b2f85ec593e1",
               "name": "Alex Admin"
             },
             "templateKey": "payment_received",
@@ -197,24 +197,24 @@ response:
             "maxAttempts": 5,
             "nextAttemptAt": null,
             "lastError": null,
-            "sentAt": "2026-12-01T05:40:56.699Z",
+            "sentAt": "2026-12-02T05:52:29.433Z",
             "isTest": true,
             "sensitive": false,
             "related": null,
             "createdBy": {
-              "id": "e0a4f678-68d8-45ae-89a7-1aa78ceb10ae",
+              "id": "5a6af138-a7c8-418d-9a0f-b2f85ec593e1",
               "name": "Alex Admin"
             },
-            "createdAt": "2026-12-01T05:40:56.695Z",
-            "updatedAt": "2026-12-01T05:40:56.699Z",
+            "createdAt": "2026-12-02T05:52:29.429Z",
+            "updatedAt": "2026-12-02T05:52:29.433Z",
             "canRetry": false,
             "canCancel": false
           },
           {
-            "id": "2376baae-edc0-4a6a-99e9-ecd749766c7e",
+            "id": "fff629f1-2899-4402-ad8d-241ec6c01cbe",
             "to": "robin.green@example.com",
             "user": {
-              "id": "d74f3eb7-be12-48f9-9bcd-bb6ce123b251",
+              "id": "4239b53e-12b1-4edd-b8d2-32924d32a5ce",
               "name": "Robin Green"
             },
             "templateKey": "certificate_revoked",
@@ -229,24 +229,24 @@ response:
             "maxAttempts": 5,
             "nextAttemptAt": null,
             "lastError": null,
-            "sentAt": "2026-12-01T05:40:56.573Z",
+            "sentAt": "2026-12-02T05:52:29.258Z",
             "isTest": false,
             "sensitive": false,
             "related": {
               "type": "certificate",
-              "id": "b407a3a2-33c0-4a4e-93ec-7620c99daae0"
+              "id": "1599fb9a-43fd-42cc-b266-3225aa8273d2"
             },
             "createdBy": null,
-            "createdAt": "2026-12-01T05:40:56.566Z",
-            "updatedAt": "2026-12-01T05:40:56.573Z",
+            "createdAt": "2026-12-02T05:52:29.248Z",
+            "updatedAt": "2026-12-02T05:52:29.258Z",
             "canRetry": false,
             "canCancel": false
           },
           {
-            "id": "7a58a477-4911-426b-924f-c7db8328c15e",
+            "id": "253f372b-c599-4de2-b22c-7890a9d7f359",
             "to": "robin.green@example.com",
             "user": {
-              "id": "d74f3eb7-be12-48f9-9bcd-bb6ce123b251",
+              "id": "4239b53e-12b1-4edd-b8d2-32924d32a5ce",
               "name": "Robin Green"
             },
             "templateKey": "certificate_issued",
@@ -261,24 +261,24 @@ response:
             "maxAttempts": 5,
             "nextAttemptAt": null,
             "lastError": null,
-            "sentAt": "2026-12-01T05:40:56.561Z",
+            "sentAt": "2026-12-02T05:52:29.240Z",
             "isTest": false,
             "sensitive": false,
             "related": {
               "type": "certificate",
-              "id": "b407a3a2-33c0-4a4e-93ec-7620c99daae0"
+              "id": "1599fb9a-43fd-42cc-b266-3225aa8273d2"
             },
             "createdBy": null,
-            "createdAt": "2026-12-01T05:40:56.552Z",
-            "updatedAt": "2026-12-01T05:40:56.561Z",
+            "createdAt": "2026-12-02T05:52:29.229Z",
+            "updatedAt": "2026-12-02T05:52:29.240Z",
             "canRetry": false,
             "canCancel": false
           },
           {
-            "id": "402f9378-0488-4203-8547-a4778f203f9d",
+            "id": "1f05ee2b-bd43-445c-b527-92e27c2348bf",
             "to": "robin.green@example.com",
             "user": {
-              "id": "d74f3eb7-be12-48f9-9bcd-bb6ce123b251",
+              "id": "4239b53e-12b1-4edd-b8d2-32924d32a5ce",
               "name": "Robin Green"
             },
             "templateKey": "enrolment_confirmed",
@@ -293,24 +293,24 @@ response:
             "maxAttempts": 5,
             "nextAttemptAt": null,
             "lastError": null,
-            "sentAt": "2026-12-01T05:40:56.550Z",
+            "sentAt": "2026-12-02T05:52:29.227Z",
             "isTest": false,
             "sensitive": false,
             "related": {
               "type": "enrolment",
-              "id": "2a7093cd-42fa-4aec-bc08-17a4debc49b5"
+              "id": "9d5fe5e8-8325-4f86-baed-b3c9c76c31a8"
             },
             "createdBy": null,
-            "createdAt": "2026-12-01T05:40:56.541Z",
-            "updatedAt": "2026-12-01T05:40:56.550Z",
+            "createdAt": "2026-12-02T05:52:29.217Z",
+            "updatedAt": "2026-12-02T05:52:29.227Z",
             "canRetry": false,
             "canCancel": false
           },
           {
-            "id": "87ab177a-bab4-440e-b599-62e1bce04571",
+            "id": "9e860baa-7242-4da9-810e-4511ae070220",
             "to": "sam.new@example.com",
             "user": {
-              "id": "4cd3ddcb-2a99-4dd6-a6e8-0fcdacefd3f9",
+              "id": "f4c79322-9a40-4daa-8da1-607345a0da7f",
               "name": "Samuel Player"
             },
             "templateKey": "certificate_issued",
@@ -325,24 +325,24 @@ response:
             "maxAttempts": 5,
             "nextAttemptAt": null,
             "lastError": null,
-            "sentAt": "2026-12-01T05:40:56.530Z",
+            "sentAt": "2026-12-02T05:52:29.204Z",
             "isTest": false,
             "sensitive": false,
             "related": {
               "type": "certificate",
-              "id": "3241cfb1-ff9b-46de-ae4a-4546188e7bb2"
+              "id": "91006c5d-1ec1-482b-8b6c-8f64411ad4f1"
             },
             "createdBy": null,
-            "createdAt": "2026-12-01T05:40:56.519Z",
-            "updatedAt": "2026-12-01T05:40:56.530Z",
+            "createdAt": "2026-12-02T05:52:29.191Z",
+            "updatedAt": "2026-12-02T05:52:29.204Z",
             "canRetry": false,
             "canCancel": false
           },
           {
-            "id": "b4f7e6b8-a16d-4e0b-91fc-a368d4fcccaf",
+            "id": "d0c1ba69-bf92-4a4d-b9cd-5063332825f6",
             "to": "sam.new@example.com",
             "user": {
-              "id": "4cd3ddcb-2a99-4dd6-a6e8-0fcdacefd3f9",
+              "id": "f4c79322-9a40-4daa-8da1-607345a0da7f",
               "name": "Samuel Player"
             },
             "templateKey": "certificate_issued",
@@ -357,24 +357,24 @@ response:
             "maxAttempts": 5,
             "nextAttemptAt": null,
             "lastError": null,
-            "sentAt": "2026-12-01T05:40:56.455Z",
+            "sentAt": "2026-12-02T05:52:29.111Z",
             "isTest": false,
             "sensitive": false,
             "related": {
               "type": "certificate",
-              "id": "f352b646-7773-47b2-85ae-6741b702f736"
+              "id": "eec8c07b-6338-4f76-9f02-f1aee70b9815"
             },
             "createdBy": null,
-            "createdAt": "2026-12-01T05:40:56.442Z",
-            "updatedAt": "2026-12-01T05:40:56.455Z",
+            "createdAt": "2026-12-02T05:52:29.088Z",
+            "updatedAt": "2026-12-02T05:52:29.111Z",
             "canRetry": false,
             "canCancel": false
           },
           {
-            "id": "590b0904-7833-47f9-be65-7f2ec87cf31c",
+            "id": "cd7d3650-a01c-456b-b25d-d42063e35c79",
             "to": "sam.new@example.com",
             "user": {
-              "id": "4cd3ddcb-2a99-4dd6-a6e8-0fcdacefd3f9",
+              "id": "f4c79322-9a40-4daa-8da1-607345a0da7f",
               "name": "Samuel Player"
             },
             "templateKey": "enrolment_confirmed",
@@ -389,24 +389,24 @@ response:
             "maxAttempts": 5,
             "nextAttemptAt": null,
             "lastError": null,
-            "sentAt": "2026-12-01T05:40:56.400Z",
+            "sentAt": "2026-12-02T05:52:29.029Z",
             "isTest": false,
             "sensitive": false,
             "related": {
               "type": "enrolment",
-              "id": "75fbcc96-cf69-49e1-a13b-2044124194f3"
+              "id": "d1ef9f77-02f4-4f57-9adb-94613355ada7"
             },
             "createdBy": null,
-            "createdAt": "2026-12-01T05:40:56.391Z",
-            "updatedAt": "2026-12-01T05:40:56.400Z",
+            "createdAt": "2026-12-02T05:52:29.015Z",
+            "updatedAt": "2026-12-02T05:52:29.029Z",
             "canRetry": false,
             "canCancel": false
           },
           {
-            "id": "649359a5-8a62-4c86-9afd-91daf3086e65",
+            "id": "7cca3e5c-3d56-47d7-b99a-d67bf6cad5d6",
             "to": "sam.new@example.com",
             "user": {
-              "id": "4cd3ddcb-2a99-4dd6-a6e8-0fcdacefd3f9",
+              "id": "f4c79322-9a40-4daa-8da1-607345a0da7f",
               "name": "Samuel Player"
             },
             "templateKey": "payment_received",
@@ -421,24 +421,24 @@ response:
             "maxAttempts": 5,
             "nextAttemptAt": null,
             "lastError": null,
-            "sentAt": "2026-12-01T05:40:56.124Z",
+            "sentAt": "2026-12-02T05:52:28.582Z",
             "isTest": false,
             "sensitive": false,
             "related": {
               "type": "payment",
-              "id": "5a9555b6-600e-45c7-a9b1-97769c813ccb"
+              "id": "9fa71f90-2f46-4739-87a8-cab10777a772"
             },
             "createdBy": null,
-            "createdAt": "2026-12-01T05:40:56.115Z",
-            "updatedAt": "2026-12-01T05:40:56.124Z",
+            "createdAt": "2026-12-02T05:52:28.563Z",
+            "updatedAt": "2026-12-02T05:52:28.582Z",
             "canRetry": false,
             "canCancel": false
           },
           {
-            "id": "cbd658ff-aae7-4d30-99fc-949bb091e5a3",
+            "id": "8f878bac-fe21-4ad3-8b22-282bced710cf",
             "to": "alex.buyer@example.com",
             "user": {
-              "id": "749833e4-1af2-47ca-9a58-4bd8db709ee8",
+              "id": "affb3f56-53d6-42bd-b485-08d442ad8293",
               "name": "Alex Buyer"
             },
             "templateKey": "payment_received",
@@ -453,24 +453,24 @@ response:
             "maxAttempts": 5,
             "nextAttemptAt": null,
             "lastError": null,
-            "sentAt": "2026-12-01T05:40:56.050Z",
+            "sentAt": "2026-12-02T05:52:28.438Z",
             "isTest": false,
             "sensitive": false,
             "related": {
               "type": "payment",
-              "id": "652845c2-b4c0-495e-927f-1495c0b1e80e"
+              "id": "b73416fc-7ae2-4e3b-99f6-2e38d3a36db4"
             },
             "createdBy": null,
-            "createdAt": "2026-12-01T05:40:56.041Z",
-            "updatedAt": "2026-12-01T05:40:56.050Z",
+            "createdAt": "2026-12-02T05:52:28.423Z",
+            "updatedAt": "2026-12-02T05:52:28.438Z",
             "canRetry": false,
             "canCancel": false
           },
           {
-            "id": "0f86e181-b2f0-43bf-bc75-88db2dd66f7a",
+            "id": "483904f8-b107-4f6f-9ab0-aecc5952506d",
             "to": "sam.new@example.com",
             "user": {
-              "id": "4cd3ddcb-2a99-4dd6-a6e8-0fcdacefd3f9",
+              "id": "f4c79322-9a40-4daa-8da1-607345a0da7f",
               "name": "Samuel Player"
             },
             "templateKey": "payment_received",
@@ -485,56 +485,24 @@ response:
             "maxAttempts": 5,
             "nextAttemptAt": null,
             "lastError": null,
-            "sentAt": "2026-12-01T05:40:56.028Z",
+            "sentAt": "2026-12-02T05:52:28.394Z",
             "isTest": false,
             "sensitive": false,
             "related": {
               "type": "payment",
-              "id": "c3a49e93-2ecc-4b98-8d5d-551fc3ac006b"
+              "id": "2cade38b-14a9-49c8-9ac6-1a0a160578e5"
             },
             "createdBy": null,
-            "createdAt": "2026-12-01T05:40:56.019Z",
-            "updatedAt": "2026-12-01T05:40:56.028Z",
+            "createdAt": "2026-12-02T05:52:28.381Z",
+            "updatedAt": "2026-12-02T05:52:28.394Z",
             "canRetry": false,
             "canCancel": false
           },
           {
-            "id": "919fd840-7af3-4539-88e1-852e7ae5f35b",
+            "id": "bd341f4d-af18-4b41-bfbd-7afbfd35ea91",
             "to": "alex.buyer@example.com",
             "user": {
-              "id": "749833e4-1af2-47ca-9a58-4bd8db709ee8",
-              "name": "Alex Buyer"
-            },
-            "templateKey": "enrolment_confirmed",
-            "templateName": "Course enrolment",
-            "category": "course",
-            "languageCode": "en",
-            "subject": "You're enrolled: Putting Fundamentals",
-            "status": "sent",
-            "skipReason": null,
-            "skipReasonText": null,
-            "attempts": 1,
-            "maxAttempts": 5,
-            "nextAttemptAt": null,
-            "lastError": null,
-            "sentAt": "2026-12-01T05:40:56.006Z",
-            "isTest": false,
-            "sensitive": false,
-            "related": {
-              "type": "enrolment",
-              "id": "746334db-f982-4a90-bbd0-624b11601cec"
-            },
-            "createdBy": null,
-            "createdAt": "2026-12-01T05:40:55.986Z",
-            "updatedAt": "2026-12-01T05:40:56.006Z",
-            "canRetry": false,
-            "canCancel": false
-          },
-          {
-            "id": "beb453b0-34cd-495e-a2ff-14e25b938adb",
-            "to": "alex.buyer@example.com",
-            "user": {
-              "id": "749833e4-1af2-47ca-9a58-4bd8db709ee8",
+              "id": "affb3f56-53d6-42bd-b485-08d442ad8293",
               "name": "Alex Buyer"
             },
             "templateKey": "payment_received",
@@ -549,24 +517,56 @@ response:
             "maxAttempts": 5,
             "nextAttemptAt": null,
             "lastError": null,
-            "sentAt": "2026-12-01T05:40:56.007Z",
+            "sentAt": "2026-12-02T05:52:28.359Z",
             "isTest": false,
             "sensitive": false,
             "related": {
               "type": "payment",
-              "id": "f1b4afca-4e2c-4cc7-b304-e0f5566bf1dd"
+              "id": "6857cd03-225b-4481-a31a-19c5368d669e"
             },
             "createdBy": null,
-            "createdAt": "2026-12-01T05:40:55.986Z",
-            "updatedAt": "2026-12-01T05:40:56.007Z",
+            "createdAt": "2026-12-02T05:52:28.319Z",
+            "updatedAt": "2026-12-02T05:52:28.359Z",
             "canRetry": false,
             "canCancel": false
           },
           {
-            "id": "aed1e208-cc0c-4c19-aedf-d20dd24df9ae",
+            "id": "e2b7d44c-d433-4fa5-9989-3944a74ab62d",
+            "to": "alex.buyer@example.com",
+            "user": {
+              "id": "affb3f56-53d6-42bd-b485-08d442ad8293",
+              "name": "Alex Buyer"
+            },
+            "templateKey": "enrolment_confirmed",
+            "templateName": "Course enrolment",
+            "category": "course",
+            "languageCode": "en",
+            "subject": "You're enrolled: Putting Fundamentals",
+            "status": "sent",
+            "skipReason": null,
+            "skipReasonText": null,
+            "attempts": 1,
+            "maxAttempts": 5,
+            "nextAttemptAt": null,
+            "lastError": null,
+            "sentAt": "2026-12-02T05:52:28.360Z",
+            "isTest": false,
+            "sensitive": false,
+            "related": {
+              "type": "enrolment",
+              "id": "4c3a09a7-a42f-4b05-80c9-7c5b4b0e9378"
+            },
+            "createdBy": null,
+            "createdAt": "2026-12-02T05:52:28.319Z",
+            "updatedAt": "2026-12-02T05:52:28.360Z",
+            "canRetry": false,
+            "canCancel": false
+          },
+          {
+            "id": "dcccc195-ace6-4ac4-8019-a052b7f93f7d",
             "to": "sam.new@example.com",
             "user": {
-              "id": "4cd3ddcb-2a99-4dd6-a6e8-0fcdacefd3f9",
+              "id": "f4c79322-9a40-4daa-8da1-607345a0da7f",
               "name": "Samuel Player"
             },
             "templateKey": "assessment_result",
@@ -581,24 +581,24 @@ response:
             "maxAttempts": 5,
             "nextAttemptAt": null,
             "lastError": null,
-            "sentAt": "2026-12-01T05:40:55.930Z",
+            "sentAt": "2026-12-02T05:52:28.229Z",
             "isTest": false,
             "sensitive": false,
             "related": {
               "type": "attempt",
-              "id": "1da3c570-4251-4a4b-abb4-f7498f1eed9b"
+              "id": "7932dd23-5b3f-4600-96f7-64639468bf5b"
             },
             "createdBy": null,
-            "createdAt": "2026-12-01T05:40:55.921Z",
-            "updatedAt": "2026-12-01T05:40:55.930Z",
+            "createdAt": "2026-12-02T05:52:28.212Z",
+            "updatedAt": "2026-12-02T05:52:28.229Z",
             "canRetry": false,
             "canCancel": false
           },
           {
-            "id": "5da0504f-874f-4d0c-9a36-10ae3d92071f",
+            "id": "094a3acc-9834-43a3-a7f6-b00db1243820",
             "to": "sam.new@example.com",
             "user": {
-              "id": "4cd3ddcb-2a99-4dd6-a6e8-0fcdacefd3f9",
+              "id": "f4c79322-9a40-4daa-8da1-607345a0da7f",
               "name": "Samuel Player"
             },
             "templateKey": "retake_granted",
@@ -613,24 +613,24 @@ response:
             "maxAttempts": 5,
             "nextAttemptAt": null,
             "lastError": null,
-            "sentAt": "2026-12-01T05:40:55.837Z",
+            "sentAt": "2026-12-02T05:52:28.085Z",
             "isTest": false,
             "sensitive": false,
             "related": {
               "type": "retake_grant",
-              "id": "c1ede5a5-13dd-47b4-b046-4acecb0ca38e"
+              "id": "2f11567c-0284-4e98-a5c9-d5accb9c43cf"
             },
             "createdBy": null,
-            "createdAt": "2026-12-01T05:40:55.829Z",
-            "updatedAt": "2026-12-01T05:40:55.837Z",
+            "createdAt": "2026-12-02T05:52:28.074Z",
+            "updatedAt": "2026-12-02T05:52:28.085Z",
             "canRetry": false,
             "canCancel": false
           },
           {
-            "id": "4074e3a6-1d18-4209-a03b-3ed43c061ea4",
+            "id": "4b68383d-6356-46f4-8691-821cdd8bc82e",
             "to": "sam.new@example.com",
             "user": {
-              "id": "4cd3ddcb-2a99-4dd6-a6e8-0fcdacefd3f9",
+              "id": "f4c79322-9a40-4daa-8da1-607345a0da7f",
               "name": "Samuel Player"
             },
             "templateKey": "retake_granted",
@@ -645,24 +645,24 @@ response:
             "maxAttempts": 5,
             "nextAttemptAt": null,
             "lastError": null,
-            "sentAt": "2026-12-01T05:40:55.811Z",
+            "sentAt": "2026-12-02T05:52:28.053Z",
             "isTest": false,
             "sensitive": false,
             "related": {
               "type": "retake_grant",
-              "id": "bd437d78-c490-4e61-b952-68fdaffebdcd"
+              "id": "3f9b54a2-dee4-4b83-aca9-87b4b5473642"
             },
             "createdBy": null,
-            "createdAt": "2026-12-01T05:40:55.802Z",
-            "updatedAt": "2026-12-01T05:40:55.811Z",
+            "createdAt": "2026-12-02T05:52:28.043Z",
+            "updatedAt": "2026-12-02T05:52:28.053Z",
             "canRetry": false,
             "canCancel": false
           },
           {
-            "id": "a58b9af4-e426-4af5-8a54-f6bccab79729",
+            "id": "db40dd02-5300-43de-a37f-8501e412e01c",
             "to": "sam.new@example.com",
             "user": {
-              "id": "4cd3ddcb-2a99-4dd6-a6e8-0fcdacefd3f9",
+              "id": "f4c79322-9a40-4daa-8da1-607345a0da7f",
               "name": "Samuel Player"
             },
             "templateKey": "assessment_result",
@@ -677,16 +677,16 @@ response:
             "maxAttempts": 5,
             "nextAttemptAt": null,
             "lastError": null,
-            "sentAt": "2026-12-01T05:40:55.781Z",
+            "sentAt": "2026-12-02T05:52:28.017Z",
             "isTest": false,
             "sensitive": false,
             "related": {
               "type": "attempt",
-              "id": "2b18bebe-b553-431b-9d0e-d81da8af04d4"
+              "id": "b8ec5b3a-87b3-454d-add3-ab7dbc518b07"
             },
             "createdBy": null,
-            "createdAt": "2026-12-01T05:40:55.770Z",
-            "updatedAt": "2026-12-01T05:40:55.781Z",
+            "createdAt": "2026-12-02T05:52:28.002Z",
+            "updatedAt": "2026-12-02T05:52:28.017Z",
             "canRetry": false,
             "canCancel": false
           }

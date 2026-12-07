@@ -9,7 +9,7 @@ request:
       description: filter by language
   pathVariables:
     - key: id
-      value: 55fc3c33-f210-4ad6-91c1-beb09a5341df
+      value: 3e0da271-6b71-44f4-9fc3-898809b47fbc
       description: course UUID
 response:
   statusCode: 200
@@ -21,7 +21,7 @@ response:
     content: |-
       [
         {
-          "id": "4ba8a19a-6bb1-4c59-851e-87b4cfa553ae",
+          "id": "f191807e-ba95-47d9-bf48-ba104a57f7cd",
           "languageCode": "en",
           "versionNumber": 2,
           "title": "Level 1 Coaching Certificate",
@@ -33,13 +33,13 @@ response:
           },
           "isLive": true,
           "publishedBy": {
-            "id": "e0a4f678-68d8-45ae-89a7-1aa78ceb10ae",
+            "id": "5a6af138-a7c8-418d-9a0f-b2f85ec593e1",
             "name": "Alex Admin"
           },
-          "publishedAt": "2026-12-01T05:40:54.852Z"
+          "publishedAt": "2026-12-02T05:52:26.938Z"
         },
         {
-          "id": "1e872e2a-cdf0-4b44-a779-a367281ba897",
+          "id": "cd6a710b-dee8-4e70-aaca-60977728cfef",
           "languageCode": "es",
           "versionNumber": 1,
           "title": "Certificado de Coaching Nivel 1",
@@ -51,13 +51,13 @@ response:
           },
           "isLive": true,
           "publishedBy": {
-            "id": "e0a4f678-68d8-45ae-89a7-1aa78ceb10ae",
+            "id": "5a6af138-a7c8-418d-9a0f-b2f85ec593e1",
             "name": "Alex Admin"
           },
-          "publishedAt": "2026-12-01T05:40:54.852Z"
+          "publishedAt": "2026-12-02T05:52:26.938Z"
         },
         {
-          "id": "4b9842d8-a39f-45b0-ade9-0e640d8eb1ec",
+          "id": "ff534d73-6646-4e69-88f2-edfe2deeb969",
           "languageCode": "en",
           "versionNumber": 1,
           "title": "Level 1 Coaching Certificate",
@@ -69,10 +69,10 @@ response:
           },
           "isLive": false,
           "publishedBy": {
-            "id": "e0a4f678-68d8-45ae-89a7-1aa78ceb10ae",
+            "id": "5a6af138-a7c8-418d-9a0f-b2f85ec593e1",
             "name": "Alex Admin"
           },
-          "publishedAt": "2026-12-01T05:40:54.796Z"
+          "publishedAt": "2026-12-02T05:52:26.879Z"
         }
       ]
 order: 1000

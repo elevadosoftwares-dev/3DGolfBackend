@@ -1,7 +1,7 @@
 $kind: collection
 description: "Endpoints for the student-facing app. Bearer token: `{{studentAccessToken}}`."
 auth:
-  - id: 86b6c525-5640-449a-936c-aaa82c9ee753
+  - id: 57553f8b-1ae2-45a9-9aeb-15c09c08748e
     type: bearer
     name: bearer auth
     credentials:

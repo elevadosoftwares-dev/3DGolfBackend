@@ -145,6 +145,30 @@ response:
             "updatedAt": null
           },
           {
+            "key": "order_paid",
+            "name": "Order confirmation",
+            "description": "Receipt sent when a student pays for an order online (one email for the whole order).",
+            "category": "payment",
+            "preference": null,
+            "optional": true,
+            "sensitive": false,
+            "enabled": true,
+            "customLanguages": [],
+            "updatedAt": null
+          },
+          {
+            "key": "order_refunded",
+            "name": "Refund confirmation",
+            "description": "Sent when an online order is refunded in full or in part.",
+            "category": "payment",
+            "preference": null,
+            "optional": true,
+            "sensitive": false,
+            "enabled": true,
+            "customLanguages": [],
+            "updatedAt": null
+          },
+          {
             "key": "assessment_result",
             "name": "Assessment result",
             "description": "Sent when a result the student couldn't see at submission becomes available (written answers marked, or hidden results released).",

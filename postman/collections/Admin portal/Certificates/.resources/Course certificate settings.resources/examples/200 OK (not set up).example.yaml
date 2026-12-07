@@ -4,7 +4,7 @@ request:
   method: GET
   pathVariables:
     - key: courseId
-      value: b7c37f37-643b-44c2-b264-33bc07fc70ee
+      value: ae8efbc6-6d73-45e4-ab6a-35145e58c7eb
       description: course UUID
 response:
   statusCode: 200
@@ -15,7 +15,7 @@ response:
     type: json
     content: |-
       {
-        "courseId": "b7c37f37-643b-44c2-b264-33bc07fc70ee",
+        "courseId": "ae8efbc6-6d73-45e4-ab6a-35145e58c7eb",
         "enabled": false,
         "template": null,
         "credentialName": null,

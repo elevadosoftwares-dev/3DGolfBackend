@@ -1,0 +1,18 @@
+$kind: http-request
+description: |-
+  `application/pdf` receipt in the student's time zone. Use `responseType: 'blob'`.
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 409 | `NOT_PAID` | the order isn't paid |
+  | 404 | `NOT_FOUND` | not this student's order |
+url: "{{baseUrl}}/api/app/orders/:id/receipt"
+method: GET
+pathVariables:
+  - key: id
+    value: "{{orderId}}"
+    description: order UUID
+examples: ./.resources/Download receipt (PDF).resources/examples
+order: 5000

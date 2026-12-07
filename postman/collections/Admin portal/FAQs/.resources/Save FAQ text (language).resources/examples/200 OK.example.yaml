@@ -6,7 +6,7 @@ request:
     Content-Type: application/json
   pathVariables:
     - key: id
-      value: 77e82738-a064-42ae-8bb7-f8718d6c7717
+      value: 7d1278b1-d341-4c01-a65b-5ff209c01666
       description: FAQ UUID
     - key: lang
       value: es
@@ -27,7 +27,7 @@ response:
     type: json
     content: |-
       {
-        "id": "77e82738-a064-42ae-8bb7-f8718d6c7717",
+        "id": "7d1278b1-d341-4c01-a65b-5ff209c01666",
         "category": "Access",
         "position": 1,
         "isPublished": true,
@@ -41,7 +41,7 @@ response:
             "answer": "12 meses desde la inscripción."
           }
         },
-        "createdAt": "2026-12-01T05:40:55.180Z",
-        "updatedAt": "2026-12-01T05:40:55.180Z"
+        "createdAt": "2026-12-02T05:52:27.280Z",
+        "updatedAt": "2026-12-02T05:52:27.280Z"
       }
 order: 1000

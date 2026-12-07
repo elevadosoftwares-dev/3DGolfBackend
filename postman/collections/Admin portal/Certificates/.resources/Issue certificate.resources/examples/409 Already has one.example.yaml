@@ -8,7 +8,7 @@ request:
     type: json
     content: |-
       {
-        "enrolmentId": "75fbcc96-cf69-49e1-a13b-2044124194f3",
+        "enrolmentId": "d1ef9f77-02f4-4f57-9adb-94613355ada7",
         "reason": "Duplicate"
       }
 response:
@@ -22,7 +22,7 @@ response:
       {
         "error": {
           "code": "CERTIFICATE_EXISTS",
-          "message": "This student already has certificate 3DG-VC92-W6WN for this course. Reissue it instead."
+          "message": "This student already has certificate 3DG-FZJC-9MXQ for this course. Reissue it instead."
         }
       }
 order: 2000

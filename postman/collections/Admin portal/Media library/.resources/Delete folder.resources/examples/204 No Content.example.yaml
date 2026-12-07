@@ -4,7 +4,7 @@ request:
   method: DELETE
   pathVariables:
     - key: id
-      value: 4e9f4f52-4c86-4692-8f68-17966eb16d6e
+      value: e6ea66f6-cec5-4c1d-9d3d-083b4832bb76
       description: folder UUID
 response:
   statusCode: 204

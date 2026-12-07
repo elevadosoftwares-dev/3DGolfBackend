@@ -6,7 +6,7 @@ request:
     Content-Type: application/json
   pathVariables:
     - key: id
-      value: 55fc3c33-f210-4ad6-91c1-beb09a5341df
+      value: 3e0da271-6b71-44f4-9fc3-898809b47fbc
       description: course UUID
   body:
     type: json
@@ -32,27 +32,27 @@ response:
     type: json
     content: |-
       {
-        "id": "55fc3c33-f210-4ad6-91c1-beb09a5341df",
+        "id": "3e0da271-6b71-44f4-9fc3-898809b47fbc",
         "slug": "level-1-coaching",
         "status": "draft",
         "fallbackLanguageCode": "en",
         "accessDurationDays": 365,
         "coverImage": {
-          "id": "a8cc2bbc-9263-457f-b628-e575014627c2",
+          "id": "247258f3-45fa-484c-bb74-098bcbc11681",
           "kind": "image",
           "title": "Course cover",
           "originalName": "cover.png",
           "mimeType": "image/png",
           "sizeBytes": 520,
-          "url": "http://192.168.0.11:8001/api/media/a8cc2bbc-9263-457f-b628-e575014627c2?exp=1796118300&dl=0&sig=<signature>",
-          "urlExpiresAt": "2026-12-01T09:45:00.000Z"
+          "url": "http://192.168.0.11:8001/api/media/247258f3-45fa-484c-bb74-098bcbc11681?exp=1796205600&dl=0&sig=<signature>",
+          "urlExpiresAt": "2026-12-02T10:00:00.000Z"
         },
         "firstPublishedAt": null,
         "archivedAt": null,
-        "contentUpdatedAt": "2026-12-01T05:40:54.616Z",
-        "createdBy": "e0a4f678-68d8-45ae-89a7-1aa78ceb10ae",
-        "createdAt": "2026-12-01T05:40:54.588Z",
-        "updatedAt": "2026-12-01T05:40:54.616Z",
+        "contentUpdatedAt": "2026-12-02T05:52:26.697Z",
+        "createdBy": "5a6af138-a7c8-418d-9a0f-b2f85ec593e1",
+        "createdAt": "2026-12-02T05:52:26.665Z",
+        "updatedAt": "2026-12-02T05:52:26.697Z",
         "prices": [
           {
             "currency": "GBP",
@@ -68,7 +68,7 @@ response:
             "title": "Level 1 Coaching Certificate",
             "summary": "The foundations of coaching the golf swing.",
             "description": "## What you'll learn\n\n- Grip, stance and alignment\n- Coaching beginners",
-            "updatedAt": "2026-12-01T05:40:54.588Z"
+            "updatedAt": "2026-12-02T05:52:26.665Z"
           }
         },
         "liveVersions": [],

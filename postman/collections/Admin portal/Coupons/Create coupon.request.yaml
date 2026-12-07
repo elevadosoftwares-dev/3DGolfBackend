@@ -1,0 +1,52 @@
+$kind: http-request
+description: |-
+  Returns the Coupon (201). Audited (`coupon.created`). **Permission:** `payments.manage`.
+
+  | Field | Type | Required | Rules |
+  |---|---|---|---|
+  | `code` | string | Yes | 3-40 of `A-Z 0-9 - _`; upper-cased; unique |
+  | `discountType` | string | Yes | `percent` or `amount` |
+  | `percentOff` | integer \| null | No | 1-100; required for `percent` |
+  | `amountOffMinor` | integer \| null | No | > 0; required for `amount`, spread over the eligible courses, never more than their price |
+  | `currency` | string \| null | No | required for `amount`; the coupon only works for carts in this currency |
+  | `description` | string \| null | No | max 200, staff note |
+  | `courseIds` | uuid[] \| null | No | only these courses; `null` or `[]` = every course |
+  | `newCustomersOnly` | boolean | No | only students with no paid order yet |
+  | `startsAt` | ISO datetime \| null | No | first moment it works |
+  | `endsAt` | ISO datetime \| null | No | exclusive; after `startsAt` |
+  | `maxRedemptions` | integer \| null | No | total uses; `null` = no limit |
+  | `isActive` | boolean | No | default `true`; switch off instead of deleting |
+
+  _The test script saves `{{couponId}}`._
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 409 | `COUPON_CODE_TAKEN` | another coupon has this code |
+  | 400 | `VALIDATION_ERROR` | bad field, or the discount fields don't fit the type (a percentage, or an amount with its currency) or the dates are reversed |
+url: "{{baseUrl}}/api/admin/coupons"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "code": "WELCOME20",
+      "discountType": "percent",
+      "percentOff": 20,
+      "description": "Newsletter offer",
+      "newCustomersOnly": true,
+      "maxRedemptions": 100
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      // Saves the id so the following requests can use {{couponId}}.
+      if (pm.response.code === 200 || pm.response.code === 201) {
+        pm.collectionVariables.set('couponId', pm.response.json().id);
+      }
+    language: text/javascript
+examples: ./.resources/Create coupon.resources/examples
+order: 3000

@@ -1,0 +1,42 @@
+$kind: http-request
+description: |-
+  Every order, newest first. **Permission:** `payments.read`.
+
+  | Param | Type | Default | Rules |
+  |---|---|---|---|
+  | `q` | string | – | order number, student name or email |
+  | `status` | string | – | `pending`, `processing`, `paid`, `failed`, `expired`, `refunded`, `partially_refunded` |
+  | `from` | ISO datetime | – | created at or after |
+  | `to` | ISO datetime | – | created before (exclusive) |
+  | `page` | integer | 1 | ≥ 1 |
+  | `pageSize` | integer | 20 | 1-100 |
+
+  Response: `{ data: [Order], pagination, online: { enabled, testMode } }`. `online.enabled` is false when the server has no Stripe keys (checkout answers 503); `testMode` means checkout and refunds are simulated (development only). Show a notice in either case.
+
+  **Order**: `{ id, number, status, currency, subtotalMinor, discountMinor, taxMinor, totalMinor, refundedMinor, couponCode, receiptUrl, paymentReference, failureReason, paidAt, refundedAt, createdAt, student { id, email, firstName, lastName }, items [{ courseId, title, unitAmountMinor, discountMinor, amountMinor, enrolmentId }] }`.
+
+  - `number` looks like `ORD-1001`. `totalMinor` is what was charged, tax included; `subtotalMinor − discountMinor` is the price before tax.
+  - `status`: `pending` (payment page open), `processing` (delayed payment method), `paid`, `failed`, `expired` (checkout abandoned), `partially_refunded`, `refunded`.
+  - `paymentReference` is Stripe's payment id (`pi_…`), `test_…` in test mode, or null for a free order (100% coupon). `receiptUrl` is Stripe's receipt page.
+  - `items[].enrolmentId` is set once paid: each course becomes an enrolment (`source: purchase`) and a payment (`method: online`, or `complimentary` when free).
+url: "{{baseUrl}}/api/admin/orders?page=1&pageSize=20"
+method: GET
+queryParams:
+  - key: q
+    value: ""
+    disabled: true
+  - key: status
+    value: ""
+    disabled: true
+  - key: from
+    value: ""
+    disabled: true
+  - key: to
+    value: ""
+    disabled: true
+  - key: page
+    value: "1"
+  - key: pageSize
+    value: "20"
+examples: ./.resources/List orders.resources/examples
+order: 1000

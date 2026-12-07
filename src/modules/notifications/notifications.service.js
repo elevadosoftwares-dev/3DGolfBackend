@@ -10,6 +10,7 @@ const { TEMPLATES, COMMON, render, validateText, sampleValues } = require("./cat
 const { enqueue, loadSettings, templateText } = require("./queue");
 const worker = require("./worker");
 const notify = require("./notify");
+const { userLanguage, localise, assertActiveLanguage } = require("../../lib/translations");
 
 const EXPORT_LIMIT = 10000;
 const likePattern = (q) => `%${q.replace(/[\\%_]/g, "\\$&")}%`;
@@ -399,6 +400,8 @@ function toAnnouncement(r) {
     courseId: r.course_id,
     title: r.title,
     body: r.body,
+    // Other languages: { "<code>": { title, body } }
+    translations: r.translations ?? {},
     audience: r.audience,
     recipientCount: r.recipient_count,
     createdBy: person(r.created_by, r.cb_first, r.cb_last),
@@ -441,8 +444,9 @@ async function findAnnouncement(db, id) {
  * Posts an announcement and emails it to the course's students: those with access now
  * (`active`), or everyone enrolled including expired access (`all`). Revoked students never.
  */
-async function createAnnouncement(actor, courseId, { title, body, audience }, ctx) {
+async function createAnnouncement(actor, courseId, { title, body, audience, translations = {} }, ctx) {
   const id = await withTransaction(async (db) => {
+    for (const lang of Object.keys(translations)) await assertActiveLanguage(db, lang);
     const course = await courseOr404(db, courseId);
     if (course.status !== "published") throw conflict("COURSE_NOT_PUBLISHED", "Announcements can only be posted on a published course");
     const students = (await db.query(
@@ -452,22 +456,25 @@ async function createAnnouncement(actor, courseId, { title, body, audience }, ct
       [courseId, audience]
     )).rows;
     const { rows } = await db.query(
-      `INSERT INTO announcements (course_id, title, body, audience, recipient_count, created_by)
-       VALUES ($1, $2, $3, $4, $5, $6) RETURNING id`,
-      [courseId, title, body, audience, students.length, actor.id]
+      `INSERT INTO announcements (course_id, title, body, audience, recipient_count, created_by, translations)
+       VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING id`,
+      [courseId, title, body, audience, students.length, actor.id, JSON.stringify(translations)]
     );
     const announcementId = rows[0].id;
+    const row = { title, body, translations };
     for (const s of students) {
       const e = await notify.enrolmentById(db, s.id);
+      // Each student gets the announcement in their language when it was translated.
+      const text = localise(row, translations, await userLanguage(db, e.user_id), ["title", "body"]);
       await enqueue(db, {
         templateKey: "course_announcement", userId: e.user_id, relatedType: "announcement", relatedId: announcementId,
         dedupeKey: `announcement:${announcementId}:${e.user_id}`, createdBy: actor.id,
-        data: { courseTitle: e.course_title, announcementTitle: title, announcementBody: body, courseLink: notify.courseLink(courseId) },
+        data: { courseTitle: e.course_title, announcementTitle: text.title, announcementBody: text.body, courseLink: notify.courseLink(courseId) },
       });
     }
     await audit(db, {
       actor, action: "announcement.created", entityType: "course", entityId: courseId,
-      after: { announcementId, title, audience, recipients: students.length }, ctx,
+      after: { announcementId, title, audience, languages: Object.keys(translations), recipients: students.length }, ctx,
     });
     return announcementId;
   });
@@ -493,10 +500,12 @@ async function announcementsForStudent(userId, courseId, { page, pageSize }) {
   if (!e || e.revoked_at) throw new AppError(403, "NOT_ENROLLED", "You are not enrolled in this course");
   const count = await query("SELECT COUNT(*)::int AS total FROM announcements WHERE course_id = $1", [courseId]);
   const { rows } = await query(
-    "SELECT id, title, body, created_at FROM announcements WHERE course_id = $1 ORDER BY created_at DESC LIMIT $2 OFFSET $3",
+    "SELECT id, title, body, translations, created_at FROM announcements WHERE course_id = $1 ORDER BY created_at DESC LIMIT $2 OFFSET $3",
     [courseId, pageSize, (page - 1) * pageSize]
   );
-  return paginated(rows.map((r) => ({ id: r.id, title: r.title, body: r.body, createdAt: r.created_at })), count.rows[0].total, { page, pageSize });
+  const lang = await userLanguage({ query }, userId);
+  const data = rows.map((r) => localise(r, r.translations, lang, ["title", "body"]));
+  return paginated(data.map((r) => ({ id: r.id, title: r.title, body: r.body, createdAt: r.created_at })), count.rows[0].total, { page, pageSize });
 }
 
 module.exports = {

@@ -6,7 +6,7 @@ request:
     Content-Type: application/json
   pathVariables:
     - key: id
-      value: b103bc4d-8cee-4918-a630-dfec7e8692fb
+      value: 19d6f850-d70c-48a4-8c11-487a0f4644ed
       description: FAQ UUID
   body:
     type: json
@@ -23,7 +23,7 @@ response:
     type: json
     content: |-
       {
-        "id": "b103bc4d-8cee-4918-a630-dfec7e8692fb",
+        "id": "19d6f850-d70c-48a4-8c11-487a0f4644ed",
         "category": "Certificates",
         "position": 2,
         "isPublished": true,
@@ -33,7 +33,7 @@ response:
             "answer": "Yes, after 2 years. You'll get a renewal reminder."
           }
         },
-        "createdAt": "2026-12-01T05:40:55.187Z",
-        "updatedAt": "2026-12-01T05:40:55.198Z"
+        "createdAt": "2026-12-02T05:52:27.287Z",
+        "updatedAt": "2026-12-02T05:52:27.298Z"
       }
 order: 1000

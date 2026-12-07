@@ -4,7 +4,7 @@ request:
   method: DELETE
   pathVariables:
     - key: id
-      value: 77e82738-a064-42ae-8bb7-f8718d6c7717
+      value: 7d1278b1-d341-4c01-a65b-5ff209c01666
       description: FAQ UUID
     - key: lang
       value: en

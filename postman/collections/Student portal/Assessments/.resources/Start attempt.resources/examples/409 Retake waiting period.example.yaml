@@ -4,10 +4,10 @@ request:
   method: POST
   pathVariables:
     - key: courseId
-      value: 1a24c351-9c2a-4635-9542-d5e76b1a6be1
+      value: 840260e2-ebc5-48bc-9cc8-7b7fd864898e
       description: course UUID
     - key: assessmentId
-      value: 86577ec4-86f8-4ebe-9487-024adbfd4953
+      value: 4f8c9b30-4417-41a5-880f-04648abb11bd
       description: assessment UUID
 response:
   statusCode: 409
@@ -27,7 +27,7 @@ response:
               "canStart": false,
               "attemptsUsed": 1,
               "attemptsAllowed": 3,
-              "nextAvailableAt": "2026-12-02T05:40:55.732Z",
+              "nextAvailableAt": "2026-12-03T05:52:27.950Z",
               "retakeDeadline": null,
               "retakeFee": null,
               "feeWaived": false,

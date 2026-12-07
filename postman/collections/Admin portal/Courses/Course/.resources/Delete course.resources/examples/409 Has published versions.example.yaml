@@ -4,7 +4,7 @@ request:
   method: DELETE
   pathVariables:
     - key: id
-      value: 55fc3c33-f210-4ad6-91c1-beb09a5341df
+      value: 3e0da271-6b71-44f4-9fc3-898809b47fbc
       description: course UUID
 response:
   statusCode: 409

@@ -4,7 +4,7 @@ request:
   method: POST
   pathVariables:
     - key: id
-      value: 86577ec4-86f8-4ebe-9487-024adbfd4953
+      value: 4f8c9b30-4417-41a5-880f-04648abb11bd
       description: assessment UUID
 response:
   statusCode: 200
@@ -15,18 +15,18 @@ response:
     type: json
     content: |-
       {
-        "id": "86577ec4-86f8-4ebe-9487-024adbfd4953",
+        "id": "4f8c9b30-4417-41a5-880f-04648abb11bd",
         "title": "Set-up check",
         "instructions": "Answer every question. You have 15 minutes.",
         "status": "published",
         "course": {
-          "id": "1a24c351-9c2a-4635-9542-d5e76b1a6be1",
+          "id": "840260e2-ebc5-48bc-9cc8-7b7fd864898e",
           "slug": "putting-fundamentals",
           "title": "Putting Fundamentals",
           "status": "published"
         },
         "module": {
-          "id": "3f2cb9cb-4d59-466f-bf23-50d98a4d4cdb",
+          "id": "f7279193-e51d-4cf2-99a8-1df6157951a7",
           "title": "Set-up"
         },
         "isRequired": true,
@@ -54,13 +54,13 @@ response:
           "passRate": null,
           "averagePercent": null
         },
-        "publishedAt": "2026-12-01T05:40:55.653Z",
-        "createdAt": "2026-12-01T05:40:55.612Z",
-        "updatedAt": "2026-12-01T05:40:55.653Z",
+        "publishedAt": "2026-12-02T05:52:27.796Z",
+        "createdAt": "2026-12-02T05:52:27.726Z",
+        "updatedAt": "2026-12-02T05:52:27.796Z",
         "questions": [
           {
-            "id": "18a0bf95-e412-494f-9966-20500923c62f",
-            "bankId": "da62c8f0-48ba-4c44-9d2a-5824df695be3",
+            "id": "4e6fc760-4fdf-400c-92b0-9cc5952c8215",
+            "bankId": "d373a60c-fddf-49ec-8460-92fd51d23389",
             "bankTitle": "Putting fundamentals",
             "type": "single",
             "prompt": "Where should your eyes be at address?",
@@ -69,28 +69,28 @@ response:
             "position": 0,
             "options": [
               {
-                "id": "3113944d-0397-4106-9250-b65942f7bbbe",
+                "id": "59c050d6-b0bd-4e6c-9949-9f57b25dbadc",
                 "label": "Over the ball",
                 "isCorrect": true
               },
               {
-                "id": "9e98c2de-b77c-49c6-82fc-f68f281eac3b",
+                "id": "54216d81-9e8d-4164-95c7-df1f29282304",
                 "label": "Inside the ball",
                 "isCorrect": false
               },
               {
-                "id": "dc217e28-f30e-4662-9594-5dc59bc85bfd",
+                "id": "ecb7032a-7ad2-417d-b863-97d9948e74d1",
                 "label": "On the hole",
                 "isCorrect": false
               }
             ],
             "usedInAssessments": 1,
-            "createdAt": "2026-12-01T05:40:55.538Z",
-            "updatedAt": "2026-12-01T05:40:55.585Z"
+            "createdAt": "2026-12-02T05:52:27.639Z",
+            "updatedAt": "2026-12-02T05:52:27.693Z"
           },
           {
-            "id": "69f5653a-9543-4d03-ab85-c2cf7b3a28dd",
-            "bankId": "da62c8f0-48ba-4c44-9d2a-5824df695be3",
+            "id": "3b94afdf-faaf-402e-a1fe-bf90526ef049",
+            "bankId": "d373a60c-fddf-49ec-8460-92fd51d23389",
             "bankTitle": "Putting fundamentals",
             "type": "multiple",
             "prompt": "Which help you read a green?",
@@ -99,28 +99,28 @@ response:
             "position": 2,
             "options": [
               {
-                "id": "e614419b-1ecb-4296-a53c-4f4b9a99e8db",
+                "id": "4d1fbc2c-9427-4154-bc68-8713375a3e81",
                 "label": "Lowest point around the hole",
                 "isCorrect": true
               },
               {
-                "id": "b9d85e2b-47a7-428b-9172-258b4ca7abd5",
+                "id": "5ed0fdd2-4ced-4471-87f3-ef0088b1056b",
                 "label": "Grain direction",
                 "isCorrect": true
               },
               {
-                "id": "1d265616-0125-4edd-afb4-15c3f5c049a8",
+                "id": "1c14a22b-b5e4-4c55-9f07-6f9d6ba5d95c",
                 "label": "Wind speed",
                 "isCorrect": false
               }
             ],
             "usedInAssessments": 1,
-            "createdAt": "2026-12-01T05:40:55.550Z",
-            "updatedAt": "2026-12-01T05:40:55.585Z"
+            "createdAt": "2026-12-02T05:52:27.649Z",
+            "updatedAt": "2026-12-02T05:52:27.693Z"
           },
           {
-            "id": "13352e41-32d9-48fa-a929-73ed5d997fcf",
-            "bankId": "da62c8f0-48ba-4c44-9d2a-5824df695be3",
+            "id": "84a497d0-f3ef-43e0-ab35-dae951fbf008",
+            "bankId": "d373a60c-fddf-49ec-8460-92fd51d23389",
             "bankTitle": "Putting fundamentals",
             "type": "true_false",
             "prompt": "Grip pressure should be light.",
@@ -129,23 +129,23 @@ response:
             "position": 1,
             "options": [
               {
-                "id": "24d08246-59d5-4960-aacc-0c8d97a13f4d",
+                "id": "ea1b36a0-cf70-41f1-ab11-e28249608ab5",
                 "label": "True",
                 "isCorrect": true
               },
               {
-                "id": "08519c65-91c2-4839-9385-b163baf91717",
+                "id": "a65d44af-760b-4af5-9639-e76dcc452482",
                 "label": "False",
                 "isCorrect": false
               }
             ],
             "usedInAssessments": 1,
-            "createdAt": "2026-12-01T05:40:55.557Z",
-            "updatedAt": "2026-12-01T05:40:55.585Z"
+            "createdAt": "2026-12-02T05:52:27.657Z",
+            "updatedAt": "2026-12-02T05:52:27.693Z"
           },
           {
-            "id": "b9b528fb-bd9d-447d-a4f4-5d047806da3b",
-            "bankId": "da62c8f0-48ba-4c44-9d2a-5824df695be3",
+            "id": "75dd1128-d30c-4764-9048-185c9dc2169b",
+            "bankId": "d373a60c-fddf-49ec-8460-92fd51d23389",
             "bankTitle": "Putting fundamentals",
             "type": "text",
             "prompt": "Describe your pre-putt routine.",
@@ -154,8 +154,8 @@ response:
             "position": 3,
             "options": [],
             "usedInAssessments": 1,
-            "createdAt": "2026-12-01T05:40:55.563Z",
-            "updatedAt": "2026-12-01T05:40:55.585Z"
+            "createdAt": "2026-12-02T05:52:27.664Z",
+            "updatedAt": "2026-12-02T05:52:27.693Z"
           }
         ]
       }

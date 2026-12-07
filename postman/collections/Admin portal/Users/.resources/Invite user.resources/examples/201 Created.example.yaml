@@ -23,7 +23,7 @@ response:
     type: json
     content: |-
       {
-        "id": "35232450-d6e7-42e0-9ad0-430fdeb14138",
+        "id": "e521b0d4-f853-442a-8b7a-6b3cbe91e7d2",
         "email": "coach@example.com",
         "firstName": "Casey",
         "lastName": "Coach",
@@ -34,7 +34,7 @@ response:
         "status": "pending",
         "emailVerified": false,
         "lastLoginAt": null,
-        "createdAt": "2026-12-01T05:40:52.513Z",
-        "updatedAt": "2026-12-01T05:40:52.513Z"
+        "createdAt": "2026-12-02T05:52:24.533Z",
+        "updatedAt": "2026-12-02T05:52:24.533Z"
       }
 order: 1000

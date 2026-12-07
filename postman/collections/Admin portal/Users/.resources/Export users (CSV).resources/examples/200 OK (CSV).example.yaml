@@ -18,14 +18,14 @@ response:
   statusText: OK
   headers:
     Content-Type: text/csv; charset=utf-8
-    Content-Disposition: attachment; filename="students-2026-12-01.csv"
+    Content-Disposition: attachment; filename="students-2026-12-02.csv"
   body:
     type: text
     content: "User ID,First name,Last name,Email,Phone,Role,Status,Email verified,Language,Enrolments,Courses completed,Last login,Created at\r
 
-      41961946-17ff-4012-a367-35568a9d5d9f,Alex,Birdie,alex@example.com,,student,active,yes,en,1,0,,2026-12-01T05:40:55.308Z\r
+      8ff918a5-541b-48ba-bc91-7e278a8ddb36,Alex,Birdie,alex@example.com,,student,active,yes,en,1,0,,2026-12-02T05:52:27.406Z\r
 
-      a74f565c-49a2-4518-a522-7ba4556be9f1,Jo,Learner,jo@example.com,,student,active,yes,en,0,0,,2026-12-01T05:40:52.527Z\r
+      3c8c09b2-a8fc-4a7a-b4ff-05695c16a54a,Jo,Learner,jo@example.com,,student,active,yes,en,0,0,,2026-12-02T05:52:24.550Z\r
 
-      4cd3ddcb-2a99-4dd6-a6e8-0fcdacefd3f9,Samuel,Player,sam.new@example.com,,student,active,yes,en,1,1,2026-12-01T05:40:53.998Z,2026-12-01T05:40:47.867Z\r\n"
+      f4c79322-9a40-4daa-8da1-607345a0da7f,Samuel,Player,sam.new@example.com,,student,active,yes,en,1,1,2026-12-02T05:52:26.047Z,2026-12-02T05:52:19.704Z\r\n"
 order: 1000

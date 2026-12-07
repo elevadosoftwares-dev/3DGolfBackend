@@ -6,7 +6,7 @@ request:
     Content-Type: application/json
   pathVariables:
     - key: id
-      value: 193c3f7b-e59b-465e-89cb-ddb63fcd8293
+      value: dd706982-2f6f-4b81-87f8-de3a5c3cde00
       description: folder UUID
   body:
     type: json
@@ -23,13 +23,13 @@ response:
     type: json
     content: |-
       {
-        "id": "193c3f7b-e59b-465e-89cb-ddb63fcd8293",
+        "id": "dd706982-2f6f-4b81-87f8-de3a5c3cde00",
         "parentId": null,
         "languageCode": "es",
         "name": "Putting",
         "fileCount": 1,
         "folderCount": 1,
-        "createdAt": "2026-12-01T05:40:54.458Z",
-        "updatedAt": "2026-12-01T05:40:54.559Z"
+        "createdAt": "2026-12-02T05:52:26.524Z",
+        "updatedAt": "2026-12-02T05:52:26.635Z"
       }
 order: 1000

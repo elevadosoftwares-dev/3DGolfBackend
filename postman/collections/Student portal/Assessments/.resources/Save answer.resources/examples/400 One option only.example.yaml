@@ -6,19 +6,19 @@ request:
     Content-Type: application/json
   pathVariables:
     - key: id
-      value: 2b18bebe-b553-431b-9d0e-d81da8af04d4
+      value: b8ec5b3a-87b3-454d-add3-ab7dbc518b07
       description: attempt UUID
     - key: questionId
-      value: 18a0bf95-e412-494f-9966-20500923c62f
+      value: 4e6fc760-4fdf-400c-92b0-9cc5952c8215
       description: question id from the attempt
   body:
     type: json
     content: |-
       {
         "optionIds": [
-          "3113944d-0397-4106-9250-b65942f7bbbe",
-          "9e98c2de-b77c-49c6-82fc-f68f281eac3b",
-          "dc217e28-f30e-4662-9594-5dc59bc85bfd"
+          "59c050d6-b0bd-4e6c-9949-9f57b25dbadc",
+          "54216d81-9e8d-4164-95c7-df1f29282304",
+          "ecb7032a-7ad2-417d-b863-97d9948e74d1"
         ]
       }
 response:

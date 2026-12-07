@@ -35,30 +35,30 @@ response:
       {
         "data": [
           {
-            "id": "7d0e9572-7738-40a9-8979-9c0d624d5545",
+            "id": "89b10d33-86b8-4a21-baf4-49673c7a6647",
             "status": "active",
             "source": "manual",
-            "grantedAt": "2026-12-01T05:40:55.481Z",
+            "grantedAt": "2026-12-02T05:52:27.581Z",
             "grantedBy": {
-              "id": "e0a4f678-68d8-45ae-89a7-1aa78ceb10ae",
+              "id": "5a6af138-a7c8-418d-9a0f-b2f85ec593e1",
               "name": "Alex Admin"
             },
-            "expiresAt": "2027-05-30T05:40:55.480Z",
+            "expiresAt": "2027-05-31T05:52:27.581Z",
             "revokedAt": null,
             "revokedBy": null,
             "revokeReason": null,
             "note": null,
-            "completedAt": "2026-12-01T05:40:55.492Z",
-            "lastAccessedAt": "2026-12-01T05:40:55.492Z",
+            "completedAt": "2026-12-02T05:52:27.592Z",
+            "lastAccessedAt": "2026-12-02T05:52:27.592Z",
             "student": {
-              "id": "4cd3ddcb-2a99-4dd6-a6e8-0fcdacefd3f9",
+              "id": "f4c79322-9a40-4daa-8da1-607345a0da7f",
               "email": "sam.new@example.com",
               "firstName": "Samuel",
               "lastName": "Player",
               "status": "active"
             },
             "course": {
-              "id": "1a24c351-9c2a-4635-9542-d5e76b1a6be1",
+              "id": "840260e2-ebc5-48bc-9cc8-7b7fd864898e",
               "slug": "putting-fundamentals",
               "title": "Putting Fundamentals",
               "status": "published"

@@ -6,7 +6,7 @@ request:
     Content-Type: application/json
   pathVariables:
     - key: id
-      value: f352b646-7773-47b2-85ae-6741b702f736
+      value: eec8c07b-6338-4f76-9f02-f1aee70b9815
       description: certificate UUID
   body:
     type: json
@@ -24,41 +24,41 @@ response:
     type: json
     content: |-
       {
-        "id": "3241cfb1-ff9b-46de-ae4a-4546188e7bb2",
-        "number": "3DG-8S8Y-3ZG7",
+        "id": "91006c5d-1ec1-482b-8b6c-8f64411ad4f1",
+        "number": "3DG-9UYY-EJ4S",
         "status": "active",
         "student": {
-          "id": "4cd3ddcb-2a99-4dd6-a6e8-0fcdacefd3f9",
+          "id": "f4c79322-9a40-4daa-8da1-607345a0da7f",
           "email": "sam.new@example.com",
           "firstName": "Samuel",
           "lastName": "Player"
         },
         "course": {
-          "id": "b7c37f37-643b-44c2-b264-33bc07fc70ee",
+          "id": "ae8efbc6-6d73-45e4-ab6a-35145e58c7eb",
           "slug": "putting-coach",
           "title": "Putting Coach Programme"
         },
-        "enrolmentId": "75fbcc96-cf69-49e1-a13b-2044124194f3",
+        "enrolmentId": "d1ef9f77-02f4-4f57-9adb-94613355ada7",
         "studentName": "Samuel Player",
         "credentialName": "3D Golf Certified Putting Coach",
         "template": {
-          "id": "ec35a827-5645-4c21-b30d-bd567d5d2c14",
+          "id": "9de6e7df-084e-4650-a37e-1b1d2b187d3d",
           "name": "Academy standard"
         },
         "issueType": "reissue",
         "override": false,
         "issueReason": "Surname corrected",
         "issuedBy": {
-          "id": "e0a4f678-68d8-45ae-89a7-1aa78ceb10ae",
+          "id": "5a6af138-a7c8-418d-9a0f-b2f85ec593e1",
           "name": "Alex Admin"
         },
-        "issuedAt": "2026-12-01T05:40:56.519Z",
-        "awardedAt": "2026-12-01T05:40:56.442Z",
+        "issuedAt": "2026-12-02T05:52:29.191Z",
+        "awardedAt": "2026-12-02T05:52:29.088Z",
         "expiresAt": "2028-11-30T23:59:59.000Z",
-        "verifyUrl": "http://localhost:5173/student/verify/3DG-8S8Y-3ZG7",
+        "verifyUrl": "http://localhost:5173/student/verify/3DG-9UYY-EJ4S",
         "replaces": {
-          "id": "f352b646-7773-47b2-85ae-6741b702f736",
-          "number": "3DG-VC92-W6WN"
+          "id": "eec8c07b-6338-4f76-9f02-f1aee70b9815",
+          "number": "3DG-FZJC-9MXQ"
         },
         "replacedBy": null,
         "revoked": null,

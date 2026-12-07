@@ -1,0 +1,59 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/app/orders/:id"
+  method: GET
+  pathVariables:
+    - key: id
+      value: 9977a65c-c204-4218-9bac-a5e3b3673a15
+      description: order UUID
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "id": "9977a65c-c204-4218-9bac-a5e3b3673a15",
+        "number": "ORD-1001",
+        "status": "paid",
+        "currency": "GBP",
+        "subtotalMinor": 8000,
+        "discountMinor": 1600,
+        "taxMinor": 0,
+        "totalMinor": 6400,
+        "refundedMinor": 0,
+        "couponCode": "WELCOME20",
+        "receiptUrl": null,
+        "paymentReference": "test_9977a65c",
+        "failureReason": null,
+        "paidAt": "2026-12-02T05:52:30.167Z",
+        "refundedAt": null,
+        "createdAt": "2026-12-02T05:52:30.161Z",
+        "student": {
+          "id": "f4c79322-9a40-4daa-8da1-607345a0da7f",
+          "email": "sam.new@example.com",
+          "firstName": "Samuel",
+          "lastName": "Player"
+        },
+        "items": [
+          {
+            "courseId": "795bea24-793d-48f5-8123-a70d1275bc17",
+            "title": "Driving Range Essentials",
+            "unitAmountMinor": 3000,
+            "discountMinor": 600,
+            "amountMinor": 2400,
+            "enrolmentId": "382e3602-b34d-438d-b8bf-f621b579aa11"
+          },
+          {
+            "courseId": "6b29e67c-a783-4040-9273-83c19692a549",
+            "title": "Putting Masterclass",
+            "unitAmountMinor": 5000,
+            "discountMinor": 1000,
+            "amountMinor": 4000,
+            "enrolmentId": "112b9cfc-d36a-4024-b074-54cba661abff"
+          }
+        ]
+      }
+order: 1000

@@ -4,10 +4,6 @@ const env = require("../../config/env");
 const { SERVED_PROGRESS_SQL } = require("../enrolments/common");
 const { enqueue, fmt, loadSettings } = require("./queue");
 
-const METHOD_LABEL = {
-  bank_transfer: "Bank transfer", cash: "Cash", card: "Card", cheque: "Cheque",
-  complimentary: "Complimentary", other: "Other", online: "Online payment",
-};
 
 const courseLink = (courseId) => `${env.USER_APP_URL}/courses/${courseId}`;
 const assessmentLink = (courseId, assessmentId) => `${courseLink(courseId)}/assessments/${assessmentId}`;
@@ -29,7 +25,7 @@ const enrolmentById = (db, id) => enrolmentInfo(db, "e.id = $1", [id]);
 const enrolmentOf = (db, userId, courseId) => enrolmentInfo(db, "e.user_id = $1 AND e.course_id = $2", [userId, courseId]);
 
 /** The day before a moment that is the end of a day reads better as that day (access "until 24 Feb"). */
-const accessEndsText = (expiresAt) => (expiresAt ? fmt.date(expiresAt) : "no end date");
+const accessEndsText = (expiresAt) => (expiresAt ? fmt.date(expiresAt) : fmt.phrase("noEndDate"));
 
 // ---- Account (called after the account change is committed) -----------------
 
@@ -63,8 +59,9 @@ async function paymentReceived(db, payment) {
   const e = await enrolmentOf(db, payment.user_id, payment.course_id);
   let paidFor = e?.course_title ?? "";
   if (payment.purpose === "retake_fee") {
-    const a = (await db.query("SELECT title FROM assessments WHERE id = $1", [payment.assessment_id])).rows[0];
-    paidFor = `Retake fee: ${a?.title ?? ""} (${paidFor})`;
+    const a = (await db.query("SELECT title, translations FROM assessments WHERE id = $1", [payment.assessment_id])).rows[0];
+    const course = paidFor;
+    paidFor = (ctx) => `${fmt.phrase("retakeFee")(ctx)}: ${a ? fmt.translated(a, "title")(ctx) : ""} (${course})`;
   }
   return enqueue(db, {
     templateKey: "payment_received", userId: payment.user_id, relatedType: "payment", relatedId: payment.id,
@@ -72,7 +69,7 @@ async function paymentReceived(db, payment) {
       amount: fmt.money(payment.amount_minor, payment.currency),
       paidFor,
       paidOn: fmt.date(payment.paid_at),
-      method: METHOD_LABEL[payment.method] ?? payment.method,
+      method: fmt.phrase(`method_${payment.method}`),
       reference: payment.reference || "–",
     },
   });
@@ -114,15 +111,15 @@ async function orderRefunded(db, order, amountMinor) {
 async function assessmentResult(db, attempt) {
   if (attempt.status !== "graded") return null;
   if (attempt.result_visibility === "none" && !attempt.results_released_at) return null;
-  const a = (await db.query("SELECT id, title, course_id FROM assessments WHERE id = $1", [attempt.assessment_id])).rows[0];
+  const a = (await db.query("SELECT id, title, translations, course_id FROM assessments WHERE id = $1", [attempt.assessment_id])).rows[0];
   const e = await enrolmentOf(db, attempt.user_id, a.course_id);
   return enqueue(db, {
     templateKey: "assessment_result", userId: attempt.user_id, relatedType: "attempt", relatedId: attempt.id,
     dedupeKey: `assessment_result:${attempt.id}:${attempt.results_released_at ? "released" : "graded"}`,
     data: {
       courseTitle: e?.course_title ?? "",
-      assessmentTitle: a.title,
-      outcome: attempt.passed ? "Passed" : "Not passed",
+      assessmentTitle: fmt.translated(a, "title"),
+      outcome: fmt.phrase(attempt.passed ? "passed" : "notPassed"),
       score: attempt.score_percent !== null ? `${Number(attempt.score_percent)}%` : "–",
       resultLink: resultLink(a.course_id, attempt.id),
     },
@@ -130,14 +127,14 @@ async function assessmentResult(db, attempt) {
 }
 
 async function retakeGranted(db, grant) {
-  const a = (await db.query("SELECT id, title, course_id FROM assessments WHERE id = $1", [grant.assessment_id])).rows[0];
+  const a = (await db.query("SELECT id, title, translations, course_id FROM assessments WHERE id = $1", [grant.assessment_id])).rows[0];
   const e = await enrolmentOf(db, grant.user_id, a.course_id);
   return enqueue(db, {
     templateKey: "retake_granted", userId: grant.user_id, relatedType: "retake_grant", relatedId: grant.id,
     data: {
       courseTitle: e?.course_title ?? "",
-      assessmentTitle: a.title,
-      useBy: grant.expires_at ? fmt.date(grant.expires_at) : "any time",
+      assessmentTitle: fmt.translated(a, "title"),
+      useBy: grant.expires_at ? fmt.date(grant.expires_at) : fmt.phrase("anyTime"),
       assessmentLink: assessmentLink(a.course_id, a.id),
     },
   });
@@ -152,7 +149,7 @@ function certificateIssued(db, cert) {
     data: {
       credentialName: cert.content.credentialName,
       certificateNumber: cert.number,
-      expiresOn: cert.expires_at ? fmt.date(cert.expires_at) : "no expiry date",
+      expiresOn: cert.expires_at ? fmt.date(cert.expires_at) : fmt.phrase("noExpiry"),
       verifyUrl: cert.content.verifyUrl,
     },
   });

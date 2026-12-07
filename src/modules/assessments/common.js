@@ -3,6 +3,7 @@ const { AppError } = require("../../lib/errors");
 const { servedVersion, flattenLessons } = require("../enrolments/common");
 const { buildAttemptQuestions, gradeAnswer, totals, eligibility, isOverdue } = require("./engine");
 const { issueAfterPass } = require("../certificates/certificates.service");
+const { userLanguage, localise, phrase } = require("../../lib/translations");
 
 /** Course title in the course's fallback language (`c` must be in scope, gives `ct`). */
 const COURSE_TITLE_JOIN = `LEFT JOIN course_translations ct ON ct.course_id = c.id AND ct.language_code = c.fallback_language_code`;
@@ -91,18 +92,37 @@ async function loadEligibility(db, assessment, userId, enrolment, { lock = false
   };
 }
 
-/** The assessment's questions with options and correct answers, in assessment order. */
-async function assessmentQuestions(db, assessmentId) {
+/**
+ * A question in `lang`: translated prompt and explanation, and option labels by position.
+ * True/false options use the language's words for True and False.
+ */
+function localiseQuestion(q, lang) {
+  const out = localise(q, q.translations, lang, ["prompt", "explanation"]);
+  const labels = lang ? q.translations?.[lang]?.options : null;
+  out.options = (q.options ?? []).map((o, i) => {
+    if (q.type === "true_false" && lang) return { ...o, label: phrase(lang, i === 0 ? "true" : "false") };
+    const l = Array.isArray(labels) ? labels[i] : null;
+    return typeof l === "string" && l.trim() ? { ...o, label: l } : o;
+  });
+  delete out.translations;
+  return out;
+}
+
+/** The assessment's questions with options and correct answers, in assessment order, in `lang`. */
+async function assessmentQuestions(db, assessmentId, lang = null) {
   const { rows } = await db.query(
-    `SELECT q.id, q.type, q.prompt, q.explanation, q.points,
+    `SELECT q.id, q.type, q.prompt, q.explanation, q.points, q.translations,
        COALESCE((SELECT json_agg(json_build_object('id', o.id, 'label', o.label, 'isCorrect', o.is_correct) ORDER BY o.position)
                  FROM question_options o WHERE o.question_id = q.id), '[]') AS options
      FROM assessment_questions aq JOIN questions q ON q.id = aq.question_id
      WHERE aq.assessment_id = $1 ORDER BY aq.position`,
     [assessmentId]
   );
-  return rows;
+  return rows.map((q) => localiseQuestion(q, lang));
 }
+
+/** An assessment's student-facing title and instructions in `lang`. */
+const localiseAssessment = (a, lang) => localise(a, a.translations, lang, ["title", "instructions"]);
 
 /** Codes returned when a student cannot start an attempt (409, details.eligibility). */
 const BLOCKED = {
@@ -127,7 +147,9 @@ function blockedError(result) {
  * are frozen into the attempt; a retake grant, if used, is spent.
  */
 async function createAttempt(db, { assessment, enrolment, attempts, grant, feeCredit, result }) {
-  const questions = buildAttemptQuestions(assessment, await assessmentQuestions(db, assessment.id));
+  // Questions are frozen in the student's language (default text where there is no translation).
+  const lang = await userLanguage(db, enrolment.user_id);
+  const questions = buildAttemptQuestions(assessment, await assessmentQuestions(db, assessment.id, lang));
   const isRetake = attempts.length > 0;
   const usedGrant = isRetake && grant ? grant : null;
   const paidBy = isRetake && result.feePaid ? feeCredit : null;
@@ -136,12 +158,12 @@ async function createAttempt(db, { assessment, enrolment, attempts, grant, feeCr
   const deadline = assessment.time_limit_minutes ? new Date(Date.now() + assessment.time_limit_minutes * 60_000) : null;
   const { rows } = await db.query(
     `INSERT INTO assessment_attempts (assessment_id, enrolment_id, user_id, attempt_number, questions, passing_score,
-       result_visibility, deadline_at, max_points, is_retake, retake_fee_status, retake_grant_id, retake_payment_id)
-     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13) RETURNING *`,
+       result_visibility, deadline_at, max_points, is_retake, retake_fee_status, retake_grant_id, retake_payment_id, language_code)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14) RETURNING *`,
     [
       assessment.id, enrolment.id, enrolment.user_id, attempts.length + 1, JSON.stringify(questions), assessment.passing_score,
       assessment.result_visibility, deadline, questions.reduce((s, q) => s + q.points, 0), isRetake, fee, usedGrant?.id ?? null,
-      paidBy?.id ?? null,
+      paidBy?.id ?? null, lang,
     ]
   );
   if (usedGrant) await db.query("UPDATE retake_grants SET used_at = NOW() WHERE id = $1", [usedGrant.id]);
@@ -259,6 +281,8 @@ module.exports = {
   findEnrolment,
   loadEligibility,
   assessmentQuestions,
+  localiseQuestion,
+  localiseAssessment,
   blockedError,
   createAttempt,
   attemptAnswers,

@@ -1,0 +1,7 @@
+$kind: collection
+description: "Called by Stripe. No bearer token: requests are checked with the `Stripe-Signature` header."
+auth:
+  - id: ""
+    type: noauth
+    name: No Auth
+order: 4000

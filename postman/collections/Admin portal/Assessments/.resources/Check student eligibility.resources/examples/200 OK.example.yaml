@@ -1,14 +1,14 @@
 $kind: http-example
 request:
-  url: "{{baseUrl}}/api/admin/assessments/:id/eligibility?userId=4cd3ddcb-2a99-4dd6-a6e8-0fcdacefd3f9"
+  url: "{{baseUrl}}/api/admin/assessments/:id/eligibility?userId=f4c79322-9a40-4daa-8da1-607345a0da7f"
   method: GET
   queryParams:
     - key: userId
-      value: 4cd3ddcb-2a99-4dd6-a6e8-0fcdacefd3f9
+      value: f4c79322-9a40-4daa-8da1-607345a0da7f
       description: student UUID
   pathVariables:
     - key: id
-      value: 86577ec4-86f8-4ebe-9487-024adbfd4953
+      value: 4f8c9b30-4417-41a5-880f-04648abb11bd
       description: assessment UUID
 response:
   statusCode: 200
@@ -23,7 +23,7 @@ response:
         "canStart": false,
         "attemptsUsed": 1,
         "attemptsAllowed": 3,
-        "nextAvailableAt": "2026-12-02T05:40:55.732Z",
+        "nextAvailableAt": "2026-12-03T05:52:27.950Z",
         "retakeDeadline": null,
         "retakeFee": null,
         "feeWaived": false,

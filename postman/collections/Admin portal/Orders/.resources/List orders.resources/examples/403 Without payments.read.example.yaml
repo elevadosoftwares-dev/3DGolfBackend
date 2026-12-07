@@ -1,0 +1,36 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/orders?page=1&pageSize=20"
+  method: GET
+  queryParams:
+    - key: q
+      value: ""
+      disabled: true
+    - key: status
+      value: ""
+      disabled: true
+    - key: from
+      value: ""
+      disabled: true
+    - key: to
+      value: ""
+      disabled: true
+    - key: page
+      value: "1"
+    - key: pageSize
+      value: "20"
+response:
+  statusCode: 403
+  statusText: Forbidden
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "code": "FORBIDDEN",
+          "message": "You do not have permission to perform this action"
+        }
+      }
+order: 2000

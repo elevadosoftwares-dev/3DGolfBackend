@@ -6,7 +6,7 @@ request:
     Content-Type: application/json
   pathVariables:
     - key: id
-      value: da62c8f0-48ba-4c44-9d2a-5824df695be3
+      value: d373a60c-fddf-49ec-8460-92fd51d23389
       description: question bank UUID
   body:
     type: json
@@ -39,8 +39,8 @@ response:
     type: json
     content: |-
       {
-        "id": "69f5653a-9543-4d03-ab85-c2cf7b3a28dd",
-        "bankId": "da62c8f0-48ba-4c44-9d2a-5824df695be3",
+        "id": "3b94afdf-faaf-402e-a1fe-bf90526ef049",
+        "bankId": "d373a60c-fddf-49ec-8460-92fd51d23389",
         "bankTitle": "Putting fundamentals",
         "type": "multiple",
         "prompt": "Which help you read a green?",
@@ -49,23 +49,23 @@ response:
         "position": 1,
         "options": [
           {
-            "id": "e614419b-1ecb-4296-a53c-4f4b9a99e8db",
+            "id": "4d1fbc2c-9427-4154-bc68-8713375a3e81",
             "label": "Lowest point around the hole",
             "isCorrect": true
           },
           {
-            "id": "b9d85e2b-47a7-428b-9172-258b4ca7abd5",
+            "id": "5ed0fdd2-4ced-4471-87f3-ef0088b1056b",
             "label": "Grain direction",
             "isCorrect": true
           },
           {
-            "id": "1d265616-0125-4edd-afb4-15c3f5c049a8",
+            "id": "1c14a22b-b5e4-4c55-9f07-6f9d6ba5d95c",
             "label": "Wind speed",
             "isCorrect": false
           }
         ],
         "usedInAssessments": 0,
-        "createdAt": "2026-12-01T05:40:55.550Z",
-        "updatedAt": "2026-12-01T05:40:55.550Z"
+        "createdAt": "2026-12-02T05:52:27.649Z",
+        "updatedAt": "2026-12-02T05:52:27.649Z"
       }
 order: 2000

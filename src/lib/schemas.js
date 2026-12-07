@@ -13,6 +13,7 @@ const password = z
 const name = z.string().trim().min(1, "Required").max(100);
 const phone = z.string().trim().max(30).regex(/^[+\d\s()-]*$/, "Invalid phone number");
 const uuid = z.uuid("Invalid id");
+const languageCode = z.string().trim().regex(/^[a-z]{2,3}(-[A-Za-z0-9]{2,8})?$/, "Invalid language code");
 const token = z.string().min(20).max(200);
 
-module.exports = { email, password, name, phone, uuid, token };
+module.exports = { email, password, name, phone, uuid, token, languageCode };

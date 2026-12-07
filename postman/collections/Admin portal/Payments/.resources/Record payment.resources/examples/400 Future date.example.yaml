@@ -9,7 +9,7 @@ request:
     content: |-
       {
         "purpose": "course",
-        "enrolmentId": "746334db-f982-4a90-bbd0-624b11601cec",
+        "enrolmentId": "4c3a09a7-a42f-4b05-80c9-7c5b4b0e9378",
         "amountMinor": 100,
         "currency": "GBP",
         "method": "cash",

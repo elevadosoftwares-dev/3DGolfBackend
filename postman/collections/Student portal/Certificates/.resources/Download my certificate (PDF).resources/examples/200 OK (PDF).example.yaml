@@ -4,15 +4,15 @@ request:
   method: GET
   pathVariables:
     - key: id
-      value: f352b646-7773-47b2-85ae-6741b702f736
+      value: eec8c07b-6338-4f76-9f02-f1aee70b9815
       description: certificate UUID
 response:
   statusCode: 200
   statusText: OK
   headers:
     Content-Type: application/pdf
-    Content-Disposition: attachment; filename="certificate-3DG-VC92-W6WN.pdf"
+    Content-Disposition: attachment; filename="certificate-3DG-FZJC-9MXQ.pdf"
   body:
     type: text
-    content: <PDF document, 8739 bytes>
+    content: <PDF document, 8617 bytes>
 order: 1000

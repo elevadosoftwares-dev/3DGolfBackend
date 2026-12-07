@@ -16,14 +16,14 @@ response:
     content: |-
       [
         {
-          "id": "77e82738-a064-42ae-8bb7-f8718d6c7717",
+          "id": "7d1278b1-d341-4c01-a65b-5ff209c01666",
           "category": "Access",
           "languageCode": "es",
           "question": "¿Cuánto tiempo tengo acceso a un curso?",
           "answer": "12 meses desde la inscripción."
         },
         {
-          "id": "b103bc4d-8cee-4918-a630-dfec7e8692fb",
+          "id": "19d6f850-d70c-48a4-8c11-487a0f4644ed",
           "category": "Certificates",
           "languageCode": "en",
           "question": "Do certificates expire?",

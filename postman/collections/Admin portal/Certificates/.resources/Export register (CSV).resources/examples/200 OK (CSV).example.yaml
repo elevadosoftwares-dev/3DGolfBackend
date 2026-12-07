@@ -1,13 +1,13 @@
 $kind: http-example
 request:
-  url: "{{baseUrl}}/api/admin/certificates/export?courseId=b7c37f37-643b-44c2-b264-33bc07fc70ee&sort=newest"
+  url: "{{baseUrl}}/api/admin/certificates/export?courseId=ae8efbc6-6d73-45e4-ab6a-35145e58c7eb&sort=newest"
   method: GET
   queryParams:
     - key: q
       value: ""
       disabled: true
     - key: courseId
-      value: b7c37f37-643b-44c2-b264-33bc07fc70ee
+      value: ae8efbc6-6d73-45e4-ab6a-35145e58c7eb
     - key: userId
       value: ""
       disabled: true
@@ -36,14 +36,14 @@ response:
   statusText: OK
   headers:
     Content-Type: text/csv; charset=utf-8
-    Content-Disposition: attachment; filename="certificates-2026-12-01.csv"
+    Content-Disposition: attachment; filename="certificates-2026-12-02.csv"
   body:
     type: text
     content: "Certificate ID,Status,Student,Email,Course,Credential,Awarded,Issued,Expires,Issued how,Override,Reason,Issued by,Replaces,Replaced by,Revoked,Revoke reason\r
 
-      3DG-C4NR-EBF6,Revoked,Robin Green,robin.green@example.com,Putting Coach Programme,3D Golf Certified Putting Coach,2026-12-01T05:40:56.552Z,2026-12-01T05:40:56.552Z,2028-12-01T05:40:56.552Z,Manual,yes,Practical assessment passed in person at the academy,Alex Admin,,,2026-12-01T05:40:56.566Z,Issued in error\r
+      3DG-M5AH-KGHN,Revoked,Robin Green,robin.green@example.com,Putting Coach Programme,3D Golf Certified Putting Coach,2026-12-02T05:52:29.229Z,2026-12-02T05:52:29.229Z,2028-12-02T05:52:29.229Z,Manual,yes,Practical assessment passed in person at the academy,Alex Admin,,,2026-12-02T05:52:29.248Z,Issued in error\r
 
-      3DG-8S8Y-3ZG7,Valid,Samuel Player,sam.new@example.com,Putting Coach Programme,3D Golf Certified Putting Coach,2026-12-01T05:40:56.442Z,2026-12-01T05:40:56.519Z,2028-11-30T23:59:59.000Z,Reissue,no,Surname corrected,Alex Admin,3DG-VC92-W6WN,,,\r
+      3DG-9UYY-EJ4S,Valid,Samuel Player,sam.new@example.com,Putting Coach Programme,3D Golf Certified Putting Coach,2026-12-02T05:52:29.088Z,2026-12-02T05:52:29.191Z,2028-11-30T23:59:59.000Z,Reissue,no,Surname corrected,Alex Admin,3DG-FZJC-9MXQ,,,\r
 
-      3DG-VC92-W6WN,Replaced,Samuel Player,sam.new@example.com,Putting Coach Programme,3D Golf Certified Putting Coach,2026-12-01T05:40:56.442Z,2026-12-01T05:40:56.442Z,2028-12-01T05:40:56.442Z,Automatic,no,,,,3DG-8S8Y-3ZG7,,\r\n"
+      3DG-FZJC-9MXQ,Replaced,Samuel Player,sam.new@example.com,Putting Coach Programme,3D Golf Certified Putting Coach,2026-12-02T05:52:29.088Z,2026-12-02T05:52:29.088Z,2028-12-02T05:52:29.088Z,Automatic,no,,,,3DG-9UYY-EJ4S,,\r\n"
 order: 1000

@@ -6,7 +6,7 @@ request:
     Content-Type: application/json
   pathVariables:
     - key: id
-      value: da62c8f0-48ba-4c44-9d2a-5824df695be3
+      value: d373a60c-fddf-49ec-8460-92fd51d23389
       description: question bank UUID
   body:
     type: json
@@ -25,8 +25,8 @@ response:
     type: json
     content: |-
       {
-        "id": "b9b528fb-bd9d-447d-a4f4-5d047806da3b",
-        "bankId": "da62c8f0-48ba-4c44-9d2a-5824df695be3",
+        "id": "75dd1128-d30c-4764-9048-185c9dc2169b",
+        "bankId": "d373a60c-fddf-49ec-8460-92fd51d23389",
         "bankTitle": "Putting fundamentals",
         "type": "text",
         "prompt": "Describe your pre-putt routine.",
@@ -35,7 +35,7 @@ response:
         "position": 3,
         "options": [],
         "usedInAssessments": 0,
-        "createdAt": "2026-12-01T05:40:55.563Z",
-        "updatedAt": "2026-12-01T05:40:55.563Z"
+        "createdAt": "2026-12-02T05:52:27.664Z",
+        "updatedAt": "2026-12-02T05:52:27.664Z"
       }
 order: 4000

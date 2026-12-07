@@ -28,30 +28,30 @@ response:
   statusText: OK
   headers:
     Content-Type: text/csv; charset=utf-8
-    Content-Disposition: attachment; filename="emails-2026-12-01.csv"
+    Content-Disposition: attachment; filename="emails-2026-12-02.csv"
   body:
     type: text
     content: "Created,To,Student,Email,Category,Language,Subject,Status,Skip reason,Tries,Sent,Last error,Test\r
 
-      2026-12-01T05:40:56.774Z,sam.new@example.com,Samuel Player,Course announcement,course,en,Putting Coach Programme: Typo,sent,,1,2026-12-01T05:40:56.801Z,,\r
+      2026-12-02T05:52:29.532Z,robin.green@example.com,Robin Green,Course announcement,course,en,Putting Coach Programme: Typo,sent,,1,2026-12-02T05:52:29.559Z,,\r
 
-      2026-12-01T05:40:56.774Z,robin.green@example.com,Robin Green,Course announcement,course,en,Putting Coach Programme: Typo,sent,,1,2026-12-01T05:40:56.800Z,,\r
+      2026-12-02T05:52:29.532Z,sam.new@example.com,Samuel Player,Course announcement,course,en,Putting Coach Programme: Typo,sent,,1,2026-12-02T05:52:29.558Z,,\r
 
-      2026-12-01T05:40:56.731Z,sam.new@example.com,Samuel Player,Course announcement,course,en,Putting Coach Programme: New putting drills,cancelled,,1,,Connection refused,\r
+      2026-12-02T05:52:29.478Z,sam.new@example.com,Samuel Player,Course announcement,course,en,Putting Coach Programme: New putting drills,cancelled,,1,,Connection refused,\r
 
-      2026-12-01T05:40:56.731Z,robin.green@example.com,Robin Green,Course announcement,course,en,Putting Coach Programme: New putting drills,sent,,6,2026-12-01T05:40:56.873Z,,\r
+      2026-12-02T05:52:29.478Z,robin.green@example.com,Robin Green,Course announcement,course,en,Putting Coach Programme: New putting drills,sent,,6,2026-12-02T05:52:29.637Z,,\r
 
-      2026-12-01T05:40:56.541Z,robin.green@example.com,Robin Green,Course enrolment,course,en,You're enrolled: Putting Coach Programme,sent,,1,2026-12-01T05:40:56.550Z,,\r
+      2026-12-02T05:52:29.217Z,robin.green@example.com,Robin Green,Course enrolment,course,en,You're enrolled: Putting Coach Programme,sent,,1,2026-12-02T05:52:29.227Z,,\r
 
-      2026-12-01T05:40:56.391Z,sam.new@example.com,Samuel Player,Course enrolment,course,en,You're enrolled: Putting Coach Programme,sent,,1,2026-12-01T05:40:56.400Z,,\r
+      2026-12-02T05:52:29.015Z,sam.new@example.com,Samuel Player,Course enrolment,course,en,You're enrolled: Putting Coach Programme,sent,,1,2026-12-02T05:52:29.029Z,,\r
 
-      2026-12-01T05:40:55.986Z,alex.buyer@example.com,Alex Buyer,Course enrolment,course,en,You're enrolled: Putting Fundamentals,sent,,1,2026-12-01T05:40:56.006Z,,\r
+      2026-12-02T05:52:28.319Z,alex.buyer@example.com,Alex Buyer,Course enrolment,course,en,You're enrolled: Putting Fundamentals,sent,,1,2026-12-02T05:52:28.360Z,,\r
 
-      2026-12-01T05:40:55.481Z,sam.new@example.com,Samuel Player,Course enrolment,course,en,You're enrolled: Putting Fundamentals,sent,,1,2026-12-01T05:40:55.490Z,,\r
+      2026-12-02T05:52:27.581Z,sam.new@example.com,Samuel Player,Course enrolment,course,en,You're enrolled: Putting Fundamentals,sent,,1,2026-12-02T05:52:27.590Z,,\r
 
-      2026-12-01T05:40:55.459Z,sam.new@example.com,Samuel Player,Course enrolment,course,en,You're enrolled: Putting Fundamentals,sent,,1,2026-12-01T05:40:55.468Z,,\r
+      2026-12-02T05:52:27.560Z,sam.new@example.com,Samuel Player,Course enrolment,course,en,You're enrolled: Putting Fundamentals,sent,,1,2026-12-02T05:52:27.568Z,,\r
 
-      2026-12-01T05:40:55.339Z,alex@example.com,Alex Birdie,Course enrolment,course,en,You're enrolled: Putting Fundamentals,sent,,1,2026-12-01T05:40:55.347Z,,\r
+      2026-12-02T05:52:27.440Z,alex@example.com,Alex Birdie,Course enrolment,course,en,You're enrolled: Putting Fundamentals,sent,,1,2026-12-02T05:52:27.449Z,,\r
 
-      2026-12-01T05:40:55.311Z,sam.new@example.com,Samuel Player,Course enrolment,course,en,You're enrolled: Putting Fundamentals,sent,,1,2026-12-01T05:40:55.323Z,,\r\n"
+      2026-12-02T05:52:27.409Z,sam.new@example.com,Samuel Player,Course enrolment,course,en,You're enrolled: Putting Fundamentals,sent,,1,2026-12-02T05:52:27.423Z,,\r\n"
 order: 1000

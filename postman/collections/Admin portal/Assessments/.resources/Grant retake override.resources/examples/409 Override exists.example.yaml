@@ -6,13 +6,13 @@ request:
     Content-Type: application/json
   pathVariables:
     - key: id
-      value: 86577ec4-86f8-4ebe-9487-024adbfd4953
+      value: 4f8c9b30-4417-41a5-880f-04648abb11bd
       description: assessment UUID
   body:
     type: json
     content: |-
       {
-        "userId": "4cd3ddcb-2a99-4dd6-a6e8-0fcdacefd3f9",
+        "userId": "f4c79322-9a40-4daa-8da1-607345a0da7f",
         "reason": "again"
       }
 response:

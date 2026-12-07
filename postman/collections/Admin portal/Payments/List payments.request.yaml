@@ -6,7 +6,7 @@ description: |-
   |---|---|---|---|
   | `q` | string | – | student name/email, course title, reference; max 100 |
   | `purpose` | string | all | `course`, `retake_fee` |
-  | `method` | string | all | a method (also `online`, reserved for a future payment provider) |
+  | `method` | string | all | a method, or `online` for payments made through Stripe |
   | `status` | string | all | `paid` (not voided), `voided` |
   | `courseId` | uuid | – | one course |
   | `userId` | uuid | – | one student |
@@ -20,9 +20,9 @@ description: |-
 
   Besides `data` and `pagination` the response has **`totals`**: `[{ currency, amountMinor, count }]` over **all** matching payments (not just this page), voided ones left out. One row per currency.
 
-  **Payment**: `{ id, purpose (course | retake_fee), status (paid | voided), student { id, email, firstName, lastName }, course { id, slug, title }, enrolmentId, assessment { id, title } | null, amountMinor, currency, method, reference, note, paidAt, recordedBy { id, name }, createdAt, usedFor { attemptId, attemptNumber, usedAt } | null, voided { at, by { id, name }, reason } | null }`.
+  **Payment**: `{ id, purpose (course | retake_fee), status (paid | voided), student { id, email, firstName, lastName }, course { id, slug, title }, enrolmentId, assessment { id, title } | null, amountMinor, currency, method, reference, note, paidAt, recordedBy { id, name }, createdAt, usedFor { attemptId, attemptNumber, usedAt } | null, voided { at, by { id, name }, reason } | null, order { id, number } | null }`.
 
-  `usedFor` is set on a retake-fee payment once the retake it paid for has started.
+  `usedFor` is set on a retake-fee payment once the retake it paid for has started. `order` is set on payments made online (`method: online`, or `complimentary` for a free order): refund the order instead of voiding them.
 url: "{{baseUrl}}/api/admin/payments?sort=newest&page=1&pageSize=20"
 method: GET
 queryParams:

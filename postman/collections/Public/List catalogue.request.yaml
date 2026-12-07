@@ -1,0 +1,26 @@
+$kind: http-request
+description: |-
+  Published courses that can be bought, for the store page. Cached for 60 seconds.
+
+  | Param | Type | Default | Rules |
+  |---|---|---|---|
+  | `language` | string | default language | titles in this language (falls back per course) |
+  | `q` | string | – | searches titles |
+  | `currency` | string | – | only courses priced in this currency |
+
+  Response: `{ data: [{ id, slug, title, description, coverImage, prices [{ currency, amountMinor }], ... }], currencies: [string] }`.
+url: "{{baseUrl}}/api/public/catalog?language=en"
+method: GET
+queryParams:
+  - key: language
+    value: en
+  - key: q
+    value: ""
+    disabled: true
+  - key: currency
+    value: ""
+    disabled: true
+auth:
+  type: noauth
+examples: ./.resources/List catalogue.resources/examples
+order: 7000

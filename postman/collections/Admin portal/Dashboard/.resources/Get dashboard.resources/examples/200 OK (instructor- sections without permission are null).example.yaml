@@ -21,7 +21,7 @@ response:
       {
         "days": 7,
         "timeZone": "UTC",
-        "generatedAt": "2026-12-01T05:40:57.161Z",
+        "generatedAt": "2026-12-02T05:52:29.955Z",
         "courses": {
           "published": 3,
           "draft": 1,

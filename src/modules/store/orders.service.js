@@ -478,6 +478,13 @@ async function refundOrder(actor, id, { amountMinor, reason }, ctx) {
   if (amount <= 0 || amount > remaining) {
     throw new AppError(400, "VALIDATION_ERROR", "The refund amount is more than what is left to refund", [{ location: "body", field: "amountMinor", message: "Too much" }]);
   }
+  // Development only: orders "paid" in PAYMENTS_TEST_MODE never reached Stripe, so their
+  // refunds are recorded straight away.
+  if (env.paymentsTestMode && order.stripe_payment_intent_id.startsWith("test_")) {
+    await audit({ query }, { actor, action: "order.refund_requested", entityType: "order", entityId: order.id, after: { amountMinor: amount, reason: reason ?? null }, ctx });
+    await applyRefund(order.stripe_payment_intent_id, Number(order.refunded_minor) + amount);
+    return getOrder(id);
+  }
   await stripe().refunds.create(
     { payment_intent: order.stripe_payment_intent_id, amount, reason: "requested_by_customer", metadata: { orderId: order.id, note: reason ?? "" } },
     { idempotencyKey: `refund-${order.id}-${Number(order.refunded_minor) + amount}` }

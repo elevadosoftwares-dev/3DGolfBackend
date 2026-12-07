@@ -4,7 +4,7 @@ request:
   method: POST
   pathVariables:
     - key: id
-      value: 2b18bebe-b553-431b-9d0e-d81da8af04d4
+      value: b8ec5b3a-87b3-454d-add3-ab7dbc518b07
       description: attempt UUID
 response:
   statusCode: 200
@@ -15,13 +15,13 @@ response:
     type: json
     content: |-
       {
-        "id": "2b18bebe-b553-431b-9d0e-d81da8af04d4",
-        "assessmentId": "86577ec4-86f8-4ebe-9487-024adbfd4953",
+        "id": "b8ec5b3a-87b3-454d-add3-ab7dbc518b07",
+        "assessmentId": "4f8c9b30-4417-41a5-880f-04648abb11bd",
         "attemptNumber": 1,
         "status": "pending_review",
-        "startedAt": "2026-12-01T05:40:55.690Z",
-        "deadlineAt": "2026-12-01T05:55:55.691Z",
-        "submittedAt": "2026-12-01T05:40:55.732Z",
+        "startedAt": "2026-12-02T05:52:27.871Z",
+        "deadlineAt": "2026-12-02T06:07:27.877Z",
+        "submittedAt": "2026-12-02T05:52:27.950Z",
         "timedOut": false,
         "isRetake": false,
         "questionCount": 4,

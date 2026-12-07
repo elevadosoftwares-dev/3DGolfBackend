@@ -1,0 +1,38 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/orders/:id/refund"
+  method: POST
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: id
+      value: 9977a65c-c204-4218-9bac-a5e3b3673a15
+      description: order UUID
+  body:
+    type: json
+    content: |-
+      {
+        "amountMinor": 999999
+      }
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "code": "VALIDATION_ERROR",
+          "message": "The refund amount is more than what is left to refund",
+          "details": [
+            {
+              "location": "body",
+              "field": "amountMinor",
+              "message": "Too much"
+            }
+          ]
+        }
+      }
+order: 2000

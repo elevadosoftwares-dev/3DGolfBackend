@@ -81,8 +81,8 @@ studentOrderRoutes.get("/:id/receipt", validate({ params: idParam }), async (req
   if (!["paid", "refunded", "partially_refunded"].includes(order.status)) {
     return res.status(409).json({ error: { code: "NOT_PAID", message: "A receipt is available once the order is paid" } });
   }
-  const tz = (await query("SELECT timezone FROM user_preferences WHERE user_id = $1", [req.user.id])).rows[0]?.timezone;
-  const pdf = await renderReceiptPdf(order, { timeZone: tz || "UTC" });
+  const pref = (await query("SELECT timezone, language_code FROM user_preferences WHERE user_id = $1", [req.user.id])).rows[0];
+  const pdf = await renderReceiptPdf(order, { timeZone: pref?.timezone || "UTC", lang: pref?.language_code || "en" });
   res.set({
     "Content-Type": "application/pdf",
     "Content-Disposition": `attachment; filename="receipt-${order.number}.pdf"`,
@@ -109,7 +109,11 @@ adminOrderRoutes.get(
     }),
   }),
   async (req, res) => {
-    res.json(await orders.listOrders(req.valid.query));
+    // `online`: whether checkout can take payments here (Stripe keys set, or test mode).
+    res.json({
+      ...(await orders.listOrders(req.valid.query)),
+      online: { enabled: env.stripeEnabled, testMode: env.paymentsTestMode },
+    });
   }
 );
 

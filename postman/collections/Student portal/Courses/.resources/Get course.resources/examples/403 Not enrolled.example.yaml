@@ -9,7 +9,7 @@ request:
       description: "optional: read another live language"
   pathVariables:
     - key: courseId
-      value: 892fc7bf-1f03-4548-a87e-1fb5163407aa
+      value: 9a6ac7fb-dc98-4a31-81bf-7f615e980058
       description: course UUID
 response:
   statusCode: 403

@@ -8,7 +8,7 @@ request:
       description: language to preview
   pathVariables:
     - key: id
-      value: 55fc3c33-f210-4ad6-91c1-beb09a5341df
+      value: 3e0da271-6b71-44f4-9fc3-898809b47fbc
       description: course UUID
 response:
   statusCode: 200
@@ -23,14 +23,14 @@ response:
         "errors": [
           {
             "code": "VIDEO_MISSING",
-            "lessonId": "f94c4c7e-5461-4932-ab25-c752f43eb562",
+            "lessonId": "622dab64-9a04-4c70-9214-5a63a66731c7",
             "message": "Module 2, lesson 2 (\"Ball position\") is a video lesson without a video"
           }
         ],
         "warnings": [],
         "snapshot": {
           "schema": 1,
-          "courseId": "55fc3c33-f210-4ad6-91c1-beb09a5341df",
+          "courseId": "3e0da271-6b71-44f4-9fc3-898809b47fbc",
           "slug": "level-1-coaching",
           "languageCode": "en",
           "fallbackLanguageCode": "en",
@@ -39,40 +39,41 @@ response:
           "description": "## What you'll learn\n\n- Grip, stance and alignment\n- Coaching beginners",
           "contentLanguage": "en",
           "coverImage": {
-            "id": "a8cc2bbc-9263-457f-b628-e575014627c2",
+            "id": "247258f3-45fa-484c-bb74-098bcbc11681",
             "kind": "image",
             "title": "Course cover",
             "originalName": "cover.png",
             "mimeType": "image/png",
             "sizeBytes": 520,
-            "url": "http://192.168.0.11:8001/api/media/a8cc2bbc-9263-457f-b628-e575014627c2?exp=1796118300&dl=0&sig=<signature>",
-            "urlExpiresAt": "2026-12-01T09:45:00.000Z"
+            "url": "http://192.168.0.11:8001/api/media/247258f3-45fa-484c-bb74-098bcbc11681?exp=1796205600&dl=0&sig=<signature>",
+            "urlExpiresAt": "2026-12-02T10:00:00.000Z"
           },
           "accessDurationDays": 365,
           "modules": [
             {
-              "id": "5b9e64ef-a6c1-4afc-b980-0ed74a843bb9",
+              "id": "bebb225c-306d-4132-abea-b136a0509984",
               "title": "The grip",
               "description": "How to hold the club.",
               "contentLanguage": "en",
               "lessons": [
                 {
-                  "id": "401ffc88-e3f6-42c6-8d68-1cc0d4d3b0d3",
+                  "id": "fc162597-87b2-40a8-bacf-a858304aad64",
                   "type": "video",
                   "estimatedMinutes": 12,
+                  "isPreview": false,
                   "title": "The neutral grip",
                   "summary": "Hand placement for a square clubface.",
                   "body": null,
                   "contentLanguage": "en",
                   "video": {
-                    "id": "f4cef2aa-813b-4364-89fc-8bb505e74ef3",
+                    "id": "5838fc6a-78c3-4385-a3c8-a78d533172ac",
                     "kind": "video",
                     "title": "Swing intro (final cut)",
                     "originalName": "swing-intro.mp4",
                     "mimeType": "video/mp4",
                     "sizeBytes": 4108,
-                    "url": "http://192.168.0.11:8001/api/media/f4cef2aa-813b-4364-89fc-8bb505e74ef3?exp=1796118300&dl=0&sig=<signature>",
-                    "urlExpiresAt": "2026-12-01T09:45:00.000Z"
+                    "url": "http://192.168.0.11:8001/api/media/5838fc6a-78c3-4385-a3c8-a78d533172ac?exp=1796205600&dl=0&sig=<signature>",
+                    "urlExpiresAt": "2026-12-02T10:00:00.000Z"
                   },
                   "document": null,
                   "resources": [
@@ -80,15 +81,15 @@ response:
                       "title": "Grip checklist (PDF)",
                       "downloadable": true,
                       "asset": {
-                        "id": "52391449-740d-4cde-828e-eb7e80c82235",
+                        "id": "a62f4199-7e46-456d-9f9c-0c12d6003b14",
                         "kind": "document",
                         "title": "Grip checklist",
                         "originalName": "grip-checklist.pdf",
                         "mimeType": "application/pdf",
                         "sizeBytes": 2019,
-                        "url": "http://192.168.0.11:8001/api/media/52391449-740d-4cde-828e-eb7e80c82235?exp=1796118300&dl=0&sig=<signature>",
-                        "urlExpiresAt": "2026-12-01T09:45:00.000Z",
-                        "downloadUrl": "http://192.168.0.11:8001/api/media/52391449-740d-4cde-828e-eb7e80c82235?exp=1796118300&dl=1&sig=<signature>"
+                        "url": "http://192.168.0.11:8001/api/media/a62f4199-7e46-456d-9f9c-0c12d6003b14?exp=1796205600&dl=0&sig=<signature>",
+                        "urlExpiresAt": "2026-12-02T10:00:00.000Z",
+                        "downloadUrl": "http://192.168.0.11:8001/api/media/a62f4199-7e46-456d-9f9c-0c12d6003b14?exp=1796205600&dl=1&sig=<signature>"
                       }
                     }
                   ],
@@ -96,22 +97,23 @@ response:
                     {
                       "languageCode": "es",
                       "asset": {
-                        "id": "0f802a63-9bc7-4fed-8359-ede2586a5508",
+                        "id": "2a4c3e6f-e003-4d19-9fe2-04a6401dce63",
                         "kind": "caption",
                         "title": null,
                         "originalName": "swing-intro.es.vtt",
                         "mimeType": "text/vtt",
                         "sizeBytes": 44,
-                        "url": "http://192.168.0.11:8001/api/media/0f802a63-9bc7-4fed-8359-ede2586a5508?exp=1796118300&dl=0&sig=<signature>",
-                        "urlExpiresAt": "2026-12-01T09:45:00.000Z"
+                        "url": "http://192.168.0.11:8001/api/media/2a4c3e6f-e003-4d19-9fe2-04a6401dce63?exp=1796205600&dl=0&sig=<signature>",
+                        "urlExpiresAt": "2026-12-02T10:00:00.000Z"
                       }
                     }
                   ]
                 },
                 {
-                  "id": "c62a1e33-f4ff-409d-90b5-e94b397bb9a3",
+                  "id": "21cb0c7f-9260-433c-acee-e1516fdb7ddb",
                   "type": "text",
                   "estimatedMinutes": 5,
+                  "isPreview": false,
                   "title": "Grip pressure",
                   "summary": null,
                   "body": "Hold the club **lightly**: about 4 out of 10.",
@@ -124,37 +126,39 @@ response:
               ]
             },
             {
-              "id": "75be4ae3-e69a-43c5-a7fa-9a95116b2c2c",
+              "id": "75c0073e-8d85-4ceb-8e1b-b8af3e2bd61a",
               "title": "Stance and alignment",
               "description": null,
               "contentLanguage": "en",
               "lessons": [
                 {
-                  "id": "fe1994ef-5d89-4c59-9f69-bcc5d115a052",
+                  "id": "e7b537de-4f4c-430f-ba6d-712dd889bf44",
                   "type": "document",
                   "estimatedMinutes": 8,
+                  "isPreview": false,
                   "title": "Alignment checklist",
                   "summary": null,
                   "body": null,
                   "contentLanguage": "en",
                   "video": null,
                   "document": {
-                    "id": "52391449-740d-4cde-828e-eb7e80c82235",
+                    "id": "a62f4199-7e46-456d-9f9c-0c12d6003b14",
                     "kind": "document",
                     "title": "Grip checklist",
                     "originalName": "grip-checklist.pdf",
                     "mimeType": "application/pdf",
                     "sizeBytes": 2019,
-                    "url": "http://192.168.0.11:8001/api/media/52391449-740d-4cde-828e-eb7e80c82235?exp=1796118300&dl=0&sig=<signature>",
-                    "urlExpiresAt": "2026-12-01T09:45:00.000Z"
+                    "url": "http://192.168.0.11:8001/api/media/a62f4199-7e46-456d-9f9c-0c12d6003b14?exp=1796205600&dl=0&sig=<signature>",
+                    "urlExpiresAt": "2026-12-02T10:00:00.000Z"
                   },
                   "resources": [],
                   "captions": []
                 },
                 {
-                  "id": "f94c4c7e-5461-4932-ab25-c752f43eb562",
+                  "id": "622dab64-9a04-4c70-9214-5a63a66731c7",
                   "type": "video",
                   "estimatedMinutes": 10,
+                  "isPreview": false,
                   "title": "Ball position",
                   "summary": null,
                   "body": null,

@@ -1,0 +1,24 @@
+$kind: http-request
+description: |-
+  One of the student's orders, for the checkout success page. A pending order is checked with Stripe first.
+
+  **Order**: `{ id, number, status, currency, subtotalMinor, discountMinor, taxMinor, totalMinor, refundedMinor, couponCode, receiptUrl, paymentReference, failureReason, paidAt, refundedAt, createdAt, student { id, email, firstName, lastName }, items [{ courseId, title, unitAmountMinor, discountMinor, amountMinor, enrolmentId }] }`.
+
+  - `number` looks like `ORD-1001`. `totalMinor` is what was charged, tax included; `subtotalMinor − discountMinor` is the price before tax.
+  - `status`: `pending` (payment page open), `processing` (delayed payment method), `paid`, `failed`, `expired` (checkout abandoned), `partially_refunded`, `refunded`.
+  - `paymentReference` is Stripe's payment id (`pi_…`), `test_…` in test mode, or null for a free order (100% coupon). `receiptUrl` is Stripe's receipt page.
+  - `items[].enrolmentId` is set once paid: each course becomes an enrolment (`source: purchase`) and a payment (`method: online`, or `complimentary` when free).
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 404 | `NOT_FOUND` | not this student's order |
+url: "{{baseUrl}}/api/app/orders/:id"
+method: GET
+pathVariables:
+  - key: id
+    value: "{{orderId}}"
+    description: order UUID
+examples: ./.resources/Get my order.resources/examples
+order: 4000

@@ -9,7 +9,7 @@ request:
     content: |-
       {
         "name": "Module 1",
-        "parentId": "193c3f7b-e59b-465e-89cb-ddb63fcd8293"
+        "parentId": "dd706982-2f6f-4b81-87f8-de3a5c3cde00"
       }
 response:
   statusCode: 201
@@ -20,13 +20,13 @@ response:
     type: json
     content: |-
       {
-        "id": "d254a659-e962-4ae3-8b1d-f3a9d8f1ca97",
-        "parentId": "193c3f7b-e59b-465e-89cb-ddb63fcd8293",
+        "id": "e2e3f290-ee85-4d93-a96a-d0a3a47a5c2e",
+        "parentId": "dd706982-2f6f-4b81-87f8-de3a5c3cde00",
         "languageCode": "es",
         "name": "Module 1",
         "fileCount": 0,
         "folderCount": 0,
-        "createdAt": "2026-12-01T05:40:54.464Z",
-        "updatedAt": "2026-12-01T05:40:54.464Z"
+        "createdAt": "2026-12-02T05:52:26.530Z",
+        "updatedAt": "2026-12-02T05:52:26.530Z"
       }
 order: 2000

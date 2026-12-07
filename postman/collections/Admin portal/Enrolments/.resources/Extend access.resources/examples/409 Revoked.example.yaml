@@ -6,7 +6,7 @@ request:
     Content-Type: application/json
   pathVariables:
     - key: id
-      value: 7d0e9572-7738-40a9-8979-9c0d624d5545
+      value: 89b10d33-86b8-4a21-baf4-49673c7a6647
       description: enrolment UUID
   body:
     type: json

@@ -8,7 +8,7 @@ description: |-
   |---|---|---|---|
   | `q` | string | – | student name/email, course title, reference; max 100 |
   | `purpose` | string | all | `course`, `retake_fee` |
-  | `method` | string | all | a method (also `online`, reserved for a future payment provider) |
+  | `method` | string | all | a method, or `online` for payments made through Stripe |
   | `status` | string | all | `paid` (not voided), `voided` |
   | `courseId` | uuid | – | one course |
   | `userId` | uuid | – | one student |

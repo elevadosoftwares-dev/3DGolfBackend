@@ -1,13 +1,13 @@
 $kind: http-example
 request:
-  url: "{{baseUrl}}/api/admin/enrolments/export?courseId=1a24c351-9c2a-4635-9542-d5e76b1a6be1&sort=newest"
+  url: "{{baseUrl}}/api/admin/enrolments/export?courseId=840260e2-ebc5-48bc-9cc8-7b7fd864898e&sort=newest"
   method: GET
   queryParams:
     - key: q
       value: ""
       disabled: true
     - key: courseId
-      value: 1a24c351-9c2a-4635-9542-d5e76b1a6be1
+      value: 840260e2-ebc5-48bc-9cc8-7b7fd864898e
     - key: userId
       value: ""
       disabled: true
@@ -24,12 +24,12 @@ response:
   statusText: OK
   headers:
     Content-Type: text/csv; charset=utf-8
-    Content-Disposition: attachment; filename="enrolments-2026-12-01.csv"
+    Content-Disposition: attachment; filename="enrolments-2026-12-02.csv"
   body:
     type: text
     content: "Enrolment ID,Student,Email,Course,Course slug,Status,Progress %,Lessons completed,Lessons total,Granted at,Granted by,Expires at,Completed at,Last accessed at,Revoked at,Revoke reason,Payment,Paid (minor units),Paid currency\r
 
-      7d0e9572-7738-40a9-8979-9c0d624d5545,Samuel Player,sam.new@example.com,Putting Fundamentals,putting-fundamentals,active,100,3,3,2026-12-01T05:40:55.481Z,Alex Admin,2027-05-30T05:40:55.480Z,2026-12-01T05:40:55.492Z,2026-12-01T05:40:55.492Z,,,unpaid,0,\r
+      89b10d33-86b8-4a21-baf4-49673c7a6647,Samuel Player,sam.new@example.com,Putting Fundamentals,putting-fundamentals,active,100,3,3,2026-12-02T05:52:27.581Z,Alex Admin,2027-05-31T05:52:27.581Z,2026-12-02T05:52:27.592Z,2026-12-02T05:52:27.592Z,,,unpaid,0,\r
 
-      85e4b170-aafb-4644-af45-17b53b4b2227,Alex Birdie,alex@example.com,Putting Fundamentals,putting-fundamentals,active,0,0,3,2026-12-01T05:40:55.339Z,Alex Admin,,,,,,unpaid,0,\r\n"
+      d055218b-2821-4593-9210-e7bc88a9ce74,Alex Birdie,alex@example.com,Putting Fundamentals,putting-fundamentals,active,0,0,3,2026-12-02T05:52:27.440Z,Alex Admin,,,,,,unpaid,0,\r\n"
 order: 1000

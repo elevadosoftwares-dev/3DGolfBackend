@@ -4,6 +4,7 @@ const { audit } = require("../../lib/audit");
 const { paginated } = require("../../lib/http");
 const { badRequest, conflict, notFound } = require("../../lib/errors");
 const { COURSE_TITLE_JOIN, likePattern } = require("./common");
+const { assertActiveLanguage } = require("../../lib/translations");
 
 const BANK_SELECT = `SELECT b.*, c.slug AS course_slug, ct.title AS course_title,
     (SELECT COUNT(*)::int FROM questions q WHERE q.bank_id = b.id) AS question_count,
@@ -82,6 +83,8 @@ const toQuestion = (r) => ({
   points: r.points,
   position: r.position,
   options: r.options,
+  // Other languages: { "<code>": { prompt, explanation, options: [labels by position] } }
+  translations: r.translations ?? {},
   usedInAssessments: r.used_in,
   createdAt: r.created_at,
   updatedAt: r.updated_at,
@@ -219,7 +222,16 @@ async function updateQuestion(actor, bankId, questionId, patch, ctx) {
           { location: "body", field: "correctAnswer", message: "Choose True or False" },
         ]);
       }
-      await writeOptions(db, questionId, optionsFor(type, patch));
+      const options = optionsFor(type, patch);
+      await writeOptions(db, questionId, options);
+      // Translated option labels follow positions: drop them when the number of options changed.
+      if (options.length !== before.options.length || type !== before.type) {
+        await db.query(
+          `UPDATE questions SET translations = COALESCE((SELECT jsonb_object_agg(k, v - 'options') FROM jsonb_each(translations) AS e(k, v)), '{}'::jsonb)
+           WHERE id = $1`,
+          [questionId]
+        );
+      }
     }
     await db.query(
       `UPDATE questions SET type = $2, prompt = COALESCE($3, prompt),
@@ -242,6 +254,37 @@ async function deleteQuestion(actor, bankId, questionId, ctx) {
     }
     await db.query("DELETE FROM questions WHERE id = $1", [questionId]);
     await audit(db, { actor, action: "question.deleted", entityType: "question", entityId: questionId, before: { bankId, ...questionAudit(question) }, ctx });
+  });
+}
+
+/**
+ * Saves a question in another language: prompt, explanation and option labels (in the
+ * options' order). An empty prompt removes the translation.
+ */
+async function saveQuestionTranslation(actor, bankId, questionId, lang, { prompt, explanation, options }, ctx) {
+  return withTransaction(async (db) => {
+    await assertActiveLanguage(db, lang);
+    const before = await findQuestion(db, bankId, questionId);
+    const empty = !prompt?.trim();
+    let labels;
+    if (!empty && before.type !== "text" && before.type !== "true_false") {
+      labels = (options ?? []).map((o) => (o ?? "").trim());
+      if (labels.length !== before.options.length || labels.some((l) => !l)) {
+        throw badRequest("INVALID_OPTIONS", "Translate every option", [{ location: "body", field: "options", message: "Translate every option" }]);
+      }
+    }
+    const value = empty ? null : { prompt: prompt.trim(), explanation: explanation?.trim() || null, ...(labels ? { options: labels } : {}) };
+    await db.query(
+      empty ? "UPDATE questions SET translations = translations - $2 WHERE id = $1"
+        : "UPDATE questions SET translations = jsonb_set(translations, ARRAY[$2], $3::jsonb) WHERE id = $1",
+      empty ? [questionId, lang] : [questionId, lang, JSON.stringify(value)]
+    );
+    await db.query("UPDATE question_banks SET updated_at = NOW() WHERE id = $1", [bankId]);
+    await audit(db, {
+      actor, action: empty ? "question.translation_deleted" : "question.translation_saved", entityType: "question", entityId: questionId,
+      before: { language: lang, ...(before.translations?.[lang] ?? {}) }, after: value && { language: lang, ...value }, ctx,
+    });
+    return toQuestion(await findQuestion(db, bankId, questionId));
   });
 }
 
@@ -271,6 +314,7 @@ module.exports = {
   updateQuestion,
   deleteQuestion,
   reorderQuestions,
+  saveQuestionTranslation,
   loadQuestions,
   toQuestion,
 };

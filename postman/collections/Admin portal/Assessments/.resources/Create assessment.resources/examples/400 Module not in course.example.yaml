@@ -8,8 +8,8 @@ request:
     type: json
     content: |-
       {
-        "courseId": "1a24c351-9c2a-4635-9542-d5e76b1a6be1",
-        "moduleId": "da62c8f0-48ba-4c44-9d2a-5824df695be3",
+        "courseId": "840260e2-ebc5-48bc-9cc8-7b7fd864898e",
+        "moduleId": "d373a60c-fddf-49ec-8460-92fd51d23389",
         "title": "x"
       }
 response:

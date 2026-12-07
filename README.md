@@ -98,6 +98,8 @@ Run **Login** in either portal folder first; it saves the tokens the other reque
 | POST | `/attempts/:id/grade`, `/attempts/:id/release`, `/assessments/:id/release-results` | `assessments.grade` |
 | GET | `/payments?q=&purpose=&method=&status=&courseId=&userId=&enrolmentId=&assessmentId=&from=&to=&sort=`, `/payments/:id`, `/payments/export` (CSV) | `payments.read` |
 | POST | `/payments`, `/payments/:id/void` | `payments.manage` |
+| GET | `/orders?q=&status=&from=&to=`, `/orders/:id`, `/coupons`, `/coupons/:id` | `payments.read` |
+| POST, PATCH, DELETE | `/orders/:id/refund`, `/coupons`, `/coupons/:id` | `payments.manage` |
 | GET | `/certificate-templates`, `/certificate-templates/:id`, `/:id/preview` (PDF), `/courses/:courseId/certificate-settings` | `certificates.read` |
 | POST, PATCH, DELETE, PUT | `/certificate-templates`, `/certificate-templates/:id`, `PUT /courses/:courseId/certificate-settings` | `certificates.templates` |
 | GET | `/certificates?q=&courseId=&userId=&enrolmentId=&status=&issueType=&override=&from=&to=&sort=`, `/certificates/:id`, `/:id/pdf`, `/certificates/export` (CSV), `/certificates/eligibility?enrolmentId=` | `certificates.read` |
@@ -118,7 +120,9 @@ Student certificates (students only): `GET /api/app/certificates`, `GET /api/app
 
 Student announcements (students only): `GET /api/app/courses/:courseId/announcements`.
 
-Public (no login): `GET /api/public/pages/:slug?language=`, `GET /api/public/faqs?language=`, `GET /api/public/certificates/:number` (verification, 60 per IP per 15 min), and `GET /api/media/:id?exp=&dl=&sig=` (signed file links that the API puts in responses).
+Student store (students only): `POST /api/app/checkout/quote` and `POST /api/app/checkout` `{ courseIds, currency, couponCode?, language? }`, `GET /api/app/orders`, `GET /api/app/orders/:id`, `GET /api/app/orders/:id/receipt` (PDF).
+
+Public (no login): `GET /api/public/catalog?language=&q=&currency=`, `GET /api/public/catalog/:slug`, `GET /api/public/catalog/:slug/preview/:lessonId` (free preview lessons), `POST /api/webhooks/stripe` (Stripe only, signed), `GET /api/public/pages/:slug?language=`, `GET /api/public/faqs?language=`, `GET /api/public/certificates/:number` (verification, 60 per IP per 15 min), and `GET /api/media/:id?exp=&dl=&sig=` (signed file links that the API puts in responses).
 
 ## Roles and permissions
 
@@ -194,9 +198,23 @@ There is no online payment yet. Staff record money received some other way (bank
 - **No edits or deletes.** A wrong payment is voided with a reason (`POST /payments/:id/void`). It stays visible as `voided` and stops counting. A retake fee whose retake has started can't be voided (`PAYMENT_USED`).
 - **Amounts** are integers in minor units (pence) with a currency code. `amountMinor = 0` is allowed only with method `complimentary`, and the other way round. `paidAt` defaults to now and can't be in the future. The list returns `totals` per currency for all matching, non-voided payments.
 - Every record, void and export is audited (`payment.recorded`, `payment.voided`, `payment.exported`). `payments.read` / `payments.manage` are admin-only unless granted under Roles.
-- An online provider can be added later as `method = online` rows with the same rules.
+- Online payments (see **Online store**) are `method = online` rows linked to their order (`order_id`; `order: { id, number }` in responses). They can't be voided (`PAID_ONLINE`): refund the order instead.
 
 After pulling Phase 5, run `npm run db:migrate` (migration `005_payments.sql`).
+
+## Online store (Stripe)
+
+Students can buy courses online through Stripe Checkout (migration `009_store.sql`):
+
+- **Catalogue.** Published courses with a price are listed at `/api/public/catalog`. Lessons marked **Free preview** (`lessons.is_preview`, `PATCH /api/admin/courses/:id/lessons/:lessonId { isPreview }`) can be watched before buying, once the course is published again.
+- **Checkout.** The cart becomes a `pending` order and a Stripe Checkout Session. When Stripe confirms the payment (webhook, or the success page asking Stripe), the order is completed once, in one transaction: each course gets an enrolment (`source = purchase`; access is added to an active enrolment) and an `online` payment. A 100% coupon completes the order straight away (payments recorded as `complimentary`).
+- **Coupons** (`/api/admin/coupons`): a percentage or a fixed amount in one currency, optionally limited to some courses, a date range, a number of uses, or first purchases only. A student can use each coupon once. Used coupons can't be deleted (`COUPON_USED`); switch them off.
+- **Refunds** (`POST /api/admin/orders/:id/refund`, all or part). The money goes back through Stripe and the student is emailed. A full refund voids the order's payments; access is kept until staff revoke the enrolment.
+- **Settings.** `STRIPE_SECRET_KEY` (without it the catalogue works but checkout answers `503 PAYMENTS_NOT_CONFIGURED`), `STRIPE_WEBHOOK_SECRET` (register `https://<API host>/api/webhooks/stripe` in Stripe for `checkout.session.*` and `charge.refunded`), `STRIPE_AUTOMATIC_TAX`. `GET /api/admin/orders` returns `online: { enabled, testMode }` so the admin panel can say when payments are off.
+- **Test mode** (`PAYMENTS_TEST_MODE=true`, ignored in production): checkout marks orders paid without Stripe (`test_…` payment reference) and refunds of those orders are recorded without Stripe. Never use it on a live server.
+- Emails: `order_paid` and `order_refunded` (category Payments). Audit: `order.created`, `order.paid`, `order.refund_requested`, `order.refunded`, `coupon.*`, `enrolment.purchased` / `extended` / `reactivated`.
+
+After pulling the store, run `npm install` (adds `stripe`) and `npm run db:migrate` (migration `009_store.sql`), add the Stripe settings to `.env`, and restart the API.
 
 ## Certificates (Phase 6)
 
@@ -207,7 +225,7 @@ After pulling Phase 5, run `npm run db:migrate` (migration `005_payments.sql`).
 - **Manual issue** needs a reason; issuing to a student who hasn't met the requirements needs `override: true` and is audited as `certificate.issued_override`. A unique index allows only one current certificate per student and course.
 - **Reissue** supersedes the old certificate and creates a new number with the current name, template and credential, keeping the original award date. `expiresAt` can be changed at the same time (manual renewal). **Revoke** needs a reason.
 - **Certificate IDs** look like `3DG-7K2M-9QXP` (random, no look-alike characters). Everything printed is frozen in `certificates.content` when issued, and the certificate keeps its own references to the logo and signature files, so a PDF never changes afterwards.
-- **PDFs** (A4 landscape, `pdfkit`) are drawn on request, with a link and QR code to `CERTIFICATE_VERIFY_URL/<number>` (default `USER_APP_URL/verify`; until the student app exists, the admin app serves that page at `/student/verify/:number` and reads `GET /api/public/certificates/:number`). Staff copies of revoked or replaced certificates are watermarked. The built-in PDF fonts cover Western European characters only; names in other scripts need an embedded font.
+- **PDFs** (A4 landscape, `pdfkit`) are drawn on request, with a link and QR code to `CERTIFICATE_VERIFY_URL/<number>` (default `USER_APP_URL/verify`, the student app's public check page, which reads `GET /api/public/certificates/:number`). Staff copies of revoked or replaced certificates are watermarked. Text the built-in PDF fonts can't draw (Tamil, Central European letters, Greek, Cyrillic) switches to the bundled Noto fonts in `assets/fonts` (SIL Open Font License, `src/lib/pdfFonts.js`); this applies to certificates and order receipts. Tamil mixed with English on one line is drawn piece by piece. For another script (for example Hindi or Arabic), add its Noto font there and to `pdfFonts.js`.
 - **Emails**: issued, reissued and revoked certificates are emailed to the student whatever their notification settings (they are records, not reminders). Expiry reminders and renewal requests: see Phase 7.
 
 After pulling Phase 6, run `npm install` (adds `pdfkit` and `qrcode`), `npm run db:migrate` (migration `006_certificates.sql`) and `npm run db:seed` (permission descriptions). New permissions `certificates.read` and `certificates.templates` are admin-only by default.
@@ -290,6 +308,13 @@ Every error has the shape `{ "error": { "code": "...", "message": "...", "detail
 | `PERMISSION_NOT_HELD` | 403 | Non-admins can only give or remove access they have themselves |
 | `ROLE_TOO_POWERFUL` | 403 | The role can do things the caller can't, so only an admin can assign it or manage its accounts |
 | `INVALID_ROLE` | 400 | Unknown role, or an invalid role to move people to |
+| `PAID_ONLINE` | 409 | The payment came from an online order: refund the order instead of voiding it |
+| `NOT_REFUNDABLE` | 409 | The order wasn't paid online, was free, or is already fully refunded |
+| `PAYMENTS_NOT_CONFIGURED` | 503 | No Stripe keys on the server: checkout and refunds are off |
+| `COUPON_CODE_TAKEN` | 409 | Another coupon has this code |
+| `COUPON_USED` | 409 | The coupon was used in orders: switch it off instead of deleting it |
+| `COUPON_INVALID` | 400 | Checkout: the coupon can't be used; show `details[0].message` |
+| `CART_CHANGED`, `CART_EMPTY` | 409, 400 | Checkout: some courses can't be bought (`details` lists them) / nothing to buy |
 
 ## Security notes
 

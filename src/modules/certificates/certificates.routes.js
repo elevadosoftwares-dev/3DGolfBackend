@@ -34,6 +34,16 @@ const templateFields = {
   logoAssetId: f.uuid.nullable(),
   signatureAssetId: f.uuid.nullable(),
   accentColor: z.string().regex(/^#[0-9A-Fa-f]{6}$/, "Use a colour like #3F8F1F"),
+  // The printed texts in other languages: { "ta": { heading, statement, footerText, signatoryTitle } }
+  translations: z.record(
+    f.languageCode,
+    z.object({
+      heading: z.string().trim().max(120).nullable().optional(),
+      statement: z.string().trim().max(300).nullable().optional(),
+      footerText: z.string().trim().max(500).nullable().optional(),
+      signatoryTitle: z.string().trim().max(120).nullable().optional(),
+    })
+  ),
 };
 const templateCreate = z.object(templateFields).partial().required({ name: true });
 const templatePatch = z.object(templateFields).partial();
@@ -74,6 +84,8 @@ courseSettingsRoutes.put(
       enabled: z.boolean(),
       templateId: f.uuid.nullable(),
       credentialName: optionalText(200),
+      // { "ta": "credential name in Tamil" }; left out = keep the saved ones.
+      credentialNameTranslations: z.record(f.languageCode, z.string().trim().max(200)).optional(),
       validityMonths: z.number().int().min(1).max(600).nullable(),
     }),
   }),

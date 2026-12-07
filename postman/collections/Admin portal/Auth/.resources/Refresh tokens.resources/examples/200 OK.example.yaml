@@ -20,7 +20,7 @@ response:
     content: |-
       {
         "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.<payload>.<signature>",
-        "refreshToken": "a21b0fdd-0a3b-4da9-a3e8-ce87f2419fe4.<secret>",
+        "refreshToken": "edb215fc-395d-4778-ae3c-29bbcf7f61df.<secret>",
         "expiresIn": 900
       }
 order: 1000

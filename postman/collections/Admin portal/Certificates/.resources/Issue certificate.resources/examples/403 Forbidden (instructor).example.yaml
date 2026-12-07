@@ -8,7 +8,7 @@ request:
     type: json
     content: |-
       {
-        "enrolmentId": "2a7093cd-42fa-4aec-bc08-17a4debc49b5",
+        "enrolmentId": "9d5fe5e8-8325-4f86-baed-b3c9c76c31a8",
         "reason": "x"
       }
 response:

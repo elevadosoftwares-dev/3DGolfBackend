@@ -4,7 +4,7 @@ request:
   method: GET
   pathVariables:
     - key: id
-      value: c3b52203-0c52-474d-b2b0-918553893b0a
+      value: 926c4499-dd1f-4b9e-b9b9-ede6a1db105d
       description: email (notification) UUID
 response:
   statusCode: 200
@@ -15,10 +15,10 @@ response:
     type: json
     content: |-
       {
-        "id": "c3b52203-0c52-474d-b2b0-918553893b0a",
+        "id": "926c4499-dd1f-4b9e-b9b9-ede6a1db105d",
         "to": "sam.new@example.com",
         "user": {
-          "id": "4cd3ddcb-2a99-4dd6-a6e8-0fcdacefd3f9",
+          "id": "f4c79322-9a40-4daa-8da1-607345a0da7f",
           "name": "Samuel Player"
         },
         "templateKey": "password_reset",
@@ -33,16 +33,16 @@ response:
         "maxAttempts": 5,
         "nextAttemptAt": null,
         "lastError": null,
-        "sentAt": "2026-12-01T05:40:53.417Z",
+        "sentAt": "2026-12-02T05:52:25.457Z",
         "isTest": false,
         "sensitive": true,
         "related": {
           "type": "user",
-          "id": "4cd3ddcb-2a99-4dd6-a6e8-0fcdacefd3f9"
+          "id": "f4c79322-9a40-4daa-8da1-607345a0da7f"
         },
         "createdBy": null,
-        "createdAt": "2026-12-01T05:40:53.415Z",
-        "updatedAt": "2026-12-01T05:40:53.417Z",
+        "createdAt": "2026-12-02T05:52:25.455Z",
+        "updatedAt": "2026-12-02T05:52:25.457Z",
         "canRetry": false,
         "canCancel": false,
         "body": null,
@@ -50,7 +50,7 @@ response:
         "deliveries": [
           {
             "id": 11,
-            "attemptedAt": "2026-12-01T05:40:53.418Z",
+            "attemptedAt": "2026-12-02T05:52:25.457Z",
             "success": true,
             "error": null,
             "response": null

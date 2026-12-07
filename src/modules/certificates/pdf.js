@@ -4,6 +4,8 @@ const PDFDocument = require("pdfkit");
 const QRCode = require("qrcode");
 const { query } = require("../../config/db");
 const { storage } = require("../../lib/storage");
+const { unicodeFonts } = require("../../lib/pdfFonts");
+const { phrase, locale } = require("../../lib/translations");
 
 // pdfkit can embed PNG and JPEG only; other images are left out.
 const EMBEDDABLE = new Set(["image/png", "image/jpeg"]);
@@ -20,8 +22,8 @@ async function loadImage(assetId) {
   }
 }
 
-const formatDay = (date) =>
-  new Date(date).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const formatDay = (date, lang) =>
+  new Date(date).toLocaleDateString(locale(lang), { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
 /** Draws an image; a damaged file is left out (returns false) rather than failing the PDF. */
 function drawImage(doc, data, x, y, opts) {
@@ -49,6 +51,9 @@ const WATERMARK = { revoked: "REVOKED", superseded: "REPLACED", sample: "SAMPLE"
  */
 async function renderCertificatePdf(cert) {
   const c = cert.content;
+  // Fixed labels follow the language the certificate was issued in (older ones: English).
+  const lang = c.languageCode ?? "en";
+  const say = (key) => phrase(lang, key);
   const [logo, signature, qr] = await Promise.all([
     loadImage(cert.logoAssetId),
     loadImage(cert.signatureAssetId),
@@ -61,6 +66,7 @@ async function renderCertificatePdf(cert) {
     margin: 0,
     info: { Title: `${c.heading} – ${c.studentName}`, Author: "3D Golf", Subject: c.credentialName },
   });
+  unicodeFonts(doc); // names and titles in Tamil and other scripts
   const chunks = [];
   doc.on("data", (chunk) => chunks.push(chunk));
   const done = new Promise((resolve, reject) => {
@@ -98,12 +104,12 @@ async function renderCertificatePdf(cert) {
     return s;
   };
 
-  const heading = c.heading.toUpperCase();
+  const heading = c.heading.toLocaleUpperCase(locale(lang));
   doc.fillColor(accent).fontSize(fit("Helvetica-Bold", heading, 30, 20, { characterSpacing: 2 }));
   center(heading, { characterSpacing: 2 });
   y += 18;
   doc.font("Helvetica").fontSize(13).fillColor(muted);
-  center("This is to certify that");
+  center(say("certifyThat"));
   y += 10;
   doc.fillColor(ink).fontSize(fit("Times-BoldItalic", c.studentName, 36, 22));
   center(c.studentName);
@@ -117,20 +123,20 @@ async function renderCertificatePdf(cert) {
   if (c.courseTitle && c.courseTitle !== c.credentialName) {
     y += 4;
     doc.font("Helvetica").fontSize(11).fillColor(muted);
-    center(`Course: ${c.courseTitle}`);
+    center(`${say("course")}: ${c.courseTitle}`);
   }
 
   // Bottom row: details (left), signature (centre), QR code (right).
   const baseY = H - 168;
   doc.font("Helvetica").fontSize(10).fillColor(muted);
   const details = [
-    ["Certificate ID", cert.number],
-    ["Awarded", formatDay(cert.awardedAt)],
-    ["Valid until", cert.expiresAt ? formatDay(cert.expiresAt) : "No expiry"],
+    [say("certificateId"), cert.number],
+    [say("awarded"), formatDay(cert.awardedAt, lang)],
+    [say("validUntil"), cert.expiresAt ? formatDay(cert.expiresAt, lang) : say("noExpiryPdf")],
   ];
   details.forEach(([label, value], i) => {
     const ly = baseY + 18 + i * 28;
-    doc.font("Helvetica").fontSize(9).fillColor(muted).text(label.toUpperCase(), 64, ly, { characterSpacing: 1 });
+    doc.font("Helvetica").fontSize(9).fillColor(muted).text(label.toLocaleUpperCase(locale(lang)), 64, ly, { characterSpacing: 1 });
     doc.font("Helvetica-Bold").fontSize(11).fillColor(ink).text(value, 64, ly + 11);
   });
 
@@ -149,7 +155,7 @@ async function renderCertificatePdf(cert) {
   const qx = W - 64 - 84;
   doc.image(qr, qx, baseY + 4, { width: 84 });
   doc.font("Helvetica").fontSize(7.5).fillColor(muted)
-    .text("Verify this certificate:", qx - 60, baseY + 92, { width: 144, align: "right" })
+    .text(say("verifyCertificate"), qx - 60, baseY + 92, { width: 144, align: "right" })
     .text(c.verifyUrl, qx - 100, doc.y + 1, { width: 184, align: "right" });
 
   if (c.footerText) {

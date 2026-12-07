@@ -1,0 +1,59 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/app/checkout/quote"
+  method: POST
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "courseIds": [
+          "6b29e67c-a783-4040-9273-83c19692a549",
+          "795bea24-793d-48f5-8123-a70d1275bc17"
+        ],
+        "currency": "GBP",
+        "couponCode": "NOPE"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "currency": "GBP",
+        "items": [
+          {
+            "courseId": "6b29e67c-a783-4040-9273-83c19692a549",
+            "slug": "putting-masterclass",
+            "title": "Putting Masterclass",
+            "coverImage": null,
+            "unitAmountMinor": 5000,
+            "discountMinor": 0,
+            "amountMinor": 5000
+          },
+          {
+            "courseId": "795bea24-793d-48f5-8123-a70d1275bc17",
+            "slug": "driving-range",
+            "title": "Driving Range Essentials",
+            "coverImage": null,
+            "unitAmountMinor": 3000,
+            "discountMinor": 0,
+            "amountMinor": 3000
+          }
+        ],
+        "unavailable": [],
+        "subtotalMinor": 8000,
+        "discountMinor": 0,
+        "totalMinor": 8000,
+        "coupon": null,
+        "couponError": "This coupon code is not valid",
+        "taxIncluded": false,
+        "taxAtCheckout": false,
+        "paymentsEnabled": true,
+        "testMode": true
+      }
+order: 2000

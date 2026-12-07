@@ -4,7 +4,7 @@ request:
   method: DELETE
   pathVariables:
     - key: id
-      value: 1644f293-37b9-4fbc-8656-7777158d9a89
+      value: a222cf0a-4bb0-47c3-8d08-16bc25013a81
       description: session id from **List my sessions**
 response:
   statusCode: 404

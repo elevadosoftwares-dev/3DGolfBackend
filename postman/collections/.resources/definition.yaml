@@ -138,4 +138,7 @@ variables:
   notificationId: ""
   announcementId: ""
   roleName: instructor
+  orderId: ""
+  couponId: ""
+  previewLessonId: ""
   gradeQuestionId: ""

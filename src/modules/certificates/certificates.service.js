@@ -4,6 +4,7 @@ const crypto = require("crypto");
 const { query, withTransaction } = require("../../config/db");
 const env = require("../../config/env");
 const { audit } = require("../../lib/audit");
+const { userLanguage, localise } = require("../../lib/translations");
 const { paginated } = require("../../lib/http");
 const { AppError, badRequest, conflict, notFound } = require("../../lib/errors");
 const { toCsv } = require("../../lib/csv");
@@ -61,6 +62,7 @@ function toTemplate(r) {
     logo: imageRef(r.logo_asset_id, r.logo_mime, r.logo_name, r.logo_size, r.logo_title),
     signature: imageRef(r.signature_asset_id, r.signature_mime, r.signature_name, r.signature_size, r.signature_title),
     accentColor: r.accent_color,
+    translations: r.translations ?? {},
     usage: { courses: r.course_count, certificates: r.certificate_count },
     createdAt: r.created_at,
     updatedAt: r.updated_at,
@@ -77,6 +79,7 @@ const TEMPLATE_COLUMNS = {
   logoAssetId: "logo_asset_id",
   signatureAssetId: "signature_asset_id",
   accentColor: "accent_color",
+  translations: "translations",
 };
 
 const templateAudit = (r) => Object.fromEntries(Object.entries(TEMPLATE_COLUMNS).map(([k, col]) => [k, r[col]]));
@@ -202,12 +205,14 @@ async function previewTemplate(id) {
 // ---------------------------------------------------------------------------
 // Course settings
 
-async function courseRow(db, courseId) {
+/** The course with its title in `lang` (else the fallback language's title). */
+async function courseRow(db, courseId, lang = null) {
   const { rows } = await db.query(
-    `SELECT c.id, c.slug, ct.title FROM courses c
+    `SELECT c.id, c.slug, COALESCE(lt.title, ct.title) AS title FROM courses c
      LEFT JOIN course_translations ct ON ct.course_id = c.id AND ct.language_code = c.fallback_language_code
+     LEFT JOIN course_translations lt ON lt.course_id = c.id AND lt.language_code = $2
      WHERE c.id = $1`,
-    [courseId]
+    [courseId, lang]
   );
   return rows[0] ?? null;
 }
@@ -232,6 +237,7 @@ async function toSettings(db, course, s) {
     enabled: Boolean(s?.enabled),
     template: template ? { id: template.id, name: template.name } : null,
     credentialName: s?.credential_name ?? null,
+    credentialNameTranslations: s?.credential_name_translations ?? {},
     // What gets printed when credentialName is empty.
     defaultCredentialName: course.title ?? course.slug,
     validityMonths: s?.validity_months ?? null,
@@ -262,15 +268,20 @@ async function saveCourseSettings(actor, courseId, input, ctx) {
     }
     const before = await settingsRow(db, courseId);
     await db.query(
-      `INSERT INTO course_certificate_settings (course_id, enabled, template_id, credential_name, validity_months, updated_by, updated_at)
-       VALUES ($1, $2, $3, $4, $5, $6, NOW())
+      `INSERT INTO course_certificate_settings (course_id, enabled, template_id, credential_name, validity_months, updated_by, updated_at,
+         credential_name_translations)
+       VALUES ($1, $2, $3, $4, $5, $6, NOW(), COALESCE($7::jsonb, '{}'::jsonb))
        ON CONFLICT (course_id) DO UPDATE SET enabled = EXCLUDED.enabled, template_id = EXCLUDED.template_id,
          credential_name = EXCLUDED.credential_name, validity_months = EXCLUDED.validity_months,
+         credential_name_translations = COALESCE($7::jsonb, course_certificate_settings.credential_name_translations),
          updated_by = EXCLUDED.updated_by, updated_at = NOW()`,
-      [courseId, input.enabled, input.templateId ?? null, input.credentialName || null, input.validityMonths ?? null, actor.id]
+      [courseId, input.enabled, input.templateId ?? null, input.credentialName || null, input.validityMonths ?? null, actor.id,
+        input.credentialNameTranslations === undefined
+          ? null
+          : JSON.stringify(Object.fromEntries(Object.entries(input.credentialNameTranslations).filter(([, v]) => v)))]
     );
     const after = await settingsRow(db, courseId);
-    const shape = (s) => s && { enabled: s.enabled, templateId: s.template_id, credentialName: s.credential_name, validityMonths: s.validity_months };
+    const shape = (s) => s && { enabled: s.enabled, templateId: s.template_id, credentialName: s.credential_name, credentialNameTranslations: s.credential_name_translations, validityMonths: s.validity_months };
     await audit(db, {
       actor, action: "certificate_settings.updated", entityType: "course", entityId: courseId,
       before: shape(before), after: shape(after), ctx,
@@ -297,7 +308,7 @@ async function saveCourseSettings(actor, courseId, input, ctx) {
 async function eligibilityFor(db, enrolment) {
   const settings = await settingsRow(db, enrolment.course_id);
   const { rows } = await db.query(
-    `SELECT a.id, a.title, EXISTS (
+    `SELECT a.id, a.title, a.translations, EXISTS (
         SELECT 1 FROM assessment_attempts t
         WHERE t.assessment_id = a.id AND t.user_id = $2 AND t.status = 'graded' AND t.passed
           AND (t.result_visibility <> 'none' OR t.results_released_at IS NOT NULL)
@@ -307,6 +318,7 @@ async function eligibilityFor(db, enrolment) {
      ORDER BY a.created_at`,
     [enrolment.course_id, enrolment.user_id]
   );
+  const lang = await userLanguage(db, enrolment.user_id);
   const enabled = Boolean(settings?.enabled);
   const lessonsComplete = Boolean(enrolment.completed_at);
   const accessRevoked = Boolean(enrolment.revoked_at);
@@ -320,7 +332,8 @@ async function eligibilityFor(db, enrolment) {
     lessonsComplete,
     lessonsCompletedAt: enrolment.completed_at,
     accessRevoked,
-    requiredAssessments: rows.map((r) => ({ id: r.id, title: r.title, passed: r.passed })),
+    // Titles in the student's language (staff screens show the same; translations are optional).
+    requiredAssessments: rows.map((r) => ({ id: r.id, title: localise(r, r.translations, lang, ["title"]).title, passed: r.passed })),
     eligible: missing.length === 0,
     missing,
   };
@@ -329,14 +342,19 @@ async function eligibilityFor(db, enrolment) {
 // ---------------------------------------------------------------------------
 // Issuing
 
-/** The texts and branding printed on a certificate. */
-function contentFrom({ template, studentName, courseTitle, credentialName, number }) {
+/** The texts and branding printed on a certificate, in `lang` where the template has a translation. */
+function contentFrom({ template, studentName, courseTitle, credentialName, number, lang = null }) {
+  const t = localise(
+    { heading: template.heading, statement: template.statement, footerText: template.footer_text, signatoryTitle: template.signatory_title },
+    template.translations, lang, ["heading", "statement", "footerText", "signatoryTitle"]
+  );
   return {
-    heading: template.heading,
-    statement: template.statement,
-    footerText: template.footer_text,
+    languageCode: lang ?? "en",
+    heading: t.heading,
+    statement: t.statement,
+    footerText: t.footerText,
     signatoryName: template.signatory_name,
-    signatoryTitle: template.signatory_title,
+    signatoryTitle: t.signatoryTitle,
     accentColor: template.accent_color,
     templateName: template.name,
     studentName,
@@ -350,7 +368,9 @@ function contentFrom({ template, studentName, courseTitle, credentialName, numbe
 async function insertCertificate(db, { enrolment, templateId, issueType, override = false, reason = null, actor = null, replaces = null, awardedAt = null, expiresAt }) {
   const template = (await db.query("SELECT * FROM certificate_templates WHERE id = $1", [templateId])).rows[0];
   const settings = await settingsRow(db, enrolment.course_id);
-  const course = await courseRow(db, enrolment.course_id);
+  // Printed in the student's language (when the texts are translated).
+  const lang = await userLanguage(db, enrolment.user_id);
+  const course = await courseRow(db, enrolment.course_id, lang);
   const user = (await db.query("SELECT first_name, last_name FROM users WHERE id = $1", [enrolment.user_id])).rows[0];
   const courseTitle = course.title ?? course.slug;
   const number = await uniqueNumber(db);
@@ -358,8 +378,9 @@ async function insertCertificate(db, { enrolment, templateId, issueType, overrid
     template,
     studentName: fullName(user.first_name, user.last_name),
     courseTitle,
-    credentialName: settings?.credential_name || courseTitle,
+    credentialName: (lang && settings?.credential_name_translations?.[lang]) || settings?.credential_name || courseTitle,
     number,
+    lang,
   });
   const validity = settings?.validity_months ?? null;
   const { rows } = await db.query(

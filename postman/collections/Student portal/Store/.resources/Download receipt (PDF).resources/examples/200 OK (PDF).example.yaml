@@ -1,0 +1,18 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/app/orders/:id/receipt"
+  method: GET
+  pathVariables:
+    - key: id
+      value: 9977a65c-c204-4218-9bac-a5e3b3673a15
+      description: order UUID
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/pdf
+    Content-Disposition: attachment; filename="receipt-ORD-1001.pdf"
+  body:
+    type: text
+    content: <PDF document, 2296 bytes>
+order: 1000

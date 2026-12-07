@@ -11,10 +11,10 @@ request:
       description: "optional: read another live language"
   pathVariables:
     - key: courseId
-      value: 1a24c351-9c2a-4635-9542-d5e76b1a6be1
+      value: 840260e2-ebc5-48bc-9cc8-7b7fd864898e
       description: course UUID
     - key: lessonId
-      value: 28969df9-0934-4f1e-81bd-9403fb3ddfc1
+      value: 5c075147-5427-4aaf-8df3-9210bb118f9d
       description: lesson UUID (stable across versions)
   body:
     type: json

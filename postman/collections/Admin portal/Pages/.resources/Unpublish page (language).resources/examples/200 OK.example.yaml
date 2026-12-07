@@ -18,7 +18,7 @@ response:
     type: json
     content: |-
       {
-        "id": "830d8ebd-15c6-4c84-8f9f-e3eca404b5d9",
+        "id": "348096e5-8116-4e81-a057-246d80b413f1",
         "slug": "about-us",
         "isSystem": false,
         "translations": [
@@ -31,10 +31,10 @@ response:
             "publishedAt": null,
             "isPublished": false,
             "hasUnpublishedChanges": true,
-            "updatedAt": "2026-12-01T05:40:55.170Z"
+            "updatedAt": "2026-12-02T05:52:27.268Z"
           }
         ],
-        "createdAt": "2026-12-01T05:40:55.147Z",
-        "updatedAt": "2026-12-01T05:40:55.147Z"
+        "createdAt": "2026-12-02T05:52:27.246Z",
+        "updatedAt": "2026-12-02T05:52:27.246Z"
       }
 order: 2000

@@ -1,0 +1,31 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/app/checkout"
+  method: POST
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "courseIds": [
+          "6b29e67c-a783-4040-9273-83c19692a549",
+          "795bea24-793d-48f5-8123-a70d1275bc17"
+        ],
+        "currency": "GBP",
+        "couponCode": "WELCOME20"
+      }
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "orderId": "9977a65c-c204-4218-9bac-a5e3b3673a15",
+        "status": "paid",
+        "checkoutUrl": null
+      }
+order: 1000

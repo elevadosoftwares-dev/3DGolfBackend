@@ -1,0 +1,26 @@
+$kind: http-request
+description: |-
+  Partial update with the same fields as **Create coupon**. Changing `discountType` clears the other type's fields. Audited (`coupon.updated`). **Permission:** `payments.manage`.
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 409 | `COUPON_CODE_TAKEN` | another coupon has this code |
+  | 404 | `NOT_FOUND` | no such coupon |
+url: "{{baseUrl}}/api/admin/coupons/:id"
+method: PATCH
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{couponId}}"
+    description: coupon UUID
+body:
+  type: json
+  content: |-
+    {
+      "isActive": false
+    }
+examples: ./.resources/Update coupon.resources/examples
+order: 4000

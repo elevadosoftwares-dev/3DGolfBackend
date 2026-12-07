@@ -2,6 +2,7 @@
 // email, so the email exists exactly when the change does (outbox pattern); the worker sends
 // it straight after the commit.
 const { query } = require("../../config/db");
+const { phrase, localise, locale } = require("../../lib/translations");
 const env = require("../../config/env");
 const { TEMPLATES, render } = require("./catalog");
 
@@ -18,9 +19,13 @@ const appUrlFor = (role) => (role === "student" ? env.USER_APP_URL : env.ADMIN_A
  * zone, so dates and money are written the way the recipient reads them.
  */
 const fmt = {
-  date: (d) => (ctx) => (d ? new Intl.DateTimeFormat(ctx.lang, { dateStyle: "medium", timeZone: ctx.timeZone }).format(new Date(d)) : null),
+  // A fixed word ("Passed", "any time"…) in the recipient's language.
+  phrase: (key) => (ctx) => phrase(ctx.lang, key),
+  // Translated content: the field of `row.translations[lang]`, else the row's own text.
+  translated: (row, field) => (ctx) => localise(row, row.translations, ctx.lang, [field])[field],
+  date: (d) => (ctx) => (d ? new Intl.DateTimeFormat(locale(ctx.lang), { dateStyle: "medium", timeZone: ctx.timeZone }).format(new Date(d)) : null),
   money: (amountMinor, currency) => (ctx) => {
-    const f = new Intl.NumberFormat(ctx.lang, { style: "currency", currency });
+    const f = new Intl.NumberFormat(locale(ctx.lang), { style: "currency", currency });
     const digits = f.resolvedOptions().maximumFractionDigits;
     return f.format(amountMinor / 10 ** digits);
   },

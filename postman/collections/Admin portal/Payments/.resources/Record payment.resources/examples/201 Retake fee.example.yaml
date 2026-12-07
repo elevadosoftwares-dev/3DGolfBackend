@@ -9,8 +9,8 @@ request:
     content: |-
       {
         "purpose": "retake_fee",
-        "assessmentId": "bfd88957-ff76-45eb-940e-dc8189615afa",
-        "userId": "4cd3ddcb-2a99-4dd6-a6e8-0fcdacefd3f9",
+        "assessmentId": "4b181cb1-87e8-4574-9863-fab5c52c3575",
+        "userId": "f4c79322-9a40-4daa-8da1-607345a0da7f",
         "amountMinor": 1500,
         "currency": "GBP",
         "method": "card",
@@ -25,23 +25,23 @@ response:
     type: json
     content: |-
       {
-        "id": "5a9555b6-600e-45c7-a9b1-97769c813ccb",
+        "id": "9fa71f90-2f46-4739-87a8-cab10777a772",
         "purpose": "retake_fee",
         "status": "paid",
         "student": {
-          "id": "4cd3ddcb-2a99-4dd6-a6e8-0fcdacefd3f9",
+          "id": "f4c79322-9a40-4daa-8da1-607345a0da7f",
           "email": "sam.new@example.com",
           "firstName": "Samuel",
           "lastName": "Player"
         },
         "course": {
-          "id": "1a24c351-9c2a-4635-9542-d5e76b1a6be1",
+          "id": "840260e2-ebc5-48bc-9cc8-7b7fd864898e",
           "slug": "putting-fundamentals",
           "title": "Putting Fundamentals"
         },
-        "enrolmentId": "7d0e9572-7738-40a9-8979-9c0d624d5545",
+        "enrolmentId": "89b10d33-86b8-4a21-baf4-49673c7a6647",
         "assessment": {
-          "id": "bfd88957-ff76-45eb-940e-dc8189615afa",
+          "id": "4b181cb1-87e8-4574-9863-fab5c52c3575",
           "title": "Putting exam"
         },
         "amountMinor": 1500,
@@ -49,12 +49,13 @@ response:
         "method": "card",
         "reference": "POS-5531",
         "note": null,
-        "paidAt": "2026-12-01T05:40:56.115Z",
+        "paidAt": "2026-12-02T05:52:28.564Z",
         "recordedBy": {
-          "id": "e0a4f678-68d8-45ae-89a7-1aa78ceb10ae",
+          "id": "5a6af138-a7c8-418d-9a0f-b2f85ec593e1",
           "name": "Alex Admin"
         },
-        "createdAt": "2026-12-01T05:40:56.115Z",
+        "createdAt": "2026-12-02T05:52:28.563Z",
+        "order": null,
         "usedFor": null,
         "voided": null
       }

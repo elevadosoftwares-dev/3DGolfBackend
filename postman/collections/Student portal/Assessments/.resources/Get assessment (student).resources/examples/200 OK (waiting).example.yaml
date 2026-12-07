@@ -4,10 +4,10 @@ request:
   method: GET
   pathVariables:
     - key: courseId
-      value: 1a24c351-9c2a-4635-9542-d5e76b1a6be1
+      value: 840260e2-ebc5-48bc-9cc8-7b7fd864898e
       description: course UUID
     - key: assessmentId
-      value: 86577ec4-86f8-4ebe-9487-024adbfd4953
+      value: 4f8c9b30-4417-41a5-880f-04648abb11bd
       description: assessment UUID
 response:
   statusCode: 200
@@ -18,8 +18,8 @@ response:
     type: json
     content: |-
       {
-        "id": "86577ec4-86f8-4ebe-9487-024adbfd4953",
-        "moduleId": "3f2cb9cb-4d59-466f-bf23-50d98a4d4cdb",
+        "id": "4f8c9b30-4417-41a5-880f-04648abb11bd",
+        "moduleId": "f7279193-e51d-4cf2-99a8-1df6157951a7",
         "title": "Set-up check",
         "instructions": "Answer every question. You have 15 minutes.",
         "isRequired": true,
@@ -39,7 +39,7 @@ response:
           "canStart": false,
           "attemptsUsed": 1,
           "attemptsAllowed": 3,
-          "nextAvailableAt": "2026-12-02T05:40:55.732Z",
+          "nextAvailableAt": "2026-12-03T05:52:27.950Z",
           "retakeDeadline": null,
           "retakeFee": null,
           "feeWaived": false,
@@ -48,26 +48,26 @@ response:
           "grant": null
         },
         "bestResult": {
-          "attemptId": "2b18bebe-b553-431b-9d0e-d81da8af04d4",
+          "attemptId": "b8ec5b3a-87b3-454d-add3-ab7dbc518b07",
           "scorePercent": 63.64,
           "passed": false
         },
         "attempts": [
           {
-            "id": "2b18bebe-b553-431b-9d0e-d81da8af04d4",
+            "id": "b8ec5b3a-87b3-454d-add3-ab7dbc518b07",
             "attemptNumber": 1,
             "status": "graded",
             "isRetake": false,
-            "startedAt": "2026-12-01T05:40:55.690Z",
-            "deadlineAt": "2026-12-01T05:55:55.691Z",
-            "submittedAt": "2026-12-01T05:40:55.732Z",
+            "startedAt": "2026-12-02T05:52:27.871Z",
+            "deadlineAt": "2026-12-02T06:07:27.877Z",
+            "submittedAt": "2026-12-02T05:52:27.950Z",
             "timedOut": false,
             "result": {
               "scorePoints": 7,
               "maxPoints": 11,
               "scorePercent": 63.64,
               "passed": false,
-              "gradedAt": "2026-12-01T05:40:55.770Z"
+              "gradedAt": "2026-12-02T05:52:28.002Z"
             }
           }
         ]

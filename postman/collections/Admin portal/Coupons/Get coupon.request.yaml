@@ -1,0 +1,22 @@
+$kind: http-request
+description: |-
+  **Permission:** `payments.read`.
+
+  **Coupon**: `{ id, code, description, discountType, percentOff, amountOffMinor, currency, courseIds, newCustomersOnly, startsAt, endsAt, maxRedemptions, redemptions, isActive, createdAt, updatedAt }`.
+
+  - `redemptions`: paid (or refunded) orders that used it. A student can use a coupon once.
+  - `courseIds: null` = every course. `endsAt` is exclusive. `maxRedemptions: null` = no limit.
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 404 | `NOT_FOUND` | no such coupon |
+url: "{{baseUrl}}/api/admin/coupons/:id"
+method: GET
+pathVariables:
+  - key: id
+    value: "{{couponId}}"
+    description: coupon UUID
+examples: ./.resources/Get coupon.resources/examples
+order: 2000

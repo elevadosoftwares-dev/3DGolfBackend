@@ -4,7 +4,7 @@ request:
   method: POST
   pathVariables:
     - key: id
-      value: d32751d3-c185-4cb4-8735-415729d93f98
+      value: 23cf4154-4db0-4b75-a5f0-9e30065fe283
       description: assessment UUID
 response:
   statusCode: 200
@@ -15,12 +15,12 @@ response:
     type: json
     content: |-
       {
-        "id": "d32751d3-c185-4cb4-8735-415729d93f98",
+        "id": "23cf4154-4db0-4b75-a5f0-9e30065fe283",
         "title": "Final theory exam",
         "instructions": null,
         "status": "archived",
         "course": {
-          "id": "1a24c351-9c2a-4635-9542-d5e76b1a6be1",
+          "id": "840260e2-ebc5-48bc-9cc8-7b7fd864898e",
           "slug": "putting-fundamentals",
           "title": "Putting Fundamentals",
           "status": "published"
@@ -51,13 +51,13 @@ response:
           "passRate": 100,
           "averagePercent": 100
         },
-        "publishedAt": "2026-12-01T05:40:55.900Z",
-        "createdAt": "2026-12-01T05:40:55.885Z",
-        "updatedAt": "2026-12-01T05:40:55.955Z",
+        "publishedAt": "2026-12-02T05:52:28.169Z",
+        "createdAt": "2026-12-02T05:52:28.147Z",
+        "updatedAt": "2026-12-02T05:52:28.274Z",
         "questions": [
           {
-            "id": "13352e41-32d9-48fa-a929-73ed5d997fcf",
-            "bankId": "da62c8f0-48ba-4c44-9d2a-5824df695be3",
+            "id": "84a497d0-f3ef-43e0-ab35-dae951fbf008",
+            "bankId": "d373a60c-fddf-49ec-8460-92fd51d23389",
             "bankTitle": "Putting fundamentals",
             "type": "true_false",
             "prompt": "Grip pressure should be light.",
@@ -66,19 +66,19 @@ response:
             "position": 1,
             "options": [
               {
-                "id": "24d08246-59d5-4960-aacc-0c8d97a13f4d",
+                "id": "ea1b36a0-cf70-41f1-ab11-e28249608ab5",
                 "label": "True",
                 "isCorrect": true
               },
               {
-                "id": "08519c65-91c2-4839-9385-b163baf91717",
+                "id": "a65d44af-760b-4af5-9639-e76dcc452482",
                 "label": "False",
                 "isCorrect": false
               }
             ],
             "usedInAssessments": 2,
-            "createdAt": "2026-12-01T05:40:55.557Z",
-            "updatedAt": "2026-12-01T05:40:55.585Z"
+            "createdAt": "2026-12-02T05:52:27.657Z",
+            "updatedAt": "2026-12-02T05:52:27.693Z"
           }
         ]
       }

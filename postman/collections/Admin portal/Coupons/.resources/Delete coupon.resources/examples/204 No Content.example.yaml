@@ -1,0 +1,15 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/coupons/:id"
+  method: DELETE
+  pathVariables:
+    - key: id
+      value: a6a66259-a726-4c78-bd72-6720dfe58991
+      description: coupon UUID
+response:
+  statusCode: 204
+  statusText: No Content
+  body:
+    type: text
+    content: ""
+order: 1000

@@ -6,7 +6,7 @@ request:
     Content-Type: application/json
   pathVariables:
     - key: id
-      value: 652845c2-b4c0-495e-927f-1495c0b1e80e
+      value: b73416fc-7ae2-4e3b-99f6-2e38d3a36db4
       description: payment UUID
   body:
     type: json

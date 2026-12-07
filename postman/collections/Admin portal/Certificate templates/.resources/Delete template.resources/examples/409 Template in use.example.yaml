@@ -4,7 +4,7 @@ request:
   method: DELETE
   pathVariables:
     - key: id
-      value: ec35a827-5645-4c21-b30d-bd567d5d2c14
+      value: 9de6e7df-084e-4650-a37e-1b1d2b187d3d
       description: certificate template UUID
 response:
   statusCode: 409

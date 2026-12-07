@@ -4,7 +4,7 @@ request:
   method: DELETE
   pathVariables:
     - key: id
-      value: 374a445c-80ab-4c2e-be20-d4e9b23c4891
+      value: 08a59ee0-abac-4dc8-8270-d9b2c896b8bb
       description: certificate template UUID
 response:
   statusCode: 204

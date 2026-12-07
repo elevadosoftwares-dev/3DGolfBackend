@@ -6,17 +6,17 @@ request:
     Content-Type: application/json
   pathVariables:
     - key: id
-      value: 55fc3c33-f210-4ad6-91c1-beb09a5341df
+      value: 3e0da271-6b71-44f4-9fc3-898809b47fbc
       description: course UUID
     - key: moduleId
-      value: 5b9e64ef-a6c1-4afc-b980-0ed74a843bb9
+      value: bebb225c-306d-4132-abea-b136a0509984
       description: module UUID
   body:
     type: json
     content: |-
       {
         "lessonIds": [
-          "c62a1e33-f4ff-409d-90b5-e94b397bb9a3"
+          "21cb0c7f-9260-433c-acee-e1516fdb7ddb"
         ]
       }
 response:

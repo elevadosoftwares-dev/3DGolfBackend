@@ -4,10 +4,10 @@ request:
   method: POST
   pathVariables:
     - key: courseId
-      value: 1a24c351-9c2a-4635-9542-d5e76b1a6be1
+      value: 840260e2-ebc5-48bc-9cc8-7b7fd864898e
       description: course UUID
     - key: assessmentId
-      value: bfd88957-ff76-45eb-940e-dc8189615afa
+      value: 4b181cb1-87e8-4574-9863-fab5c52c3575
       description: assessment UUID
 response:
   statusCode: 201
@@ -18,11 +18,11 @@ response:
     type: json
     content: |-
       {
-        "id": "a5cf61a0-9ade-458a-9466-500f1af3c1d9",
-        "assessmentId": "bfd88957-ff76-45eb-940e-dc8189615afa",
+        "id": "69d51f38-a5e6-4582-9042-eff8238d6e46",
+        "assessmentId": "4b181cb1-87e8-4574-9863-fab5c52c3575",
         "attemptNumber": 2,
         "status": "in_progress",
-        "startedAt": "2026-12-01T05:40:56.130Z",
+        "startedAt": "2026-12-02T05:52:28.594Z",
         "deadlineAt": null,
         "submittedAt": null,
         "timedOut": false,
@@ -30,17 +30,17 @@ response:
         "questionCount": 1,
         "questions": [
           {
-            "id": "ab190759-311b-4911-9e39-e61231a7d186",
+            "id": "309e9fc6-ab74-449b-89d9-648cee8ad11c",
             "type": "true_false",
             "prompt": "The putter face should be square at impact.",
             "points": 1,
             "options": [
               {
-                "id": "d62929c2-1ce3-4f51-b524-6ce31ae70499",
+                "id": "7a4a0a51-05d1-41cc-a96f-a4b40b45f7bf",
                 "label": "True"
               },
               {
-                "id": "99f14c1f-1871-4a4a-a4b1-9350b1837a66",
+                "id": "2dcf0418-0abe-4dd6-a083-27e8c634b1a4",
                 "label": "False"
               }
             ],

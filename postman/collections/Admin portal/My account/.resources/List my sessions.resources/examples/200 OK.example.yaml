@@ -12,12 +12,12 @@ response:
     content: |-
       [
         {
-          "id": "a21b0fdd-0a3b-4da9-a3e8-ce87f2419fe4",
+          "id": "edb215fc-395d-4778-ae3c-29bbcf7f61df",
           "userAgent": "node",
           "ipAddress": "::ffff:127.0.0.1",
-          "createdAt": "2026-12-01T05:40:52.475Z",
-          "lastUsedAt": "2026-12-01T05:40:52.475Z",
-          "expiresAt": "2026-12-31T05:40:52.475Z",
+          "createdAt": "2026-12-02T05:52:24.488Z",
+          "lastUsedAt": "2026-12-02T05:52:24.488Z",
+          "expiresAt": "2027-01-01T05:52:24.488Z",
           "current": true
         }
       ]

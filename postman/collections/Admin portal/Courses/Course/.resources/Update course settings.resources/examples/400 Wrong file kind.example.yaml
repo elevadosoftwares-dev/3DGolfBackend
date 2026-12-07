@@ -6,13 +6,13 @@ request:
     Content-Type: application/json
   pathVariables:
     - key: id
-      value: 55fc3c33-f210-4ad6-91c1-beb09a5341df
+      value: 3e0da271-6b71-44f4-9fc3-898809b47fbc
       description: course UUID
   body:
     type: json
     content: |-
       {
-        "coverImageId": "52391449-740d-4cde-828e-eb7e80c82235"
+        "coverImageId": "a62f4199-7e46-456d-9f9c-0c12d6003b14"
       }
 response:
   statusCode: 400

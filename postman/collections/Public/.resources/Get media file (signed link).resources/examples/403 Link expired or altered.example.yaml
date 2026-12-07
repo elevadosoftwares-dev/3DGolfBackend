@@ -14,7 +14,7 @@ request:
       description: signature
   pathVariables:
     - key: id
-      value: f4cef2aa-813b-4364-89fc-8bb505e74ef3
+      value: 5838fc6a-78c3-4385-a3c8-a78d533172ac
       description: asset UUID
 response:
   statusCode: 403

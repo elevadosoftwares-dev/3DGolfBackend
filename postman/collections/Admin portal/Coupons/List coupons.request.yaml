@@ -1,0 +1,12 @@
+$kind: http-request
+description: |-
+  Every coupon, newest first: `{ data: [Coupon] }`. **Permission:** `payments.read`.
+
+  **Coupon**: `{ id, code, description, discountType, percentOff, amountOffMinor, currency, courseIds, newCustomersOnly, startsAt, endsAt, maxRedemptions, redemptions, isActive, createdAt, updatedAt }`.
+
+  - `redemptions`: paid (or refunded) orders that used it. A student can use a coupon once.
+  - `courseIds: null` = every course. `endsAt` is exclusive. `maxRedemptions: null` = no limit.
+url: "{{baseUrl}}/api/admin/coupons"
+method: GET
+examples: ./.resources/List coupons.resources/examples
+order: 1000

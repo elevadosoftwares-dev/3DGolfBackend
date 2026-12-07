@@ -4,7 +4,7 @@ request:
   method: GET
   pathVariables:
     - key: id
-      value: 7d0e9572-7738-40a9-8979-9c0d624d5545
+      value: 89b10d33-86b8-4a21-baf4-49673c7a6647
       description: enrolment UUID
 response:
   statusCode: 200
@@ -15,30 +15,30 @@ response:
     type: json
     content: |-
       {
-        "id": "7d0e9572-7738-40a9-8979-9c0d624d5545",
+        "id": "89b10d33-86b8-4a21-baf4-49673c7a6647",
         "status": "active",
         "source": "manual",
-        "grantedAt": "2026-12-01T05:40:55.311Z",
+        "grantedAt": "2026-12-02T05:52:27.409Z",
         "grantedBy": {
-          "id": "e0a4f678-68d8-45ae-89a7-1aa78ceb10ae",
+          "id": "5a6af138-a7c8-418d-9a0f-b2f85ec593e1",
           "name": "Alex Admin"
         },
-        "expiresAt": "2027-05-30T05:40:55.310Z",
+        "expiresAt": "2027-05-31T05:52:27.410Z",
         "revokedAt": null,
         "revokedBy": null,
         "revokeReason": null,
         "note": "Paid by bank transfer, invoice 1042",
         "completedAt": null,
-        "lastAccessedAt": "2026-12-01T05:40:55.397Z",
+        "lastAccessedAt": "2026-12-02T05:52:27.498Z",
         "student": {
-          "id": "4cd3ddcb-2a99-4dd6-a6e8-0fcdacefd3f9",
+          "id": "f4c79322-9a40-4daa-8da1-607345a0da7f",
           "email": "sam.new@example.com",
           "firstName": "Samuel",
           "lastName": "Player",
           "status": "active"
         },
         "course": {
-          "id": "1a24c351-9c2a-4635-9542-d5e76b1a6be1",
+          "id": "840260e2-ebc5-48bc-9cc8-7b7fd864898e",
           "slug": "putting-fundamentals",
           "title": "Putting Fundamentals",
           "status": "published"
@@ -55,24 +55,24 @@ response:
           "lastPaidAt": null
         },
         "resume": {
-          "lessonId": "034fd5ea-ff7e-4a52-8148-fb7c0f606b6c",
+          "lessonId": "271e2fa4-c2f5-4331-bbc6-de23189a343a",
           "lessonTitle": "Reading slopes",
-          "moduleId": "0c06b2db-d605-49ff-938b-67fa49457ef6",
+          "moduleId": "fa03d054-2965-4743-bc34-31008eafd6f1",
           "positionSeconds": 0
         },
         "version": {
-          "id": "494fa8a3-5c1b-4322-962b-272ac17f48d2",
+          "id": "77e34302-f902-45d6-b779-aa5f8f4003a6",
           "versionNumber": 1,
           "languageCode": "en",
-          "publishedAt": "2026-12-01T05:40:55.290Z"
+          "publishedAt": "2026-12-02T05:52:27.388Z"
         },
         "modules": [
           {
-            "id": "3f2cb9cb-4d59-466f-bf23-50d98a4d4cdb",
+            "id": "f7279193-e51d-4cf2-99a8-1df6157951a7",
             "title": "Set-up",
             "lessons": [
               {
-                "id": "0e4534c2-fd4d-4d79-92a6-429028caa90f",
+                "id": "6e317ab2-f22a-4d6d-a28d-253c67e5f0f4",
                 "title": "Grip and posture",
                 "type": "video",
                 "estimatedMinutes": 10,
@@ -80,12 +80,12 @@ response:
                   "status": "completed",
                   "positionSeconds": 545,
                   "durationSeconds": 600,
-                  "completedAt": "2026-12-01T05:40:55.379Z",
-                  "lastViewedAt": "2026-12-01T05:40:55.379Z"
+                  "completedAt": "2026-12-02T05:52:27.481Z",
+                  "lastViewedAt": "2026-12-02T05:52:27.481Z"
                 }
               },
               {
-                "id": "28969df9-0934-4f1e-81bd-9403fb3ddfc1",
+                "id": "5c075147-5427-4aaf-8df3-9210bb118f9d",
                 "title": "Eye line",
                 "type": "text",
                 "estimatedMinutes": 5,
@@ -93,18 +93,18 @@ response:
                   "status": "completed",
                   "positionSeconds": 0,
                   "durationSeconds": null,
-                  "completedAt": "2026-12-01T05:40:55.388Z",
-                  "lastViewedAt": "2026-12-01T05:40:55.388Z"
+                  "completedAt": "2026-12-02T05:52:27.490Z",
+                  "lastViewedAt": "2026-12-02T05:52:27.490Z"
                 }
               }
             ]
           },
           {
-            "id": "0c06b2db-d605-49ff-938b-67fa49457ef6",
+            "id": "fa03d054-2965-4743-bc34-31008eafd6f1",
             "title": "Green reading",
             "lessons": [
               {
-                "id": "034fd5ea-ff7e-4a52-8148-fb7c0f606b6c",
+                "id": "271e2fa4-c2f5-4331-bbc6-de23189a343a",
                 "title": "Reading slopes",
                 "type": "document",
                 "estimatedMinutes": 8,

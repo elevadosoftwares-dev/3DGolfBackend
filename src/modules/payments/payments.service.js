@@ -17,7 +17,8 @@ const SELECT_SQL = `SELECT p.*,
     a.title AS assessment_title,
     rb.first_name AS recorded_by_first, rb.last_name AS recorded_by_last,
     vb.first_name AS voided_by_first, vb.last_name AS voided_by_last,
-    t.attempt_number AS used_attempt_number
+    t.attempt_number AS used_attempt_number,
+    ord.number AS order_number
   FROM payments p
   JOIN users u ON u.id = p.user_id
   JOIN courses c ON c.id = p.course_id
@@ -25,7 +26,8 @@ const SELECT_SQL = `SELECT p.*,
   LEFT JOIN assessments a ON a.id = p.assessment_id
   LEFT JOIN users rb ON rb.id = p.recorded_by
   LEFT JOIN users vb ON vb.id = p.voided_by
-  LEFT JOIN assessment_attempts t ON t.id = p.used_attempt_id`;
+  LEFT JOIN assessment_attempts t ON t.id = p.used_attempt_id
+  LEFT JOIN orders ord ON ord.id = p.order_id`;
 
 const fullName = (first, last) => [first, last].filter(Boolean).join(" ");
 const person = (id, first, last) => (id ? { id, name: fullName(first, last) || null } : null);
@@ -47,6 +49,8 @@ function toPayment(r) {
     paidAt: r.paid_at,
     recordedBy: person(r.recorded_by, r.recorded_by_first, r.recorded_by_last),
     createdAt: r.created_at,
+    // Payments made online belong to an order (refund the order instead of voiding them).
+    order: r.order_id ? { id: r.order_id, number: r.order_number } : null,
     // Retake fees: the retake this payment paid for, once started.
     usedFor: r.used_attempt_id ? { attemptId: r.used_attempt_id, attemptNumber: r.used_attempt_number, usedAt: r.used_at } : null,
     voided: r.voided_at
@@ -209,6 +213,9 @@ async function voidPayment(actor, id, reason, ctx) {
       const before = (await db.query("SELECT * FROM payments WHERE id = $1 FOR UPDATE", [id])).rows[0];
       if (!before) throw notFound("Payment not found");
       if (before.voided_at) throw conflict("ALREADY_VOIDED", "This payment is already voided");
+      if (before.order_id) {
+        throw conflict("PAID_ONLINE", "This payment was made online. Refund its order instead, so the money goes back to the student.");
+      }
       if (before.used_attempt_id) {
         throw conflict("PAYMENT_USED", "This retake fee already paid for an attempt the student started, so it can't be voided");
       }

@@ -1,0 +1,3 @@
+$kind: collection
+description: Cart, checkout through Stripe, and the student's orders and receipts. Prices are in minor units (pence/cents).
+order: 7000

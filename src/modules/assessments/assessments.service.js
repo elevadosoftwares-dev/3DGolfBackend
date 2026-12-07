@@ -7,6 +7,7 @@ const { loadQuestions, toQuestion } = require("./banks.service");
 const { COURSE_TITLE_JOIN, likePattern, personName, loadEligibility, closeOverdueFor } = require("./common");
 const { issueAfterPass } = require("../certificates/certificates.service");
 const notify = require("../notifications/notify");
+const { assertActiveLanguage } = require("../../lib/translations");
 
 const SELECT_SQL = `SELECT a.*, c.slug AS course_slug, c.status AS course_status, ct.title AS course_title,
     mt.title AS module_title,
@@ -32,6 +33,8 @@ function toAssessment(r) {
     id: r.id,
     title: r.title,
     instructions: r.instructions,
+    // Other languages: { "<code>": { title, instructions } }
+    translations: r.translations ?? {},
     status: r.status,
     course: { id: r.course_id, slug: r.course_slug, title: r.course_title, status: r.course_status },
     module: r.module_id ? { id: r.module_id, title: r.module_title } : null,
@@ -227,6 +230,26 @@ async function updateAssessment(actor, id, patch, ctx) {
   return getAssessment(id);
 }
 
+/** Saves the title and instructions in another language (both empty = remove it). */
+async function saveTranslation(actor, id, lang, { title, instructions }, ctx) {
+  await withTransaction(async (db) => {
+    await assertActiveLanguage(db, lang);
+    const before = await findAssessment(db, id, true);
+    const clean = { title: title?.trim() || null, instructions: instructions?.trim() || null };
+    const empty = !clean.title && !clean.instructions;
+    await db.query(
+      empty ? "UPDATE assessments SET translations = translations - $2 WHERE id = $1"
+        : "UPDATE assessments SET translations = jsonb_set(translations, ARRAY[$2], $3::jsonb) WHERE id = $1",
+      empty ? [id, lang] : [id, lang, JSON.stringify(clean)]
+    );
+    await audit(db, {
+      actor, action: empty ? "assessment.translation_deleted" : "assessment.translation_saved", entityType: "assessment", entityId: id,
+      before: { language: lang, ...(before.translations?.[lang] ?? {}) }, after: empty ? null : { language: lang, ...clean }, ctx,
+    });
+  });
+  return getAssessment(id);
+}
+
 /** Replaces the assessment's question list (in order). */
 async function setQuestions(actor, id, questionIds, ctx) {
   await withTransaction(async (db) => {
@@ -399,6 +422,7 @@ async function studentEligibility(id, userId) {
 }
 
 module.exports = {
+  saveTranslation,
   listAssessments,
   getAssessment,
   createAssessment,

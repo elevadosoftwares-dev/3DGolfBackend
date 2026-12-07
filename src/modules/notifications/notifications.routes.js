@@ -123,6 +123,13 @@ announcementRoutes.post(
       title: z.string().trim().min(1, "Required").max(200),
       body: z.string().trim().min(1, "Required").max(10000),
       audience: z.enum(["active", "all"]).default("active"),
+      // The same announcement in other languages: { "ta": { title, body } }
+      translations: z
+        .record(
+          f.languageCode,
+          z.object({ title: z.string().trim().min(1, "Required").max(200), body: z.string().trim().min(1, "Required").max(10000) })
+        )
+        .default({}),
     }),
   }),
   async (req, res) => {

@@ -6,7 +6,7 @@ request:
     Content-Type: application/json
   pathVariables:
     - key: id
-      value: 55fc3c33-f210-4ad6-91c1-beb09a5341df
+      value: 3e0da271-6b71-44f4-9fc3-898809b47fbc
       description: course UUID
   body:
     type: json
@@ -23,27 +23,27 @@ response:
     type: json
     content: |-
       {
-        "id": "67a2c411-ae7a-43ef-8aa3-a812ec9096bb",
+        "id": "5052107c-b3c0-401b-9007-39c1dd34bd1a",
         "slug": "level-1-coaching-2027",
         "status": "draft",
         "fallbackLanguageCode": "en",
         "accessDurationDays": 365,
         "coverImage": {
-          "id": "a8cc2bbc-9263-457f-b628-e575014627c2",
+          "id": "247258f3-45fa-484c-bb74-098bcbc11681",
           "kind": "image",
           "title": "Course cover",
           "originalName": "cover.png",
           "mimeType": "image/png",
           "sizeBytes": 520,
-          "url": "http://192.168.0.11:8001/api/media/a8cc2bbc-9263-457f-b628-e575014627c2?exp=1796118300&dl=0&sig=<signature>",
-          "urlExpiresAt": "2026-12-01T09:45:00.000Z"
+          "url": "http://192.168.0.11:8001/api/media/247258f3-45fa-484c-bb74-098bcbc11681?exp=1796205600&dl=0&sig=<signature>",
+          "urlExpiresAt": "2026-12-02T10:00:00.000Z"
         },
         "firstPublishedAt": null,
         "archivedAt": null,
-        "contentUpdatedAt": "2026-12-01T05:40:55.019Z",
-        "createdBy": "e0a4f678-68d8-45ae-89a7-1aa78ceb10ae",
-        "createdAt": "2026-12-01T05:40:55.019Z",
-        "updatedAt": "2026-12-01T05:40:55.019Z",
+        "contentUpdatedAt": "2026-12-02T05:52:27.109Z",
+        "createdBy": "5a6af138-a7c8-418d-9a0f-b2f85ec593e1",
+        "createdAt": "2026-12-02T05:52:27.109Z",
+        "updatedAt": "2026-12-02T05:52:27.109Z",
         "prices": [
           {
             "currency": "GBP",
@@ -59,19 +59,19 @@ response:
             "title": "Level 1 Coaching Certificate (copy)",
             "summary": "The foundations of coaching the golf swing.",
             "description": "## What you'll learn\n\n- Grip, stance and alignment\n- Coaching beginners",
-            "updatedAt": "2026-12-01T05:40:55.019Z"
+            "updatedAt": "2026-12-02T05:52:27.109Z"
           },
           "es": {
             "title": "Certificado de Coaching Nivel 1 (copy)",
             "summary": "Los fundamentos para enseñar el swing.",
             "description": "## Lo que aprenderás\n\n- Agarre, postura y alineación",
-            "updatedAt": "2026-12-01T05:40:55.019Z"
+            "updatedAt": "2026-12-02T05:52:27.109Z"
           }
         },
         "liveVersions": [],
         "modules": [
           {
-            "id": "9be9b29c-923f-4fbe-a93f-b09f285f6aac",
+            "id": "0928bfd2-30fd-4bc0-92fc-1adb9ff078b6",
             "position": 1,
             "translations": {
               "en": {
@@ -81,10 +81,11 @@ response:
             },
             "lessons": [
               {
-                "id": "5627e0a2-6a88-4219-8924-2aefadf04b5e",
+                "id": "14ac937c-91e8-43f6-af01-cacb14f11cd3",
                 "type": "document",
                 "position": 1,
                 "estimatedMinutes": 12,
+                "isPreview": false,
                 "translations": {
                   "en": {
                     "title": "Alignment checklist",
@@ -92,52 +93,53 @@ response:
                     "body": null,
                     "video": null,
                     "document": {
-                      "id": "52391449-740d-4cde-828e-eb7e80c82235",
+                      "id": "a62f4199-7e46-456d-9f9c-0c12d6003b14",
                       "kind": "document",
                       "title": "Grip checklist",
                       "originalName": "grip-checklist.pdf",
                       "mimeType": "application/pdf",
                       "sizeBytes": 2019,
-                      "url": "http://192.168.0.11:8001/api/media/52391449-740d-4cde-828e-eb7e80c82235?exp=1796118300&dl=0&sig=<signature>",
-                      "urlExpiresAt": "2026-12-01T09:45:00.000Z"
+                      "url": "http://192.168.0.11:8001/api/media/a62f4199-7e46-456d-9f9c-0c12d6003b14?exp=1796205600&dl=0&sig=<signature>",
+                      "urlExpiresAt": "2026-12-02T10:00:00.000Z"
                     },
                     "resources": [],
                     "captions": [],
-                    "updatedAt": "2026-12-01T05:40:55.019Z"
+                    "updatedAt": "2026-12-02T05:52:27.109Z"
                   }
                 }
               },
               {
-                "id": "362f3de8-8656-4e1a-9b5a-48ad8133b18c",
+                "id": "cfc3ec70-a6e4-4a28-b894-85ead1213c4e",
                 "type": "video",
                 "position": 2,
                 "estimatedMinutes": 10,
+                "isPreview": false,
                 "translations": {
                   "en": {
                     "title": "Ball position",
                     "summary": "Where the ball goes for each club.",
                     "body": null,
                     "video": {
-                      "id": "f4cef2aa-813b-4364-89fc-8bb505e74ef3",
+                      "id": "5838fc6a-78c3-4385-a3c8-a78d533172ac",
                       "kind": "video",
                       "title": "Swing intro (final cut)",
                       "originalName": "swing-intro.mp4",
                       "mimeType": "video/mp4",
                       "sizeBytes": 4108,
-                      "url": "http://192.168.0.11:8001/api/media/f4cef2aa-813b-4364-89fc-8bb505e74ef3?exp=1796118300&dl=0&sig=<signature>",
-                      "urlExpiresAt": "2026-12-01T09:45:00.000Z"
+                      "url": "http://192.168.0.11:8001/api/media/5838fc6a-78c3-4385-a3c8-a78d533172ac?exp=1796205600&dl=0&sig=<signature>",
+                      "urlExpiresAt": "2026-12-02T10:00:00.000Z"
                     },
                     "document": null,
                     "resources": [],
                     "captions": [],
-                    "updatedAt": "2026-12-01T05:40:55.019Z"
+                    "updatedAt": "2026-12-02T05:52:27.109Z"
                   }
                 }
               }
             ]
           },
           {
-            "id": "f9d65a2d-535e-46a3-9c19-b8315c1d66ba",
+            "id": "efd29ed4-f286-4a97-bf3f-ef9069ec1d2b",
             "position": 2,
             "translations": {
               "en": {
@@ -151,10 +153,11 @@ response:
             },
             "lessons": [
               {
-                "id": "4afffcab-b344-4058-84a9-9dc539b2abde",
+                "id": "69fe55a6-48e4-44bb-8c67-8424b6618ed7",
                 "type": "text",
                 "position": 1,
                 "estimatedMinutes": 5,
+                "isPreview": false,
                 "translations": {
                   "en": {
                     "title": "Grip pressure",
@@ -164,46 +167,47 @@ response:
                     "document": null,
                     "resources": [],
                     "captions": [],
-                    "updatedAt": "2026-12-01T05:40:55.019Z"
+                    "updatedAt": "2026-12-02T05:52:27.109Z"
                   }
                 }
               },
               {
-                "id": "fbd1ef3b-b7f5-41c5-a2f6-88eb53f77a18",
+                "id": "05d602da-1679-4864-81b1-8d1f5e4200b3",
                 "type": "video",
                 "position": 2,
                 "estimatedMinutes": 12,
+                "isPreview": false,
                 "translations": {
                   "en": {
                     "title": "The neutral grip",
                     "summary": "Hand placement for a square clubface.",
                     "body": null,
                     "video": {
-                      "id": "f4cef2aa-813b-4364-89fc-8bb505e74ef3",
+                      "id": "5838fc6a-78c3-4385-a3c8-a78d533172ac",
                       "kind": "video",
                       "title": "Swing intro (final cut)",
                       "originalName": "swing-intro.mp4",
                       "mimeType": "video/mp4",
                       "sizeBytes": 4108,
-                      "url": "http://192.168.0.11:8001/api/media/f4cef2aa-813b-4364-89fc-8bb505e74ef3?exp=1796118300&dl=0&sig=<signature>",
-                      "urlExpiresAt": "2026-12-01T09:45:00.000Z"
+                      "url": "http://192.168.0.11:8001/api/media/5838fc6a-78c3-4385-a3c8-a78d533172ac?exp=1796205600&dl=0&sig=<signature>",
+                      "urlExpiresAt": "2026-12-02T10:00:00.000Z"
                     },
                     "document": null,
                     "resources": [
                       {
-                        "id": "0aef8b65-c795-4a83-bf38-5e8e82e8b76b",
+                        "id": "2fc92dfc-d0a6-4838-ae0a-f20b446b13fc",
                         "title": "Grip checklist (PDF)",
                         "downloadable": true,
                         "asset": {
-                          "id": "52391449-740d-4cde-828e-eb7e80c82235",
+                          "id": "a62f4199-7e46-456d-9f9c-0c12d6003b14",
                           "kind": "document",
                           "title": "Grip checklist",
                           "originalName": "grip-checklist.pdf",
                           "mimeType": "application/pdf",
                           "sizeBytes": 2019,
-                          "url": "http://192.168.0.11:8001/api/media/52391449-740d-4cde-828e-eb7e80c82235?exp=1796118300&dl=0&sig=<signature>",
-                          "urlExpiresAt": "2026-12-01T09:45:00.000Z",
-                          "downloadUrl": "http://192.168.0.11:8001/api/media/52391449-740d-4cde-828e-eb7e80c82235?exp=1796118300&dl=1&sig=<signature>"
+                          "url": "http://192.168.0.11:8001/api/media/a62f4199-7e46-456d-9f9c-0c12d6003b14?exp=1796205600&dl=0&sig=<signature>",
+                          "urlExpiresAt": "2026-12-02T10:00:00.000Z",
+                          "downloadUrl": "http://192.168.0.11:8001/api/media/a62f4199-7e46-456d-9f9c-0c12d6003b14?exp=1796205600&dl=1&sig=<signature>"
                         }
                       }
                     ],
@@ -211,37 +215,37 @@ response:
                       {
                         "languageCode": "es",
                         "asset": {
-                          "id": "0f802a63-9bc7-4fed-8359-ede2586a5508",
+                          "id": "2a4c3e6f-e003-4d19-9fe2-04a6401dce63",
                           "kind": "caption",
                           "title": null,
                           "originalName": "swing-intro.es.vtt",
                           "mimeType": "text/vtt",
                           "sizeBytes": 44,
-                          "url": "http://192.168.0.11:8001/api/media/0f802a63-9bc7-4fed-8359-ede2586a5508?exp=1796118300&dl=0&sig=<signature>",
-                          "urlExpiresAt": "2026-12-01T09:45:00.000Z"
+                          "url": "http://192.168.0.11:8001/api/media/2a4c3e6f-e003-4d19-9fe2-04a6401dce63?exp=1796205600&dl=0&sig=<signature>",
+                          "urlExpiresAt": "2026-12-02T10:00:00.000Z"
                         }
                       }
                     ],
-                    "updatedAt": "2026-12-01T05:40:55.019Z"
+                    "updatedAt": "2026-12-02T05:52:27.109Z"
                   },
                   "es": {
                     "title": "El agarre neutral",
                     "summary": "Colocación de las manos.",
                     "body": null,
                     "video": {
-                      "id": "f4cef2aa-813b-4364-89fc-8bb505e74ef3",
+                      "id": "5838fc6a-78c3-4385-a3c8-a78d533172ac",
                       "kind": "video",
                       "title": "Swing intro (final cut)",
                       "originalName": "swing-intro.mp4",
                       "mimeType": "video/mp4",
                       "sizeBytes": 4108,
-                      "url": "http://192.168.0.11:8001/api/media/f4cef2aa-813b-4364-89fc-8bb505e74ef3?exp=1796118300&dl=0&sig=<signature>",
-                      "urlExpiresAt": "2026-12-01T09:45:00.000Z"
+                      "url": "http://192.168.0.11:8001/api/media/5838fc6a-78c3-4385-a3c8-a78d533172ac?exp=1796205600&dl=0&sig=<signature>",
+                      "urlExpiresAt": "2026-12-02T10:00:00.000Z"
                     },
                     "document": null,
                     "resources": [],
                     "captions": [],
-                    "updatedAt": "2026-12-01T05:40:55.019Z"
+                    "updatedAt": "2026-12-02T05:52:27.109Z"
                   }
                 }
               }

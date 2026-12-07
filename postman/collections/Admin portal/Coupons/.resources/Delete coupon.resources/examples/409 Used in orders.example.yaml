@@ -1,0 +1,23 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/coupons/:id"
+  method: DELETE
+  pathVariables:
+    - key: id
+      value: eb112730-857a-4837-bca7-b104e8915d49
+      description: coupon UUID
+response:
+  statusCode: 409
+  statusText: Conflict
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "code": "COUPON_USED",
+          "message": "This coupon has been used in orders. Deactivate it instead."
+        }
+      }
+order: 2000

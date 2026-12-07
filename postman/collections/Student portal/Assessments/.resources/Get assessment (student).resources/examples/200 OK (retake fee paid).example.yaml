@@ -4,10 +4,10 @@ request:
   method: GET
   pathVariables:
     - key: courseId
-      value: 1a24c351-9c2a-4635-9542-d5e76b1a6be1
+      value: 840260e2-ebc5-48bc-9cc8-7b7fd864898e
       description: course UUID
     - key: assessmentId
-      value: bfd88957-ff76-45eb-940e-dc8189615afa
+      value: 4b181cb1-87e8-4574-9863-fab5c52c3575
       description: assessment UUID
 response:
   statusCode: 200
@@ -18,7 +18,7 @@ response:
     type: json
     content: |-
       {
-        "id": "bfd88957-ff76-45eb-940e-dc8189615afa",
+        "id": "4b181cb1-87e8-4574-9863-fab5c52c3575",
         "moduleId": null,
         "title": "Putting exam",
         "instructions": null,
@@ -54,26 +54,26 @@ response:
           "grant": null
         },
         "bestResult": {
-          "attemptId": "4c37ebd3-224a-4040-a224-808188f54cec",
+          "attemptId": "5e7c293c-2ce0-45aa-a1cf-b17d6e962595",
           "scorePercent": 0,
           "passed": false
         },
         "attempts": [
           {
-            "id": "4c37ebd3-224a-4040-a224-808188f54cec",
+            "id": "5e7c293c-2ce0-45aa-a1cf-b17d6e962595",
             "attemptNumber": 1,
             "status": "graded",
             "isRetake": false,
-            "startedAt": "2026-12-01T05:40:56.095Z",
+            "startedAt": "2026-12-02T05:52:28.525Z",
             "deadlineAt": null,
-            "submittedAt": "2026-12-01T05:40:56.105Z",
+            "submittedAt": "2026-12-02T05:52:28.545Z",
             "timedOut": false,
             "result": {
               "scorePoints": 0,
               "maxPoints": 1,
               "scorePercent": 0,
               "passed": false,
-              "gradedAt": "2026-12-01T05:40:56.105Z"
+              "gradedAt": "2026-12-02T05:52:28.544Z"
             }
           }
         ]

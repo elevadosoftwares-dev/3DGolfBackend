@@ -6,7 +6,7 @@ request:
     Content-Type: application/json
   pathVariables:
     - key: id
-      value: f4cef2aa-813b-4364-89fc-8bb505e74ef3
+      value: 5838fc6a-78c3-4385-a3c8-a78d533172ac
       description: asset UUID
   body:
     type: json
@@ -29,9 +29,9 @@ response:
           "details": {
             "lessons": [
               {
-                "courseId": "55fc3c33-f210-4ad6-91c1-beb09a5341df",
+                "courseId": "3e0da271-6b71-44f4-9fc3-898809b47fbc",
                 "courseSlug": "level-1-coaching",
-                "lessonId": "401ffc88-e3f6-42c6-8d68-1cc0d4d3b0d3",
+                "lessonId": "fc162597-87b2-40a8-bacf-a858304aad64",
                 "languageCode": "en",
                 "usedAs": "video"
               }

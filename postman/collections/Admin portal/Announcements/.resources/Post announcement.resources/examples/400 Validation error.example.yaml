@@ -6,7 +6,7 @@ request:
     Content-Type: application/json
   pathVariables:
     - key: courseId
-      value: b7c37f37-643b-44c2-b264-33bc07fc70ee
+      value: ae8efbc6-6d73-45e4-ab6a-35145e58c7eb
       description: course UUID
   body:
     type: json

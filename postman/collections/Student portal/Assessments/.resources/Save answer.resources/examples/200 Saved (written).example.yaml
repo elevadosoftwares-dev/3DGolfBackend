@@ -6,10 +6,10 @@ request:
     Content-Type: application/json
   pathVariables:
     - key: id
-      value: 2b18bebe-b553-431b-9d0e-d81da8af04d4
+      value: b8ec5b3a-87b3-454d-add3-ab7dbc518b07
       description: attempt UUID
     - key: questionId
-      value: b9b528fb-bd9d-447d-a4f4-5d047806da3b
+      value: 75dd1128-d30c-4764-9048-185c9dc2169b
       description: question id from the attempt
   body:
     type: json
@@ -26,7 +26,7 @@ response:
     type: json
     content: |-
       {
-        "questionId": "b9b528fb-bd9d-447d-a4f4-5d047806da3b",
+        "questionId": "75dd1128-d30c-4764-9048-185c9dc2169b",
         "answer": {
           "optionIds": [],
           "text": "Read from behind the ball, two practice strokes, look at the hole, putt."

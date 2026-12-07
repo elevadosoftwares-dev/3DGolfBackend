@@ -130,15 +130,15 @@ async function retakeReminders(db, settings, now) {
     const e = await notify.enrolmentById(db, enrolment.id);
     const common = {
       courseTitle: e?.course_title ?? "",
-      assessmentTitle: assessment.title,
+      assessmentTitle: fmt.translated(assessment, "title"),
       assessmentLink: notify.assessmentLink(assessment.course_id, assessment.id),
     };
-    const deadlineText = result.retakeDeadline ? fmt.date(result.retakeDeadline) : "no deadline";
+    const deadlineText = result.retakeDeadline ? fmt.date(result.retakeDeadline) : fmt.phrase("noDeadline");
 
     if (result.status === "retake_available" && assessment.retake_wait_hours) {
       const opened = new Date(last.submitted_at).getTime() + assessment.retake_wait_hours * HOUR_MS;
       if (opened <= now.getTime() && now.getTime() - opened <= CATCH_UP_DAYS * DAY_MS) {
-        const left = result.attemptsAllowed === null ? "unlimited" : String(Math.max(result.attemptsAllowed - result.attemptsUsed, grant ? 1 : 0));
+        const left = result.attemptsAllowed === null ? fmt.phrase("unlimited") : String(Math.max(result.attemptsAllowed - result.attemptsUsed, grant ? 1 : 0));
         const r = await enqueue(db, {
           templateKey: "retake_available", userId, relatedType: "assessment", relatedId: assessment.id,
           dedupeKey: `retake_available:${last.id}`,

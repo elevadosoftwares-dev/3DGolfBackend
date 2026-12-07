@@ -34,30 +34,30 @@ response:
       {
         "data": [
           {
-            "id": "2b18bebe-b553-431b-9d0e-d81da8af04d4",
+            "id": "b8ec5b3a-87b3-454d-add3-ab7dbc518b07",
             "assessment": {
-              "id": "86577ec4-86f8-4ebe-9487-024adbfd4953",
+              "id": "4f8c9b30-4417-41a5-880f-04648abb11bd",
               "title": "Set-up check",
               "resultVisibility": "feedback"
             },
             "course": {
-              "id": "1a24c351-9c2a-4635-9542-d5e76b1a6be1",
+              "id": "840260e2-ebc5-48bc-9cc8-7b7fd864898e",
               "slug": "putting-fundamentals",
               "title": "Putting Fundamentals"
             },
             "student": {
-              "id": "4cd3ddcb-2a99-4dd6-a6e8-0fcdacefd3f9",
+              "id": "f4c79322-9a40-4daa-8da1-607345a0da7f",
               "email": "sam.new@example.com",
               "firstName": "Samuel",
               "lastName": "Player"
             },
-            "enrolmentId": "7d0e9572-7738-40a9-8979-9c0d624d5545",
+            "enrolmentId": "89b10d33-86b8-4a21-baf4-49673c7a6647",
             "attemptNumber": 1,
             "isRetake": false,
             "status": "pending_review",
-            "startedAt": "2026-12-01T05:40:55.690Z",
-            "deadlineAt": "2026-12-01T05:55:55.691Z",
-            "submittedAt": "2026-12-01T05:40:55.732Z",
+            "startedAt": "2026-12-02T05:52:27.871Z",
+            "deadlineAt": "2026-12-02T06:07:27.877Z",
+            "submittedAt": "2026-12-02T05:52:27.950Z",
             "timedOut": false,
             "scorePoints": null,
             "maxPoints": 11,

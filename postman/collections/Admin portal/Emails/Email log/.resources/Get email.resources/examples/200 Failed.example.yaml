@@ -4,7 +4,7 @@ request:
   method: GET
   pathVariables:
     - key: id
-      value: 15294357-0109-4783-bda9-2a521670888f
+      value: 928b0a5a-b560-43fa-b688-bbcd71c142b5
       description: email (notification) UUID
 response:
   statusCode: 200
@@ -15,10 +15,10 @@ response:
     type: json
     content: |-
       {
-        "id": "15294357-0109-4783-bda9-2a521670888f",
+        "id": "928b0a5a-b560-43fa-b688-bbcd71c142b5",
         "to": "robin.green@example.com",
         "user": {
-          "id": "d74f3eb7-be12-48f9-9bcd-bb6ce123b251",
+          "id": "4239b53e-12b1-4edd-b8d2-32924d32a5ce",
           "name": "Robin Green"
         },
         "templateKey": "course_announcement",
@@ -38,50 +38,50 @@ response:
         "sensitive": false,
         "related": {
           "type": "announcement",
-          "id": "27fd6082-6e5f-4d7f-94d0-1e8f56ec6c7f"
+          "id": "59375603-0a79-43d1-946b-aaa9c93be3d7"
         },
         "createdBy": {
-          "id": "35232450-d6e7-42e0-9ad0-430fdeb14138",
+          "id": "e521b0d4-f853-442a-8b7a-6b3cbe91e7d2",
           "name": "Casey Coach"
         },
-        "createdAt": "2026-12-01T05:40:56.731Z",
-        "updatedAt": "2026-12-01T05:40:56.856Z",
+        "createdAt": "2026-12-02T05:52:29.478Z",
+        "updatedAt": "2026-12-02T05:52:29.618Z",
         "canRetry": true,
         "canCancel": false,
-        "body": "Hi Robin,\n\nThree new drills are in module 2. Try them before Saturday's session.\n\nOpen the course: http://localhost:5173/student/courses/b7c37f37-643b-44c2-b264-33bc07fc70ee\n\nYou can turn off course updates in your account settings.",
+        "body": "Hi Robin,\n\nThree new drills are in module 2. Try them before Saturday's session.\n\nOpen the course: http://localhost:5173/student/courses/ae8efbc6-6d73-45e4-ab6a-35145e58c7eb\n\nYou can turn off course updates in your account settings.",
         "bodyHidden": false,
         "deliveries": [
           {
             "id": 36,
-            "attemptedAt": "2026-12-01T04:40:56.858Z",
+            "attemptedAt": "2026-12-02T04:52:29.620Z",
             "success": false,
             "error": "Connection timeout: 421 4.7.0 Try again later",
             "response": null
           },
           {
             "id": 37,
-            "attemptedAt": "2026-12-01T04:50:56.859Z",
+            "attemptedAt": "2026-12-02T05:02:29.621Z",
             "success": false,
             "error": "Connection timeout: 421 4.7.0 Try again later",
             "response": null
           },
           {
             "id": 38,
-            "attemptedAt": "2026-12-01T05:00:56.859Z",
+            "attemptedAt": "2026-12-02T05:12:29.621Z",
             "success": false,
             "error": "Connection timeout: 421 4.7.0 Try again later",
             "response": null
           },
           {
             "id": 39,
-            "attemptedAt": "2026-12-01T05:10:56.859Z",
+            "attemptedAt": "2026-12-02T05:22:29.621Z",
             "success": false,
             "error": "Connection timeout: 421 4.7.0 Try again later",
             "response": null
           },
           {
             "id": 40,
-            "attemptedAt": "2026-12-01T05:20:56.860Z",
+            "attemptedAt": "2026-12-02T05:32:29.622Z",
             "success": false,
             "error": "Connection timeout: 421 4.7.0 Try again later",
             "response": null

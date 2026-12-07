@@ -6,10 +6,10 @@ request:
     Content-Type: application/json
   pathVariables:
     - key: id
-      value: 55fc3c33-f210-4ad6-91c1-beb09a5341df
+      value: 3e0da271-6b71-44f4-9fc3-898809b47fbc
       description: course UUID
     - key: moduleId
-      value: 5b9e64ef-a6c1-4afc-b980-0ed74a843bb9
+      value: bebb225c-306d-4132-abea-b136a0509984
       description: module UUID
   body:
     type: json
@@ -18,7 +18,7 @@ request:
         "type": "video",
         "languageCode": "en",
         "title": "x",
-        "videoId": "52391449-740d-4cde-828e-eb7e80c82235"
+        "videoId": "a62f4199-7e46-456d-9f9c-0c12d6003b14"
       }
 response:
   statusCode: 400

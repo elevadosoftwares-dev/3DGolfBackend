@@ -1,0 +1,55 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/coupons"
+  method: GET
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "data": [
+          {
+            "id": "f01c5557-2311-498f-ba0f-3115409ee491",
+            "code": "DRIVE10",
+            "description": null,
+            "discountType": "amount",
+            "percentOff": null,
+            "amountOffMinor": 1000,
+            "currency": "GBP",
+            "courseIds": [
+              "795bea24-793d-48f5-8123-a70d1275bc17"
+            ],
+            "newCustomersOnly": false,
+            "startsAt": null,
+            "endsAt": "2030-01-01T00:00:00.000Z",
+            "maxRedemptions": null,
+            "redemptions": 0,
+            "isActive": true,
+            "createdAt": "2026-12-02T05:52:30.120Z",
+            "updatedAt": "2026-12-02T05:52:30.120Z"
+          },
+          {
+            "id": "eb112730-857a-4837-bca7-b104e8915d49",
+            "code": "WELCOME20",
+            "description": "Newsletter offer",
+            "discountType": "percent",
+            "percentOff": 20,
+            "amountOffMinor": null,
+            "currency": null,
+            "courseIds": null,
+            "newCustomersOnly": true,
+            "startsAt": null,
+            "endsAt": null,
+            "maxRedemptions": 100,
+            "redemptions": 1,
+            "isActive": true,
+            "createdAt": "2026-12-02T05:52:30.109Z",
+            "updatedAt": "2026-12-02T05:52:30.109Z"
+          }
+        ]
+      }
+order: 1000

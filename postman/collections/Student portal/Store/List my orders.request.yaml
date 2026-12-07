@@ -1,0 +1,6 @@
+$kind: http-request
+description: "The student's orders, newest first (abandoned checkouts left out), max 200. Response: `{ data: [Order] }` without `student`."
+url: "{{baseUrl}}/api/app/orders"
+method: GET
+examples: ./.resources/List my orders.resources/examples
+order: 3000

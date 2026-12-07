@@ -1,0 +1,175 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/public/catalog?language=en"
+  method: GET
+  queryParams:
+    - key: language
+      value: en
+    - key: q
+      value: ""
+      disabled: true
+    - key: currency
+      value: ""
+      disabled: true
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "data": [
+          {
+            "id": "795bea24-793d-48f5-8123-a70d1275bc17",
+            "slug": "driving-range",
+            "title": "Driving Range Essentials",
+            "summary": null,
+            "languageCode": "en",
+            "coverImage": null,
+            "accessDurationDays": 365,
+            "stats": {
+              "moduleCount": 1,
+              "lessonCount": 1,
+              "estimatedMinutes": 0,
+              "videoCount": 0,
+              "documentCount": 0,
+              "resourceCount": 0
+            },
+            "previewLessonCount": 0,
+            "certificate": null,
+            "prices": [
+              {
+                "currency": "GBP",
+                "amountMinor": 3000
+              },
+              {
+                "currency": "USD",
+                "amountMinor": 3750
+              }
+            ],
+            "publishedAt": "2026-12-02T05:52:30.082Z"
+          },
+          {
+            "id": "6b29e67c-a783-4040-9273-83c19692a549",
+            "slug": "putting-masterclass",
+            "title": "Putting Masterclass",
+            "summary": null,
+            "languageCode": "en",
+            "coverImage": null,
+            "accessDurationDays": 365,
+            "stats": {
+              "moduleCount": 1,
+              "lessonCount": 1,
+              "estimatedMinutes": 0,
+              "videoCount": 0,
+              "documentCount": 0,
+              "resourceCount": 0
+            },
+            "previewLessonCount": 1,
+            "certificate": null,
+            "prices": [
+              {
+                "currency": "GBP",
+                "amountMinor": 5000
+              },
+              {
+                "currency": "USD",
+                "amountMinor": 6250
+              }
+            ],
+            "publishedAt": "2026-12-02T05:52:30.033Z"
+          },
+          {
+            "id": "ae8efbc6-6d73-45e4-ab6a-35145e58c7eb",
+            "slug": "putting-coach",
+            "title": "Putting Coach Programme",
+            "summary": null,
+            "languageCode": "en",
+            "coverImage": null,
+            "accessDurationDays": 365,
+            "stats": {
+              "moduleCount": 1,
+              "lessonCount": 1,
+              "estimatedMinutes": 0,
+              "videoCount": 0,
+              "documentCount": 0,
+              "resourceCount": 0
+            },
+            "previewLessonCount": 0,
+            "certificate": {
+              "credentialName": "3D Golf Certified Putting Coach",
+              "validityMonths": 24
+            },
+            "prices": [],
+            "publishedAt": "2026-12-02T05:52:28.900Z"
+          },
+          {
+            "id": "840260e2-ebc5-48bc-9cc8-7b7fd864898e",
+            "slug": "putting-fundamentals",
+            "title": "Putting Fundamentals",
+            "summary": "Read greens and roll the ball on line.",
+            "languageCode": "en",
+            "coverImage": null,
+            "accessDurationDays": 180,
+            "stats": {
+              "moduleCount": 2,
+              "lessonCount": 3,
+              "estimatedMinutes": 23,
+              "videoCount": 1,
+              "documentCount": 1,
+              "resourceCount": 0
+            },
+            "previewLessonCount": 0,
+            "certificate": null,
+            "prices": [],
+            "publishedAt": "2026-12-02T05:52:27.388Z"
+          },
+          {
+            "id": "3e0da271-6b71-44f4-9fc3-898809b47fbc",
+            "slug": "level-1-coaching",
+            "title": "Level 1 Coaching Certificate",
+            "summary": "The foundations of coaching the golf swing.",
+            "languageCode": "en",
+            "coverImage": {
+              "id": "247258f3-45fa-484c-bb74-098bcbc11681",
+              "kind": "image",
+              "title": "Course cover",
+              "mimeType": "image/png",
+              "sizeBytes": 520,
+              "originalName": "cover.png",
+              "url": "http://192.168.0.11:8001/api/media/247258f3-45fa-484c-bb74-098bcbc11681?exp=1796205600&dl=0&sig=<signature>",
+              "urlExpiresAt": "2026-12-02T10:00:00.000Z"
+            },
+            "accessDurationDays": 365,
+            "stats": {
+              "moduleCount": 2,
+              "lessonCount": 4,
+              "estimatedMinutes": 35,
+              "videoCount": 2,
+              "documentCount": 1,
+              "resourceCount": 1
+            },
+            "previewLessonCount": 0,
+            "certificate": null,
+            "prices": [
+              {
+                "currency": "GBP",
+                "amountMinor": 49900
+              },
+              {
+                "currency": "USD",
+                "amountMinor": 59900
+              }
+            ],
+            "publishedAt": "2026-12-02T05:52:26.879Z"
+          }
+        ],
+        "currencies": [
+          "GBP",
+          "USD",
+          "EUR"
+        ]
+      }
+order: 1000

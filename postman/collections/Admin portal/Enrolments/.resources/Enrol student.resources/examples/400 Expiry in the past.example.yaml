@@ -8,8 +8,8 @@ request:
     type: json
     content: |-
       {
-        "userId": "41961946-17ff-4012-a367-35568a9d5d9f",
-        "courseId": "1a24c351-9c2a-4635-9542-d5e76b1a6be1",
+        "userId": "8ff918a5-541b-48ba-bc91-7e278a8ddb36",
+        "courseId": "840260e2-ebc5-48bc-9cc8-7b7fd864898e",
         "expiresAt": "2020-01-01T00:00:00Z"
       }
 response:

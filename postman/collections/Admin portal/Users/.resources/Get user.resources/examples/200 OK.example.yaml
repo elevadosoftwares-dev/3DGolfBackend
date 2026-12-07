@@ -4,7 +4,7 @@ request:
   method: GET
   pathVariables:
     - key: id
-      value: 4cd3ddcb-2a99-4dd6-a6e8-0fcdacefd3f9
+      value: f4c79322-9a40-4daa-8da1-607345a0da7f
       description: user UUID
 response:
   statusCode: 200
@@ -15,7 +15,7 @@ response:
     type: json
     content: |-
       {
-        "id": "4cd3ddcb-2a99-4dd6-a6e8-0fcdacefd3f9",
+        "id": "f4c79322-9a40-4daa-8da1-607345a0da7f",
         "email": "sam.new@example.com",
         "firstName": "Samuel",
         "lastName": "Player",
@@ -25,8 +25,8 @@ response:
         "roleLabel": "Student",
         "status": "active",
         "emailVerified": true,
-        "lastLoginAt": "2026-12-01T05:40:51.925Z",
-        "createdAt": "2026-12-01T05:40:47.867Z",
-        "updatedAt": "2026-12-01T05:40:51.925Z"
+        "lastLoginAt": "2026-12-02T05:52:23.928Z",
+        "createdAt": "2026-12-02T05:52:19.704Z",
+        "updatedAt": "2026-12-02T05:52:23.928Z"
       }
 order: 1000

@@ -21,10 +21,10 @@ response:
     content: |-
       {
         "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.<payload>.<signature>",
-        "refreshToken": "a21b0fdd-0a3b-4da9-a3e8-ce87f2419fe4.<secret>",
+        "refreshToken": "edb215fc-395d-4778-ae3c-29bbcf7f61df.<secret>",
         "expiresIn": 900,
         "user": {
-          "id": "e0a4f678-68d8-45ae-89a7-1aa78ceb10ae",
+          "id": "5a6af138-a7c8-418d-9a0f-b2f85ec593e1",
           "email": "admin@example.com",
           "firstName": "System",
           "lastName": "Admin",
@@ -35,8 +35,8 @@ response:
           "status": "active",
           "emailVerified": true,
           "lastLoginAt": null,
-          "createdAt": "2026-12-01T05:40:47.775Z",
-          "updatedAt": "2026-12-01T05:40:47.775Z"
+          "createdAt": "2026-12-02T05:52:19.624Z",
+          "updatedAt": "2026-12-02T05:52:19.624Z"
         }
       }
 order: 2000

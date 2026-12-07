@@ -6,7 +6,7 @@ request:
     Content-Type: application/json
   pathVariables:
     - key: id
-      value: b407a3a2-33c0-4a4e-93ec-7620c99daae0
+      value: 1599fb9a-43fd-42cc-b266-3225aa8273d2
       description: certificate UUID
   body:
     type: json

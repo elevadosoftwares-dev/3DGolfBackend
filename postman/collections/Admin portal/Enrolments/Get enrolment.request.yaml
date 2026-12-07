@@ -6,7 +6,7 @@ description: |-
 
   `version` is null and `modules` empty when the course has no live version.
 
-  **Enrolment fields:** `status` is `active`, `expired` or `revoked` (derived: revoked wins, then `expiresAt` in the past). `completedAt` is set the first time every lesson is complete (it stays set). `progress` = `{ completedLessons, totalLessons, percent }` measured against the published version the student is served (their language, or the fallback). `source` is `manual` (online purchase is not built yet). `payment` = `{ status: paid | free | unpaid, totalMinor, currency, lastPaidAt }` summarises the non-voided course payments (see **Payments**). `grantedBy` / `revokedBy` are `{ id, name }` or null.
+  **Enrolment fields:** `status` is `active`, `expired` or `revoked` (derived: revoked wins, then `expiresAt` in the past). `completedAt` is set the first time every lesson is complete (it stays set). `progress` = `{ completedLessons, totalLessons, percent }` measured against the published version the student is served (their language, or the fallback). `source` is `manual` (granted by staff) or `purchase` (bought online, see **Orders**). `payment` = `{ status: paid | free | unpaid, totalMinor, currency, lastPaidAt }` summarises the non-voided course payments (see **Payments**). `grantedBy` / `revokedBy` are `{ id, name }` or null.
 
   **Errors**
 

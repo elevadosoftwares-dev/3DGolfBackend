@@ -12,9 +12,12 @@ const {
   finaliseAttempt,
   closeIfOverdue,
   closeOverdueFor,
+  localiseAssessment,
 } = require("./common");
+const { userLanguage } = require("../../lib/translations");
 
-const toSummary = (a) => ({
+const toSummary = (a, lang) => toSummaryRow(localiseAssessment(a, lang));
+const toSummaryRow = (a) => ({
   id: a.id,
   moduleId: a.module_id,
   title: a.title,
@@ -63,6 +66,7 @@ const ASSESSMENT_SQL = `SELECT a.*, (SELECT COUNT(*)::int FROM assessment_questi
 async function listForCourse(userId, courseId) {
   return withTransaction(async (db) => {
     const enrolment = await requireEnrolment(db, userId, courseId);
+    const lang = await userLanguage(db, userId);
     // Published ones, plus any no longer open that the student has attempted (their history).
     const { rows } = await db.query(
       `${ASSESSMENT_SQL} WHERE a.course_id = $1 AND (a.status = 'published'
@@ -74,7 +78,7 @@ async function listForCourse(userId, courseId) {
     for (const a of rows) {
       await closeOverdueFor(db, a.id, userId);
       const { result, attempts } = await loadEligibility(db, a, userId, enrolment);
-      data.push({ ...toSummary(a), eligibility: result, attemptsCount: attempts.length, bestResult: bestResult(attempts) });
+      data.push({ ...toSummary(a, lang), eligibility: result, attemptsCount: attempts.length, bestResult: bestResult(attempts) });
     }
     return { data };
   });
@@ -94,7 +98,7 @@ async function getForStudent(userId, courseId, assessmentId) {
     const { result, attempts } = await loadEligibility(db, a, userId, enrolment);
     if (a.status !== "published" && !attempts.length) throw notFound("Assessment not found");
     return {
-      ...toSummary(a),
+      ...toSummary(a, await userLanguage(db, userId)),
       retake: {
         waitHours: a.retake_wait_hours,
         windowDays: a.retake_window_days,

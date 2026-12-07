@@ -1,0 +1,44 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/coupons"
+  method: POST
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "code": "WELCOME20",
+        "discountType": "percent",
+        "percentOff": 20,
+        "description": "Newsletter offer",
+        "newCustomersOnly": true,
+        "maxRedemptions": 100
+      }
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "id": "eb112730-857a-4837-bca7-b104e8915d49",
+        "code": "WELCOME20",
+        "description": "Newsletter offer",
+        "discountType": "percent",
+        "percentOff": 20,
+        "amountOffMinor": null,
+        "currency": null,
+        "courseIds": null,
+        "newCustomersOnly": true,
+        "startsAt": null,
+        "endsAt": null,
+        "maxRedemptions": 100,
+        "redemptions": 0,
+        "isActive": true,
+        "createdAt": "2026-12-02T05:52:30.109Z",
+        "updatedAt": "2026-12-02T05:52:30.109Z"
+      }
+order: 1000

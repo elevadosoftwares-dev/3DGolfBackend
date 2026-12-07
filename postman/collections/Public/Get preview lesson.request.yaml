@@ -1,0 +1,24 @@
+$kind: http-request
+description: |-
+  A lesson marked **Free preview** (`isPreview`, set with **Update lesson**), with signed media links, so anyone can watch it before buying. Only published lessons count.
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 404 | `NOT_FOUND` | not a free preview lesson of this course |
+url: "{{baseUrl}}/api/public/catalog/:slug/preview/:lessonId?language=en"
+method: GET
+queryParams:
+  language: en
+pathVariables:
+  - key: slug
+    value: putting-masterclass
+    description: course slug (or id)
+  - key: lessonId
+    value: "{{previewLessonId}}"
+    description: a lesson marked as free preview
+auth:
+  type: noauth
+examples: ./.resources/Get preview lesson.resources/examples
+order: 9000

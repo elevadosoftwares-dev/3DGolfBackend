@@ -1,0 +1,21 @@
+$kind: http-request
+description: |-
+  One course for its store page: description, prices and the outline, with free preview lessons marked so they can be opened with **Get preview lesson**.
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 404 | `NOT_FOUND` | no such published course |
+url: "{{baseUrl}}/api/public/catalog/:slug?language=en"
+method: GET
+queryParams:
+  language: en
+pathVariables:
+  - key: slug
+    value: putting-masterclass
+    description: course slug (or id)
+auth:
+  type: noauth
+examples: ./.resources/Get catalogue course.resources/examples
+order: 8000

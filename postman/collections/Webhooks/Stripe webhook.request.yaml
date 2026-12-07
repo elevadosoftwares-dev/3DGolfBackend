@@ -1,0 +1,31 @@
+$kind: http-request
+description: |-
+  **Called by Stripe, not by the apps.** Register `https://<API host>/api/webhooks/stripe` in the Stripe dashboard (or `stripe listen --forward-to localhost:3000/api/webhooks/stripe`) and put its signing secret in `STRIPE_WEBHOOK_SECRET`.
+
+  Events handled: `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`, `checkout.session.expired`, `charge.refunded`. Each event is processed once (ids stored in `stripe_events`).
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 400 | `INVALID_SIGNATURE` | the `Stripe-Signature` header doesn't match the raw body |
+  | 503 | `PAYMENTS_NOT_CONFIGURED` | no Stripe keys or webhook secret on the server |
+  | 500 | `WEBHOOK_FAILED` | processing failed; Stripe retries later |
+url: "{{baseUrl}}/api/webhooks/stripe"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "id": "evt_test",
+      "type": "checkout.session.completed",
+      "data": {
+        "object": {}
+      }
+    }
+auth:
+  type: noauth
+examples: ./.resources/Stripe webhook.resources/examples
+order: 1000

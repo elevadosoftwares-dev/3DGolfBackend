@@ -4,7 +4,7 @@ request:
   method: GET
   pathVariables:
     - key: number
-      value: 3DG-C4NR-EBF6
+      value: 3DG-M5AH-KGHN
       description: certificate ID as printed, e.g. `3DG-7K2M-9QXP` (any letter case)
 response:
   statusCode: 200
@@ -15,15 +15,15 @@ response:
     type: json
     content: |-
       {
-        "number": "3DG-C4NR-EBF6",
+        "number": "3DG-M5AH-KGHN",
         "status": "revoked",
         "studentName": "Robin Green",
         "credentialName": "3D Golf Certified Putting Coach",
         "courseTitle": "Putting Coach Programme",
-        "awardedAt": "2026-12-01T05:40:56.552Z",
-        "issuedAt": "2026-12-01T05:40:56.552Z",
-        "expiresAt": "2028-12-01T05:40:56.552Z",
-        "revokedAt": "2026-12-01T05:40:56.566Z",
+        "awardedAt": "2026-12-02T05:52:29.229Z",
+        "issuedAt": "2026-12-02T05:52:29.229Z",
+        "expiresAt": "2028-12-02T05:52:29.229Z",
+        "revokedAt": "2026-12-02T05:52:29.248Z",
         "replacedBy": null
       }
 order: 4000

@@ -4,7 +4,7 @@ request:
   method: POST
   pathVariables:
     - key: id
-      value: 4cd3ddcb-2a99-4dd6-a6e8-0fcdacefd3f9
+      value: f4c79322-9a40-4daa-8da1-607345a0da7f
       description: user UUID
 response:
   statusCode: 200

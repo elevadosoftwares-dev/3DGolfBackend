@@ -1,0 +1,30 @@
+$kind: http-request
+description: |-
+  Prices the cart without saving anything. Courses that can't be bought are listed in `unavailable` and a coupon problem is returned as `couponError`, so the cart page can show both.
+
+  | Field | Type | Required | Rules |
+  |---|---|---|---|
+  | `courseIds` | uuid[] | Yes | 1-20 published courses |
+  | `currency` | string | Yes | one of the supported currencies, e.g. `GBP` |
+  | `couponCode` | string | No | any case |
+  | `language` | string | No | language for course titles |
+
+  Response: `{ currency, items [{ courseId, slug, title, coverImage, unitAmountMinor, discountMinor, amountMinor }], unavailable [{ courseId, title, reason, message }], subtotalMinor, discountMinor, totalMinor, coupon { code, description } | null, couponError, taxIncluded, taxAtCheckout, paymentsEnabled, testMode }`.
+
+  `reason`: `NOT_AVAILABLE`, `NO_PRICE` (not sold in this currency), `ALREADY_ENROLLED`.
+url: "{{baseUrl}}/api/app/checkout/quote"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "courseIds": [
+        "{{courseId}}"
+      ],
+      "currency": "GBP",
+      "couponCode": "WELCOME20"
+    }
+examples: ./.resources/Price a cart.resources/examples
+order: 1000

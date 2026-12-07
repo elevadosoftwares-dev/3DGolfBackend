@@ -81,6 +81,22 @@ bankRoutes.patch(
     res.json(await banks.updateQuestion(req.user, id, questionId, req.valid.body, requestContext(req)));
   }
 );
+bankRoutes.put(
+  "/:id/questions/:questionId/translations/:lang",
+  requirePermission("assessments.manage"),
+  validate({
+    params: questionParams.extend({ lang: f.languageCode }),
+    body: z.object({
+      prompt: markdown(10000),
+      explanation: markdown(10000).nullable().optional(),
+      options: z.array(z.string().trim().max(1000)).max(20).optional(),
+    }).strict(),
+  }),
+  async (req, res) => {
+    const { id, questionId, lang } = req.valid.params;
+    res.json(await banks.saveQuestionTranslation(req.user, id, questionId, lang, req.valid.body, requestContext(req)));
+  }
+);
 bankRoutes.delete("/:id/questions/:questionId", requirePermission("assessments.manage"), validate({ params: questionParams }), async (req, res) => {
   const { id, questionId } = req.valid.params;
   await banks.deleteQuestion(req.user, id, questionId, requestContext(req));
@@ -140,6 +156,18 @@ assessmentRoutes.delete("/:id", requirePermission("assessments.manage"), validat
   await assessments.deleteAssessment(req.user, req.valid.params.id, requestContext(req));
   res.status(204).end();
 });
+assessmentRoutes.put(
+  "/:id/translations/:lang",
+  requirePermission("assessments.manage"),
+  validate({
+    params: idParam.extend({ lang: f.languageCode }),
+    body: z.object({ title: z.string().trim().max(200), instructions: markdown(20000).nullable().optional() }).strict(),
+  }),
+  async (req, res) => {
+    const { id, lang } = req.valid.params;
+    res.json(await assessments.saveTranslation(req.user, id, lang, req.valid.body, requestContext(req)));
+  }
+);
 assessmentRoutes.put(
   "/:id/questions",
   requirePermission("assessments.manage"),

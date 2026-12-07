@@ -1,0 +1,35 @@
+$kind: http-request
+description: |-
+  Refunds through Stripe: everything left, or `amountMinor`. The student gets an email. A full refund voids the order's payments; **access is kept** (revoke the enrolment if needed). Audited (`order.refund_requested`, `order.refunded`). Returns the Order. **Permission:** `payments.manage`.
+
+  | Field | Type | Required | Rules |
+  |---|---|---|---|
+  | `amountMinor` | integer | No | part of what's left; leave out for all of it |
+  | `reason` | string | No | max 500, stored with the Stripe refund |
+
+  In test mode, orders paid with a `test_…` reference are refunded without calling Stripe.
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 409 | `NOT_REFUNDABLE` | not paid online, free, or already fully refunded |
+  | 400 | `VALIDATION_ERROR` | `amountMinor` is more than what's left |
+  | 503 | `PAYMENTS_NOT_CONFIGURED` | no Stripe keys on the server |
+url: "{{baseUrl}}/api/admin/orders/:id/refund"
+method: POST
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{orderId}}"
+    description: order UUID
+body:
+  type: json
+  content: |-
+    {
+      "amountMinor": 1000,
+      "reason": "Bought the wrong course"
+    }
+examples: ./.resources/Refund order.resources/examples
+order: 3000

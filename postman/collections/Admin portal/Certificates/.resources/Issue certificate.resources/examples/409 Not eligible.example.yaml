@@ -8,7 +8,7 @@ request:
     type: json
     content: |-
       {
-        "enrolmentId": "75fbcc96-cf69-49e1-a13b-2044124194f3",
+        "enrolmentId": "d1ef9f77-02f4-4f57-9adb-94613355ada7",
         "reason": "Assessed in person"
       }
 response:
@@ -27,11 +27,11 @@ response:
             "eligibility": {
               "certificatesEnabled": true,
               "lessonsComplete": true,
-              "lessonsCompletedAt": "2026-12-01T05:40:56.413Z",
+              "lessonsCompletedAt": "2026-12-02T05:52:29.046Z",
               "accessRevoked": false,
               "requiredAssessments": [
                 {
-                  "id": "aa1a9ac3-f18d-4e43-8f03-77d8c0be7093",
+                  "id": "08b1c278-85de-4922-8b28-5c5573e8ce2e",
                   "title": "Coaching check",
                   "passed": false
                 }

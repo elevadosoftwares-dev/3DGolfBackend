@@ -1,0 +1,43 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/coupons/:id"
+  method: PATCH
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: id
+      value: a6a66259-a726-4c78-bd72-6720dfe58991
+      description: coupon UUID
+  body:
+    type: json
+    content: |-
+      {
+        "isActive": false
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "id": "a6a66259-a726-4c78-bd72-6720dfe58991",
+        "code": "SPRING5",
+        "description": null,
+        "discountType": "percent",
+        "percentOff": 5,
+        "amountOffMinor": null,
+        "currency": null,
+        "courseIds": null,
+        "newCustomersOnly": false,
+        "startsAt": null,
+        "endsAt": null,
+        "maxRedemptions": null,
+        "redemptions": 0,
+        "isActive": false,
+        "createdAt": "2026-12-02T05:52:30.132Z",
+        "updatedAt": "2026-12-02T05:52:30.136Z"
+      }
+order: 1000
