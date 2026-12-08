@@ -2,7 +2,8 @@
 const { signedMediaUrl } = require("./mediaUrls");
 
 const USER_COLUMNS = `u.id, u.email, u.first_name, u.last_name, u.phone, u.avatar_asset_id, u.status,
-  u.email_verified_at, u.last_login_at, u.created_at, u.updated_at, r.name AS role, r.label AS role_label`;
+  u.email_verified_at, u.last_login_at, u.created_at, u.updated_at, u.anonymised_at, r.name AS role, r.label AS role_label,
+  r.course_scope`;
 
 function toPublicUser(row) {
   return {
@@ -20,6 +21,10 @@ function toPublicUser(row) {
     lastLoginAt: row.last_login_at,
     createdAt: row.created_at,
     updatedAt: row.updated_at,
+    // Closed on request: personal details were replaced (see privacy.service).
+    anonymisedAt: row.anonymised_at ?? null,
+    // Staff whose role only sees assigned courses (instructors).
+    limitedToAssignedCourses: row.course_scope === 'assigned',
   };
 }
 

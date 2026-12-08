@@ -8,6 +8,9 @@ const banks = require("./banks.service");
 const assessments = require("./assessments.service");
 const attempts = require("./attempts.service");
 const student = require("./student.service");
+const { query } = require("../../config/db");
+const { notFound } = require("../../lib/errors");
+const { scopeParam, COURSE_OF, assertCourseFieldInScope } = require("../../lib/scope");
 
 const idParam = z.object({ id: f.uuid });
 const q = z.string().trim().max(100).optional();
@@ -18,6 +21,21 @@ const markdown = (max) => z.string().trim().max(max);
 // /api/admin/question-banks
 // ---------------------------------------------------------------------------
 const bankRoutes = Router();
+// Staff limited to assigned courses see banks of their courses and banks their courses'
+// assessments use.
+const BANK_IN_SCOPE = (p) => `(b.course_id = ANY(${p}::uuid[]) OR EXISTS (
+  SELECT 1 FROM assessment_questions aq JOIN questions qn ON qn.id = aq.question_id
+  JOIN assessments a ON a.id = aq.assessment_id WHERE qn.bank_id = b.id AND a.course_id = ANY(${p}::uuid[])))`;
+bankRoutes.param("id", async (req, res, next, id) => {
+  if (!req.courseIds) return next();
+  try {
+    const { rows } = await query(`SELECT ${BANK_IN_SCOPE("$2")} AS ok FROM question_banks b WHERE b.id = $1`, [id, req.courseIds]);
+    if (rows[0] && !rows[0].ok) throw notFound("Question bank not found");
+  } catch (err) {
+    if (err.code !== "22P02") throw err;
+  }
+  next();
+});
 const bankBody = z.object({
   title: z.string().trim().min(1, "Required").max(200),
   description: z.string().trim().max(1000).nullable().optional(),
@@ -38,9 +56,10 @@ bankRoutes.get(
   "/",
   requirePermission("assessments.read"),
   validate({ query: paginationSchema.extend({ q, courseId: f.uuid.optional() }) }),
-  async (req, res) => res.json(await banks.listBanks(req.valid.query))
+  async (req, res) => res.json(await banks.listBanks({ ...req.valid.query, scope: req.courseIds && { sql: BANK_IN_SCOPE, courseIds: req.courseIds } }))
 );
 bankRoutes.post("/", requirePermission("assessments.manage"), validate({ body: bankBody }), async (req, res) => {
+  assertCourseFieldInScope(req, req.valid.body.courseId);
   res.status(201).json(await banks.createBank(req.user, req.valid.body, requestContext(req)));
 });
 bankRoutes.get("/:id", requirePermission("assessments.read"), validate({ params: idParam }), async (req, res) => {
@@ -107,6 +126,7 @@ bankRoutes.delete("/:id/questions/:questionId", requirePermission("assessments.m
 // /api/admin/assessments
 // ---------------------------------------------------------------------------
 const assessmentRoutes = Router();
+assessmentRoutes.param("id", scopeParam(COURSE_OF.assessment, "Assessment not found"));
 const currencyCode = z.string().trim().toUpperCase().regex(/^[A-Z]{3}$/, "Use a 3-letter currency code");
 const settings = {
   title: z.string().trim().min(1, "Required").max(200),
@@ -135,13 +155,16 @@ assessmentRoutes.get(
   validate({
     query: paginationSchema.extend({ q, courseId: f.uuid.optional(), status: z.enum(["draft", "published", "archived"]).optional() }),
   }),
-  async (req, res) => res.json(await assessments.listAssessments(req.valid.query))
+  async (req, res) => res.json(await assessments.listAssessments({ ...req.valid.query, courseIds: req.courseIds }))
 );
 assessmentRoutes.post(
   "/",
   requirePermission("assessments.manage"),
   validate({ body: optionalSettings.extend({ courseId: f.uuid, title: settings.title }).strict() }),
-  async (req, res) => res.status(201).json(await assessments.createAssessment(req.user, req.valid.body, requestContext(req)))
+  async (req, res) => {
+    assertCourseFieldInScope(req, req.valid.body.courseId);
+    res.status(201).json(await assessments.createAssessment(req.user, req.valid.body, requestContext(req)));
+  }
 );
 assessmentRoutes.get("/:id", requirePermission("assessments.read"), validate({ params: idParam }), async (req, res) => {
   res.json(await assessments.getAssessment(req.valid.params.id));
@@ -227,6 +250,7 @@ assessmentRoutes.post(
 // /api/admin/attempts
 // ---------------------------------------------------------------------------
 const attemptRoutes = Router();
+attemptRoutes.param("id", scopeParam(COURSE_OF.attempt, "Attempt not found"));
 attemptRoutes.get(
   "/",
   requirePermission("assessments.read"),
@@ -240,7 +264,7 @@ attemptRoutes.get(
       sort: z.enum(["newest", "oldest"]).default("newest"),
     }),
   }),
-  async (req, res) => res.json(await attempts.listAttempts(req.valid.query))
+  async (req, res) => res.json(await attempts.listAttempts({ ...req.valid.query, courseIds: req.courseIds }))
 );
 attemptRoutes.get("/:id", requirePermission("assessments.read"), validate({ params: idParam }), async (req, res) => {
   res.json(await attempts.getAttempt(req.valid.params.id));

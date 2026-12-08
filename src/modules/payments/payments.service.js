@@ -6,6 +6,7 @@ const { paginated } = require("../../lib/http");
 const { badRequest, conflict, notFound } = require("../../lib/errors");
 const { toCsv } = require("../../lib/csv");
 const notify = require("../notifications/notify");
+const { scopeWhere } = require("../../lib/scope");
 
 const EXPORT_LIMIT = 10000;
 // Allow a little clock difference between the browser and the server.
@@ -74,9 +75,10 @@ const auditShape = (r) => ({
   voidReason: r.void_reason,
 });
 
-function buildFilters({ q, purpose, method, status, courseId, userId, enrolmentId, assessmentId, from, to }) {
+function buildFilters({ q, purpose, method, status, courseId, userId, enrolmentId, assessmentId, from, to, courseIds }) {
   const where = [];
   const values = [];
+  scopeWhere(courseIds, "p.course_id", where, values);
   const add = (sql, value) => {
     values.push(value);
     where.push(sql.replace("?", `$${values.length}`));
@@ -235,8 +237,8 @@ function minorToDecimal(amountMinor, currency) {
 
 const PURPOSE_LABEL = { course: "Course", retake_fee: "Retake fee" };
 
-async function exportPayments(actor, { sort, ...filters }, ctx) {
-  const { whereSql, values } = buildFilters(filters);
+async function exportPayments(actor, { sort, courseIds, ...filters }, ctx) {
+  const { whereSql, values } = buildFilters({ ...filters, courseIds });
   values.push(EXPORT_LIMIT);
   const { rows } = await query(`${SELECT_SQL} ${whereSql} ORDER BY ${ORDER_SQL[sort]}, p.id LIMIT $${values.length}`, values);
   await audit({ query }, { actor, action: "payment.exported", entityType: "payment", entityId: null, after: { filters, rows: rows.length }, ctx });

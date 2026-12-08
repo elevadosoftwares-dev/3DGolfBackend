@@ -12,6 +12,7 @@ const { signedMediaUrl } = require("../../lib/mediaUrls");
 const notify = require("../notifications/notify");
 const { renderCertificatePdf } = require("./pdf");
 const { catchUpCompletion } = require("../enrolments/completion");
+const { scopeWhere } = require("../../lib/scope");
 
 const EXPORT_LIMIT = 10000;
 const fullName = (first, last) => [first, last].filter(Boolean).join(" ");
@@ -506,9 +507,10 @@ function toCertificate(r) {
   };
 }
 
-function buildFilters({ q, courseId, userId, enrolmentId, status, issueType, override, renewal, from, to }) {
+function buildFilters({ q, courseId, userId, enrolmentId, status, issueType, override, renewal, from, to, courseIds }) {
   const where = [];
   const values = [];
+  scopeWhere(courseIds, "k.course_id", where, values);
   const add = (sql, value) => {
     values.push(value);
     where.push(sql.replaceAll("?", `$${values.length}`));

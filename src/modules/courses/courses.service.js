@@ -5,6 +5,7 @@ const { AppError, badRequest, conflict, notFound } = require("../../lib/errors")
 const { loadDraft } = require("./draft");
 const { catchUpCompletion } = require("../enrolments/completion");
 const { buildSnapshot, snapshotAssetIds, hydrateSnapshot } = require("./snapshot");
+const { scopeWhere } = require("../../lib/scope");
 const {
   assertLanguageActive,
   assertAsset,
@@ -18,9 +19,10 @@ const {
 // Listing and reading
 // ---------------------------------------------------------------------------
 
-async function listCourses({ q, status, language, sort, page, pageSize }) {
+async function listCourses({ q, status, language, sort, page, pageSize, courseIds }) {
   const where = [];
   const values = [];
+  scopeWhere(courseIds, "c.id", where, values);
   if (q) {
     values.push(`%${q.replace(/[\\%_]/g, "\\$&")}%`);
     const p = `$${values.length}`;

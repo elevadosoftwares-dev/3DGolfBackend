@@ -1,10 +1,12 @@
-// Idempotent seed: languages, roles, permissions and the first admin account.
+// Idempotent seed: languages, roles, permissions, bundled app text translations and the
+// first admin account.
 // Safe to run repeatedly. The admin is created only if SEED_ADMIN_EMAIL is set
 // and no user with that email exists yet.
 require("../src/config/env");
 const { pool, withTransaction } = require("../src/config/db");
 const { hashPassword } = require("../src/lib/password");
 const { PERMISSIONS, DEFAULT_ROLE_PERMISSIONS } = require("../src/lib/permissions");
+const { seedAppTexts } = require("../src/modules/apptexts/apptexts.service");
 
 const ROLES = [
   { name: "admin", label: "Admin", description: "Full access to the platform" },
@@ -54,6 +56,9 @@ async function main() {
         );
       }
     }
+
+    const appTexts = await seedAppTexts(db);
+    console.log(`app text translations added: ${appTexts}`);
 
     const email = process.env.SEED_ADMIN_EMAIL;
     const password = process.env.SEED_ADMIN_PASSWORD;

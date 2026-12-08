@@ -27,14 +27,14 @@ const PERMISSIONS = {
   "notifications.read": "View the email log",
   "notifications.manage": "Edit email templates and reminder settings, retry failed emails",
   "reports.read": "View reports and analytics",
-  "support.manage": "Handle support tickets",
+  "support.manage": "Handle support requests",
   "pages.manage": "Edit FAQs and policy pages",
 };
 
 // The admin role bypasses permission checks entirely; it is listed for clarity.
 const DEFAULT_ROLE_PERMISSIONS = {
   admin: Object.keys(PERMISSIONS),
-  instructor: ["courses.read", "assessments.read", "assessments.grade", "announcements.manage", "reports.read"],
+  instructor: ["courses.read", "users.read", "enrolments.read", "assessments.read", "assessments.grade", "announcements.manage", "reports.read"],
   student: [],
 };
 
@@ -184,18 +184,16 @@ const AREAS = [
   {
     key: "reports",
     label: "Reports",
-    description: "Reports and analytics (coming in a later phase).",
-    levels: [{ key: "view", label: "View only", permissions: ["reports.read"], summary: "See reports once they are available." }],
+    description: "Reports on students, enrolments, progress, revenue, assessments, retakes, certificates and staff activity, with CSV export.",
+    levels: [{ key: "view", label: "View only", permissions: ["reports.read"], summary: "See and export reports (for their assigned courses only, if the role is limited to them)." }],
     extras: [],
-    available: false,
   },
   {
     key: "support",
-    label: "Support tickets",
-    description: "Student support requests (coming in a later phase).",
-    levels: [{ key: "edit", label: "Can edit", permissions: ["support.manage"], summary: "Handle support tickets once they are available." }],
+    label: "Support requests",
+    description: "Help requests and data requests from students, and the support contact details.",
+    levels: [{ key: "edit", label: "Can handle", permissions: ["support.manage"], summary: "Read and answer requests, assign them and change their status." }],
     extras: [],
-    available: false,
   },
 ];
 

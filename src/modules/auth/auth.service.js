@@ -141,10 +141,15 @@ async function login({ email, password }, portal, ctx) {
   return { ...tokens, user: toPublicUser(user) };
 }
 
+// The token replaced in the last few seconds is still accepted (see migration 013): a page
+// reloaded mid-refresh never saved the new one. Anything older means the token was stolen.
+const REFRESH_GRACE_MS = env.REFRESH_REUSE_GRACE_SECONDS * 1000;
+
 /**
  * Exchanges a refresh token for a new access token and a new refresh token.
  * If an old (already rotated) refresh token is presented, the token has likely
- * been stolen, so the whole session is revoked.
+ * been stolen, so the whole session is revoked, except for the token replaced within
+ * the grace period, which is rotated again.
  */
 async function refresh(refreshToken, ctx) {
   const [sessionId, secret] = refreshToken.split(".");
@@ -162,7 +167,13 @@ async function refresh(refreshToken, ctx) {
     if (!session || session.revoked_at || session.expires_at <= new Date()) {
       throw unauthorized("SESSION_EXPIRED", "Your session has ended. Please log in again.");
     }
-    if (!safeEqualHex(session.refresh_token_hash, hashToken(secret))) {
+    const presented = hashToken(secret);
+    const inGrace =
+      session.previous_refresh_token_hash &&
+      session.refresh_rotated_at &&
+      Date.now() - new Date(session.refresh_rotated_at).getTime() <= REFRESH_GRACE_MS &&
+      safeEqualHex(session.previous_refresh_token_hash, presented);
+    if (!safeEqualHex(session.refresh_token_hash, presented) && !inGrace) {
       await db.query(
         "UPDATE user_sessions SET revoked_at = NOW(), revoked_reason = 'refresh_token_reuse' WHERE id = $1",
         [sessionId]
@@ -182,10 +193,14 @@ async function refresh(refreshToken, ctx) {
     }
 
     const newSecret = randomToken();
+    // A grace-period retry keeps the original "previous" token and its time, so the window
+    // can't be stretched by retrying.
     await db.query(
-      `UPDATE user_sessions SET refresh_token_hash = $2, last_used_at = NOW(), ip_address = $3, user_agent = $4
+      `UPDATE user_sessions SET refresh_token_hash = $2, last_used_at = NOW(), ip_address = $3, user_agent = $4,
+         previous_refresh_token_hash = CASE WHEN $5 THEN previous_refresh_token_hash ELSE refresh_token_hash END,
+         refresh_rotated_at = CASE WHEN $5 THEN refresh_rotated_at ELSE NOW() END
        WHERE id = $1`,
-      [sessionId, hashToken(newSecret), ctx.ip, ctx.userAgent]
+      [sessionId, hashToken(newSecret), ctx.ip, ctx.userAgent, Boolean(inGrace)]
     );
     const user = await findUserById(db, session.user_id);
     return issueTokens(user, sessionId, newSecret);

@@ -20,6 +20,8 @@ const schema = z.object({
   JWT_ACCESS_SECRET: z.string().min(32, "JWT_ACCESS_SECRET must be at least 32 characters"),
   ACCESS_TOKEN_TTL_MINUTES: z.coerce.number().int().positive().default(15),
   REFRESH_TOKEN_TTL_DAYS: z.coerce.number().int().positive().default(30),
+  // Seconds after a refresh during which the replaced refresh token still works (0 = off).
+  REFRESH_REUSE_GRACE_SECONDS: z.coerce.number().int().min(0).max(300).default(30),
   AUTH_RATE_LIMIT_MAX: z.coerce.number().int().positive().default(20), // per IP per 15 minutes
 
   CORS_ORIGINS: z.string().default("http://localhost:5173,http://localhost:5174"),

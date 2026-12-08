@@ -7,10 +7,12 @@ const { totals } = require("./engine");
 const { issueAfterPass } = require("../certificates/certificates.service");
 const notify = require("../notifications/notify");
 const { ATTEMPT_SELECT, likePattern, personName, attemptAnswers, closeIfOverdue, toAttemptSummary } = require("./common");
+const { scopeWhere } = require("../../lib/scope");
 
-function buildFilters({ q, assessmentId, userId, courseId, status }) {
+function buildFilters({ q, assessmentId, userId, courseId, status, courseIds }) {
   const where = [];
   const values = [];
+  scopeWhere(courseIds, "a.course_id", where, values);
   const add = (sql, value) => {
     values.push(value);
     where.push(sql.replace("?", `$${values.length}`));

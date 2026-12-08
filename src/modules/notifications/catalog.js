@@ -17,6 +17,11 @@ const COMMON = {
 
 const v = (label, sample) => ({ label, sample });
 const COURSE = { courseTitle: v("Course title", "Short Game Skills") };
+const TICKET = {
+  ticketNumber: v("Request number", "SUP-1042"),
+  ticketSubject: v("Request subject", "Can't open lesson 3"),
+  ticketLink: v("Link to the request", "https://learn.example.com/help/requests/…"),
+};
 const OFF_COURSE = "\n\nYou can turn off course updates in your account settings.";
 const OFF_ASSESS = "\n\nYou can turn off assessment emails in your account settings.";
 const OFF_CERT = "\n\nYou can turn off certification reminders in your account settings.";
@@ -272,9 +277,57 @@ const TEMPLATES = {
     subject: "Your certificate has expired",
     body: "Hi {{firstName}},\n\nYour certificate {{certificateNumber}} ({{credentialName}}) expired on {{expiresOn}} and is no longer shown as valid.\n\nRenew it here: {{renewalLink}}" + OFF_CERT,
   },
+
+  // ---- Support -------------------------------------------------------------
+  support_received: {
+    name: "Support request received",
+    description: "Sent to the student when they send a help request, with its number.",
+    category: "support", preference: null, optional: true, sensitive: false, required: [],
+    variables: {
+      ...TICKET,
+      responseTime: v("Usual time to answer", "2 working days"),
+    },
+    subject: "We received your request {{ticketNumber}}",
+    body: "Hi {{firstName}},\n\nThank you for contacting 3D Golf. We received your request \"{{ticketSubject}}\" ({{ticketNumber}}) and usually answer within {{responseTime}}.\n\nYou can follow it and add details here:\n{{ticketLink}}",
+  },
+  support_reply: {
+    name: "Support reply",
+    description: "Sent to the student when the team answers their request. Always sent.",
+    category: "support", preference: null, optional: false, sensitive: false, required: ["ticketLink"],
+    variables: {
+      ...TICKET,
+      replyText: v("The team's reply", "Thanks for the details. We have extended your access by 30 days."),
+      staffName: v("Who answered", "Rahul"),
+    },
+    subject: "Re: {{ticketSubject}} ({{ticketNumber}})",
+    body: "Hi {{firstName}},\n\n{{staffName}} from the 3D Golf team answered your request:\n\n{{replyText}}\n\nReply or see the whole conversation here:\n{{ticketLink}}",
+  },
+  support_resolved: {
+    name: "Support request resolved",
+    description: "Sent to the student when the team marks their request as resolved.",
+    category: "support", preference: null, optional: true, sensitive: false, required: [],
+    variables: { ...TICKET },
+    subject: "Your request {{ticketNumber}} is resolved",
+    body: "Hi {{firstName}},\n\nWe have marked your request \"{{ticketSubject}}\" ({{ticketNumber}}) as resolved. If you still need help, reply here and it opens again:\n{{ticketLink}}",
+  },
+  support_staff_alert: {
+    name: "New support message (to staff)",
+    description: "Sent to the person a request is assigned to, or to the support inbox in the support settings, when a student writes.",
+    category: "support", preference: null, optional: true, sensitive: false, required: ["ticketLink"],
+    variables: {
+      ...TICKET,
+      studentName: v("Student's name", "Sam Sand"),
+      studentEmail: v("Student's email", "sam@example.com"),
+      category: v("Request type", "Course access"),
+      messageText: v("What the student wrote", "I can't open lesson 3 on my phone."),
+      event: v("“New request” or “New reply”", "New request"),
+    },
+    subject: "{{event}}: {{ticketSubject}} ({{ticketNumber}})",
+    body: "{{event}} from {{studentName}} ({{studentEmail}})\nType: {{category}}\n\n{{messageText}}\n\nOpen it in the admin panel:\n{{ticketLink}}",
+  },
 };
 
-const CATEGORIES = ["account", "course", "payment", "assessment", "certificate"];
+const CATEGORIES = ["account", "course", "payment", "assessment", "certificate", "support"];
 
 /** All variables a template may use: the common ones plus its own. */
 const variablesOf = (key) => ({ ...COMMON, ...TEMPLATES[key].variables });

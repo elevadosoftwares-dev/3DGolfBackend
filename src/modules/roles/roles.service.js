@@ -3,9 +3,10 @@ const { getRolePermissions, clearPermissionCache, isStaffRole } = require("../..
 const { audit } = require("../../lib/audit");
 const { AREAS, IMPLIES, PERMISSIONS, withImplied } = require("../../lib/permissions");
 const { badRequest, conflict, forbidden, notFound } = require("../../lib/errors");
+const { clearScopeCache } = require("../../lib/scope");
 
 const ROLE_SQL = `
-  SELECT r.id, r.name, r.label, r.description, r.is_system, r.created_at, r.updated_at,
+  SELECT r.id, r.name, r.label, r.description, r.is_system, r.course_scope, r.created_at, r.updated_at,
     COALESCE((SELECT array_agg(rp.permission_key ORDER BY rp.permission_key)
               FROM role_permissions rp WHERE rp.role_id = r.id), '{}') AS permissions,
     (SELECT COUNT(*)::int FROM users u WHERE u.role_id = r.id) AS user_count,
@@ -28,6 +29,8 @@ function toRole(r) {
     // Students sign in to the student app; permissions only apply to the admin panel.
     portal: staff ? "admin" : "app",
     permissionsEditable: staff && !fullAccess,
+    // 'all' courses, or only 'assigned' ones (course_staff). null for students.
+    courseScope: !staff ? null : fullAccess ? "all" : r.course_scope,
     deletable: !r.is_system,
     permissions: fullAccess ? [...ORDER] : [...r.permissions].sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b)),
     userCount: r.user_count,
@@ -108,22 +111,26 @@ async function assertLabelFree(db, label, exceptName) {
   if (rows[0]) throw conflict("ROLE_EXISTS", "A role with this name already exists");
 }
 
-async function createRole(actor, { label, description, copyFrom, permissions }, ctx) {
+async function createRole(actor, { label, description, copyFrom, permissions, courseScope }, ctx) {
   const role = await withTransaction(async (db) => {
     await assertLabelFree(db, label);
     let keys = permissions ?? [];
+    let scope = courseScope;
     if (copyFrom) {
       const source = await getRole(db, copyFrom);
       if (!permissions) keys = source.permissions;
+      if (!scope && source.courseScope) scope = source.courseScope;
     }
+    scope = scope ?? "all";
+    if (scope === "all") await assertMaySeeAllCourses(actor);
     assertKnown(keys);
     keys = withImplied(keys);
     await assertMayGrant(actor, keys);
 
     const name = await uniqueKey(db, label);
     const { rows } = await db.query(
-      `INSERT INTO roles (name, label, description, is_system) VALUES ($1, $2, $3, FALSE) RETURNING id`,
-      [name, label, description || null]
+      `INSERT INTO roles (name, label, description, is_system, course_scope) VALUES ($1, $2, $3, FALSE, $4) RETURNING id`,
+      [name, label, description || null, scope]
     );
     await db.query(
       "INSERT INTO role_permissions (role_id, permission_key) SELECT $1, unnest($2::varchar[])",
@@ -135,7 +142,7 @@ async function createRole(actor, { label, description, copyFrom, permissions }, 
       action: "role.created",
       entityType: "role",
       entityId: name,
-      after: { label, description: description || null, permissions: created.permissions, copiedFrom: copyFrom ?? null },
+      after: { label, description: description || null, permissions: created.permissions, courseScope: scope, copiedFrom: copyFrom ?? null },
       ctx,
     });
     return created;
@@ -144,9 +151,23 @@ async function createRole(actor, { label, description, copyFrom, permissions }, 
   return role;
 }
 
+/** Only staff who see every course can give a role every course. */
+async function assertMaySeeAllCourses(actor) {
+  if (actor.role === "admin") return;
+  const { rows } = await query("SELECT course_scope FROM roles WHERE name = $1", [actor.role]);
+  if (rows[0]?.course_scope === "assigned") {
+    throw forbidden("COURSE_SCOPE_NOT_HELD", "You only see your assigned courses, so you can't give a role every course");
+  }
+}
+
 async function updateRole(actor, name, input, ctx) {
-  return withTransaction(async (db) => {
+  const updated = await withTransaction(async (db) => {
     const before = await getRole(db, name);
+    if (input.courseScope !== undefined && input.courseScope !== before.courseScope) {
+      if (!before.permissionsEditable) throw badRequest("ROLE_FIXED", "This role's course access can't be changed");
+      if (name === actor.role) throw forbidden("OWN_ROLE", "You can't change your own role");
+      if (input.courseScope === "all") await assertMaySeeAllCourses(actor);
+    }
     if (input.label !== undefined) await assertLabelFree(db, input.label, name);
     const sets = [];
     const values = [name];
@@ -158,6 +179,10 @@ async function updateRole(actor, name, input, ctx) {
       values.push(input.description || null);
       sets.push(`description = $${values.length}`);
     }
+    if (input.courseScope !== undefined && input.courseScope !== before.courseScope) {
+      values.push(input.courseScope);
+      sets.push(`course_scope = $${values.length}`);
+    }
     if (!sets.length) return before;
     await db.query(`UPDATE roles SET ${sets.join(", ")}, updated_at = NOW() WHERE name = $1`, values);
     const after = await getRole(db, name);
@@ -166,12 +191,14 @@ async function updateRole(actor, name, input, ctx) {
       action: "role.updated",
       entityType: "role",
       entityId: name,
-      before: { label: before.label, description: before.description },
-      after: { label: after.label, description: after.description },
+      before: { label: before.label, description: before.description, courseScope: before.courseScope },
+      after: { label: after.label, description: after.description, courseScope: after.courseScope },
       ctx,
     });
     return after;
   });
+  clearScopeCache();
+  return updated;
 }
 
 /** Replaces the permissions of a role. Implied permissions are added (edit needs view). */

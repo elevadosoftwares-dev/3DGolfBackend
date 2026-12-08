@@ -6,10 +6,15 @@ const { requestContext, paginationSchema } = require("../../lib/http");
 const f = require("../../lib/schemas");
 const courses = require("./courses.service");
 const structure = require("./structure.service");
+const staff = require("./staff.service");
+const { scopeParam } = require("../../lib/scope");
 
 // Courses, modules, lessons, translations, prices and publishing.
-// Mounted at /api/admin/courses. Instructors' access to assigned courses only comes in a later phase.
+// Mounted at /api/admin/courses. Staff limited to assigned courses (see lib/scope) only
+// reach their own courses; any other course is a 404.
 const router = Router();
+
+router.param("id", scopeParam("SELECT id AS course_id FROM courses WHERE id = $1", "Course not found"));
 
 const read = requirePermission("courses.read");
 const manage = requirePermission("courses.manage");
@@ -52,7 +57,7 @@ router.get(
       sort: z.enum(["updated", "newest", "title"]).default("updated"),
     }),
   }),
-  async (req, res) => res.json(await courses.listCourses(req.valid.query))
+  async (req, res) => res.json(await courses.listCourses({ ...req.valid.query, courseIds: req.courseIds }))
 );
 
 router.post(
@@ -68,7 +73,11 @@ router.post(
       accessDurationDays: accessDurationDays.optional(),
     }),
   }),
-  async (req, res) => res.status(201).json(await courses.createCourse(req.user, req.valid.body, ctx(req)))
+  async (req, res) => {
+    const course = await courses.createCourse(req.user, req.valid.body, ctx(req));
+    if (req.courseIds) await staff.assignCreator(course.id, req.user.id);
+    res.status(201).json(course);
+  }
 );
 
 router.get("/:id", read, validate({ params: p.id }), async (req, res) => res.json(await courses.getCourse(req.valid.params.id)));
@@ -123,8 +132,22 @@ router.put(
   async (req, res) => res.json(await courses.setPrices(req.user, req.valid.params.id, req.valid.body.prices, ctx(req)))
 );
 
-router.post("/:id/duplicate", manage, validate({ params: p.id, body: z.object({ slug }) }), async (req, res) =>
-  res.status(201).json(await courses.duplicateCourse(req.user, req.valid.params.id, req.valid.body, ctx(req)))
+router.post("/:id/duplicate", manage, validate({ params: p.id, body: z.object({ slug }) }), async (req, res) => {
+  const copy = await courses.duplicateCourse(req.user, req.valid.params.id, req.valid.body, ctx(req));
+  if (req.courseIds) await staff.assignCreator(copy.id, req.user.id);
+  res.status(201).json(copy);
+});
+
+// ---- Staff (instructors) assigned to the course -----------------------------
+router.get("/:id/staff", read, validate({ params: p.id }), async (req, res) =>
+  res.json(await staff.listCourseStaff(req.valid.params.id))
+);
+
+router.put(
+  "/:id/staff",
+  requirePermission("users.manage"),
+  validate({ params: p.id, body: z.object({ userIds: z.array(f.uuid).max(100) }) }),
+  async (req, res) => res.json(await staff.setCourseStaff(req.user, req.valid.params.id, req.valid.body.userIds, ctx(req)))
 );
 
 router.post("/:id/archive", publish, validate({ params: p.id }), async (req, res) =>

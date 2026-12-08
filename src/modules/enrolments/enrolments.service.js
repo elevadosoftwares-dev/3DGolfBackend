@@ -6,6 +6,7 @@ const { toCsv } = require("../../lib/csv");
 const { STATUS_SQL, SERVED_PROGRESS_SQL, progressSummary, progressTree, servedVersion } = require("./common");
 const { insertPayment, checkMoney } = require("../payments/payments.service");
 const notify = require("../notifications/notify");
+const { scopeWhere } = require("../../lib/scope");
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const EXPORT_LIMIT = 10000;
@@ -79,9 +80,10 @@ const auditShape = (row) => ({
   revokeReason: row.revoke_reason,
 });
 
-function buildFilters({ q, courseId, userId, status, payment }) {
+function buildFilters({ q, courseId, userId, status, payment, courseIds }) {
   const where = [];
   const values = [];
+  scopeWhere(courseIds, "e.course_id", where, values);
   if (q) {
     values.push(`%${q.replace(/[\\%_]/g, "\\$&")}%`);
     const p = `$${values.length}`;
@@ -316,8 +318,8 @@ async function restore(actor, id, { expiresAt }, ctx) {
 const fullName = (first, last) => [first, last].filter(Boolean).join(" ");
 
 /** CSV of the enrolments matching the list filters (newest first, at most 10,000 rows). */
-async function exportEnrolments(actor, { sort, ...filters }, ctx) {
-  const { whereSql, values } = buildFilters(filters);
+async function exportEnrolments(actor, { sort, courseIds, ...filters }, ctx) {
+  const { whereSql, values } = buildFilters({ ...filters, courseIds });
   values.push(EXPORT_LIMIT);
   const { rows } = await query(
     `${SELECT_SQL} ${whereSql} ORDER BY ${ORDER_SQL[sort]}, e.id LIMIT $${values.length}`,

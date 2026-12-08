@@ -6,6 +6,8 @@ const { requirePermission } = require("../../middleware/authorize");
 const { requestContext } = require("../../lib/http");
 const { audit } = require("../../lib/audit");
 const { badRequest, conflict, notFound } = require("../../lib/errors");
+const status = require("./status.service");
+const { seedAppTexts } = require("../apptexts/apptexts.service");
 
 // Platform languages. Mounted at /api/admin/languages.
 // The default language is what new users get and the usual course fallback.
@@ -27,6 +29,16 @@ async function getLanguage(db, langCode) {
 router.get("/", requirePermission("courses.read"), async (req, res) => {
   const { rows } = await query(`${SELECT} ORDER BY is_default DESC, name`);
   res.json(rows);
+});
+
+// How much of the platform is translated into each language (Languages page).
+router.get("/translation-status", requirePermission("courses.read"), async (req, res) => {
+  res.json(await status.summary());
+});
+
+// One language: progress per area and what is still missing, with links to fix it.
+router.get("/:code/translation-status", requirePermission("courses.read"), codeParam, async (req, res) => {
+  res.json(await status.detail(req.valid.params.code));
 });
 
 router.post(
@@ -53,6 +65,9 @@ router.post(
         actor: req.user, action: "language.created", entityType: "language", entityId: input.code,
         after: language, ctx: requestContext(req),
       });
+      // Student app text shipped with the code for this language (e.g. Tamil) loads at once,
+      // so nobody has to run the seed script. Existing translations are kept.
+      await seedAppTexts(db);
       return language;
     });
     res.status(201).json(created);

@@ -17,29 +17,38 @@ async function permissionsOf(user) {
 
 const num = (v) => Number(v ?? 0);
 
-async function courses() {
+/**
+ * SQL condition limiting `column` to the viewer's courses (TRUE when not limited). The ids
+ * come from course_staff (uuids from the database), so they are safe to inline.
+ */
+const inCourses = (column, courseIds) =>
+  courseIds ? `${column} = ANY('{${courseIds.join(",")}}'::uuid[])` : "TRUE";
+
+async function courses(ids) {
   const { rows } = await query(
     `SELECT COUNT(*) FILTER (WHERE status = 'published')::int AS published,
             COUNT(*) FILTER (WHERE status = 'draft')::int AS draft,
             COUNT(*) FILTER (WHERE status = 'archived')::int AS archived
-     FROM courses`
+     FROM courses WHERE ${inCourses("id", ids)}`
   );
   return rows[0];
 }
 
-async function students(days) {
+async function students(days, ids) {
   const { rows } = await query(
     `SELECT COUNT(*) FILTER (WHERE u.status = 'active')::int AS active,
             COUNT(*) FILTER (WHERE u.created_at >= NOW() - make_interval(days => $1))::int AS new,
             COUNT(*) FILTER (WHERE u.created_at >= NOW() - make_interval(days => $1 * 2)
                              AND u.created_at < NOW() - make_interval(days => $1))::int AS previous
-     FROM users u JOIN roles r ON r.id = u.role_id AND r.name = 'student'`,
+     FROM users u JOIN roles r ON r.id = u.role_id AND r.name = 'student'
+     WHERE ${ids ? `EXISTS (SELECT 1 FROM enrolments e WHERE e.user_id = u.id AND ${inCourses("e.course_id", ids)})` : "TRUE"}`,
     [days]
   );
   return rows[0];
 }
 
-async function enrolments(days, tz) {
+async function enrolments(days, tz, ids) {
+  const scoped = inCourses("e.course_id", ids);
   const [totals, series, top] = await Promise.all([
     query(
       `SELECT COUNT(*) FILTER (WHERE ${ACTIVE_ENROLMENT})::int AS active,
@@ -50,14 +59,14 @@ async function enrolments(days, tz) {
               COUNT(*) FILTER (WHERE e.completed_at >= NOW() - make_interval(days => $1 * 2)
                                AND e.completed_at < NOW() - make_interval(days => $1))::int AS previous_completed,
               COUNT(*) FILTER (WHERE ${ACTIVE_ENROLMENT} AND e.expires_at <= NOW() + INTERVAL '14 days')::int AS expiring_soon
-       FROM enrolments e`,
+       FROM enrolments e WHERE ${scoped}`,
       [days]
     ),
     query(
       `WITH days AS (${DAYS_SQL})
        SELECT to_char(days.day, 'YYYY-MM-DD') AS date,
-         (SELECT COUNT(*) FROM enrolments e WHERE (e.granted_at AT TIME ZONE $1)::date = days.day)::int AS enrolments,
-         (SELECT COUNT(*) FROM enrolments e WHERE (e.completed_at AT TIME ZONE $1)::date = days.day)::int AS completions
+         (SELECT COUNT(*) FROM enrolments e WHERE ${scoped} AND (e.granted_at AT TIME ZONE $1)::date = days.day)::int AS enrolments,
+         (SELECT COUNT(*) FROM enrolments e WHERE ${scoped} AND (e.completed_at AT TIME ZONE $1)::date = days.day)::int AS completions
        FROM days ORDER BY days.day`,
       [tz, days]
     ),
@@ -67,7 +76,7 @@ async function enrolments(days, tz) {
               COUNT(e.id)::int AS total,
               COUNT(e.id) FILTER (WHERE e.completed_at IS NOT NULL)::int AS completed
        FROM courses c LEFT JOIN enrolments e ON e.course_id = c.id AND e.revoked_at IS NULL
-       WHERE c.status <> 'draft'
+       WHERE c.status <> 'draft' AND ${inCourses("c.id", ids)}
        GROUP BY c.id
        HAVING COUNT(e.id) > 0
        ORDER BY active DESC, total DESC, title
@@ -95,7 +104,7 @@ async function enrolments(days, tz) {
   };
 }
 
-async function assessments(days) {
+async function assessments(days, ids) {
   const { rows } = await query(
     `SELECT COUNT(*) FILTER (WHERE status = 'pending_review')::int AS pending_review,
             COUNT(*) FILTER (WHERE status = 'graded' AND submitted_at >= NOW() - make_interval(days => $1))::int AS graded,
@@ -104,7 +113,8 @@ async function assessments(days) {
                              AND submitted_at < NOW() - make_interval(days => $1))::int AS previous_graded,
             COUNT(*) FILTER (WHERE status = 'graded' AND passed AND submitted_at >= NOW() - make_interval(days => $1 * 2)
                              AND submitted_at < NOW() - make_interval(days => $1))::int AS previous_passed
-     FROM assessment_attempts`,
+     FROM assessment_attempts t
+     WHERE ${ids ? `EXISTS (SELECT 1 FROM assessments a WHERE a.id = t.assessment_id AND ${inCourses("a.course_id", ids)})` : "TRUE"}`,
     [days]
   );
   const r = rows[0];
@@ -117,14 +127,14 @@ async function assessments(days) {
   };
 }
 
-async function payments(days, tz) {
+async function payments(days, tz, ids) {
   const { rows } = await query(
     `SELECT currency,
             COALESCE(SUM(amount_minor) FILTER (WHERE paid_at >= NOW() - make_interval(days => $1)), 0)::bigint AS amount,
             COUNT(*) FILTER (WHERE paid_at >= NOW() - make_interval(days => $1) AND amount_minor > 0)::int AS count,
             COALESCE(SUM(amount_minor) FILTER (WHERE paid_at >= NOW() - make_interval(days => $1 * 2)
                                                AND paid_at < NOW() - make_interval(days => $1)), 0)::bigint AS previous
-     FROM payments WHERE voided_at IS NULL AND paid_at >= NOW() - make_interval(days => $1 * 2)
+     FROM payments WHERE voided_at IS NULL AND paid_at >= NOW() - make_interval(days => $1 * 2) AND ${inCourses("course_id", ids)}
      GROUP BY currency ORDER BY amount DESC, currency`,
     [days]
   );
@@ -137,7 +147,7 @@ async function payments(days, tz) {
     const s = await query(
       `WITH days AS (${DAYS_SQL})
        SELECT to_char(days.day, 'YYYY-MM-DD') AS date,
-         COALESCE((SELECT SUM(amount_minor) FROM payments p WHERE p.voided_at IS NULL AND p.currency = $3
+         COALESCE((SELECT SUM(amount_minor) FROM payments p WHERE p.voided_at IS NULL AND p.currency = $3 AND ${inCourses("p.course_id", ids)}
                    AND (p.paid_at AT TIME ZONE $1)::date = days.day), 0)::bigint AS amount
        FROM days ORDER BY days.day`,
       [tz, days, main]
@@ -147,15 +157,16 @@ async function payments(days, tz) {
   return { totals, currency: main, series };
 }
 
-async function certificates(days) {
+async function certificates(days, ids) {
   const { rows } = await query(
     `SELECT COUNT(*) FILTER (WHERE issued_at >= NOW() - make_interval(days => $1))::int AS issued,
             COUNT(*) FILTER (WHERE issued_at >= NOW() - make_interval(days => $1 * 2)
                              AND issued_at < NOW() - make_interval(days => $1))::int AS previous,
             COUNT(*) FILTER (WHERE status = 'active' AND (expires_at IS NULL OR expires_at > NOW()))::int AS valid,
             COUNT(*) FILTER (WHERE status = 'active' AND expires_at > NOW() AND expires_at <= NOW() + INTERVAL '60 days')::int AS expiring_soon,
-            (SELECT COUNT(*) FROM certificate_renewal_requests WHERE status = 'open')::int AS renewal_requests
-     FROM certificates`,
+            (SELECT COUNT(*) FROM certificate_renewal_requests rr JOIN certificates k ON k.id = rr.certificate_id
+              WHERE rr.status = 'open' AND ${inCourses("k.course_id", ids)})::int AS renewal_requests
+     FROM certificates WHERE ${inCourses("course_id", ids)}`,
     [days]
   );
   const r = rows[0];
@@ -191,26 +202,46 @@ async function activity() {
   }));
 }
 
+/** Open support requests (Phase 8), for staff who handle them. */
+async function supportSummary(user, ids, can) {
+  if (!can.has("support.manage")) return null;
+  const scoped = ids ? inCourses("course_id", ids) : "TRUE";
+  const { rows } = await query(
+    `SELECT COUNT(*) FILTER (WHERE status = 'open')::int AS open,
+            COUNT(*) FILTER (WHERE status = 'open' AND assigned_to IS NULL)::int AS unassigned,
+            COUNT(*) FILTER (WHERE status = 'open' AND assigned_to = $1)::int AS mine,
+            COUNT(*) FILTER (WHERE status = 'open' AND last_message_at < NOW() - INTERVAL '24 hours')::int AS waiting_long
+     FROM support_tickets WHERE ${scoped}`,
+    [user.id]
+  );
+  const r = rows[0];
+  return { open: r.open, unassigned: r.unassigned, mine: r.mine, waitingOver24h: r.waiting_long };
+}
+
 /**
  * Everything the dashboard shows, limited to what the viewer may see: a section is
  * `null` when the viewer lacks its permission.
  */
-async function dashboard(user, { days, tz }) {
+async function dashboard(user, { days, tz, courseIds = null }) {
   const can = await permissionsOf(user);
+  const ids = courseIds;
   const run = (permission, fn) => (permission === true || can.has(permission) ? fn() : Promise.resolve(null));
   const [c, s, e, a, p, cert, mail, act] = await Promise.all([
-    run("courses.read", courses),
-    run(can.has("users.read") || can.has("enrolments.read"), () => students(days)),
-    run("enrolments.read", () => enrolments(days, tz)),
-    run("assessments.read", () => assessments(days)),
-    run("payments.read", () => payments(days, tz)),
-    run("certificates.read", () => certificates(days)),
+    run("courses.read", () => courses(ids)),
+    run(can.has("users.read") || can.has("enrolments.read"), () => students(days, ids)),
+    run("enrolments.read", () => enrolments(days, tz, ids)),
+    run("assessments.read", () => assessments(days, ids)),
+    run("payments.read", () => payments(days, tz, ids)),
+    run("certificates.read", () => certificates(days, ids)),
     run("notifications.read", () => emails(days)),
     run("audit.read", activity),
   ]);
   return {
     days,
     timeZone: tz,
+    // Limited to the viewer's assigned courses (instructors).
+    limitedToAssignedCourses: Boolean(ids),
+    support: await supportSummary(user, ids, can),
     generatedAt: new Date().toISOString(),
     courses: c,
     students: s,

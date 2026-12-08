@@ -7,6 +7,7 @@ const { requestContext, paginationSchema } = require("../../lib/http");
 const { sendCsv, datedFilename } = require("../../lib/csv");
 const f = require("../../lib/schemas");
 const certs = require("./certificates.service");
+const { scopeParam, COURSE_OF, assertRecordInScope } = require("../../lib/scope");
 
 const idParam = z.object({ id: f.uuid });
 const reason = z.string().trim().min(1, "Give a reason").max(500);
@@ -96,6 +97,7 @@ courseSettingsRoutes.put(
 
 // ---- Register and actions: /api/admin/certificates ------------------------
 const adminRoutes = Router();
+adminRoutes.param("id", scopeParam(COURSE_OF.certificate, "Certificate not found"));
 const dateParam = z.iso.datetime({ offset: true }).transform((s) => new Date(s));
 const filters = z.object({
   q: z.string().trim().max(100).optional(),
@@ -112,13 +114,14 @@ const filters = z.object({
 });
 
 adminRoutes.get("/", requirePermission("certificates.read"), validate({ query: paginationSchema.extend(filters.shape) }), async (req, res) => {
-  res.json(await certs.listCertificates(req.valid.query));
+  res.json(await certs.listCertificates({ ...req.valid.query, courseIds: req.courseIds }));
 });
 adminRoutes.get("/export", requirePermission("certificates.read"), validate({ query: filters }), async (req, res) => {
-  sendCsv(res, datedFilename("certificates"), await certs.exportCertificates(req.user, req.valid.query, requestContext(req)));
+  sendCsv(res, datedFilename("certificates"), await certs.exportCertificates(req.user, { ...req.valid.query, courseIds: req.courseIds }, requestContext(req)));
 });
 // Requirements and certificate history for one enrolment (before issuing by hand).
 adminRoutes.get("/eligibility", requirePermission("certificates.read"), validate({ query: z.object({ enrolmentId: f.uuid }) }), async (req, res) => {
+  await assertRecordInScope(req, COURSE_OF.enrolment, req.valid.query.enrolmentId, "Enrolment not found");
   res.json(await certs.enrolmentCertificate(req.valid.query.enrolmentId));
 });
 adminRoutes.get("/:id", requirePermission("certificates.read"), validate({ params: idParam }), async (req, res) => {
@@ -132,6 +135,7 @@ adminRoutes.post(
   requirePermission("certificates.issue"),
   validate({ body: z.object({ enrolmentId: f.uuid, reason, override: z.boolean().default(false) }) }),
   async (req, res) => {
+    await assertRecordInScope(req, COURSE_OF.enrolment, req.valid.body.enrolmentId, "Enrolment not found");
     res.status(201).json(await certs.issueManually(req.user, req.valid.body, requestContext(req)));
   }
 );

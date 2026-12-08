@@ -75,6 +75,11 @@ const PHRASES = {
     totalPaid: "Total paid",
     refunded: "Refunded",
     receiptFooter: "Thank you for learning with 3D Golf Decoded. Keep this receipt for your records. Card payments are processed by Stripe.",
+    // Support "usually answer within …" ({n} = number)
+    oneDay: "1 day",
+    days: "{n} days",
+    oneHour: "1 hour",
+    hours: "{n} hours",
   },
   ta: {
     true: "சரி",
@@ -116,6 +121,11 @@ const PHRASES = {
     totalPaid: "செலுத்திய மொத்தம்",
     refunded: "திருப்பித் தரப்பட்டது",
     receiptFooter: "3D Golf Decoded உடன் கற்றதற்கு நன்றி. இந்த ரசீதை உங்கள் பதிவுக்காக வைத்துக்கொள்ளுங்கள். அட்டைக் கட்டணங்கள் Stripe மூலம் செயலாக்கப்படுகின்றன.",
+    // Tamil adds "within" to the word itself, so the Tamil template has no separate "within".
+    oneDay: "1 நாளுக்குள்",
+    days: "{n} நாட்களுக்குள்",
+    oneHour: "1 மணி நேரத்திற்குள்",
+    hours: "{n} மணி நேரத்திற்குள்",
   },
 };
 

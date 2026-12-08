@@ -17,7 +17,7 @@ router.get(
     }),
   }),
   async (req, res) => {
-    res.json(await dashboard(req.user, req.valid.query));
+    res.json(await dashboard(req.user, { ...req.valid.query, courseIds: req.courseIds }));
   }
 );
 

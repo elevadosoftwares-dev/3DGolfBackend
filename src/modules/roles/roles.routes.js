@@ -41,6 +41,7 @@ router.post(
       description,
       copyFrom: z.string().max(50).optional(),
       permissions: permissionList.optional(),
+      courseScope: z.enum(["all", "assigned"]).optional(),
     }),
   }),
   async (req, res) => {
@@ -51,7 +52,10 @@ router.post(
 router.patch(
   "/:name",
   requirePermission("roles.manage"),
-  validate({ params: nameParam, body: z.object({ label: label.optional(), description }) }),
+  validate({
+    params: nameParam,
+    body: z.object({ label: label.optional(), description, courseScope: z.enum(["all", "assigned"]).optional() }),
+  }),
   async (req, res) => {
     res.json(await roles.updateRole(req.user, req.valid.params.name, req.valid.body, requestContext(req)));
   }

@@ -8,6 +8,7 @@ const { COURSE_TITLE_JOIN, likePattern, personName, loadEligibility, closeOverdu
 const { issueAfterPass } = require("../certificates/certificates.service");
 const notify = require("../notifications/notify");
 const { assertActiveLanguage } = require("../../lib/translations");
+const { scopeWhere } = require("../../lib/scope");
 
 const SELECT_SQL = `SELECT a.*, c.slug AS course_slug, c.status AS course_status, ct.title AS course_title,
     mt.title AS module_title,
@@ -93,9 +94,10 @@ const auditShape = (r) => ({
   retakeFee: r.retake_fee_minor ? { amountMinor: r.retake_fee_minor, currency: r.retake_fee_currency } : null,
 });
 
-function buildFilters({ q, courseId, status }) {
+function buildFilters({ q, courseId, status, courseIds }) {
   const where = [];
   const values = [];
+  scopeWhere(courseIds, "a.course_id", where, values);
   if (q) {
     values.push(likePattern(q));
     where.push(`(a.title ILIKE $${values.length} OR ct.title ILIKE $${values.length})`);

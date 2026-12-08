@@ -6,6 +6,7 @@ const { requestContext, paginationSchema } = require("../../lib/http");
 const { sendCsv, datedFilename } = require("../../lib/csv");
 const f = require("../../lib/schemas");
 const payments = require("./payments.service");
+const { scopeParam, COURSE_OF, assertRecordInScope } = require("../../lib/scope");
 
 // Manual payments. Mounted at /api/admin/payments behind authenticate.
 const router = Router();
@@ -40,12 +41,14 @@ const filters = z.object({
 });
 
 router.get("/", requirePermission("payments.read"), validate({ query: paginationSchema.extend(filters.shape) }), async (req, res) => {
-  res.json(await payments.listPayments(req.valid.query));
+  res.json(await payments.listPayments({ ...req.valid.query, courseIds: req.courseIds }));
 });
 
 router.get("/export", requirePermission("payments.read"), validate({ query: filters }), async (req, res) => {
-  sendCsv(res, datedFilename("payments"), await payments.exportPayments(req.user, req.valid.query, requestContext(req)));
+  sendCsv(res, datedFilename("payments"), await payments.exportPayments(req.user, { ...req.valid.query, courseIds: req.courseIds }, requestContext(req)));
 });
+
+router.param("id", scopeParam(COURSE_OF.payment, "Payment not found"));
 
 router.get("/:id", requirePermission("payments.read"), validate({ params: idParam }), async (req, res) => {
   res.json(await payments.getPayment(req.valid.params.id));
@@ -61,6 +64,9 @@ router.post(
     ]),
   }),
   async (req, res) => {
+    const b = req.valid.body;
+    if (b.purpose === "course") await assertRecordInScope(req, COURSE_OF.enrolment, b.enrolmentId, "Enrolment not found");
+    else await assertRecordInScope(req, COURSE_OF.assessment, b.assessmentId, "Assessment not found");
     res.status(201).json(await payments.recordPayment(req.user, req.valid.body, requestContext(req)));
   }
 );

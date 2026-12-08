@@ -11,6 +11,7 @@ const catalog = require("./catalog.service");
 const coupons = require("./coupons.service");
 const orders = require("./orders.service");
 const { renderReceiptPdf } = require("./receipt");
+const { forbidden } = require("../../lib/errors");
 
 const currency = z.string().trim().toUpperCase().regex(/^[A-Z]{3}$/, "Use a 3-letter currency code")
   .refine((c) => env.supportedCurrencies.includes(c), "This currency is not supported");
@@ -95,7 +96,15 @@ studentOrderRoutes.get("/:id/receipt", validate({ params: idParam }), async (req
 // Staff: /api/admin/orders and /api/admin/coupons
 // ---------------------------------------------------------------------------
 const dateParam = z.iso.datetime({ offset: true }).transform((s) => new Date(s));
+// Orders and coupons can cover several courses, so staff limited to assigned courses
+// (lib/scope) can't open them.
+const allCoursesOnly = (req, res, next) => {
+  if (req.courseIds) throw forbidden("FORBIDDEN", "Orders and coupons are only available to staff who can see every course");
+  next();
+};
+
 const adminOrderRoutes = Router();
+adminOrderRoutes.use(allCoursesOnly);
 
 adminOrderRoutes.get(
   "/",
@@ -149,6 +158,7 @@ const couponFields = {
 };
 
 const adminCouponRoutes = Router();
+adminCouponRoutes.use(allCoursesOnly);
 
 adminCouponRoutes.get("/", requirePermission("payments.read"), async (req, res) => {
   res.json(await coupons.listCoupons());

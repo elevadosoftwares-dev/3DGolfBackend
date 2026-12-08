@@ -1,0 +1,2842 @@
+[
+ {
+  "key": " (done)",
+  "area": "student"
+ },
+ {
+  "key": " (met)",
+  "area": "general"
+ },
+ {
+  "key": " (not met)",
+  "area": "general"
+ },
+ {
+  "key": " (not yet)",
+  "area": "student"
+ },
+ {
+  "key": " · about {minutes} minutes",
+  "area": "student"
+ },
+ {
+  "key": " · best score {scorePercent}%",
+  "area": "student"
+ },
+ {
+  "key": " · choose all that apply",
+  "area": "student"
+ },
+ {
+  "key": " · time ran out",
+  "area": "student"
+ },
+ {
+  "key": " · {duration} total",
+  "area": "store"
+ },
+ {
+  "key": " · {estimatedMinutes} min",
+  "area": "student"
+ },
+ {
+  "key": "(opens in a new tab)",
+  "area": "auth"
+ },
+ {
+  "key": "(optional)",
+  "area": "general"
+ },
+ {
+  "key": "(retake)",
+  "area": "student"
+ },
+ {
+  "key": "1 day left",
+  "area": "student"
+ },
+ {
+  "key": "1 lesson left",
+  "area": "student"
+ },
+ {
+  "key": "1 minute left",
+  "area": "student"
+ },
+ {
+  "key": "1 to pass",
+  "area": "student"
+ },
+ {
+  "key": "1 year",
+  "area": "general"
+ },
+ {
+  "key": "2 years",
+  "area": "general"
+ },
+ {
+  "key": "3 years",
+  "area": "general"
+ },
+ {
+  "key": "3D Golf Decoded",
+  "area": "general"
+ },
+ {
+  "key": "3D Golf account",
+  "area": "auth"
+ },
+ {
+  "key": "5 years",
+  "area": "general"
+ },
+ {
+  "key": "A JSON file you can open in any text editor or import into another service.",
+  "area": "account"
+ },
+ {
+  "key": "A certificate",
+  "area": "help"
+ },
+ {
+  "key": "A course or lesson",
+  "area": "help"
+ },
+ {
+  "key": "A payment or order",
+  "area": "help"
+ },
+ {
+  "key": "A retake costs {money}. Pay the 3D Golf team (for example by bank transfer); once they record your payment, you can start one retake.",
+  "area": "student"
+ },
+ {
+  "key": "A retake fee is needed. Pay 3D Golf to unlock your retake",
+  "area": "student"
+ },
+ {
+  "key": "About this course",
+  "area": "store"
+ },
+ {
+  "key": "Accept version {current}",
+  "area": "account"
+ },
+ {
+  "key": "Accepted version {version} on {day}",
+  "area": "account"
+ },
+ {
+  "key": "Access",
+  "area": "student"
+ },
+ {
+  "key": "Access does not end",
+  "area": "student"
+ },
+ {
+  "key": "Access ended {day}",
+  "area": "student"
+ },
+ {
+  "key": "Access to the course was revoked",
+  "area": "general"
+ },
+ {
+  "key": "Account and security emails (password, email changes) are always sent.",
+  "area": "account"
+ },
+ {
+  "key": "Account menu for {firstName} {lastName}",
+  "area": "general"
+ },
+ {
+  "key": "Active",
+  "area": "general"
+ },
+ {
+  "key": "Add a message",
+  "area": "help"
+ },
+ {
+  "key": "Add to cart",
+  "area": "store"
+ },
+ {
+  "key": "All done",
+  "area": "student"
+ },
+ {
+  "key": "All orders",
+  "area": "store"
+ },
+ {
+  "key": "All passed",
+  "area": "student"
+ },
+ {
+  "key": "Already have an account?",
+  "area": "auth"
+ },
+ {
+  "key": "An assessment or result",
+  "area": "help"
+ },
+ {
+  "key": "Announcements",
+  "area": "student"
+ },
+ {
+  "key": "Answers submitted",
+  "area": "student"
+ },
+ {
+  "key": "Answers to common questions and how to reach us.",
+  "area": "help"
+ },
+ {
+  "key": "Apply",
+  "area": "store"
+ },
+ {
+  "key": "Ask to renew",
+  "area": "student"
+ },
+ {
+  "key": "Ask us to correct something",
+  "area": "account"
+ },
+ {
+  "key": "Ask us to delete my account and personal data",
+  "area": "account"
+ },
+ {
+  "key": "Assessment",
+  "area": "student"
+ },
+ {
+  "key": "Assessment and retake reminders.",
+  "area": "account"
+ },
+ {
+  "key": "Assessment reminders",
+  "area": "account"
+ },
+ {
+  "key": "Assessments",
+  "area": "student"
+ },
+ {
+  "key": "Assessments in {title}",
+  "area": "student"
+ },
+ {
+  "key": "Attempt {attemptNumber}",
+  "area": "student"
+ },
+ {
+  "key": "Attempts",
+  "area": "student"
+ },
+ {
+  "key": "Automatic",
+  "area": "general"
+ },
+ {
+  "key": "Awaiting payment",
+  "area": "store"
+ },
+ {
+  "key": "Awarded",
+  "area": "certificates"
+ },
+ {
+  "key": "Awarded to",
+  "area": "certificates"
+ },
+ {
+  "key": "Awarded {day} · {text}",
+  "area": "student"
+ },
+ {
+  "key": "Back",
+  "area": "student"
+ },
+ {
+  "key": "Back to cart",
+  "area": "store"
+ },
+ {
+  "key": "Back to login",
+  "area": "auth"
+ },
+ {
+  "key": "Back to the assessment",
+  "area": "student"
+ },
+ {
+  "key": "Back to the course outline",
+  "area": "student"
+ },
+ {
+  "key": "Being marked",
+  "area": "student"
+ },
+ {
+  "key": "Breadcrumb",
+  "area": "store"
+ },
+ {
+  "key": "Browse all courses",
+  "area": "store"
+ },
+ {
+  "key": "Browse the catalogue and start with a free preview lesson.",
+  "area": "dashboard"
+ },
+ {
+  "key": "Browser on {os}",
+  "area": "general"
+ },
+ {
+  "key": "Buy now",
+  "area": "store"
+ },
+ {
+  "key": "Cancel",
+  "area": "general"
+ },
+ {
+  "key": "Can’t find an answer? Ask us about your account, courses, payments or certificates. You can also ask for a copy of your personal data or for your account to be deleted.",
+  "area": "help"
+ },
+ {
+  "key": "Caption files",
+  "area": "general"
+ },
+ {
+  "key": "Captions",
+  "area": "general"
+ },
+ {
+  "key": "Card receipt from Stripe",
+  "area": "store"
+ },
+ {
+  "key": "Cart",
+  "area": "general"
+ },
+ {
+  "key": "Cart, {count} course",
+  "area": "store"
+ },
+ {
+  "key": "Cart, {count} courses",
+  "area": "store"
+ },
+ {
+  "key": "Certificate",
+  "area": "store"
+ },
+ {
+  "key": "Certificate ID",
+  "area": "certificates"
+ },
+ {
+  "key": "Certificate and renewal notices.",
+  "area": "account"
+ },
+ {
+  "key": "Certificate on completion",
+  "area": "store"
+ },
+ {
+  "key": "Certificates",
+  "area": "general"
+ },
+ {
+  "key": "Certificates are switched off for this course",
+  "area": "general"
+ },
+ {
+  "key": "Certification courses from 3D Golf Decoded. Start with the free preview lessons.",
+  "area": "store"
+ },
+ {
+  "key": "Certification notices",
+  "area": "account"
+ },
+ {
+  "key": "Change email",
+  "area": "account"
+ },
+ {
+  "key": "Change password",
+  "area": "account"
+ },
+ {
+  "key": "Change photo",
+  "area": "account"
+ },
+ {
+  "key": "Changing your password signs out all your other devices.",
+  "area": "account"
+ },
+ {
+  "key": "Check a certificate",
+  "area": "certificates"
+ },
+ {
+  "key": "Check certificate",
+  "area": "certificates"
+ },
+ {
+  "key": "Check your email",
+  "area": "auth"
+ },
+ {
+  "key": "Check your new inbox to confirm. We sent a link to {newEmail}; your email stays {email} until you open it (valid for 24 hours).",
+  "area": "account"
+ },
+ {
+  "key": "Checking {number}…",
+  "area": "certificates"
+ },
+ {
+  "key": "Checkout",
+  "area": "store"
+ },
+ {
+  "key": "Choose a language",
+  "area": "account"
+ },
+ {
+  "key": "Choose a new password",
+  "area": "auth"
+ },
+ {
+  "key": "Choose a password to activate your {accountName}.",
+  "area": "auth"
+ },
+ {
+  "key": "Choose a time zone",
+  "area": "general"
+ },
+ {
+  "key": "Choose a topic",
+  "area": "help"
+ },
+ {
+  "key": "Choose an image of 10 MB or less.",
+  "area": "account"
+ },
+ {
+  "key": "Choose one",
+  "area": "help"
+ },
+ {
+  "key": "Choose what you need",
+  "area": "help"
+ },
+ {
+  "key": "Choose your language",
+  "area": "account"
+ },
+ {
+  "key": "Collapse all sections",
+  "area": "store"
+ },
+ {
+  "key": "Completed",
+  "area": "general"
+ },
+ {
+  "key": "Confirm new password",
+  "area": "account"
+ },
+ {
+  "key": "Confirm password",
+  "area": "auth"
+ },
+ {
+  "key": "Confirm that a 3D Golf certificate is genuine and still valid.",
+  "area": "certificates"
+ },
+ {
+  "key": "Confirm your new email",
+  "area": "auth"
+ },
+ {
+  "key": "Confirmation links are valid for 24 hours. Request the change again from My account.",
+  "area": "auth"
+ },
+ {
+  "key": "Confirming your new email address…",
+  "area": "auth"
+ },
+ {
+  "key": "Confirming your payment…",
+  "area": "store"
+ },
+ {
+  "key": "Congratulations, you earned “{credentialName}”.",
+  "area": "student"
+ },
+ {
+  "key": "Contact support",
+  "area": "help"
+ },
+ {
+  "key": "Contact support with any questions.",
+  "area": "help"
+ },
+ {
+  "key": "Continue",
+  "area": "account"
+ },
+ {
+  "key": "Continue attempt",
+  "area": "student"
+ },
+ {
+  "key": "Continue course",
+  "area": "student"
+ },
+ {
+  "key": "Continue learning",
+  "area": "dashboard"
+ },
+ {
+  "key": "Continue your 3D Golf Decoded courses and certifications.",
+  "area": "auth"
+ },
+ {
+  "key": "Conversation",
+  "area": "help"
+ },
+ {
+  "key": "Copy link",
+  "area": "certificates"
+ },
+ {
+  "key": "Copy of my personal data",
+  "area": "help"
+ },
+ {
+  "key": "Correct answer",
+  "area": "student"
+ },
+ {
+  "key": "Correct my details",
+  "area": "help"
+ },
+ {
+  "key": "Could not check the certificate",
+  "area": "certificates"
+ },
+ {
+  "key": "Could not copy the link",
+  "area": "certificates"
+ },
+ {
+  "key": "Could not load",
+  "area": "student"
+ },
+ {
+  "key": "Could not load FAQs",
+  "area": "help"
+ },
+ {
+  "key": "Could not load languages.",
+  "area": "account"
+ },
+ {
+  "key": "Could not load the assessment",
+  "area": "student"
+ },
+ {
+  "key": "Could not load the assessments. {message}",
+  "area": "student"
+ },
+ {
+  "key": "Could not load the attempt",
+  "area": "student"
+ },
+ {
+  "key": "Could not load the course",
+  "area": "student"
+ },
+ {
+  "key": "Could not load the lesson",
+  "area": "student"
+ },
+ {
+  "key": "Could not load this page",
+  "area": "help"
+ },
+ {
+  "key": "Could not load this request",
+  "area": "help"
+ },
+ {
+  "key": "Could not load your certificates",
+  "area": "certificates"
+ },
+ {
+  "key": "Could not load your courses",
+  "area": "student"
+ },
+ {
+  "key": "Could not load your dashboard",
+  "area": "dashboard"
+ },
+ {
+  "key": "Could not load your sessions",
+  "area": "account"
+ },
+ {
+  "key": "Could not reach the server.",
+  "area": "errors"
+ },
+ {
+  "key": "Could not reach the server. Check your connection and try again.",
+  "area": "general"
+ },
+ {
+  "key": "Couldn’t load the courses",
+  "area": "store"
+ },
+ {
+  "key": "Couldn’t load the preview",
+  "area": "store"
+ },
+ {
+  "key": "Couldn’t load this course",
+  "area": "store"
+ },
+ {
+  "key": "Coupon code",
+  "area": "store"
+ },
+ {
+  "key": "Course",
+  "area": "certificates"
+ },
+ {
+  "key": "Course announcements and updates.",
+  "area": "account"
+ },
+ {
+  "key": "Course content",
+  "area": "store"
+ },
+ {
+  "key": "Course deadlines, assessment dates and expiry dates are shown in this time zone.",
+  "area": "account"
+ },
+ {
+  "key": "Course outline",
+  "area": "student"
+ },
+ {
+  "key": "Course preview · {courseTitle}",
+  "area": "store"
+ },
+ {
+  "key": "Course updates",
+  "area": "account"
+ },
+ {
+  "key": "Courses",
+  "area": "store"
+ },
+ {
+  "key": "Courses and emails use this language when it is available.",
+  "area": "auth"
+ },
+ {
+  "key": "Courses and emails will use this language when it is available. You can change it any time in Settings.",
+  "area": "account"
+ },
+ {
+  "key": "Courses in your cart",
+  "area": "store"
+ },
+ {
+  "key": "Courses you buy or are given access to appear here.",
+  "area": "student"
+ },
+ {
+  "key": "Courses you buy will appear here.",
+  "area": "store"
+ },
+ {
+  "key": "Create account",
+  "area": "auth"
+ },
+ {
+  "key": "Create an account",
+  "area": "auth"
+ },
+ {
+  "key": "Create your account",
+  "area": "auth"
+ },
+ {
+  "key": "Credential",
+  "area": "certificates"
+ },
+ {
+  "key": "Currency",
+  "area": "store"
+ },
+ {
+  "key": "Current email:",
+  "area": "account"
+ },
+ {
+  "key": "Current password",
+  "area": "account"
+ },
+ {
+  "key": "Dark",
+  "area": "general"
+ },
+ {
+  "key": "Dashboard",
+  "area": "general"
+ },
+ {
+  "key": "Delete my account",
+  "area": "help"
+ },
+ {
+  "key": "Delete my account and personal data",
+  "area": "help"
+ },
+ {
+  "key": "Details",
+  "area": "dashboard"
+ },
+ {
+  "key": "Devices",
+  "area": "account"
+ },
+ {
+  "key": "Devices where you are logged in, most recently used first.",
+  "area": "account"
+ },
+ {
+  "key": "Discount",
+  "area": "store"
+ },
+ {
+  "key": "Dismiss",
+  "area": "store"
+ },
+ {
+  "key": "Download certificate (PDF)",
+  "area": "student"
+ },
+ {
+  "key": "Download my data",
+  "area": "account"
+ },
+ {
+  "key": "Download receipt",
+  "area": "store"
+ },
+ {
+  "key": "Download your certificates as PDF, share them and check their validity.",
+  "area": "certificates"
+ },
+ {
+  "key": "Email",
+  "area": "account"
+ },
+ {
+  "key": "Email address updated",
+  "area": "auth"
+ },
+ {
+  "key": "Email notifications",
+  "area": "account"
+ },
+ {
+  "key": "Email verified",
+  "area": "auth"
+ },
+ {
+  "key": "Ended",
+  "area": "student"
+ },
+ {
+  "key": "Enrol for free",
+  "area": "store"
+ },
+ {
+  "key": "Enrolled",
+  "area": "store"
+ },
+ {
+  "key": "Enrolled courses",
+  "area": "dashboard"
+ },
+ {
+  "key": "Enter a valid email address",
+  "area": "general"
+ },
+ {
+  "key": "Enter an email address",
+  "area": "general"
+ },
+ {
+  "key": "Enter your current password",
+  "area": "account"
+ },
+ {
+  "key": "Enter your email and we'll send you a link to choose a new password.",
+  "area": "auth"
+ },
+ {
+  "key": "Enter your password",
+  "area": "auth"
+ },
+ {
+  "key": "Error 404",
+  "area": "errors"
+ },
+ {
+  "key": "Expand all sections",
+  "area": "store"
+ },
+ {
+  "key": "Expired",
+  "area": "general"
+ },
+ {
+  "key": "Expired certificate",
+  "area": "certificates"
+ },
+ {
+  "key": "Expires",
+  "area": "certificates"
+ },
+ {
+  "key": "Expiring soonest",
+  "area": "general"
+ },
+ {
+  "key": "Explanation",
+  "area": "student"
+ },
+ {
+  "key": "Explore courses",
+  "area": "general"
+ },
+ {
+  "key": "Facebook",
+  "area": "certificates"
+ },
+ {
+  "key": "Failed",
+  "area": "store"
+ },
+ {
+  "key": "Find a course to start learning.",
+  "area": "store"
+ },
+ {
+  "key": "Finish a course and pass its required assessments to earn a certificate. Each course page shows what is still needed.",
+  "area": "certificates"
+ },
+ {
+  "key": "Finish every lesson",
+  "area": "student"
+ },
+ {
+  "key": "First name",
+  "area": "account"
+ },
+ {
+  "key": "Forgot your password?",
+  "area": "auth"
+ },
+ {
+  "key": "Free",
+  "area": "store"
+ },
+ {
+  "key": "Free preview",
+  "area": "store"
+ },
+ {
+  "key": "Free sample lessons",
+  "area": "store"
+ },
+ {
+  "key": "Frequently asked questions",
+  "area": "help"
+ },
+ {
+  "key": "Get a copy of everything we store about you: your profile, settings, courses, progress, results, certificates, payments and messages.",
+  "area": "account"
+ },
+ {
+  "key": "Go to cart",
+  "area": "store"
+ },
+ {
+  "key": "Go to course",
+  "area": "store"
+ },
+ {
+  "key": "Go to login",
+  "area": "auth"
+ },
+ {
+  "key": "Go to my account",
+  "area": "auth"
+ },
+ {
+  "key": "Go to the dashboard",
+  "area": "errors"
+ },
+ {
+  "key": "Go to {title}",
+  "area": "store"
+ },
+ {
+  "key": "Has not finished every lesson",
+  "area": "general"
+ },
+ {
+  "key": "Has not passed every required assessment",
+  "area": "general"
+ },
+ {
+  "key": "Hello,",
+  "area": "help"
+ },
+ {
+  "key": "Help & support",
+  "area": "general"
+ },
+ {
+  "key": "Help with my 3D Golf account",
+  "area": "help"
+ },
+ {
+  "key": "Hide password",
+  "area": "general"
+ },
+ {
+  "key": "Home",
+  "area": "help"
+ },
+ {
+  "key": "I accept the {terms} and the {privacy}",
+  "area": "auth"
+ },
+ {
+  "key": "I earned the {credentialName} from 3D Golf Decoded (certificate {number}).",
+  "area": "certificates"
+ },
+ {
+  "key": "IP",
+  "area": "account"
+ },
+ {
+  "key": "If you need help, send us a request and we’ll reply by email.",
+  "area": "help"
+ },
+ {
+  "key": "Image",
+  "area": "general"
+ },
+ {
+  "key": "Images",
+  "area": "general"
+ },
+ {
+  "key": "In progress",
+  "area": "student"
+ },
+ {
+  "key": "Include anything that helps: what you did, what happened, and any error message.",
+  "area": "help"
+ },
+ {
+  "key": "Include at least one letter",
+  "area": "general"
+ },
+ {
+  "key": "Include at least one number",
+  "area": "general"
+ },
+ {
+  "key": "Incorrect email or password",
+  "area": "auth"
+ },
+ {
+  "key": "Instructions",
+  "area": "student"
+ },
+ {
+  "key": "Invitations are valid for 7 days. Ask 3D Golf to resend your invitation.",
+  "area": "auth"
+ },
+ {
+  "key": "Issued",
+  "area": "student"
+ },
+ {
+  "key": "Issued by staff",
+  "area": "general"
+ },
+ {
+  "key": "Keep shopping",
+  "area": "store"
+ },
+ {
+  "key": "Language",
+  "area": "account"
+ },
+ {
+  "key": "Language saved",
+  "area": "account"
+ },
+ {
+  "key": "Language, time zone, captions and email notifications.",
+  "area": "account"
+ },
+ {
+  "key": "Language: {language}. Change language",
+  "area": "general"
+ },
+ {
+  "key": "Last active {relative} ({date}) · Signed in {signedIn}",
+  "area": "account"
+ },
+ {
+  "key": "Last name",
+  "area": "account"
+ },
+ {
+  "key": "Last updated",
+  "area": "store"
+ },
+ {
+  "key": "Last updated {date}",
+  "area": "help"
+ },
+ {
+  "key": "Learning",
+  "area": "account"
+ },
+ {
+  "key": "Leave (answers are saved)",
+  "area": "student"
+ },
+ {
+  "key": "Leave empty to remove your phone number.",
+  "area": "account"
+ },
+ {
+  "key": "Less than a minute left. Answers you’ve made are saved and will be submitted.",
+  "area": "student"
+ },
+ {
+  "key": "Lesson complete",
+  "area": "student"
+ },
+ {
+  "key": "Lessons",
+  "area": "student"
+ },
+ {
+  "key": "Lifetime access",
+  "area": "store"
+ },
+ {
+  "key": "Light",
+  "area": "general"
+ },
+ {
+  "key": "Link copied",
+  "area": "certificates"
+ },
+ {
+  "key": "LinkedIn",
+  "area": "certificates"
+ },
+ {
+  "key": "Loading",
+  "area": "certificates"
+ },
+ {
+  "key": "Loading assessment",
+  "area": "student"
+ },
+ {
+  "key": "Loading attempt",
+  "area": "student"
+ },
+ {
+  "key": "Loading course",
+  "area": "student"
+ },
+ {
+  "key": "Loading courses",
+  "area": "store"
+ },
+ {
+  "key": "Loading lesson",
+  "area": "student"
+ },
+ {
+  "key": "Loading sessions",
+  "area": "account"
+ },
+ {
+  "key": "Loading your dashboard",
+  "area": "dashboard"
+ },
+ {
+  "key": "Loading…",
+  "area": "account"
+ },
+ {
+  "key": "Locked",
+  "area": "dashboard"
+ },
+ {
+  "key": "Log in",
+  "area": "auth"
+ },
+ {
+  "key": "Log in to check out",
+  "area": "store"
+ },
+ {
+  "key": "Log out",
+  "area": "general"
+ },
+ {
+  "key": "Logging out…",
+  "area": "general"
+ },
+ {
+  "key": "MP4, MOV or WebM",
+  "area": "general"
+ },
+ {
+  "key": "Main",
+  "area": "general"
+ },
+ {
+  "key": "Main menu and account",
+  "area": "general"
+ },
+ {
+  "key": "Mark as complete",
+  "area": "student"
+ },
+ {
+  "key": "Mark the lesson as complete when you’ve finished it.",
+  "area": "student"
+ },
+ {
+  "key": "Mark this request as resolved?",
+  "area": "help"
+ },
+ {
+  "key": "Marked",
+  "area": "student"
+ },
+ {
+  "key": "Marker’s comment",
+  "area": "student"
+ },
+ {
+  "key": "Message",
+  "area": "help"
+ },
+ {
+  "key": "Message sent",
+  "area": "help"
+ },
+ {
+  "key": "My account or login",
+  "area": "help"
+ },
+ {
+  "key": "My certificates",
+  "area": "certificates"
+ },
+ {
+  "key": "My courses",
+  "area": "general"
+ },
+ {
+  "key": "My help requests",
+  "area": "help"
+ },
+ {
+  "key": "My personal data",
+  "area": "help"
+ },
+ {
+  "key": "My problem is solved",
+  "area": "help"
+ },
+ {
+  "key": "Navigation",
+  "area": "general"
+ },
+ {
+  "key": "Never expires",
+  "area": "general"
+ },
+ {
+  "key": "New courses will appear here.",
+  "area": "store"
+ },
+ {
+  "key": "New email",
+  "area": "account"
+ },
+ {
+  "key": "New here? {link}. Your cart is kept.",
+  "area": "store"
+ },
+ {
+  "key": "New password",
+  "area": "account"
+ },
+ {
+  "key": "New reply",
+  "area": "help"
+ },
+ {
+  "key": "New request",
+  "area": "help"
+ },
+ {
+  "key": "New to 3D Golf?",
+  "area": "auth"
+ },
+ {
+  "key": "Newest first",
+  "area": "general"
+ },
+ {
+  "key": "News and offers",
+  "area": "account"
+ },
+ {
+  "key": "Next",
+  "area": "student"
+ },
+ {
+  "key": "No FAQs yet",
+  "area": "help"
+ },
+ {
+  "key": "No active sessions",
+  "area": "account"
+ },
+ {
+  "key": "No answer",
+  "area": "student"
+ },
+ {
+  "key": "No assessments yet",
+  "area": "student"
+ },
+ {
+  "key": "No attempt limit",
+  "area": "student"
+ },
+ {
+  "key": "No attempts left. Contact 3D Golf for help",
+  "area": "student"
+ },
+ {
+  "key": "No certificate found",
+  "area": "certificates"
+ },
+ {
+  "key": "No certificate has this ID. Check it and try again.",
+  "area": "certificates"
+ },
+ {
+  "key": "No certificates yet",
+  "area": "certificates"
+ },
+ {
+  "key": "No changes to save",
+  "area": "account"
+ },
+ {
+  "key": "No courses yet",
+  "area": "store"
+ },
+ {
+  "key": "No expiry",
+  "area": "student"
+ },
+ {
+  "key": "No expiry date",
+  "area": "certificates"
+ },
+ {
+  "key": "No open requests",
+  "area": "help"
+ },
+ {
+  "key": "No orders yet",
+  "area": "store"
+ },
+ {
+  "key": "No overrides",
+  "area": "general"
+ },
+ {
+  "key": "No resolved requests",
+  "area": "help"
+ },
+ {
+  "key": "No time zone found.",
+  "area": "general"
+ },
+ {
+  "key": "None",
+  "area": "student"
+ },
+ {
+  "key": "None required",
+  "area": "student"
+ },
+ {
+  "key": "Not about one course",
+  "area": "help"
+ },
+ {
+  "key": "Not accepted yet.",
+  "area": "account"
+ },
+ {
+  "key": "Not answered",
+  "area": "student"
+ },
+ {
+  "key": "Not now",
+  "area": "account"
+ },
+ {
+  "key": "Not open at the moment",
+  "area": "student"
+ },
+ {
+  "key": "Not passed",
+  "area": "student"
+ },
+ {
+  "key": "Not passed this time",
+  "area": "student"
+ },
+ {
+  "key": "Not saved: {message}",
+  "area": "student"
+ },
+ {
+  "key": "Not sold in {currency}",
+  "area": "store"
+ },
+ {
+  "key": "Not started",
+  "area": "student"
+ },
+ {
+  "key": "Nothing was charged.",
+  "area": "store"
+ },
+ {
+  "key": "Occasional emails about new courses and promotions. Course and account emails are set in Preferences.",
+  "area": "account"
+ },
+ {
+  "key": "Oldest first",
+  "area": "general"
+ },
+ {
+  "key": "Online payments aren’t available right now.",
+  "area": "store"
+ },
+ {
+  "key": "Open",
+  "area": "help"
+ },
+ {
+  "key": "Open course",
+  "area": "student"
+ },
+ {
+  "key": "Open it in a new tab",
+  "area": "student"
+ },
+ {
+  "key": "Open navigation",
+  "area": "general"
+ },
+ {
+  "key": "Open the PDF",
+  "area": "store"
+ },
+ {
+  "key": "Opens when you finish the lessons",
+  "area": "student"
+ },
+ {
+  "key": "Optional",
+  "area": "student"
+ },
+ {
+  "key": "Or reach us directly:",
+  "area": "help"
+ },
+ {
+  "key": "Order not found",
+  "area": "store"
+ },
+ {
+  "key": "Order summary",
+  "area": "store"
+ },
+ {
+  "key": "Order {number}",
+  "area": "store"
+ },
+ {
+  "key": "Order {number} is complete. A confirmation email is on its way.",
+  "area": "store"
+ },
+ {
+  "key": "Orders",
+  "area": "general"
+ },
+ {
+  "key": "Overrides only",
+  "area": "general"
+ },
+ {
+  "key": "PDF",
+  "area": "general"
+ },
+ {
+  "key": "PDFs",
+  "area": "general"
+ },
+ {
+  "key": "PNG, JPEG or WebP",
+  "area": "general"
+ },
+ {
+  "key": "PNG, JPEG or WebP, up to 10 MB.",
+  "area": "account"
+ },
+ {
+  "key": "Page not found",
+  "area": "errors"
+ },
+ {
+  "key": "Paid",
+  "area": "store"
+ },
+ {
+  "key": "Partly refunded",
+  "area": "store"
+ },
+ {
+  "key": "Pass mark",
+  "area": "student"
+ },
+ {
+  "key": "Pass mark {passingScore}%",
+  "area": "student"
+ },
+ {
+  "key": "Pass “{title}”",
+  "area": "student"
+ },
+ {
+  "key": "Passed",
+  "area": "student"
+ },
+ {
+  "key": "Password",
+  "area": "auth"
+ },
+ {
+  "key": "Password rules",
+  "area": "general"
+ },
+ {
+  "key": "Passwords do not match",
+  "area": "account"
+ },
+ {
+  "key": "Payment cancelled",
+  "area": "store"
+ },
+ {
+  "key": "Payments are processed securely by Stripe. We never see your card details.",
+  "area": "store"
+ },
+ {
+  "key": "Phone",
+  "area": "account"
+ },
+ {
+  "key": "Pick up where you left off and track your certification progress.",
+  "area": "dashboard"
+ },
+ {
+  "key": "Placed",
+  "area": "store"
+ },
+ {
+  "key": "Please verify your email address first. We sent a link to {email} when you registered.",
+  "area": "auth"
+ },
+ {
+  "key": "Policies",
+  "area": "help"
+ },
+ {
+  "key": "Preferences",
+  "area": "account"
+ },
+ {
+  "key": "Preferences saved",
+  "area": "account"
+ },
+ {
+  "key": "Preferred language",
+  "area": "auth"
+ },
+ {
+  "key": "Preview",
+  "area": "store"
+ },
+ {
+  "key": "Preview this course",
+  "area": "store"
+ },
+ {
+  "key": "Preview {title}",
+  "area": "store"
+ },
+ {
+  "key": "Previous",
+  "area": "student"
+ },
+ {
+  "key": "Printed at the bottom of the certificate, e.g. 3DG-7K2M-QX9P.",
+  "area": "certificates"
+ },
+ {
+  "key": "Privacy",
+  "area": "account"
+ },
+ {
+  "key": "Privacy policy",
+  "area": "account"
+ },
+ {
+  "key": "Processing",
+  "area": "store"
+ },
+ {
+  "key": "Profile",
+  "area": "account"
+ },
+ {
+  "key": "Profile & settings",
+  "area": "general"
+ },
+ {
+  "key": "Profile photo removed",
+  "area": "account"
+ },
+ {
+  "key": "Profile photo updated",
+  "area": "account"
+ },
+ {
+  "key": "Profile updated",
+  "area": "account"
+ },
+ {
+  "key": "Public verification page",
+  "area": "student"
+ },
+ {
+  "key": "Question",
+  "area": "student"
+ },
+ {
+  "key": "Questions",
+  "area": "student"
+ },
+ {
+  "key": "Questions you sent to the support team and our replies.",
+  "area": "help"
+ },
+ {
+  "key": "Ready to start",
+  "area": "student"
+ },
+ {
+  "key": "Refund policy",
+  "area": "help"
+ },
+ {
+  "key": "Refunded",
+  "area": "store"
+ },
+ {
+  "key": "Register to start your 3D Golf Decoded certification.",
+  "area": "auth"
+ },
+ {
+  "key": "Reissue",
+  "area": "general"
+ },
+ {
+  "key": "Remove",
+  "area": "account"
+ },
+ {
+  "key": "Remove coupon {code}",
+  "area": "store"
+ },
+ {
+  "key": "Remove them",
+  "area": "store"
+ },
+ {
+  "key": "Remove them to continue.",
+  "area": "store"
+ },
+ {
+  "key": "Renewal requested",
+  "area": "general"
+ },
+ {
+  "key": "Replaced",
+  "area": "general"
+ },
+ {
+  "key": "Replaced by",
+  "area": "certificates"
+ },
+ {
+  "key": "Replaced certificate",
+  "area": "certificates"
+ },
+ {
+  "key": "Request a new reset link",
+  "area": "auth"
+ },
+ {
+  "key": "Request opened again",
+  "area": "help"
+ },
+ {
+  "key": "Request sent. We’ll email you when we reply.",
+  "area": "help"
+ },
+ {
+  "key": "Request the email change again from My account.",
+  "area": "auth"
+ },
+ {
+  "key": "Required",
+  "area": "student"
+ },
+ {
+  "key": "Reset links are valid for 1 hour and can be used once.",
+  "area": "auth"
+ },
+ {
+  "key": "Resolved",
+  "area": "help"
+ },
+ {
+  "key": "Resources",
+  "area": "student"
+ },
+ {
+  "key": "Restoring your session…",
+  "area": "general"
+ },
+ {
+  "key": "Result not released yet",
+  "area": "student"
+ },
+ {
+  "key": "Resume where you left off",
+  "area": "dashboard"
+ },
+ {
+  "key": "Retake",
+  "area": "student"
+ },
+ {
+  "key": "Review from the start",
+  "area": "student"
+ },
+ {
+  "key": "Revoked",
+  "area": "general"
+ },
+ {
+  "key": "Revoked certificate",
+  "area": "certificates"
+ },
+ {
+  "key": "Save preferences",
+  "area": "account"
+ },
+ {
+  "key": "Save profile",
+  "area": "account"
+ },
+ {
+  "key": "Saved",
+  "area": "account"
+ },
+ {
+  "key": "Saving…",
+  "area": "student"
+ },
+ {
+  "key": "Scores are shown as percentages of the points available.",
+  "area": "student"
+ },
+ {
+  "key": "Search courses",
+  "area": "store"
+ },
+ {
+  "key": "Search time zones",
+  "area": "general"
+ },
+ {
+  "key": "Search time zones…",
+  "area": "general"
+ },
+ {
+  "key": "Security",
+  "area": "account"
+ },
+ {
+  "key": "See all",
+  "area": "help"
+ },
+ {
+  "key": "Send",
+  "area": "help"
+ },
+ {
+  "key": "Send a new verification link",
+  "area": "auth"
+ },
+ {
+  "key": "Send confirmation link",
+  "area": "account"
+ },
+ {
+  "key": "Send link",
+  "area": "auth"
+ },
+ {
+  "key": "Send me a copy of my data",
+  "area": "help"
+ },
+ {
+  "key": "Send me a new link",
+  "area": "auth"
+ },
+ {
+  "key": "Send me news and offers from 3D Golf (optional)",
+  "area": "auth"
+ },
+ {
+  "key": "Send request",
+  "area": "help"
+ },
+ {
+  "key": "Send reset link",
+  "area": "auth"
+ },
+ {
+  "key": "Send the link again",
+  "area": "auth"
+ },
+ {
+  "key": "Send us a message",
+  "area": "help"
+ },
+ {
+  "key": "Sending…",
+  "area": "auth"
+ },
+ {
+  "key": "Sessions",
+  "area": "account"
+ },
+ {
+  "key": "Set password",
+  "area": "auth"
+ },
+ {
+  "key": "Set up your account",
+  "area": "auth"
+ },
+ {
+  "key": "Settings",
+  "area": "general"
+ },
+ {
+  "key": "Share",
+  "area": "certificates"
+ },
+ {
+  "key": "Share…",
+  "area": "certificates"
+ },
+ {
+  "key": "Shortcuts",
+  "area": "dashboard"
+ },
+ {
+  "key": "Show captions",
+  "area": "account"
+ },
+ {
+  "key": "Show password",
+  "area": "general"
+ },
+ {
+  "key": "Sign out",
+  "area": "account"
+ },
+ {
+  "key": "Sign out all other devices",
+  "area": "account"
+ },
+ {
+  "key": "Sign out all other devices?",
+  "area": "account"
+ },
+ {
+  "key": "Sign out other devices",
+  "area": "account"
+ },
+ {
+  "key": "Sign out {name}, last active {relative}",
+  "area": "account"
+ },
+ {
+  "key": "Sign up",
+  "area": "store"
+ },
+ {
+  "key": "Signed out {describeUserAgent}",
+  "area": "account"
+ },
+ {
+  "key": "Signing out…",
+  "area": "account"
+ },
+ {
+  "key": "Skip to content",
+  "area": "general"
+ },
+ {
+  "key": "Some courses can’t be bought",
+  "area": "store"
+ },
+ {
+  "key": "Some payment methods take a little longer. We’ll email you as soon as it’s confirmed, and your courses will appear under My courses.",
+  "area": "store"
+ },
+ {
+  "key": "Someone",
+  "area": "help"
+ },
+ {
+  "key": "Something else",
+  "area": "help"
+ },
+ {
+  "key": "Something isn’t working",
+  "area": "help"
+ },
+ {
+  "key": "Something went wrong. Please try again.",
+  "area": "general"
+ },
+ {
+  "key": "Start",
+  "area": "student"
+ },
+ {
+  "key": "Start course",
+  "area": "student"
+ },
+ {
+  "key": "Start learning",
+  "area": "dashboard"
+ },
+ {
+  "key": "Start the course",
+  "area": "dashboard"
+ },
+ {
+  "key": "Start “{title}”?",
+  "area": "student"
+ },
+ {
+  "key": "Started",
+  "area": "student"
+ },
+ {
+  "key": "Started {when}",
+  "area": "student"
+ },
+ {
+  "key": "Status",
+  "area": "student"
+ },
+ {
+  "key": "Still need help? Write to open this request again",
+  "area": "help"
+ },
+ {
+  "key": "Student",
+  "area": "auth"
+ },
+ {
+  "key": "Subject",
+  "area": "help"
+ },
+ {
+  "key": "Submit",
+  "area": "student"
+ },
+ {
+  "key": "Submit answers",
+  "area": "student"
+ },
+ {
+  "key": "Submit your answers?",
+  "area": "student"
+ },
+ {
+  "key": "Submitted {when}",
+  "area": "student"
+ },
+ {
+  "key": "Subtotal",
+  "area": "store"
+ },
+ {
+  "key": "System",
+  "area": "general"
+ },
+ {
+  "key": "Tax",
+  "area": "store"
+ },
+ {
+  "key": "Tax, if it applies, is added at checkout.",
+  "area": "store"
+ },
+ {
+  "key": "Tell us how we can help",
+  "area": "help"
+ },
+ {
+  "key": "Terms",
+  "area": "auth"
+ },
+ {
+  "key": "Terms and conditions",
+  "area": "account"
+ },
+ {
+  "key": "Test mode: no card is charged. Checkout completes the order straight away.",
+  "area": "store"
+ },
+ {
+  "key": "Text",
+  "area": "general"
+ },
+ {
+  "key": "Thanks! We’ve marked it as resolved.",
+  "area": "help"
+ },
+ {
+  "key": "The document for this lesson isn’t available yet.",
+  "area": "student"
+ },
+ {
+  "key": "The link is valid for 24 hours. Check your spam folder if you can’t find it.",
+  "area": "auth"
+ },
+ {
+  "key": "The page you're looking for doesn't exist or has moved.",
+  "area": "errors"
+ },
+ {
+  "key": "The payment didn’t go through",
+  "area": "store"
+ },
+ {
+  "key": "The retake period ended {day}",
+  "area": "student"
+ },
+ {
+  "key": "The timer starts now and keeps running even if you close the page; your answers are submitted when time runs out.",
+  "area": "student"
+ },
+ {
+  "key": "The video for this lesson isn’t available yet.",
+  "area": "student"
+ },
+ {
+  "key": "Theme",
+  "area": "general"
+ },
+ {
+  "key": "Theme: {current}. Change theme",
+  "area": "general"
+ },
+ {
+  "key": "There is no time limit. Your answers are saved as you go.",
+  "area": "student"
+ },
+ {
+  "key": "This account has been deactivated. Please contact support.",
+  "area": "auth"
+ },
+ {
+  "key": "This certificate was revoked. Contact 3D Golf if you think this is a mistake.",
+  "area": "student"
+ },
+ {
+  "key": "This certificate was revoked. Contact support if you think this is a mistake.",
+  "area": "certificates"
+ },
+ {
+  "key": "This course includes",
+  "area": "store"
+ },
+ {
+  "key": "This course is no longer available",
+  "area": "store"
+ },
+ {
+  "key": "This course isn’t sold in {currency}",
+  "area": "store"
+ },
+ {
+  "key": "This course isn’t sold in {currency}. Choose another currency.",
+  "area": "store"
+ },
+ {
+  "key": "This device",
+  "area": "account"
+ },
+ {
+  "key": "This email address is now used by another account",
+  "area": "auth"
+ },
+ {
+  "key": "This link is invalid or has expired",
+  "area": "auth"
+ },
+ {
+  "key": "This order hasn’t been paid. If you left the payment page, add the courses to your cart again to buy them.",
+  "area": "store"
+ },
+ {
+  "key": "This page is not available yet",
+  "area": "help"
+ },
+ {
+  "key": "This uses attempt {number} of {max}.",
+  "area": "student"
+ },
+ {
+  "key": "This uses attempt {number}.",
+  "area": "student"
+ },
+ {
+  "key": "This usually takes a few seconds.",
+  "area": "store"
+ },
+ {
+  "key": "This usually takes a few seconds. Please don’t close this page.",
+  "area": "store"
+ },
+ {
+  "key": "Time is up",
+  "area": "student"
+ },
+ {
+  "key": "Time is up. Submitting your answers…",
+  "area": "student"
+ },
+ {
+  "key": "Time limit",
+  "area": "student"
+ },
+ {
+  "key": "Time ran out, so your saved answers were submitted.",
+  "area": "student"
+ },
+ {
+  "key": "Time zone",
+  "area": "account"
+ },
+ {
+  "key": "To change your email, use the Security tab.",
+  "area": "account"
+ },
+ {
+  "key": "Too many attempts, try again in a few minutes",
+  "area": "auth"
+ },
+ {
+  "key": "Total",
+  "area": "store"
+ },
+ {
+  "key": "Try a different word.",
+  "area": "store"
+ },
+ {
+  "key": "Try again",
+  "area": "general"
+ },
+ {
+  "key": "Turn on subtitles in lesson videos when they are available.",
+  "area": "account"
+ },
+ {
+  "key": "Type your answer",
+  "area": "student"
+ },
+ {
+  "key": "Until {day}",
+  "area": "student"
+ },
+ {
+  "key": "Update password",
+  "area": "auth"
+ },
+ {
+  "key": "Updated to version {current}. Please review and accept.",
+  "area": "account"
+ },
+ {
+  "key": "Upload photo",
+  "area": "account"
+ },
+ {
+  "key": "Uploading…",
+  "area": "account"
+ },
+ {
+  "key": "Use at least 8 characters",
+  "area": "general"
+ },
+ {
+  "key": "Use at most 100 characters",
+  "area": "general"
+ },
+ {
+  "key": "Use at most 255 characters",
+  "area": "general"
+ },
+ {
+  "key": "Use at most 30 characters",
+  "area": "general"
+ },
+ {
+  "key": "Use at most 72 bytes",
+  "area": "general"
+ },
+ {
+  "key": "Use digits, spaces and + ( ) - only",
+  "area": "general"
+ },
+ {
+  "key": "Valid",
+  "area": "general"
+ },
+ {
+  "key": "Valid certificate",
+  "area": "certificates"
+ },
+ {
+  "key": "Valid until",
+  "area": "student"
+ },
+ {
+  "key": "Verification links are valid for 24 hours and can be used once.",
+  "area": "auth"
+ },
+ {
+  "key": "Verify a certificate",
+  "area": "auth"
+ },
+ {
+  "key": "Verify it here: {url}",
+  "area": "certificates"
+ },
+ {
+  "key": "Verifying your email address…",
+  "area": "auth"
+ },
+ {
+  "key": "Video",
+  "area": "general"
+ },
+ {
+  "key": "Videos",
+  "area": "general"
+ },
+ {
+  "key": "View order",
+  "area": "store"
+ },
+ {
+  "key": "Waiting for our reply",
+  "area": "help"
+ },
+ {
+  "key": "Watch at least 90% of the video to complete this lesson.",
+  "area": "student"
+ },
+ {
+  "key": "We ask for your password to confirm it's you.",
+  "area": "account"
+ },
+ {
+  "key": "We could not confirm your new email",
+  "area": "auth"
+ },
+ {
+  "key": "We couldn't load 3D Golf",
+  "area": "errors"
+ },
+ {
+  "key": "We replied",
+  "area": "help"
+ },
+ {
+  "key": "We sent a verification link to {email}. Open it to activate your account, then log in.",
+  "area": "auth"
+ },
+ {
+  "key": "We usually reply {time}.",
+  "area": "help"
+ },
+ {
+  "key": "We usually reply {time}. You’ll get our answer by email and here in the app.",
+  "area": "help"
+ },
+ {
+  "key": "We'll send a confirmation link to the new address. Your email changes only after you open it.",
+  "area": "account"
+ },
+ {
+  "key": "WebVTT (.vtt)",
+  "area": "general"
+ },
+ {
+  "key": "Welcome",
+  "area": "dashboard"
+ },
+ {
+  "key": "Welcome back, {firstName}",
+  "area": "dashboard"
+ },
+ {
+  "key": "We’ll remove your name, email, phone and photo and close your account. You’ll lose access to your courses and certificates can no longer be downloaded. Records we must keep (payments, certificates issued) are kept without your name. We answer within one month.",
+  "area": "help"
+ },
+ {
+  "key": "We’ve got your request and will reply by email. You can add more details below.",
+  "area": "help"
+ },
+ {
+  "key": "What do you need?",
+  "area": "help"
+ },
+ {
+  "key": "What is it about?",
+  "area": "help"
+ },
+ {
+  "key": "WhatsApp",
+  "area": "certificates"
+ },
+ {
+  "key": "Which course?",
+  "area": "help"
+ },
+ {
+  "key": "Write a message",
+  "area": "help"
+ },
+ {
+  "key": "Write a short subject",
+  "area": "help"
+ },
+ {
+  "key": "Yes, it’s solved",
+  "area": "help"
+ },
+ {
+  "key": "You",
+  "area": "help"
+ },
+ {
+  "key": "You are not signed in.",
+  "area": "general"
+ },
+ {
+  "key": "You asked to renew this certificate on {day}. The 3D Golf team will contact you.",
+  "area": "student"
+ },
+ {
+  "key": "You can also download your data straight away from Settings › Privacy. We answer data requests within one month.",
+  "area": "help"
+ },
+ {
+  "key": "You can change your name, phone and email yourself in Settings › Profile. Tell us anything else that’s wrong. We answer data requests within one month.",
+  "area": "help"
+ },
+ {
+  "key": "You can now log in with your email and password.",
+  "area": "auth"
+ },
+ {
+  "key": "You can retake it from {day}",
+  "area": "student"
+ },
+ {
+  "key": "You can retake it now",
+  "area": "student"
+ },
+ {
+  "key": "You can retake it now (retake fee paid)",
+  "area": "student"
+ },
+ {
+  "key": "You can still write to open it again later.",
+  "area": "help"
+ },
+ {
+  "key": "You can’t change your answers after submitting.",
+  "area": "student"
+ },
+ {
+  "key": "You can’t open this course",
+  "area": "student"
+ },
+ {
+  "key": "You can’t open this lesson",
+  "area": "student"
+ },
+ {
+  "key": "You finished every lesson on {day}.",
+  "area": "student"
+ },
+ {
+  "key": "You get a certificate when you:",
+  "area": "student"
+ },
+ {
+  "key": "You have an attempt open",
+  "area": "student"
+ },
+ {
+  "key": "You have met every requirement. Your certificate is on its way.",
+  "area": "student"
+ },
+ {
+  "key": "You have no open requests.",
+  "area": "help"
+ },
+ {
+  "key": "You haven’t been charged. Your cart is still here when you’re ready.",
+  "area": "store"
+ },
+ {
+  "key": "You must accept the terms and privacy policy",
+  "area": "auth"
+ },
+ {
+  "key": "You passed",
+  "area": "student"
+ },
+ {
+  "key": "You will be signed out of every device, then you can log in with the new password.",
+  "area": "auth"
+ },
+ {
+  "key": "You'll stay signed in on this device. Every other device ({otherCount}) will need to log in again.",
+  "area": "account"
+ },
+ {
+  "key": "Your access has ended. Contact 3D Golf to renew it.",
+  "area": "student"
+ },
+ {
+  "key": "Your access to this course has ended",
+  "area": "student"
+ },
+ {
+  "key": "Your account is ready once your email is verified. Then log in here.",
+  "area": "auth"
+ },
+ {
+  "key": "Your answer",
+  "area": "student"
+ },
+ {
+  "key": "Your answers",
+  "area": "student"
+ },
+ {
+  "key": "Your answers are being marked",
+  "area": "student"
+ },
+ {
+  "key": "Your answers are saved as you go. You can leave and come back while there is time left.",
+  "area": "student"
+ },
+ {
+  "key": "Your answers are saved as you go. You can leave and come back.",
+  "area": "student"
+ },
+ {
+  "key": "Your attempts",
+  "area": "student"
+ },
+ {
+  "key": "Your browser can’t play this video.",
+  "area": "student"
+ },
+ {
+  "key": "Your browser can’t show the PDF here.",
+  "area": "student"
+ },
+ {
+  "key": "Your cart",
+  "area": "store"
+ },
+ {
+  "key": "Your cart is empty",
+  "area": "store"
+ },
+ {
+  "key": "Your cart is still saved, so you can try again.",
+  "area": "store"
+ },
+ {
+  "key": "Your certificate has expired. Ask to renew it below.",
+  "area": "student"
+ },
+ {
+  "key": "Your consent to our policies and marketing emails.",
+  "area": "account"
+ },
+ {
+  "key": "Your course purchases and receipts.",
+  "area": "store"
+ },
+ {
+  "key": "Your data",
+  "area": "account"
+ },
+ {
+  "key": "Your data was downloaded",
+  "area": "account"
+ },
+ {
+  "key": "Your payment is being processed",
+  "area": "store"
+ },
+ {
+  "key": "Your photo, name and phone number.",
+  "area": "account"
+ },
+ {
+  "key": "Your profile, password, language, notifications, devices and privacy.",
+  "area": "account"
+ },
+ {
+  "key": "Your retake fee has been received.",
+  "area": "student"
+ },
+ {
+  "key": "Your session has ended. Please log in again.",
+  "area": "auth"
+ },
+ {
+  "key": "Your status",
+  "area": "student"
+ },
+ {
+  "key": "You’ll get our answer by email and here in the app.",
+  "area": "help"
+ },
+ {
+  "key": "You’ll have {minutes} minutes for {count} question.",
+  "area": "student"
+ },
+ {
+  "key": "You’ll have {minutes} minutes for {count} questions.",
+  "area": "student"
+ },
+ {
+  "key": "You’ll have {timeLimitMinutes} minutes. The timer keeps running if you leave the page.",
+  "area": "student"
+ },
+ {
+  "key": "You’re enrolled in this course.",
+  "area": "store"
+ },
+ {
+  "key": "You’re enrolled!",
+  "area": "store"
+ },
+ {
+  "key": "You’re not enrolled in any courses yet",
+  "area": "dashboard"
+ },
+ {
+  "key": "You’ve answered {answered} of {count} question.",
+  "area": "student"
+ },
+ {
+  "key": "You’ve answered {answered} of {count} questions.",
+  "area": "student"
+ },
+ {
+  "key": "You’ve earned a certificate! Find it on the course page.",
+  "area": "student"
+ },
+ {
+  "key": "You’ve finished every lesson in this course!",
+  "area": "student"
+ },
+ {
+  "key": "applied",
+  "area": "store"
+ },
+ {
+  "key": "e.g. The lesson video won’t play",
+  "area": "help"
+ },
+ {
+  "key": "of {total} · {count} point",
+  "area": "student"
+ },
+ {
+  "key": "of {total} · {count} points",
+  "area": "student"
+ },
+ {
+  "key": "privacy policy",
+  "area": "auth"
+ },
+ {
+  "key": "terms",
+  "area": "auth"
+ },
+ {
+  "key": "unknown",
+  "area": "account"
+ },
+ {
+  "key": "valid",
+  "area": "student"
+ },
+ {
+  "key": "valid until {day}",
+  "area": "student"
+ },
+ {
+  "key": "within 1 day",
+  "area": "help"
+ },
+ {
+  "key": "within 1 hour",
+  "area": "help"
+ },
+ {
+  "key": "within {count} days",
+  "area": "help"
+ },
+ {
+  "key": "within {count} hours",
+  "area": "help"
+ },
+ {
+  "key": "you@example.com",
+  "area": "auth"
+ },
+ {
+  "key": "{answered} of {length} answered",
+  "area": "student"
+ },
+ {
+  "key": "{attemptsUsed} used · no limit",
+  "area": "student"
+ },
+ {
+  "key": "{awarded} of {count} point",
+  "area": "student"
+ },
+ {
+  "key": "{awarded} of {count} points",
+  "area": "student"
+ },
+ {
+  "key": "{completedLessons} of {totalLessons} complete",
+  "area": "student"
+ },
+ {
+  "key": "{completedLessons} of {totalLessons} lessons completed",
+  "area": "general"
+ },
+ {
+  "key": "{count} course",
+  "area": "general"
+ },
+ {
+  "key": "{count} course in cart",
+  "area": "store"
+ },
+ {
+  "key": "{count} courses",
+  "area": "general"
+ },
+ {
+  "key": "{count} courses in cart",
+  "area": "store"
+ },
+ {
+  "key": "{count} days of access",
+  "area": "store"
+ },
+ {
+  "key": "{count} lesson",
+  "area": "student"
+ },
+ {
+  "key": "{count} lessons",
+  "area": "student"
+ },
+ {
+  "key": "{count} module",
+  "area": "student"
+ },
+ {
+  "key": "{count} modules",
+  "area": "student"
+ },
+ {
+  "key": "{count} month",
+  "area": "general"
+ },
+ {
+  "key": "{count} month of access",
+  "area": "store"
+ },
+ {
+  "key": "{count} months",
+  "area": "general"
+ },
+ {
+  "key": "{count} months of access",
+  "area": "store"
+ },
+ {
+  "key": "{count} new replies",
+  "area": "general"
+ },
+ {
+  "key": "{count} new reply",
+  "area": "general"
+ },
+ {
+  "key": "{count} older announcement",
+  "area": "student"
+ },
+ {
+  "key": "{count} older announcements",
+  "area": "student"
+ },
+ {
+  "key": "{count} question is unanswered and will score 0.",
+  "area": "student"
+ },
+ {
+  "key": "{count} questions are unanswered and will score 0.",
+  "area": "student"
+ },
+ {
+  "key": "{count} seconds left",
+  "area": "student"
+ },
+ {
+  "key": "{count} year",
+  "area": "general"
+ },
+ {
+  "key": "{count} year of access",
+  "area": "store"
+ },
+ {
+  "key": "{count} years",
+  "area": "general"
+ },
+ {
+  "key": "{count} years of access",
+  "area": "store"
+ },
+ {
+  "key": "{days} days left",
+  "area": "student"
+ },
+ {
+  "key": "{documentCount} PDF lessons",
+  "area": "store"
+ },
+ {
+  "key": "{estimatedMinutes} min",
+  "area": "store"
+ },
+ {
+  "key": "{hours} h",
+  "area": "store"
+ },
+ {
+  "key": "{hours} h {minutes} min",
+  "area": "store"
+ },
+ {
+  "key": "{left} lessons left",
+  "area": "student"
+ },
+ {
+  "key": "{left} of {count} attempt left",
+  "area": "student"
+ },
+ {
+  "key": "{left} of {count} attempts left",
+  "area": "student"
+ },
+ {
+  "key": "{left} to pass",
+  "area": "student"
+ },
+ {
+  "key": "{length} lessons",
+  "area": "store"
+ },
+ {
+  "key": "{length} optional",
+  "area": "student"
+ },
+ {
+  "key": "{lessonCount} lessons",
+  "area": "store"
+ },
+ {
+  "key": "{lessonCount} lessons in {moduleCount} sections",
+  "area": "store"
+ },
+ {
+  "key": "{message} Use your new address next time you log in.",
+  "area": "auth"
+ },
+ {
+  "key": "{minutes} min",
+  "area": "store"
+ },
+ {
+  "key": "{minutes} minutes left",
+  "area": "student"
+ },
+ {
+  "key": "{moduleCount} sections · {lessonCount} lessons",
+  "area": "store"
+ },
+ {
+  "key": "{name} from the support team",
+  "area": "help"
+ },
+ {
+  "key": "{percent}% · {completedLessons} of {totalLessons} lessons",
+  "area": "general"
+ },
+ {
+  "key": "{percent}% · {scorePoints} of {count} point",
+  "area": "student"
+ },
+ {
+  "key": "{percent}% · {scorePoints} of {count} points",
+  "area": "student"
+ },
+ {
+  "key": "{resourceCount} downloadable resources",
+  "area": "store"
+ },
+ {
+  "key": "{used} of unlimited used",
+  "area": "student"
+ },
+ {
+  "key": "{used} of {max} used",
+  "area": "student"
+ },
+ {
+  "key": "{value} of {length} required passed",
+  "area": "student"
+ },
+ {
+  "key": "© {fullYear} 3D Golf Decoded",
+  "area": "store"
+ },
+ {
+  "key": "· paid",
+  "area": "store"
+ },
+ {
+  "key": "· {active} with access now",
+  "area": "student"
+ }
+]

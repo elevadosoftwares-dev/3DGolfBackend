@@ -8,6 +8,8 @@ const { revokeAllSessions } = require("../auth/auth.service");
 const { getRolePermissions } = require("../../middleware/authorize");
 const emails = require("../../lib/emails");
 const { toCsv } = require("../../lib/csv");
+const env = require("../../config/env");
+const { TEMPLATES } = require("../notifications/catalog");
 
 // Fields recorded in the audit log for before/after comparisons.
 const snapshot = (u) => ({
@@ -47,16 +49,24 @@ async function assertRoleExists(db, name) {
   if (!rows[0]) throw badRequest("INVALID_ROLE", "Unknown role");
 }
 
-function buildUserFilters({ q, role, status }) {
+function buildUserFilters({ q, role, status, courseIds }) {
   const where = [];
   const values = [];
+  if (courseIds) {
+    // Staff limited to assigned courses see those courses' students only.
+    values.push(courseIds);
+    where.push(`r.name = 'student' AND EXISTS (SELECT 1 FROM enrolments e WHERE e.user_id = u.id AND e.course_id = ANY($${values.length}::uuid[]))`);
+  }
   if (q) {
     values.push(`%${q.replace(/[\\%_]/g, "\\$&")}%`);
     const p = `$${values.length}`;
     where.push(`(u.email ILIKE ${p} OR u.first_name ILIKE ${p} OR u.last_name ILIKE ${p}
       OR (u.first_name || ' ' || u.last_name) ILIKE ${p})`);
   }
-  if (role) {
+  if (role === "staff") {
+    // Every role that uses the admin panel.
+    where.push("r.name <> 'student'");
+  } else if (role) {
     values.push(role);
     where.push(`r.name = $${values.length}`);
   }
@@ -96,6 +106,92 @@ async function listUsers({ sort, page, pageSize, ...filters }) {
 
 async function getUser(id) {
   return toPublicUser(await getUserOr404({ query }, id));
+}
+
+// Student email settings and the emails each one switches off (see notifications/catalog.js).
+const EMAIL_SETTINGS = [
+  ["emailCourseUpdates", "email_course_updates"],
+  ["emailAssessmentReminders", "email_assessment_reminders"],
+  ["emailCertificationNotices", "email_certification_notices"],
+];
+
+/**
+ * What a user has chosen in their own account: preferences, consents and signed-in devices,
+ * plus how many emails their settings held back. Read-only for staff.
+ */
+async function getUserSettings(id) {
+  await getUserOr404({ query }, id);
+  const [prefs, consents, sessions, skipped] = await Promise.all([
+    query(
+      `SELECT p.*, l.name AS language_name, l.native_name AS language_native_name
+       FROM user_preferences p LEFT JOIN languages l ON l.code = p.language_code WHERE p.user_id = $1`,
+      [id]
+    ),
+    query(
+      `SELECT DISTINCT ON (consent_type) consent_type, version, granted, created_at
+       FROM user_consents WHERE user_id = $1 ORDER BY consent_type, created_at DESC`,
+      [id]
+    ),
+    query(
+      `SELECT id, user_agent, ip_address, created_at, last_used_at, expires_at FROM user_sessions
+       WHERE user_id = $1 AND revoked_at IS NULL AND expires_at > NOW() ORDER BY last_used_at DESC`,
+      [id]
+    ),
+    query(
+      `SELECT template_key, COUNT(*)::int AS n, MAX(created_at) AS last_at FROM notifications
+       WHERE user_id = $1 AND status = 'skipped' AND skip_reason = 'preference_off' GROUP BY template_key`,
+      [id]
+    ),
+  ]);
+  // Accounts made before preferences existed use the defaults until they save their own.
+  const p = prefs.rows[0];
+  const preferences = {
+    languageCode: p?.language_code ?? "en",
+    languageName: p?.language_name ?? null,
+    languageNativeName: p?.language_native_name ?? null,
+    timezone: p?.timezone ?? "UTC",
+    captionsEnabled: p?.captions_enabled ?? false,
+    emailCourseUpdates: p?.email_course_updates ?? true,
+    emailAssessmentReminders: p?.email_assessment_reminders ?? true,
+    emailCertificationNotices: p?.email_certification_notices ?? true,
+    updatedAt: p?.updated_at ?? null,
+    saved: Boolean(p),
+  };
+  // Per setting: the emails it controls and how many were not sent because it was off.
+  const emailSettings = Object.fromEntries(
+    EMAIL_SETTINGS.map(([key, column]) => [
+      key,
+      {
+        enabled: preferences[key],
+        emails: Object.values(TEMPLATES).filter((t) => t.preference === column).map((t) => t.name),
+        skipped: 0,
+        lastSkippedAt: null,
+      },
+    ])
+  );
+  for (const row of skipped.rows) {
+    const setting = EMAIL_SETTINGS.find(([, column]) => column === TEMPLATES[row.template_key]?.preference);
+    if (!setting) continue;
+    const slot = emailSettings[setting[0]];
+    slot.skipped += row.n;
+    if (!slot.lastSkippedAt || row.last_at > slot.lastSkippedAt) slot.lastSkippedAt = row.last_at;
+  }
+  return {
+    preferences,
+    emailSettings,
+    consents: {
+      current: { terms: env.TERMS_VERSION, privacyPolicy: env.PRIVACY_POLICY_VERSION },
+      items: consents.rows.map((r) => ({ type: r.consent_type, version: r.version, granted: r.granted, updatedAt: r.created_at })),
+    },
+    sessions: sessions.rows.map((s) => ({
+      id: s.id,
+      userAgent: s.user_agent,
+      ipAddress: s.ip_address,
+      createdAt: s.created_at,
+      lastUsedAt: s.last_used_at,
+      expiresAt: s.expires_at,
+    })),
+  };
 }
 
 /** Creates an account and emails an invitation link to set a password. */
@@ -161,6 +257,7 @@ async function setStatus(actor, id, status, ctx) {
     const before = await getUserOr404(db, id);
     await assertCanManage(actor, before.role);
     if (id === actor.id) throw badRequest("CANNOT_CHANGE_OWN_STATUS", "You cannot change the status of your own account");
+    if (before.anonymised_at) throw conflict("ANONYMISED", "This account was closed and its personal details removed");
     if (status === "active" && !before.password_hash) {
       throw conflict("INVITE_PENDING", "This user has not accepted their invitation yet");
     }
@@ -250,6 +347,7 @@ module.exports = {
   exportUsers,
   listUsers,
   getUser,
+  getUserSettings,
   inviteUser,
   updateUser,
   setStatus,

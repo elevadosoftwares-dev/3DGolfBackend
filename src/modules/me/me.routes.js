@@ -6,6 +6,7 @@ const { singleFile, requireFile } = require("../../middleware/upload");
 const { requestContext } = require("../../lib/http");
 const f = require("../../lib/schemas");
 const me = require("./me.service");
+const privacy = require("../privacy/privacy.service");
 
 // The logged-in user's own account. Mounted at /api/admin/me and /api/app/me.
 const router = Router();
@@ -106,5 +107,15 @@ router.post(
     res.json(await me.recordConsent(req.user.id, req.valid.body, requestContext(req)));
   }
 );
+
+// A copy of everything stored about the user (GDPR-style access request), as a JSON file.
+router.get("/data-export", async (req, res) => {
+  const data = await privacy.exportUserData(req.user.id);
+  await privacy.auditExport(req.user, req.user.id, requestContext(req));
+  res.set("Content-Type", "application/json; charset=utf-8");
+  res.set("Content-Disposition", `attachment; filename="my-data-${new Date().toISOString().slice(0, 10)}.json"`);
+  res.set("Cache-Control", "no-store");
+  res.send(JSON.stringify(data, null, 2));
+});
 
 module.exports = router;

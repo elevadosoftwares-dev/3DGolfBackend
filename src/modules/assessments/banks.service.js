@@ -25,9 +25,13 @@ const toBank = (r) => ({
   updatedAt: r.updated_at,
 });
 
-async function listBanks({ q, courseId, page, pageSize }) {
+async function listBanks({ q, courseId, page, pageSize, scope }) {
   const where = [];
   const values = [];
+  if (scope) {
+    values.push(scope.courseIds);
+    where.push(scope.sql(`$${values.length}`));
+  }
   if (q) {
     values.push(likePattern(q));
     where.push(`(b.title ILIKE $${values.length} OR b.description ILIKE $${values.length})`);

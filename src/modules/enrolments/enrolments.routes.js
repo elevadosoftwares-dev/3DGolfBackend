@@ -9,10 +9,14 @@ const enrolments = require("./enrolments.service");
 const { paymentFields } = require("../payments/payments.routes");
 const { getRolePermissions } = require("../../middleware/authorize");
 const { forbidden } = require("../../lib/errors");
+const { scopeParam, COURSE_OF, assertCourseFieldInScope } = require("../../lib/scope");
 
 // Admin enrolment management. Mounted at /api/admin/enrolments behind authenticate.
 const router = Router();
 const idParam = z.object({ id: f.uuid });
+
+// Staff limited to assigned courses only reach those courses' enrolments.
+router.param("id", scopeParam(COURSE_OF.enrolment, "Enrolment not found"));
 
 // ISO 8601 with a time zone, e.g. 2027-01-31T23:59:59Z. null = never expires.
 const expiresAt = z.iso.datetime({ offset: true }).transform((s) => new Date(s)).nullable();
@@ -31,12 +35,12 @@ router.get(
   requirePermission("enrolments.read"),
   validate({ query: paginationSchema.extend(filters.shape) }),
   async (req, res) => {
-    res.json(await enrolments.listEnrolments(req.valid.query));
+    res.json(await enrolments.listEnrolments({ ...req.valid.query, courseIds: req.courseIds }));
   }
 );
 
 router.get("/export", requirePermission("enrolments.read"), validate({ query: filters }), async (req, res) => {
-  const csv = await enrolments.exportEnrolments(req.user, req.valid.query, requestContext(req));
+  const csv = await enrolments.exportEnrolments(req.user, { ...req.valid.query, courseIds: req.courseIds }, requestContext(req));
   sendCsv(res, datedFilename("enrolments"), csv);
 });
 
@@ -62,6 +66,7 @@ router.post(
     if (req.valid.body.payment && req.user.role !== "admin" && !(await getRolePermissions(req.user.role)).has("payments.manage")) {
       throw forbidden("FORBIDDEN", "You do not have permission to record payments");
     }
+    assertCourseFieldInScope(req, req.valid.body.courseId);
     const { enrolment, reactivated } = await enrolments.enrol(req.user, req.valid.body, requestContext(req));
     res.status(reactivated ? 200 : 201).json({ ...enrolment, reactivated });
   }
