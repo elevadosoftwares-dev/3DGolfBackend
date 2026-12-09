@@ -7,6 +7,9 @@
 //                     It is called from the webhook and, as a backup, when the success page
 //                     asks for the order (the session is then read from Stripe, never trusted
 //                     from the browser). Repeated calls do nothing.
+//
+// createRetakeFeeCheckout() is the same flow for one retake fee of an assessment: the paid
+// order records a retake-fee payment, which unlocks the student's next retake.
 const env = require("../../config/env");
 const { query, withTransaction } = require("../../config/db");
 const { audit } = require("../../lib/audit");
@@ -16,6 +19,7 @@ const notify = require("../notifications/notify");
 const { STATUS_SQL } = require("../enrolments/common");
 const { purchasableCourses } = require("./catalog.service");
 const { applyCoupon } = require("./coupons.service");
+const { loadEligibility } = require("../assessments/common");
 const { stripe } = require("./stripe");
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -49,7 +53,9 @@ function toOrder(r, items = []) {
     createdAt: r.created_at,
     student: r.email ? { id: r.user_id, email: r.email, firstName: r.first_name, lastName: r.last_name } : undefined,
     items: items.map((i) => ({
+      purpose: i.purpose ?? "course",
       courseId: i.course_id,
+      assessmentId: i.assessment_id ?? null,
       title: i.title,
       unitAmountMinor: Number(i.unit_amount_minor),
       discountMinor: Number(i.discount_minor),
@@ -187,7 +193,19 @@ async function createCheckout(user, { courseIds, currency, couponCode, language 
     return { orderId, status: "paid", checkoutUrl: null };
   }
 
+  return openStripeCheckout(orderId, user, {
+    successUrl: `${env.USER_APP_URL}/checkout/success?order=${orderId}`,
+    cancelUrl: `${env.USER_APP_URL}/cart?cancelled=${orderId}`,
+  });
+}
+
+/**
+ * Creates the Stripe Checkout Session of a saved pending order.
+ * @returns {Promise<{ orderId: string, status: 'pending', checkoutUrl: string }>}
+ */
+async function openStripeCheckout(orderId, user, { successUrl, cancelUrl }) {
   const { order, items } = await loadOrder({ query }, "o.id = $1", [orderId]);
+  const currency = order.currency;
   let session;
   try {
     session = await stripe().checkout.sessions.create(
@@ -203,7 +221,7 @@ async function createCheckout(user, { courseIds, currency, couponCode, language 
             product_data: {
               name: i.title,
               ...(Number(i.discount_minor) > 0 ? { description: `Includes coupon ${order.coupon_code}` } : {}),
-              metadata: { courseId: i.course_id },
+              metadata: { courseId: i.course_id, ...(i.assessment_id ? { assessmentId: i.assessment_id } : {}) },
             },
           },
         })),
@@ -213,8 +231,8 @@ async function createCheckout(user, { courseIds, currency, couponCode, language 
           metadata: { orderId: order.id, orderNumber: order.number, userId: user.id },
         },
         ...(env.STRIPE_AUTOMATIC_TAX === "true" ? { automatic_tax: { enabled: true } } : {}),
-        success_url: `${env.USER_APP_URL}/checkout/success?order=${order.id}`,
-        cancel_url: `${env.USER_APP_URL}/cart?cancelled=${order.id}`,
+        success_url: successUrl,
+        cancel_url: cancelUrl,
         integration_identifier: INTEGRATION_IDENTIFIER,
       },
       { idempotencyKey: `checkout-${order.id}` }
@@ -226,6 +244,52 @@ async function createCheckout(user, { courseIds, currency, couponCode, language 
   }
   await query("UPDATE orders SET stripe_checkout_session_id = $2 WHERE id = $1", [order.id, session.id]);
   return { orderId: order.id, status: "pending", checkoutUrl: session.url };
+}
+
+/**
+ * Pays the fee for the student's next retake of an assessment. Allowed only while the
+ * assessment says a fee is needed (`fee_required`): the student has access, has attempts
+ * left, and no waiver or unused payment covers the fee.
+ * @returns {Promise<{ orderId: string, status: string, checkoutUrl: string | null }>}
+ */
+async function createRetakeFeeCheckout(user, { courseId, assessmentId }, ctx) {
+  const orderId = await withTransaction(async (db) => {
+    const assessment = (await db.query(
+      "SELECT * FROM assessments WHERE id = $1 AND course_id = $2 AND status = 'published'",
+      [assessmentId, courseId]
+    )).rows[0];
+    if (!assessment) throw notFound("Assessment not found");
+    const { result } = await loadEligibility(db, assessment, user.id);
+    if (result.status !== "fee_required") {
+      throw conflict("RETAKE_FEE_NOT_NEEDED", "There is no retake fee to pay for this assessment right now");
+    }
+    const amount = Number(assessment.retake_fee_minor);
+    const currency = assessment.retake_fee_currency;
+    if (!env.paymentsTestMode) stripe(); // fail early (503) when payments are not set up
+
+    const { rows } = await db.query(
+      `INSERT INTO orders (user_id, currency, subtotal_minor, discount_minor, total_minor)
+       VALUES ($1, $2, $3, 0, $3) RETURNING id, number`,
+      [user.id, currency, amount]
+    );
+    await db.query(
+      `INSERT INTO order_items (order_id, course_id, title, unit_amount_minor, discount_minor, amount_minor, purpose, assessment_id)
+       VALUES ($1, $2, $3, $4, 0, $4, 'retake_fee', $5)`,
+      [rows[0].id, courseId, `Retake fee: ${assessment.title}`.slice(0, 200), amount, assessment.id]
+    );
+    await audit(db, { actor: user, action: "order.created", entityType: "order", entityId: rows[0].id, after: { number: rows[0].number, total: amount, currency, retakeFee: { assessmentId, courseId } }, ctx });
+    return rows[0].id;
+  });
+
+  if (env.paymentsTestMode) {
+    // Development only: pretend Stripe took the payment.
+    await fulfilOrder(orderId, { paymentReference: `test_${orderId.slice(0, 8)}`, taxMinor: 0, receiptUrl: null });
+    return { orderId, status: "paid", checkoutUrl: null };
+  }
+  return openStripeCheckout(orderId, user, {
+    successUrl: `${env.USER_APP_URL}/checkout/success?order=${orderId}`,
+    cancelUrl: `${env.USER_APP_URL}/courses/${courseId}/assessments/${assessmentId}?payment=cancelled`,
+  });
 }
 
 // ---------------------------------------------------------------------------
@@ -283,7 +347,21 @@ async function fulfilOrder(orderId, { paymentReference, taxMinor, receiptUrl, fr
     if (FINAL.has(order.status)) return false;
     const items = (await db.query("SELECT * FROM order_items WHERE order_id = $1 ORDER BY title", [order.id])).rows;
 
+    const retakePayments = [];
     for (const item of items) {
+      if (item.purpose === "retake_fee") {
+        // Records the fee as paid; the student's next retake uses it up.
+        const enrolment = (await db.query("SELECT id FROM enrolments WHERE user_id = $1 AND course_id = $2", [order.user_id, item.course_id])).rows[0];
+        const { rows } = await db.query(
+          `INSERT INTO payments (user_id, purpose, course_id, enrolment_id, assessment_id, amount_minor, currency, method, reference, note, paid_at, order_id)
+           VALUES ($1, 'retake_fee', $2, $3, $4, $5, $6, 'online', $7, $8, NOW(), $9) RETURNING *`,
+          [order.user_id, item.course_id, enrolment?.id ?? null, item.assessment_id, Number(item.amount_minor), order.currency, paymentReference, `Order ${order.number}`, order.id]
+        );
+        await db.query("UPDATE order_items SET enrolment_id = $2, payment_id = $3 WHERE id = $1", [item.id, enrolment?.id ?? null, rows[0].id]);
+        await audit(db, { actor: SYSTEM, action: "payment.retake_fee_paid", entityType: "payment", entityId: rows[0].id, after: { orderId: order.id, assessmentId: item.assessment_id }, ctx });
+        retakePayments.push(rows[0]);
+        continue;
+      }
       const enrolmentId = await grantPurchasedAccess(db, order, item.course_id, ctx);
       // A course made free by a coupon is recorded as complimentary (the payments table
       // requires amount 0 exactly for that method).
@@ -305,7 +383,15 @@ async function fulfilOrder(orderId, { paymentReference, taxMinor, receiptUrl, fr
       [order.id, paymentReference, taxMinor ?? 0, receiptUrl]
     );
     await audit(db, { actor: SYSTEM, action: "order.paid", entityType: "order", entityId: order.id, before: { status: order.status }, after: { status: "paid", paymentReference }, ctx });
-    if (!free) await notify.orderPaid(db, rows[0], items);
+    if (!free) {
+      // A retake-fee order gets the payment receipt (it names the assessment); course
+      // orders get the order confirmation.
+      if (retakePayments.length === items.length) {
+        for (const p of retakePayments) await notify.paymentReceived(db, p);
+      } else {
+        await notify.orderPaid(db, rows[0], items);
+      }
+    }
     return true;
   });
 }
@@ -499,6 +585,7 @@ async function refundOrder(actor, id, { amountMinor, reason }, ctx) {
 module.exports = {
   quote,
   createCheckout,
+  createRetakeFeeCheckout,
   fulfilOrder,
   applySession,
   applyRefund,

@@ -108,11 +108,11 @@
   "area": "help"
  },
  {
-  "key": "A retake costs {money}. Pay the 3D Golf team (for example by bank transfer); once they record your payment, you can start one retake.",
+  "key": "A retake costs {money}. Pay online to unlock one retake straight away.",
   "area": "student"
  },
  {
-  "key": "A retake fee is needed. Pay 3D Golf to unlock your retake",
+  "key": "A retake fee is needed to unlock your retake",
   "area": "student"
  },
  {
@@ -273,7 +273,7 @@
  },
  {
   "key": "Back to the assessment",
-  "area": "student"
+  "area": "store"
  },
  {
   "key": "Back to the course outline",
@@ -302,6 +302,10 @@
  {
   "key": "Buy now",
   "area": "store"
+ },
+ {
+  "key": "Buy the course or ask 3D Golf to enrol you to open it.",
+  "area": "student"
  },
  {
   "key": "Cancel",
@@ -952,6 +956,10 @@
   "area": "help"
  },
  {
+  "key": "If you think this is a mistake, contact support and we will look into it.",
+  "area": "student"
+ },
+ {
   "key": "Image",
   "area": "general"
  },
@@ -1372,6 +1380,10 @@
   "area": "general"
  },
  {
+  "key": "Online payment isn’t available right now. Pay the 3D Golf team directly (for example by bank transfer); once they record your payment, you can start one retake.",
+  "area": "student"
+ },
+ {
   "key": "Online payments aren’t available right now.",
   "area": "store"
  },
@@ -1394,6 +1406,10 @@
  {
   "key": "Open the PDF",
   "area": "store"
+ },
+ {
+  "key": "Opening payment…",
+  "area": "student"
  },
  {
   "key": "Opens when you finish the lessons",
@@ -1421,6 +1437,10 @@
  },
  {
   "key": "Order {number} is complete. A confirmation email is on its way.",
+  "area": "store"
+ },
+ {
+  "key": "Order {number} is paid and a receipt is on its way. You can start your retake now.",
   "area": "store"
  },
  {
@@ -1488,8 +1508,16 @@
   "area": "account"
  },
  {
+  "key": "Pay {money}",
+  "area": "student"
+ },
+ {
   "key": "Payment cancelled",
   "area": "store"
+ },
+ {
+  "key": "Payment cancelled. Nothing was charged.",
+  "area": "student"
  },
  {
   "key": "Payments are processed securely by Stripe. We never see your card details.",
@@ -1632,6 +1660,10 @@
   "area": "store"
  },
  {
+  "key": "Renew access",
+  "area": "student"
+ },
+ {
   "key": "Renewal requested",
   "area": "general"
  },
@@ -1693,6 +1725,10 @@
  },
  {
   "key": "Retake",
+  "area": "student"
+ },
+ {
+  "key": "Retake by {day}",
   "area": "student"
  },
  {
@@ -1876,6 +1912,10 @@
   "area": "store"
  },
  {
+  "key": "Some payment methods take a little longer. We’ll email you as soon as it’s confirmed, and your retake will unlock.",
+  "area": "store"
+ },
+ {
   "key": "Someone",
   "area": "help"
  },
@@ -1902,6 +1942,10 @@
  {
   "key": "Start learning",
   "area": "dashboard"
+ },
+ {
+  "key": "Start retake",
+  "area": "store"
  },
  {
   "key": "Start the course",
@@ -2320,6 +2364,10 @@
   "area": "help"
  },
  {
+  "key": "You are not enrolled in this course",
+  "area": "student"
+ },
+ {
   "key": "You are not signed in.",
   "area": "general"
  },
@@ -2354,6 +2402,10 @@
  {
   "key": "You can still write to open it again later.",
   "area": "help"
+ },
+ {
+  "key": "You can try again.",
+  "area": "store"
  },
  {
   "key": "You can’t change your answers after submitting.",
@@ -2408,11 +2460,19 @@
   "area": "account"
  },
  {
-  "key": "Your access has ended. Contact 3D Golf to renew it.",
+  "key": "Your access ended on {day}. Your progress is saved: renew your access to carry on where you left off.",
+  "area": "student"
+ },
+ {
+  "key": "Your access has ended. Your progress is saved: renew your access to carry on where you left off.",
   "area": "student"
  },
  {
   "key": "Your access to this course has ended",
+  "area": "student"
+ },
+ {
+  "key": "Your access to this course was removed",
   "area": "student"
  },
  {
@@ -2496,8 +2556,16 @@
   "area": "account"
  },
  {
+  "key": "Your progress is saved: renew your access to carry on where you left off.",
+  "area": "student"
+ },
+ {
   "key": "Your retake fee has been received.",
   "area": "student"
+ },
+ {
+  "key": "Your retake is unlocked",
+  "area": "store"
  },
  {
   "key": "Your session has ended. Please log in again.",

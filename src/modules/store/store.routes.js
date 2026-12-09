@@ -67,6 +67,15 @@ checkoutRoutes.post("/", validate({ body: cartBody }), async (req, res) => {
   res.status(201).json(await orders.createCheckout(req.user, req.valid.body, requestContext(req)));
 });
 
+// Pays the fee for the next retake of an assessment (when its eligibility is `fee_required`).
+checkoutRoutes.post(
+  "/retake-fee",
+  validate({ body: z.object({ courseId: f.uuid, assessmentId: f.uuid }).strict() }),
+  async (req, res) => {
+    res.status(201).json(await orders.createRetakeFeeCheckout(req.user, req.valid.body, requestContext(req)));
+  }
+);
+
 const studentOrderRoutes = Router();
 
 studentOrderRoutes.get("/", async (req, res) => {
