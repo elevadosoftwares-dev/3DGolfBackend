@@ -200,6 +200,10 @@
   "area": "store"
  },
  {
+  "key": "Ask about a refund",
+  "area": "store"
+ },
+ {
   "key": "Ask to renew",
   "area": "student"
  },
@@ -306,6 +310,10 @@
  {
   "key": "Buy the course or ask 3D Golf to enrol you to open it.",
   "area": "student"
+ },
+ {
+  "key": "By checking out you agree to our {terms} and {refund}.",
+  "area": "store"
  },
  {
   "key": "Cancel",
@@ -1032,6 +1040,10 @@
   "area": "account"
  },
  {
+  "key": "Last refund:",
+  "area": "store"
+ },
+ {
   "key": "Last updated",
   "area": "store"
  },
@@ -1624,8 +1636,16 @@
   "area": "help"
  },
  {
+  "key": "Read our {policy} to see when you can get your money back.",
+  "area": "store"
+ },
+ {
   "key": "Ready to start",
   "area": "student"
+ },
+ {
+  "key": "Refund for order {number}",
+  "area": "store"
  },
  {
   "key": "Refund policy",
@@ -1633,6 +1653,14 @@
  },
  {
   "key": "Refunded",
+  "area": "store"
+ },
+ {
+  "key": "Refunds",
+  "area": "store"
+ },
+ {
+  "key": "Refunds go back to the card you paid with; banks usually take 5–10 business days.",
   "area": "store"
  },
  {
@@ -2117,6 +2145,10 @@
  },
  {
   "key": "This order hasn’t been paid. If you left the payment page, add the courses to your cart again to buy them.",
+  "area": "store"
+ },
+ {
+  "key": "This order was refunded in full ({amount}).",
   "area": "store"
  },
  {
@@ -2640,6 +2672,10 @@
   "area": "auth"
  },
  {
+  "key": "refund policy",
+  "area": "store"
+ },
+ {
   "key": "terms",
   "area": "auth"
  },
@@ -2674,6 +2710,10 @@
  {
   "key": "you@example.com",
   "area": "auth"
+ },
+ {
+  "key": "{amount} of this order was refunded.",
+  "area": "store"
  },
  {
   "key": "{answered} of {length} answered",
