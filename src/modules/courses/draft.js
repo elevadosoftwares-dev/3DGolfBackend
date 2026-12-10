@@ -7,10 +7,13 @@ const { notFound } = require("../../lib/errors");
 const assetRef = (a) =>
   a && { id: a.id, kind: a.kind, title: a.title, originalName: a.original_name, mimeType: a.mime_type, sizeBytes: Number(a.size_bytes) };
 
-/** Adds a fresh signed link to an asset reference. */
-function withUrl(ref, { download = false } = {}) {
+/**
+ * Adds a fresh signed link to an asset reference. With `sessionId`, the view link is
+ * short-lived and works only while that login session lasts (student lesson media).
+ */
+function withUrl(ref, { download = false, sessionId } = {}) {
   if (!ref) return null;
-  const view = signedMediaUrl(ref.id);
+  const view = signedMediaUrl(ref.id, { sessionId });
   const result = { ...ref, url: view.url, urlExpiresAt: view.expiresAt };
   if (download) result.downloadUrl = signedMediaUrl(ref.id, { download: true }).url;
   return result;

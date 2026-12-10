@@ -135,8 +135,14 @@ function snapshotAssetIds(snapshot) {
   return [...ids];
 }
 
-/** Adds signed links to a snapshot. Download links only for downloadable resources. */
-function hydrateSnapshot(snapshot) {
+/**
+ * Adds signed links to a snapshot. Download links only for downloadable resources.
+ * Options for student views:
+ *   sessionId: lesson videos and documents get short links tied to this login session
+ *   lessonMedia: false leaves lesson videos and documents without links (course outline)
+ */
+function hydrateSnapshot(snapshot, { sessionId, lessonMedia = true } = {}) {
+  const lessonLink = (ref) => (lessonMedia ? withUrl(ref, { sessionId }) : ref ?? null);
   return {
     ...snapshot,
     coverImage: withUrl(snapshot.coverImage),
@@ -144,8 +150,8 @@ function hydrateSnapshot(snapshot) {
       ...m,
       lessons: m.lessons.map((l) => ({
         ...l,
-        video: withUrl(l.video),
-        document: withUrl(l.document),
+        video: lessonLink(l.video),
+        document: lessonLink(l.document),
         resources: l.resources.map((r) => ({ ...r, asset: withUrl(r.asset, { download: r.downloadable }) })),
         captions: l.captions.map((c) => ({ ...c, asset: withUrl(c.asset) })),
       })),

@@ -31,7 +31,13 @@ router.get("/:courseId", validate({ params: courseParams, query: langQuery }), a
 
 router.get("/:courseId/lessons/:lessonId", validate({ params: lessonParams, query: langQuery }), async (req, res) => {
   const { courseId, lessonId } = req.valid.params;
-  res.json(await learning.getLesson(req.user.id, courseId, lessonId, req.valid.query));
+  res.json(await learning.getLesson(req.user.id, courseId, lessonId, req.valid.query, { sessionId: req.user.sessionId }));
+});
+
+// Fresh video/document links before the open ones expire (they last MEDIA_VIDEO_URL_TTL_MINUTES).
+router.get("/:courseId/lessons/:lessonId/media", validate({ params: lessonParams, query: langQuery }), async (req, res) => {
+  const { courseId, lessonId } = req.valid.params;
+  res.json(await learning.getLessonMedia(req.user.id, courseId, lessonId, req.valid.query, { sessionId: req.user.sessionId }));
 });
 
 router.put(

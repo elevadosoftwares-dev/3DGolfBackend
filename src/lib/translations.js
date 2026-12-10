@@ -127,12 +127,57 @@ const PHRASES = {
     oneHour: "1 மணி நேரத்திற்குள்",
     hours: "{n} மணி நேரத்திற்குள்",
   },
+  hi: {
+    true: "सही",
+    false: "गलत",
+    passed: "पास",
+    notPassed: "पास नहीं",
+    anyTime: "कभी भी",
+    noExpiry: "कोई समाप्ति तिथि नहीं",
+    noDeadline: "कोई अंतिम तिथि नहीं",
+    noEndDate: "कोई अंतिम तिथि नहीं",
+    unlimited: "असीमित",
+    method_bank_transfer: "बैंक ट्रांसफ़र",
+    method_cash: "नकद",
+    method_card: "कार्ड",
+    method_cheque: "चेक",
+    method_complimentary: "निःशुल्क",
+    method_other: "अन्य",
+    method_online: "ऑनलाइन भुगतान",
+    retakeFee: "पुनः परीक्षा शुल्क",
+    certifyThat: "यह प्रमाणित किया जाता है कि",
+    course: "कोर्स",
+    awarded: "प्रदान किया गया",
+    validUntil: "तक मान्य",
+    noExpiryPdf: "कोई समाप्ति नहीं",
+    certificateId: "प्रमाणपत्र आईडी",
+    verifyCertificate: "इस प्रमाणपत्र को सत्यापित करें:",
+    receipt: "रसीद",
+    receiptRefunded: "रसीद (रिफ़ंड किया गया)",
+    order: "ऑर्डर",
+    datePaid: "भुगतान की तिथि",
+    billedTo: "बिल प्राप्तकर्ता",
+    paymentReference: "भुगतान संदर्भ",
+    freeWithCoupon: "कूपन के साथ मुफ़्त",
+    amount: "राशि",
+    coupon: "कूपन",
+    subtotal: "उप-योग",
+    discount: "छूट",
+    tax: "कर",
+    totalPaid: "कुल भुगतान",
+    refunded: "रिफ़ंड किया गया",
+    receiptFooter: "3D Golf Decoded के साथ सीखने के लिए धन्यवाद। यह रसीद अपने रिकॉर्ड के लिए रखें। कार्ड भुगतान Stripe द्वारा प्रोसेस किए जाते हैं।",
+    oneDay: "1 दिन",
+    days: "{n} दिन",
+    oneHour: "1 घंटे",
+    hours: "{n} घंटे",
+  },
 };
 
 /** A fixed phrase in `lang` (English when there is no translation). */
 const phrase = (lang, key) => PHRASES[lang]?.[key] ?? PHRASES.en[key] ?? key;
 
-/** Locale for Intl formatting of a language code (Tamil uses India's conventions). */
-const locale = (lang) => ({ ta: "ta-IN", en: "en-GB" })[lang] ?? lang ?? "en-GB";
+/** Locale for Intl formatting of a language code (Tamil and Hindi use India's conventions). */
+const locale = (lang) => ({ ta: "ta-IN", hi: "hi-IN", en: "en-GB" })[lang] ?? lang ?? "en-GB";
 
 module.exports = { userLanguage, localise, assertActiveLanguage, phrase, locale, PHRASES };

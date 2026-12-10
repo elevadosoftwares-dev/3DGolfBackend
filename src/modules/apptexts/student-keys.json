@@ -820,6 +820,10 @@
   "area": "errors"
  },
  {
+  "key": "Exit full screen",
+  "area": "student"
+ },
+ {
   "key": "Expand all sections",
   "area": "store"
  },
@@ -890,6 +894,10 @@
  {
   "key": "Frequently asked questions",
   "area": "help"
+ },
+ {
+  "key": "Full screen",
+  "area": "student"
  },
  {
   "key": "Get a copy of everything we store about you: your profile, settings, courses, progress, results, certificates, payments and messages.",
@@ -1405,10 +1413,6 @@
  },
  {
   "key": "Open course",
-  "area": "student"
- },
- {
-  "key": "Open it in a new tab",
   "area": "student"
  },
  {

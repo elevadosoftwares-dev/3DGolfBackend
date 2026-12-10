@@ -101,7 +101,8 @@ async function getCourse(userId, courseId, { lang }) {
     if (done) enrolment.completed_at = done.completedAt;
   }
   const byLesson = new Map(tree.modules.flatMap((m) => m.lessons.map((l) => [l.id, l.progress])));
-  const snapshot = hydrateSnapshot(version.snapshot);
+  // The outline needs no lesson video/document links: the lesson page fetches its own.
+  const snapshot = hydrateSnapshot(version.snapshot, { lessonMedia: false });
   return {
     enrolment: { id: enrolment.id, expiresAt: enrolment.expires_at, completedAt: enrolment.completed_at, grantedAt: enrolment.granted_at },
     version: versionInfo(version),
@@ -120,7 +121,7 @@ async function getCourse(userId, courseId, { lang }) {
 const neighbour = (x) => x ? { id: x.lesson.id, title: x.lesson.title, moduleId: x.module.id } : null;
 
 /** One lesson with signed media links. Opening it makes it the resume point. */
-async function getLesson(userId, courseId, lessonId, { lang }) {
+async function getLesson(userId, courseId, lessonId, { lang }, { sessionId } = {}) {
   return withTransaction(async (db) => {
     const { enrolment, version } = await openCourse(db, userId, courseId, await preferredLanguage(userId, lang), true);
     const { flat, index, module, lesson } = assertLessonInSnapshot(version.snapshot, lessonId);
@@ -131,7 +132,10 @@ async function getLesson(userId, courseId, lessonId, { lang }) {
        RETURNING *`,
       [enrolment.id, lessonId, version.id]
     );
-    const hydrated = hydrateSnapshot({ ...version.snapshot, coverImage: null, modules: [{ ...module, lessons: [lesson] }] });
+    const hydrated = hydrateSnapshot(
+      { ...version.snapshot, coverImage: null, modules: [{ ...module, lessons: [lesson] }] },
+      { sessionId }
+    );
     return {
       version: versionInfo(version),
       module: { id: module.id, title: module.title },
@@ -140,6 +144,21 @@ async function getLesson(userId, courseId, lessonId, { lang }) {
       next: neighbour(flat[index + 1]),
     };
   });
+}
+
+/**
+ * Fresh links for a lesson's video and document, for when the open ones are about to
+ * expire. Same access checks as opening the lesson, without moving the resume point.
+ */
+async function getLessonMedia(userId, courseId, lessonId, { lang }, { sessionId } = {}) {
+  const db = { query };
+  const { version } = await openCourse(db, userId, courseId, await preferredLanguage(userId, lang));
+  const { module, lesson } = assertLessonInSnapshot(version.snapshot, lessonId);
+  const hydrated = hydrateSnapshot(
+    { ...version.snapshot, coverImage: null, modules: [{ ...module, lessons: [lesson] }] },
+    { sessionId }
+  ).modules[0].lessons[0];
+  return { lessonId, video: hydrated.video, document: hydrated.document };
 }
 
 /**
@@ -200,4 +219,4 @@ async function saveProgress(userId, courseId, lessonId, input, { lang }) {
   });
 }
 
-module.exports = { myCourses, getCourse, getLesson, saveProgress };
+module.exports = { myCourses, getCourse, getLesson, getLessonMedia, saveProgress };

@@ -41,6 +41,8 @@ const schema = z.object({
   STORAGE_LOCAL_DIR: z.string().default("storage"),
   MEDIA_URL_SECRET: z.string().min(32, "MEDIA_URL_SECRET must be at least 32 characters"),
   MEDIA_URL_TTL_MINUTES: z.coerce.number().int().positive().default(240),
+  // Lesson videos/documents opened by a student: short-lived and tied to their login.
+  MEDIA_VIDEO_URL_TTL_MINUTES: z.coerce.number().int().positive().default(30),
   MAX_VIDEO_UPLOAD_MB: z.coerce.number().int().positive().default(2048),
   MAX_DOCUMENT_UPLOAD_MB: z.coerce.number().int().positive().default(50),
   // ISO 4217 codes admins may price courses in. Change once the payment gateway is chosen.
