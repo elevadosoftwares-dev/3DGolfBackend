@@ -1,6 +1,7 @@
 // Pure assessment rules: building an attempt, grading, what students may see, and
 // whether a student may start another attempt. No database access here.
 const crypto = require("crypto");
+const { EVIDENCE_RULES } = require("../../lib/fileTypes");
 
 /** Submissions are accepted this long after the deadline (network delays, clock skew). */
 const GRACE_SECONDS = 30;
@@ -51,6 +52,11 @@ const sameSet = (a, b) => a.length === b.length && a.every((x) => b.includes(x))
  * @returns {{ isCorrect: boolean | null, points: number | null }} null = needs manual grading
  */
 function gradeAnswer(question, answer) {
+  if (question.type === "upload") {
+    // Evidence questions need at least one photo or video; a person marks it.
+    if (!answer?.upload_asset_ids?.length) return { isCorrect: false, points: 0 };
+    return { isCorrect: null, points: null };
+  }
   if (question.type === "text") {
     if (!answer?.text_answer?.trim()) return { isCorrect: false, points: 0 };
     return { isCorrect: null, points: null };
@@ -77,6 +83,19 @@ function totals(questions, graded, passingScore) {
   return { scorePoints: score, maxPoints: max, scorePercent: percent, passed: percent >= passingScore };
 }
 
+/** Question types a person marks (written answers and uploaded evidence). */
+const MANUAL_TYPES = new Set(["text", "upload"]);
+
+/**
+ * An answer as the API returns it. `files` maps asset ids to the uploaded evidence
+ * (see answerFiles in common.js).
+ */
+const answerOut = (a, files = new Map()) => ({
+  optionIds: a.selected_option_ids,
+  text: a.text_answer,
+  files: (a.upload_asset_ids ?? []).map((id) => files.get(id)).filter(Boolean),
+});
+
 /** A question as shown while answering: no correct answers, no explanation. */
 const questionForStudent = (q) => ({
   id: q.id,
@@ -84,6 +103,8 @@ const questionForStudent = (q) => ({
   prompt: q.prompt,
   points: q.points,
   options: q.options.map((o) => ({ id: o.id, label: o.label })),
+  // Evidence questions: how many files and how large.
+  ...(q.type === "upload" && { upload: EVIDENCE_RULES }),
 });
 
 /** Whether a graded attempt's result may be shown to the student. */
@@ -94,8 +115,9 @@ const resultVisible = (attempt) =>
  * What the student sees of their attempt, following the visibility rule in force when it started.
  * @param {object} attempt row
  * @param {object[]} answers rows
+ * @param {Map<string, object>} [files] uploaded evidence by asset id
  */
-function attemptForStudent(attempt, answers) {
+function attemptForStudent(attempt, answers, files = new Map()) {
   const byQ = new Map(answers.map((a) => [a.question_id, a]));
   const base = {
     id: attempt.id,
@@ -114,9 +136,7 @@ function attemptForStudent(attempt, answers) {
       ...base,
       questions: attempt.questions.map((q) => ({
         ...questionForStudent(q),
-        answer: byQ.has(q.id)
-          ? { optionIds: byQ.get(q.id).selected_option_ids, text: byQ.get(q.id).text_answer }
-          : null,
+        answer: byQ.has(q.id) ? answerOut(byQ.get(q.id), files) : null,
       })),
     };
   }
@@ -140,7 +160,7 @@ function attemptForStudent(attempt, answers) {
       const a = byQ.get(q.id);
       return {
         ...questionForStudent(q),
-        answer: a ? { optionIds: a.selected_option_ids, text: a.text_answer } : null,
+        answer: a ? answerOut(a, files) : null,
         isCorrect: a?.is_correct ?? false,
         pointsAwarded: a?.points_awarded ?? 0,
         explanation: q.explanation,
@@ -231,6 +251,8 @@ module.exports = {
   questionForStudent,
   resultVisible,
   attemptForStudent,
+  answerOut,
+  MANUAL_TYPES,
   eligibility,
   isOverdue,
 };

@@ -18,6 +18,8 @@ const toPreferences = (row) => ({
   emailCourseUpdates: row.email_course_updates,
   emailAssessmentReminders: row.email_assessment_reminders,
   emailCertificationNotices: row.email_certification_notices,
+  emailNewCourses: row.email_new_courses,
+  emailLearningProgress: row.email_learning_progress,
 });
 
 async function getPreferencesRow(db, userId) {
@@ -44,13 +46,33 @@ async function getMe(userId) {
 }
 
 async function updateProfile(userId, input) {
-  const fields = { first_name: input.firstName, last_name: input.lastName, phone: input.phone };
+  const fields = {
+    first_name: input.firstName,
+    last_name: input.lastName,
+    phone: input.phone,
+    country_code: input.country,
+    profession: input.profession,
+  };
   const sets = [];
   const values = [userId];
   for (const [column, value] of Object.entries(fields)) {
     if (value === undefined) continue;
     values.push(value === "" ? null : value);
     sets.push(`${column} = $${values.length}`);
+  }
+  // "Other" keeps its description; any other profession clears it.
+  if (input.profession !== undefined) {
+    values.push(input.profession === "other" ? input.professionOther || null : null);
+    sets.push(`profession_other = $${values.length}`);
+  } else if (input.professionOther !== undefined) {
+    if (!input.professionOther) {
+      const { rows } = await query("SELECT profession FROM users WHERE id = $1", [userId]);
+      if (rows[0]?.profession === "other") {
+        throw badRequest("VALIDATION_ERROR", "Invalid request", [{ location: "body", field: "professionOther", message: "Tell us your profession" }]);
+      }
+    }
+    values.push(input.professionOther || null);
+    sets.push(`profession_other = CASE WHEN profession = 'other' THEN $${values.length} ELSE profession_other END`);
   }
   if (sets.length) await query(`UPDATE users SET ${sets.join(", ")} WHERE id = $1`, values);
   return getMe(userId);
@@ -138,6 +160,8 @@ async function updatePreferences(userId, input) {
     emailCourseUpdates: "email_course_updates",
     emailAssessmentReminders: "email_assessment_reminders",
     emailCertificationNotices: "email_certification_notices",
+    emailNewCourses: "email_new_courses",
+    emailLearningProgress: "email_learning_progress",
   };
   await getPreferencesRow({ query }, userId);
   const sets = [];

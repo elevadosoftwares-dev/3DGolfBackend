@@ -24,6 +24,18 @@ const LIMITS = {
   image: 10 * MB,
 };
 
+/** Evidence answers (photos and videos of a completed task) uploaded by students. */
+const EVIDENCE_LIMITS = { image: 15 * MB, video: env.MAX_EVIDENCE_VIDEO_MB * MB };
+const MAX_EVIDENCE_BYTES = Math.max(...Object.values(EVIDENCE_LIMITS));
+/** Most photos and videos one evidence answer may have. */
+const MAX_EVIDENCE_FILES = 5;
+/** What the student app shows next to an evidence question. */
+const EVIDENCE_RULES = {
+  maxFiles: MAX_EVIDENCE_FILES,
+  maxImageMb: Math.floor(EVIDENCE_LIMITS.image / MB),
+  maxVideoMb: Math.floor(EVIDENCE_LIMITS.video / MB),
+};
+
 /** Largest file any kind allows; the upload parser stops reading beyond this. */
 const MAX_UPLOAD_BYTES = Math.max(...Object.values(LIMITS));
 
@@ -57,4 +69,4 @@ async function detectFileType(filePath) {
   }
 }
 
-module.exports = { detectFileType, MAX_UPLOAD_BYTES, LIMITS, TYPES };
+module.exports = { detectFileType, MAX_UPLOAD_BYTES, LIMITS, TYPES, EVIDENCE_LIMITS, MAX_EVIDENCE_BYTES, MAX_EVIDENCE_FILES, EVIDENCE_RULES };

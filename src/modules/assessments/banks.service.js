@@ -154,7 +154,7 @@ const optionError = (message) => badRequest("INVALID_OPTIONS", message, [{ locat
  * true_false questions take `correctAnswer` (true/false) and get options True and False.
  */
 function optionsFor(type, { options, correctAnswer }) {
-  if (type === "text") return [];
+  if (type === "text" || type === "upload") return [];
   if (type === "true_false") {
     if (typeof correctAnswer !== "boolean") {
       throw badRequest("INVALID_OPTIONS", "Say whether the statement is true or false", [
@@ -271,7 +271,7 @@ async function saveQuestionTranslation(actor, bankId, questionId, lang, { prompt
     const before = await findQuestion(db, bankId, questionId);
     const empty = !prompt?.trim();
     let labels;
-    if (!empty && before.type !== "text" && before.type !== "true_false") {
+    if (!empty && before.type !== "text" && before.type !== "upload" && before.type !== "true_false") {
       labels = (options ?? []).map((o) => (o ?? "").trim());
       if (labels.length !== before.options.length || labels.some((l) => !l)) {
         throw badRequest("INVALID_OPTIONS", "Translate every option", [{ location: "body", field: "options", message: "Translate every option" }]);

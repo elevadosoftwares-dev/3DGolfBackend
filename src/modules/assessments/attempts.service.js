@@ -3,10 +3,10 @@ const { query, withTransaction } = require("../../config/db");
 const { audit } = require("../../lib/audit");
 const { paginated } = require("../../lib/http");
 const { AppError, badRequest, conflict, notFound } = require("../../lib/errors");
-const { totals } = require("./engine");
+const { totals, answerOut, MANUAL_TYPES } = require("./engine");
 const { issueAfterPass } = require("../certificates/certificates.service");
 const notify = require("../notifications/notify");
-const { ATTEMPT_SELECT, likePattern, personName, attemptAnswers, closeIfOverdue, toAttemptSummary } = require("./common");
+const { ATTEMPT_SELECT, likePattern, personName, attemptAnswers, answerFiles, closeIfOverdue, toAttemptSummary } = require("./common");
 const { scopeWhere } = require("../../lib/scope");
 
 function buildFilters({ q, assessmentId, userId, courseId, status, courseIds }) {
@@ -65,7 +65,9 @@ async function findAttempt(db, id, lock = false) {
 
 /** One attempt with every question, the correct answers, the student's answers and marks. */
 async function attemptDetail(db, row) {
-  const answers = new Map((await attemptAnswers(db, row.id)).map((a) => [a.question_id, a]));
+  const rows = await attemptAnswers(db, row.id);
+  const answers = new Map(rows.map((a) => [a.question_id, a]));
+  const files = await answerFiles(db, rows);
   const graders = new Map(
     (await db.query(
       "SELECT id, first_name, last_name FROM users WHERE id = ANY($1::uuid[])",
@@ -83,10 +85,10 @@ async function attemptDetail(db, row) {
         explanation: q.explanation,
         points: q.points,
         options: q.options,
-        answer: a ? { optionIds: a.selected_option_ids, text: a.text_answer, answeredAt: a.answered_at } : null,
+        answer: a ? { ...answerOut(a, files), answeredAt: a.answered_at } : null,
         isCorrect: a?.is_correct ?? null,
         pointsAwarded: a?.points_awarded ?? null,
-        needsGrading: q.type === "text" && row.status === "pending_review" && a?.points_awarded == null,
+        needsGrading: MANUAL_TYPES.has(q.type) && row.status === "pending_review" && a?.points_awarded == null,
         graderComment: a?.grader_comment ?? null,
         gradedBy: a?.graded_by ? { id: a.graded_by, name: graders.get(a.graded_by) ?? null } : null,
         gradedAt: a?.graded_at ?? null,
@@ -137,7 +139,7 @@ async function grade(actor, id, marks, ctx) {
     const answers = new Map((await attemptAnswers(db, id)).map((a) => [a.question_id, a]));
     const ungraded = row.questions.filter((q) => answers.get(q.id)?.points_awarded == null).map((q) => q.id);
     if (ungraded.length) {
-      throw new AppError(400, "GRADING_INCOMPLETE", "Give points for every written answer", {
+      throw new AppError(400, "GRADING_INCOMPLETE", "Give points for every answer that needs marking", {
         questionIds: ungraded,
       });
     }

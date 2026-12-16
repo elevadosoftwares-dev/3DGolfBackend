@@ -24,6 +24,28 @@ function sendPdf(res, { number, pdf }, download = true) {
 }
 
 // ---- Templates: /api/admin/certificate-templates --------------------------
+const percent = z.number().min(0).max(100);
+const textField = z.object({
+  show: z.boolean(),
+  x: percent,
+  y: percent,
+  size: z.number().min(6).max(96),
+  align: z.enum(["left", "center", "right"]),
+  bold: z.boolean(),
+}).strict();
+const designLayout = z.object({
+  textColor: z.string().regex(/^#[0-9A-Fa-f]{6}$/, "Use a colour like #1F2328"),
+  showLabels: z.boolean(),
+  fields: z.object({
+    studentName: textField,
+    credentialName: textField,
+    courseTitle: textField,
+    awardedAt: textField,
+    expiresAt: textField,
+    certificateNumber: textField,
+    qrCode: z.object({ show: z.boolean(), x: percent, y: percent, size: z.number().min(24).max(200) }).strict(),
+  }).strict(),
+}).strict();
 const templateRoutes = Router();
 const templateFields = {
   name: z.string().trim().min(1, "Required").max(120),
@@ -35,6 +57,9 @@ const templateFields = {
   logoAssetId: f.uuid.nullable(),
   signatureAssetId: f.uuid.nullable(),
   accentColor: z.string().regex(/^#[0-9A-Fa-f]{6}$/, "Use a colour like #3F8F1F"),
+  // The client's own design (PDF, PNG or JPEG from the media library) and where the details go on it.
+  designAssetId: f.uuid.nullable(),
+  designLayout: designLayout,
   // The printed texts in other languages: { "ta": { heading, statement, footerText, signatoryTitle } }
   translations: z.record(
     f.languageCode,
@@ -62,6 +87,15 @@ templateRoutes.get("/:id", requirePermission("certificates.read"), validate({ pa
 templateRoutes.get("/:id/preview", requirePermission("certificates.read"), validate({ params: idParam }), async (req, res) => {
   sendPdf(res, { number: "sample", pdf: await certs.previewTemplate(req.valid.params.id) }, false);
 });
+// The same, with unsaved design changes (the admin screen's "Preview" while editing).
+templateRoutes.post(
+  "/:id/preview",
+  requirePermission("certificates.read"),
+  validate({ params: idParam, body: z.object({ designAssetId: f.uuid.nullable().optional(), designLayout: designLayout.optional() }).strict() }),
+  async (req, res) => {
+    sendPdf(res, { number: "sample", pdf: await certs.previewTemplate(req.valid.params.id, req.valid.body) }, false);
+  }
+);
 templateRoutes.patch("/:id", requirePermission("certificates.templates"), validate({ params: idParam, body: templatePatch }), async (req, res) => {
   res.json(await certs.updateTemplate(req.user, req.valid.params.id, req.valid.body, requestContext(req)));
 });

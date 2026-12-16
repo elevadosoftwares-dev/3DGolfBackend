@@ -78,6 +78,8 @@ const PHRASES = {
     // Support "usually answer within …" ({n} = number)
     oneDay: "1 day",
     days: "{n} days",
+    // Weekly progress email, one line per course
+    progressLine: "{title}: {percent}% done ({done} of {total} lessons)",
     oneHour: "1 hour",
     hours: "{n} hours",
   },
@@ -124,6 +126,7 @@ const PHRASES = {
     // Tamil adds "within" to the word itself, so the Tamil template has no separate "within".
     oneDay: "1 நாளுக்குள்",
     days: "{n} நாட்களுக்குள்",
+    progressLine: "{title}: {percent}% முடிந்தது ({total} பாடங்களில் {done})",
     oneHour: "1 மணி நேரத்திற்குள்",
     hours: "{n} மணி நேரத்திற்குள்",
   },
@@ -169,6 +172,7 @@ const PHRASES = {
     receiptFooter: "3D Golf Decoded के साथ सीखने के लिए धन्यवाद। यह रसीद अपने रिकॉर्ड के लिए रखें। कार्ड भुगतान Stripe द्वारा प्रोसेस किए जाते हैं।",
     oneDay: "1 दिन",
     days: "{n} दिन",
+    progressLine: "{title}: {percent}% पूरा ({total} में से {done} पाठ)",
     oneHour: "1 घंटे",
     hours: "{n} घंटे",
   },

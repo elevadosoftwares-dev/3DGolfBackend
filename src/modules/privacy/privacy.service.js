@@ -19,6 +19,7 @@ async function exportUserData(userId) {
   const one = async (sql) => (await query(sql, [userId])).rows;
   const [user] = await one(
     `SELECT u.id, u.email, u.first_name AS "firstName", u.last_name AS "lastName", u.phone, u.status,
+            u.country_code AS country, u.profession, u.profession_other AS "professionOther",
             r.name AS role, u.email_verified_at AS "emailVerifiedAt", u.last_login_at AS "lastLoginAt",
             u.created_at AS "createdAt"
      FROM users u JOIN roles r ON r.id = u.role_id WHERE u.id = $1`
@@ -26,7 +27,8 @@ async function exportUserData(userId) {
   if (!user) throw notFound("User not found");
   const [preferences] = await one(
     `SELECT language_code AS "languageCode", timezone AS "timeZone", email_course_updates AS "emailCourseUpdates",
-            email_assessment_reminders AS "emailAssessmentReminders", email_certification_notices AS "emailCertificationNotices"
+            email_assessment_reminders AS "emailAssessmentReminders", email_certification_notices AS "emailCertificationNotices",
+            email_new_courses AS "emailNewCourses", email_learning_progress AS "emailLearningProgress"
      FROM user_preferences WHERE user_id = $1`
   ).catch(() => [null]);
   const data = {
@@ -102,7 +104,7 @@ async function auditExport(actor, userId, ctx) {
  * out everywhere. Can't be undone. Staff accounts are deactivated instead.
  */
 async function anonymiseUser(actor, userId, { reason, ticketId }, ctx) {
-  const avatar = await withTransaction(async (db) => {
+  const files = await withTransaction(async (db) => {
     const { rows } = await db.query(
       `SELECT u.id, u.email, u.first_name, u.last_name, u.anonymised_at, u.avatar_asset_id, r.name AS role
        FROM users u JOIN roles r ON r.id = u.role_id WHERE u.id = $1 FOR UPDATE OF u`,
@@ -116,6 +118,7 @@ async function anonymiseUser(actor, userId, { reason, ticketId }, ctx) {
     const short = userId.slice(0, 8);
     await db.query(
       `UPDATE users SET email = $2, first_name = 'Deleted', last_name = 'user', phone = NULL, avatar_asset_id = NULL,
+         profession_other = NULL,
          password_hash = NULL, status = 'inactive', anonymised_at = NOW()
        WHERE id = $1`,
       [userId, `deleted-${short}@deleted.invalid`]
@@ -145,9 +148,12 @@ async function anonymiseUser(actor, userId, { reason, ticketId }, ctx) {
       // No personal details in the log: that is what was removed.
       after: { reason: reason ?? null, ticketId: ticketId ?? null }, ctx,
     });
-    return u.avatar_asset_id;
+    // Photos and videos uploaded as assessment evidence show the person: delete them too.
+    // The answers keep their marks; the files are simply gone.
+    const evidence = await db.query("SELECT id FROM media_assets WHERE uploaded_by = $1 AND purpose = 'evidence'", [userId]);
+    return [u.avatar_asset_id, ...evidence.rows.map((r) => r.id)].filter(Boolean);
   });
-  if (avatar) await media.purgeAsset(avatar).catch(() => {});
+  for (const id of files) await media.purgeAsset(id).catch(() => {});
 }
 
 module.exports = { exportUserData, auditExport, anonymiseUser };

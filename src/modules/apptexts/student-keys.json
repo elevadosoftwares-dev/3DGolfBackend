@@ -116,6 +116,10 @@
   "area": "student"
  },
  {
+  "key": "A weekly summary of your progress in each course.",
+  "area": "account"
+ },
+ {
   "key": "About this course",
   "area": "store"
  },
@@ -160,6 +164,10 @@
   "area": "help"
  },
  {
+  "key": "Add another photo or video",
+  "area": "student"
+ },
+ {
   "key": "Add to cart",
   "area": "store"
  },
@@ -186,6 +194,10 @@
  {
   "key": "Announcements",
   "area": "student"
+ },
+ {
+  "key": "Announcements and updates about your courses.",
+  "area": "account"
  },
  {
   "key": "Answers submitted",
@@ -218,14 +230,6 @@
  {
   "key": "Assessment",
   "area": "student"
- },
- {
-  "key": "Assessment and retake reminders.",
-  "area": "account"
- },
- {
-  "key": "Assessment reminders",
-  "area": "account"
  },
  {
   "key": "Assessments",
@@ -286,6 +290,10 @@
  {
   "key": "Being marked",
   "area": "student"
+ },
+ {
+  "key": "Biomedical Expert",
+  "area": "general"
  },
  {
   "key": "Breadcrumb",
@@ -376,10 +384,6 @@
   "area": "store"
  },
  {
-  "key": "Certification notices",
-  "area": "account"
- },
- {
   "key": "Change email",
   "area": "account"
  },
@@ -452,12 +456,28 @@
   "area": "help"
  },
  {
+  "key": "Choose which emails you get. You can turn each one on or off at any time.",
+  "area": "account"
+ },
+ {
+  "key": "Choose your country",
+  "area": "general"
+ },
+ {
   "key": "Choose your language",
+  "area": "account"
+ },
+ {
+  "key": "Choose your profession",
   "area": "account"
  },
  {
   "key": "Collapse all sections",
   "area": "store"
+ },
+ {
+  "key": "Complete your profile",
+  "area": "account"
  },
  {
   "key": "Completed",
@@ -628,16 +648,16 @@
   "area": "store"
  },
  {
+  "key": "Country",
+  "area": "account"
+ },
+ {
   "key": "Coupon code",
   "area": "store"
  },
  {
   "key": "Course",
   "area": "certificates"
- },
- {
-  "key": "Course announcements and updates.",
-  "area": "account"
  },
  {
   "key": "Course content",
@@ -654,10 +674,6 @@
  {
   "key": "Course preview · {courseTitle}",
   "area": "store"
- },
- {
-  "key": "Course updates",
-  "area": "account"
  },
  {
   "key": "Courses",
@@ -772,10 +788,6 @@
   "area": "auth"
  },
  {
-  "key": "Email notifications",
-  "area": "account"
- },
- {
   "key": "Email verified",
   "area": "auth"
  },
@@ -876,6 +888,10 @@
   "area": "account"
  },
  {
+  "key": "Fitness Coach",
+  "area": "general"
+ },
+ {
   "key": "Forgot your password?",
   "area": "auth"
  },
@@ -928,12 +944,28 @@
   "area": "store"
  },
  {
+  "key": "Golf Coach",
+  "area": "general"
+ },
+ {
+  "key": "Golf Enthusiast",
+  "area": "general"
+ },
+ {
+  "key": "Golf Learner",
+  "area": "general"
+ },
+ {
   "key": "Has not finished every lesson",
   "area": "general"
  },
  {
   "key": "Has not passed every required assessment",
   "area": "general"
+ },
+ {
+  "key": "Hear about new courses when they are published.",
+  "area": "account"
  },
  {
   "key": "Hello,",
@@ -946,6 +978,10 @@
  {
   "key": "Help with my 3D Golf account",
   "area": "help"
+ },
+ {
+  "key": "Hi {firstName}, tell us where you are and what you do. You can change it later in Settings.",
+  "area": "account"
  },
  {
   "key": "Hide password",
@@ -982,6 +1018,10 @@
  {
   "key": "Images",
   "area": "general"
+ },
+ {
+  "key": "Important announcements",
+  "area": "account"
  },
  {
   "key": "In progress",
@@ -1032,7 +1072,7 @@
   "area": "account"
  },
  {
-  "key": "Language, time zone, captions and email notifications.",
+  "key": "Language, time zone, captions and notification preferences.",
   "area": "account"
  },
  {
@@ -1061,6 +1101,10 @@
  },
  {
   "key": "Learning",
+  "area": "account"
+ },
+ {
+  "key": "Learning progress",
   "area": "account"
  },
  {
@@ -1228,6 +1272,10 @@
   "area": "general"
  },
  {
+  "key": "New courses",
+  "area": "account"
+ },
+ {
   "key": "New courses will appear here.",
   "area": "store"
  },
@@ -1308,6 +1356,10 @@
   "area": "account"
  },
  {
+  "key": "No country found.",
+  "area": "general"
+ },
+ {
   "key": "No courses yet",
   "area": "store"
  },
@@ -1318,6 +1370,10 @@
  {
   "key": "No expiry date",
   "area": "certificates"
+ },
+ {
+  "key": "No files uploaded",
+  "area": "student"
  },
  {
   "key": "No open requests",
@@ -1388,8 +1444,16 @@
   "area": "student"
  },
  {
+  "key": "Note for the marker (optional)",
+  "area": "student"
+ },
+ {
   "key": "Nothing was charged.",
   "area": "store"
+ },
+ {
+  "key": "Notification preferences",
+  "area": "account"
  },
  {
   "key": "Occasional emails about new courses and promotions. Course and account emails are set in Preferences.",
@@ -1461,6 +1525,10 @@
  },
  {
   "key": "Orders",
+  "area": "general"
+ },
+ {
+  "key": "Other",
   "area": "general"
  },
  {
@@ -1544,6 +1612,10 @@
   "area": "account"
  },
  {
+  "key": "Photos can be at most {size} MB.",
+  "area": "student"
+ },
+ {
   "key": "Pick up where you left off and track your certification progress.",
   "area": "dashboard"
  },
@@ -1602,6 +1674,10 @@
  {
   "key": "Processing",
   "area": "store"
+ },
+ {
+  "key": "Profession",
+  "area": "account"
  },
  {
   "key": "Profile",
@@ -1676,6 +1752,10 @@
   "area": "general"
  },
  {
+  "key": "Reminders about assessments, retakes and deadlines.",
+  "area": "account"
+ },
+ {
   "key": "Remove",
   "area": "account"
  },
@@ -1690,6 +1770,10 @@
  {
   "key": "Remove them to continue.",
   "area": "store"
+ },
+ {
+  "key": "Remove {name}",
+  "area": "student"
  },
  {
   "key": "Renew access",
@@ -1776,6 +1860,10 @@
   "area": "certificates"
  },
  {
+  "key": "Save and continue",
+  "area": "account"
+ },
+ {
   "key": "Save preferences",
   "area": "account"
  },
@@ -1794,6 +1882,14 @@
  {
   "key": "Scores are shown as percentages of the points available.",
   "area": "student"
+ },
+ {
+  "key": "Search countries",
+  "area": "general"
+ },
+ {
+  "key": "Search countries…",
+  "area": "general"
  },
  {
   "key": "Search courses",
@@ -2048,6 +2144,10 @@
   "area": "help"
  },
  {
+  "key": "Tell us your profession",
+  "area": "general"
+ },
+ {
   "key": "Terms",
   "area": "auth"
  },
@@ -2228,6 +2328,14 @@
   "area": "student"
  },
  {
+  "key": "Up to {count} files. Photos up to {imageSize} MB, videos up to {videoSize} MB.",
+  "area": "student"
+ },
+ {
+  "key": "Upcoming tasks",
+  "area": "account"
+ },
+ {
   "key": "Update password",
   "area": "auth"
  },
@@ -2236,8 +2344,20 @@
   "area": "account"
  },
  {
+  "key": "Upload a photo (JPEG, PNG or WebP) or a video (MP4, MOV or WebM).",
+  "area": "student"
+ },
+ {
+  "key": "Upload a photo or video",
+  "area": "student"
+ },
+ {
   "key": "Upload photo",
   "area": "account"
+ },
+ {
+  "key": "Uploading {name}… {percent}%",
+  "area": "student"
  },
  {
   "key": "Uploading…",
@@ -2302,6 +2422,10 @@
  {
   "key": "Videos",
   "area": "general"
+ },
+ {
+  "key": "Videos can be at most {size} MB.",
+  "area": "student"
  },
  {
   "key": "View order",
@@ -2444,6 +2568,10 @@
   "area": "store"
  },
  {
+  "key": "You can upload up to {count} files for this question. Remove one to add another.",
+  "area": "student"
+ },
+ {
   "key": "You can’t change your answers after submitting.",
   "area": "student"
  },
@@ -2584,7 +2712,15 @@
   "area": "store"
  },
  {
-  "key": "Your photo, name and phone number.",
+  "key": "Your photo, name, phone number, country and profession.",
+  "area": "account"
+ },
+ {
+  "key": "Your photos and videos",
+  "area": "student"
+ },
+ {
+  "key": "Your profession",
   "area": "account"
  },
  {

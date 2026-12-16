@@ -17,6 +17,9 @@ const snapshot = (u) => ({
   firstName: u.first_name,
   lastName: u.last_name,
   phone: u.phone,
+  country: u.country_code,
+  profession: u.profession,
+  professionOther: u.profession_other,
   role: u.role,
   status: u.status,
 });
@@ -49,7 +52,7 @@ async function assertRoleExists(db, name) {
   if (!rows[0]) throw badRequest("INVALID_ROLE", "Unknown role");
 }
 
-function buildUserFilters({ q, role, status, courseIds }) {
+function buildUserFilters({ q, role, status, country, profession, courseIds }) {
   const where = [];
   const values = [];
   if (courseIds) {
@@ -73,6 +76,14 @@ function buildUserFilters({ q, role, status, courseIds }) {
   if (status) {
     values.push(status);
     where.push(`u.status = $${values.length}`);
+  }
+  if (country) {
+    values.push(country);
+    where.push(`u.country_code = $${values.length}`);
+  }
+  if (profession) {
+    values.push(profession);
+    where.push(`u.profession = $${values.length}`);
   }
   const whereSql = where.length ? `WHERE ${where.join(" AND ")}` : "";
 
@@ -113,6 +124,8 @@ const EMAIL_SETTINGS = [
   ["emailCourseUpdates", "email_course_updates"],
   ["emailAssessmentReminders", "email_assessment_reminders"],
   ["emailCertificationNotices", "email_certification_notices"],
+  ["emailNewCourses", "email_new_courses"],
+  ["emailLearningProgress", "email_learning_progress"],
 ];
 
 /**
@@ -154,6 +167,8 @@ async function getUserSettings(id) {
     emailCourseUpdates: p?.email_course_updates ?? true,
     emailAssessmentReminders: p?.email_assessment_reminders ?? true,
     emailCertificationNotices: p?.email_certification_notices ?? true,
+    emailNewCourses: p?.email_new_courses ?? false,
+    emailLearningProgress: p?.email_learning_progress ?? false,
     updatedAt: p?.updated_at ?? null,
     saved: Boolean(p),
   };
@@ -234,11 +249,17 @@ async function updateUser(actor, id, input, ctx) {
 
     const sets = [];
     const values = [id];
-    const columns = { firstName: "first_name", lastName: "last_name", phone: "phone" };
+    const columns = { firstName: "first_name", lastName: "last_name", phone: "phone", country: "country_code", profession: "profession" };
     for (const [key, column] of Object.entries(columns)) {
       if (input[key] === undefined) continue;
       values.push(input[key] === "" ? null : input[key]);
       sets.push(`${column} = $${values.length}`);
+    }
+    // "Other" keeps its description; any other profession clears it.
+    if (input.profession !== undefined || input.professionOther !== undefined) {
+      const profession = input.profession ?? before.profession;
+      values.push(profession === "other" ? (input.professionOther ?? before.profession_other) : null);
+      sets.push(`profession_other = $${values.length}`);
     }
     if (input.role !== undefined) {
       values.push(input.role);
@@ -328,7 +349,7 @@ async function revokeSessions(actor, id, ctx) {
 async function exportUsers(actor, { sort, ...filters }, ctx) {
   const { whereSql, values } = buildUserFilters(filters);
   const { rows } = await query(
-    `SELECT u.id, u.email, u.first_name, u.last_name, u.phone, u.status, r.name AS role,
+    `SELECT u.id, u.email, u.first_name, u.last_name, u.phone, u.country_code, u.profession, u.profession_other, u.status, r.name AS role,
        u.email_verified_at, u.last_login_at, u.created_at, up.language_code,
        (SELECT COUNT(*)::int FROM enrolments e WHERE e.user_id = u.id) AS enrolments,
        (SELECT COUNT(*)::int FROM enrolments e WHERE e.user_id = u.id AND e.completed_at IS NOT NULL) AS completed
@@ -337,9 +358,10 @@ async function exportUsers(actor, { sort, ...filters }, ctx) {
     values
   );
   await audit({ query }, { actor, action: "user.exported", entityType: "user", entityId: null, after: { filters, rows: rows.length }, ctx });
-  const header = ["User ID", "First name", "Last name", "Email", "Phone", "Role", "Status", "Email verified", "Language",
+  const header = ["User ID", "First name", "Last name", "Email", "Phone", "Country", "Profession", "Role", "Status", "Email verified", "Language",
     "Enrolments", "Courses completed", "Last login", "Created at"];
-  return toCsv([header, ...rows.map((u) => [u.id, u.first_name, u.last_name, u.email, u.phone, u.role, u.status,
+  return toCsv([header, ...rows.map((u) => [u.id, u.first_name, u.last_name, u.email, u.phone, u.country_code,
+    u.profession === "other" && u.profession_other ? `other: ${u.profession_other}` : u.profession, u.role, u.status,
     u.email_verified_at ? "yes" : "no", u.language_code, u.enrolments, u.completed, u.last_login_at, u.created_at])]);
 }
 

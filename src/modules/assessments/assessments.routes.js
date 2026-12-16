@@ -1,3 +1,4 @@
+const { evidenceFile, requireFile } = require("../../middleware/upload");
 const { Router } = require("express");
 const { z } = require("zod");
 const validate = require("../../middleware/validate");
@@ -43,7 +44,7 @@ const bankBody = z.object({
 });
 const option = z.object({ label: z.string().trim().min(1, "Required").max(1000), isCorrect: z.boolean() });
 const questionFields = {
-  type: z.enum(["single", "multiple", "true_false", "text"]),
+  type: z.enum(["single", "multiple", "true_false", "text", "upload"]),
   prompt: markdown(10000).min(1, "Required"),
   explanation: markdown(10000).nullable().optional(),
   points: z.number().int().min(1).max(100).optional(),
@@ -322,6 +323,25 @@ studentAttemptRoutes.put(
   async (req, res) => {
     const { id, questionId } = req.valid.params;
     res.json(await student.saveAnswer(req.user.id, id, questionId, req.valid.body));
+  }
+);
+// Evidence questions: one photo or video per request (multipart, field "file").
+studentAttemptRoutes.post(
+  "/:id/answers/:questionId/files",
+  validate({ params: questionParams }),
+  evidenceFile,
+  requireFile,
+  async (req, res) => {
+    const { id, questionId } = req.valid.params;
+    res.status(201).json(await student.addEvidence(req.user.id, id, questionId, req.file));
+  }
+);
+studentAttemptRoutes.delete(
+  "/:id/answers/:questionId/files/:fileId",
+  validate({ params: questionParams.extend({ fileId: f.uuid }) }),
+  async (req, res) => {
+    const { id, questionId, fileId } = req.valid.params;
+    res.json(await student.removeEvidence(req.user.id, id, questionId, fileId));
   }
 );
 studentAttemptRoutes.post("/:id/submit", validate({ params: idParam }), async (req, res) => {

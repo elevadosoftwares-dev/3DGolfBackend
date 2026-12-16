@@ -5,6 +5,7 @@ const authenticate = require("../../middleware/authenticate");
 const { authLimiter } = require("../../middleware/rateLimit");
 const { requestContext } = require("../../lib/http");
 const f = require("../../lib/schemas");
+const profile = require("../../lib/profile");
 const auth = require("./auth.service");
 
 const OK = { message: "OK" };
@@ -23,16 +24,21 @@ function authRoutes(portal) {
       "/register",
       authLimiter,
       validate({
-        body: z.object({
-          firstName: f.name,
-          lastName: f.name,
-          email: f.email,
-          password: f.password,
-          acceptTerms: z.literal(true, { error: "You must accept the terms and privacy policy" }),
-          marketingConsent: z.boolean().default(false),
-          languageCode: z.string().max(10).optional(),
-          timezone: z.string().max(64).optional(),
-        }),
+        body: profile.withProfessionRule(
+          z.object({
+            firstName: f.name,
+            lastName: f.name,
+            email: f.email,
+            password: f.password,
+            country: profile.country,
+            profession: profile.profession,
+            professionOther: profile.professionOther.optional(),
+            acceptTerms: z.literal(true, { error: "You must accept the terms and privacy policy" }),
+            marketingConsent: z.boolean().default(false),
+            languageCode: z.string().max(10).optional(),
+            timezone: z.string().max(64).optional(),
+          })
+        ),
       }),
       async (req, res) => {
         const user = await auth.register(req.valid.body, requestContext(req));

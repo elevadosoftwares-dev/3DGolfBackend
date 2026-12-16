@@ -25,6 +25,8 @@ const TICKET = {
 const OFF_COURSE = "\n\nYou can turn off course updates in your account settings.";
 const OFF_ASSESS = "\n\nYou can turn off assessment emails in your account settings.";
 const OFF_CERT = "\n\nYou can turn off certification reminders in your account settings.";
+const OFF_NEW = "\n\nYou can turn off new course emails in your account settings.";
+const OFF_PROGRESS = "\n\nYou can turn off weekly progress emails in your account settings.";
 
 const TEMPLATES = {
   // ---- Account -------------------------------------------------------------
@@ -123,6 +125,30 @@ const TEMPLATES = {
     },
     subject: "{{courseTitle}}: {{announcementTitle}}",
     body: "Hi {{firstName}},\n\n{{announcementBody}}\n\nOpen the course: {{courseLink}}" + OFF_COURSE,
+  },
+
+  new_course_published: {
+    name: "New course available",
+    description: "Sent when a course is published for the first time, to students who turned on new course emails (and aren't enrolled yet).",
+    category: "course", preference: "email_new_courses", optional: true, sensitive: false, required: [],
+    variables: {
+      ...COURSE,
+      courseSummary: v("Course summary", "Sharpen your chipping, pitching and bunker play."),
+      courseLink: v("Link to the course page", "https://learn.example.com/explore/short-game-skills"),
+    },
+    subject: "New course: {{courseTitle}}",
+    body: "Hi {{firstName}},\n\nA new course is now available: {{courseTitle}}.\n\n{{courseSummary}}\n\nTake a look and try the free preview lessons: {{courseLink}}" + OFF_NEW,
+  },
+  learning_progress: {
+    name: "Weekly learning progress",
+    description: "A weekly summary of the courses a student is taking, for students who turned on learning progress emails.",
+    category: "course", preference: "email_learning_progress", optional: true, sensitive: false, required: ["progressSummary"],
+    variables: {
+      progressSummary: v("Progress in each course (one line per course)", "• Short Game Skills: 40% done (6 of 15 lessons)\n• Putting Basics: 100% done (8 of 8 lessons)"),
+      coursesLink: v("Link to My courses", "https://learn.example.com/courses"),
+    },
+    subject: "Your learning progress this week",
+    body: "Hi {{firstName}},\n\nHere is where you are in your courses:\n\n{{progressSummary}}\n\nPick up where you left off: {{coursesLink}}" + OFF_PROGRESS,
   },
 
   // ---- Payments ------------------------------------------------------------

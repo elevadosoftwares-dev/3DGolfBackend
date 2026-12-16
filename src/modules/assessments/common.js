@@ -1,4 +1,5 @@
 // Database helpers shared by the admin and student assessment APIs.
+const { signedMediaUrl } = require("../../lib/mediaUrls");
 const { AppError } = require("../../lib/errors");
 const { servedVersion, flattenLessons } = require("../enrolments/common");
 const { buildAttemptQuestions, gradeAnswer, totals, eligibility, isOverdue } = require("./engine");
@@ -171,6 +172,26 @@ async function createAttempt(db, { assessment, enrolment, attempts, grant, feeCr
   return rows[0];
 }
 
+/** API shape of an uploaded evidence file, with a short-lived link to view it. */
+function toEvidenceFile(r) {
+  const link = signedMediaUrl(r.id);
+  return {
+    id: r.id, kind: r.kind, mimeType: r.mime_type, originalName: r.original_name, sizeBytes: Number(r.size_bytes),
+    url: link.url, urlExpiresAt: link.expiresAt,
+  };
+}
+
+/** The evidence files uploaded with these answers, by asset id. */
+async function answerFiles(db, answers) {
+  const ids = [...new Set(answers.flatMap((a) => a.upload_asset_ids ?? []))];
+  if (!ids.length) return new Map();
+  const { rows } = await db.query(
+    "SELECT id, kind, mime_type, original_name, size_bytes FROM media_assets WHERE id = ANY($1::uuid[])",
+    [ids]
+  );
+  return new Map(rows.map((r) => [r.id, toEvidenceFile(r)]));
+}
+
 async function attemptAnswers(db, attemptId) {
   return (await db.query("SELECT * FROM attempt_answers WHERE attempt_id = $1", [attemptId])).rows;
 }
@@ -286,6 +307,8 @@ module.exports = {
   blockedError,
   createAttempt,
   attemptAnswers,
+  answerFiles,
+  toEvidenceFile,
   finaliseAttempt,
   closeIfOverdue,
   closeOverdueFor,

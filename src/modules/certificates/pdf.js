@@ -1,6 +1,7 @@
 // Draws a certificate as an A4 landscape PDF from the content frozen when it was issued.
 const fs = require("fs/promises");
 const PDFDocument = require("pdfkit");
+const { PDFDocument: PdfLib } = require("pdf-lib");
 const QRCode = require("qrcode");
 const { query } = require("../../config/db");
 const { storage } = require("../../lib/storage");
@@ -20,6 +21,30 @@ async function loadImage(assetId) {
   } catch {
     return null;
   }
+}
+
+/** The design file behind a certificate: { type: "image" | "pdf", data } or null. */
+async function loadDesign(assetId) {
+  if (!assetId) return null;
+  const { rows } = await query("SELECT mime_type, storage_key FROM media_assets WHERE id = $1", [assetId]);
+  const a = rows[0];
+  if (!a || (!EMBEDDABLE.has(a.mime_type) && a.mime_type !== "application/pdf")) return null;
+  try {
+    const data = await fs.readFile(storage.localPath(a.storage_key));
+    return { type: a.mime_type === "application/pdf" ? "pdf" : "image", data };
+  } catch {
+    return null;
+  }
+}
+
+/** Collects a pdfkit document into a Buffer. */
+function collect(doc) {
+  const chunks = [];
+  doc.on("data", (chunk) => chunks.push(chunk));
+  return new Promise((resolve, reject) => {
+    doc.on("end", () => resolve(Buffer.concat(chunks)));
+    doc.on("error", reject);
+  });
 }
 
 const formatDay = (date, lang) =>
@@ -46,10 +71,132 @@ const WATERMARK = { revoked: "REVOKED", superseded: "REPLACED", sample: "SAMPLE"
  * @param {Date|string|null} cert.expiresAt
  * @param {string|null} cert.logoAssetId
  * @param {string|null} cert.signatureAssetId
+ * @param {string|null} [cert.designAssetId] the template's own design, when content.design is set
  * @param {"revoked"|"superseded"|"sample"|null} [cert.watermark]
  * @returns {Promise<Buffer>}
  */
 async function renderCertificatePdf(cert) {
+  if (cert.content.design && cert.designAssetId) {
+    const design = await loadDesign(cert.designAssetId);
+    // A missing or unreadable design falls back to the built-in layout rather than failing.
+    if (design) {
+      try {
+        return await renderOnDesign(cert, design);
+      } catch (err) {
+        console.error("Certificate design skipped:", err.message);
+      }
+    }
+  }
+  return renderBuiltIn(cert);
+}
+
+/** Draws the watermark (REVOKED, REPLACED, SAMPLE) across the page. */
+function drawWatermark(doc, watermark) {
+  const mark = WATERMARK[watermark];
+  if (!mark) return;
+  const W = doc.page.width;
+  const H = doc.page.height;
+  doc.save();
+  doc.rotate(-24, { origin: [W / 2, H / 2] });
+  doc.font("Helvetica-Bold").fontSize(Math.round(W * 0.13)).fillColor("#D23C3C").fillOpacity(0.18)
+    .text(mark, 0, H / 2 - W * 0.07, { width: W, align: "center" });
+  doc.restore();
+}
+
+/**
+ * The client's own design with the details printed where the layout says. An image design
+ * is drawn as the page (A4 width on its long side, its own proportions). A PDF design keeps
+ * its first page: the details are drawn on a transparent page of the same size and laid
+ * over it, so the design stays sharp vector artwork.
+ */
+async function renderOnDesign(cert, design) {
+  const c = cert.content;
+  const L = c.design;
+  const lang = c.languageCode ?? "en";
+  const say = (key) => phrase(lang, key);
+
+  let W;
+  let H;
+  let background = null;
+  if (design.type === "pdf") {
+    const src = await PdfLib.load(design.data, { ignoreEncryption: true });
+    const page = src.getPage(0);
+    ({ width: W, height: H } = page.getSize());
+    background = src;
+  } else {
+    const probe = new PDFDocument({ autoFirstPage: false });
+    const img = probe.openImage(design.data);
+    const long = 841.89;
+    if (img.width >= img.height) [W, H] = [long, (long * img.height) / img.width];
+    else [W, H] = [(long * img.width) / img.height, long];
+  }
+
+  const doc = new PDFDocument({
+    size: [W, H],
+    margin: 0,
+    info: { Title: `${c.heading} – ${c.studentName}`, Author: "3D Golf", Subject: c.credentialName },
+  });
+  unicodeFonts(doc);
+  const done = collect(doc);
+  if (design.type === "image") doc.image(design.data, 0, 0, { width: W, height: H });
+
+  const color = L.textColor || "#1F2328";
+  const labelled = (key, value) => (L.showLabels ? `${say(key)}: ${value}` : value);
+  const texts = {
+    studentName: c.studentName,
+    credentialName: c.credentialName,
+    courseTitle: c.courseTitle,
+    awardedAt: labelled("awarded", formatDay(cert.awardedAt, lang)),
+    expiresAt: labelled("validUntil", cert.expiresAt ? formatDay(cert.expiresAt, lang) : say("noExpiryPdf")),
+    certificateNumber: labelled("certificateId", cert.number),
+  };
+  const edge = W * 0.03;
+  for (const [key, text] of Object.entries(texts)) {
+    const f = L.fields?.[key];
+    if (!f?.show || !text) continue;
+    const x = (f.x / 100) * W;
+    const y = (f.y / 100) * H;
+    // The box the text may use: centred on x, or starting / ending at x.
+    let left;
+    let width;
+    if (f.align === "left") [left, width] = [x, W - edge - x];
+    else if (f.align === "right") [left, width] = [edge, x - edge];
+    else {
+      const half = Math.min(x - edge, W - edge - x);
+      [left, width] = [x - half, half * 2];
+    }
+    width = Math.max(width, 40);
+    const font = f.bold ? "Helvetica-Bold" : "Helvetica";
+    doc.font(font);
+    // Shrink long text (down to 60%) to keep it on one line.
+    let size = f.size;
+    while (size > f.size * 0.6 && doc.fontSize(size).widthOfString(text) > width) size -= 0.5;
+    doc.fontSize(size).fillColor(color).text(text, left, y - size * 0.6, { width, align: f.align, lineBreak: true });
+  }
+
+  const qr = L.fields?.qrCode;
+  if (qr?.show) {
+    const png = await QRCode.toBuffer(c.verifyUrl, { margin: 1, width: 240, errorCorrectionLevel: "M" });
+    doc.image(png, (qr.x / 100) * W - qr.size / 2, (qr.y / 100) * H - qr.size / 2, { width: qr.size });
+  }
+  drawWatermark(doc, cert.watermark);
+  doc.end();
+  const overlay = await done;
+  if (!background) return overlay;
+
+  const out = await PdfLib.create();
+  out.setTitle(`${c.heading} – ${c.studentName}`);
+  out.setAuthor("3D Golf");
+  const page = out.addPage([W, H]);
+  const [bg] = await out.embedPdf(background, [0]);
+  const [top] = await out.embedPdf(await PdfLib.load(overlay), [0]);
+  page.drawPage(bg, { x: 0, y: 0, width: W, height: H });
+  page.drawPage(top, { x: 0, y: 0, width: W, height: H });
+  return Buffer.from(await out.save());
+}
+
+/** The built-in layout: A4 landscape, frame, logo, texts, signature and QR code. */
+async function renderBuiltIn(cert) {
   const c = cert.content;
   // Fixed labels follow the language the certificate was issued in (older ones: English).
   const lang = c.languageCode ?? "en";
@@ -162,14 +309,7 @@ async function renderCertificatePdf(cert) {
     doc.font("Helvetica").fontSize(8).fillColor(muted).text(c.footerText, 70, H - 48, { width: W - 140, align: "center" });
   }
 
-  const mark = WATERMARK[cert.watermark];
-  if (mark) {
-    doc.save();
-    doc.rotate(-24, { origin: [W / 2, H / 2] });
-    doc.font("Helvetica-Bold").fontSize(110).fillColor("#D23C3C").fillOpacity(0.18)
-      .text(mark, 0, H / 2 - 60, { width: W, align: "center" });
-    doc.restore();
-  }
+  drawWatermark(doc, cert.watermark);
 
   doc.end();
   return done;

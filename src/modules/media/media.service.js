@@ -2,7 +2,8 @@ const crypto = require("crypto");
 const fs = require("fs/promises");
 const path = require("path");
 const { query, withTransaction } = require("../../config/db");
-const { storage } = require("../../lib/storage");
+const { storage, tmpDir } = require("../../lib/storage");
+const { transcribeVideo } = require("../../lib/transcribe");
 const { detectFileType } = require("../../lib/fileTypes");
 const { signedMediaUrl } = require("../../lib/mediaUrls");
 const { audit } = require("../../lib/audit");
@@ -175,11 +176,11 @@ async function getUsage(db, id) {
     [id]
   );
   const templates = await db.query(
-    "SELECT id, name FROM certificate_templates WHERE logo_asset_id = $1 OR signature_asset_id = $1 ORDER BY name",
+    "SELECT id, name FROM certificate_templates WHERE logo_asset_id = $1 OR signature_asset_id = $1 OR design_asset_id = $1 ORDER BY name",
     [id]
   );
   const certificates = await db.query(
-    "SELECT COUNT(*)::int AS n FROM certificates WHERE logo_asset_id = $1 OR signature_asset_id = $1",
+    "SELECT COUNT(*)::int AS n FROM certificates WHERE logo_asset_id = $1 OR signature_asset_id = $1 OR design_asset_id = $1",
     [id]
   );
   return {
@@ -296,6 +297,34 @@ async function purgeAsset(id) {
 }
 
 /** Looks up an asset for streaming. Returns null if missing. */
+/**
+ * Speech in a video asset as WebVTT text (not saved: staff check it first).
+ * @param {string} id video asset
+ * @param {{ spokenLanguage: string, captionLanguage: string }} input
+ */
+async function autoCaptions(id, { spokenLanguage, captionLanguage }) {
+  const asset = await getAssetRow({ query }, id);
+  if (!asset) throw notFound("File not found");
+  if (asset.kind !== "video") throw badRequest("WRONG_FILE_KIND", "Captions can only be made from a video");
+  const vtt = await transcribeVideo(storage.localPath(asset.storage_key), {
+    spoken: spokenLanguage,
+    captions: captionLanguage,
+    fileName: asset.original_name,
+    mimeType: asset.mime_type,
+  });
+  return { vtt, captionLanguage, spokenLanguage };
+}
+
+/** Saves WebVTT text (e.g. checked automatic captions) as a caption file in the library. */
+async function createCaptionFromText(actor, { text, title, languageCode, folderId }, ctx) {
+  const tmp = path.join(tmpDir, `${crypto.randomUUID()}.vtt`);
+  const body = text.replace(/^\uFEFF/, "").replace(/\r\n/g, "\n").trim() + "\n";
+  await fs.writeFile(tmp, body, "utf8");
+  const size = Buffer.byteLength(body);
+  const name = `${(title || "captions").replace(/[^\p{L}\p{N} ._-]+/gu, "").trim().slice(0, 100) || "captions"}.vtt`;
+  return createAsset(actor, { path: tmp, size, originalname: name }, { title, expectedKind: "caption", languageCode, folderId }, ctx);
+}
+
 async function findForServing(id) {
   const { rows } = await query(
     "SELECT id, mime_type, original_name, storage_key FROM media_assets WHERE id = $1",
@@ -304,4 +333,4 @@ async function findForServing(id) {
   return rows[0] ?? null;
 }
 
-module.exports = { createAsset, listAssets, getAsset, updateAsset, deleteAsset, purgeAsset, findForServing, toAsset };
+module.exports = { createAsset, listAssets, getAsset, updateAsset, deleteAsset, purgeAsset, findForServing, toAsset, cleanFileName, autoCaptions, createCaptionFromText };

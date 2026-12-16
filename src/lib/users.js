@@ -2,6 +2,7 @@
 const { signedMediaUrl } = require("./mediaUrls");
 
 const USER_COLUMNS = `u.id, u.email, u.first_name, u.last_name, u.phone, u.avatar_asset_id, u.status,
+  u.country_code, u.profession, u.profession_other,
   u.email_verified_at, u.last_login_at, u.created_at, u.updated_at, u.anonymised_at, r.name AS role, r.label AS role_label,
   r.course_scope`;
 
@@ -12,6 +13,12 @@ function toPublicUser(row) {
     firstName: row.first_name,
     lastName: row.last_name,
     phone: row.phone,
+    // ISO 3166-1 alpha-2 country code and profession key (see lib/profile.js).
+    country: row.country_code ?? null,
+    profession: row.profession ?? null,
+    professionOther: row.profession_other ?? null,
+    // Students must give country and profession; the app asks for them until they do.
+    profileComplete: row.role !== "student" || Boolean(row.country_code && row.profession),
     // Signed link that expires (MEDIA_URL_TTL_MINUTES); re-fetch the user for a new one.
     avatarUrl: row.avatar_asset_id ? signedMediaUrl(row.avatar_asset_id).url : null,
     role: row.role,

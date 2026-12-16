@@ -45,6 +45,13 @@ const schema = z.object({
   MEDIA_VIDEO_URL_TTL_MINUTES: z.coerce.number().int().positive().default(30),
   MAX_VIDEO_UPLOAD_MB: z.coerce.number().int().positive().default(2048),
   MAX_DOCUMENT_UPLOAD_MB: z.coerce.number().int().positive().default(50),
+  // Photos and videos students upload as answers to evidence questions.
+  MAX_EVIDENCE_VIDEO_MB: z.coerce.number().int().positive().default(200),
+  // Automatic captions (OpenAI speech-to-text). Empty key = the feature is switched off.
+  OPENAI_API_KEY: z.string().optional().default(""),
+  OPENAI_TRANSCRIBE_MODEL: z.string().default("whisper-1"),
+  // ffmpeg takes the audio out of long videos before sending; optional (see lib/transcribe.js).
+  FFMPEG_PATH: z.string().optional().default(""),
   // ISO 4217 codes admins may price courses in. Change once the payment gateway is chosen.
   SUPPORTED_CURRENCIES: z.string().default("GBP,USD,EUR"),
 

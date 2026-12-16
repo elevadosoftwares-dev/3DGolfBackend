@@ -1,14 +1,21 @@
 // Student portal: taking assessments. The server keeps time and grades; correct answers
 // never leave the server unless the assessment's result visibility allows it.
+const crypto = require("crypto");
+const fs = require("fs/promises");
 const { withTransaction } = require("../../config/db");
+const { storage } = require("../../lib/storage");
+const { detectFileType, EVIDENCE_LIMITS, MAX_EVIDENCE_FILES } = require("../../lib/fileTypes");
+const { cleanFileName } = require("../media/media.service");
 const { AppError, badRequest, conflict, notFound } = require("../../lib/errors");
-const { attemptForStudent, resultVisible } = require("./engine");
+const { attemptForStudent, resultVisible, answerOut } = require("./engine");
 const {
   findEnrolment,
   loadEligibility,
   blockedError,
   createAttempt,
   attemptAnswers,
+  answerFiles,
+  toEvidenceFile,
   finaliseAttempt,
   closeIfOverdue,
   closeOverdueFor,
@@ -115,7 +122,8 @@ const remainingSeconds = (t) =>
   t.status === "in_progress" && t.deadline_at ? Math.max(0, Math.round((new Date(t.deadline_at).getTime() - Date.now()) / 1000)) : null;
 
 async function studentView(db, attempt) {
-  return { ...attemptForStudent(attempt, await attemptAnswers(db, attempt.id)), remainingSeconds: remainingSeconds(attempt) };
+  const answers = await attemptAnswers(db, attempt.id);
+  return { ...attemptForStudent(attempt, answers, await answerFiles(db, answers)), remainingSeconds: remainingSeconds(attempt) };
 }
 
 /**
@@ -158,6 +166,11 @@ function assertAnswerShape(question, { optionIds, text }) {
     if (optionIds !== undefined) throw fail("optionIds", "This question needs a written answer");
     return { optionIds: [], text: text ?? "" };
   }
+  if (question.type === "upload") {
+    // The photos and videos are uploaded separately; the text is an optional note.
+    if (optionIds !== undefined) throw fail("optionIds", "Upload a photo or video for this question");
+    return { optionIds: [], text: text ?? "" };
+  }
   if (text !== undefined) throw fail("text", "Choose from the options");
   const ids = [...new Set(optionIds ?? [])];
   const valid = new Set(question.options.map((o) => o.id));
@@ -166,15 +179,38 @@ function assertAnswerShape(question, { optionIds, text }) {
   return { optionIds: ids, text: null };
 }
 
+/** An open attempt of the student's and one of its questions; 409 once it was submitted. */
+async function openQuestion(db, userId, attemptId, questionId) {
+  const attempt = await ownAttempt(db, userId, attemptId);
+  if (attempt.status !== "in_progress") {
+    throw conflict(attempt.timed_out ? "ATTEMPT_TIME_UP" : "ATTEMPT_SUBMITTED", attempt.timed_out ? "Time is up; your attempt was submitted" : "This attempt was already submitted");
+  }
+  const question = attempt.questions.find((q) => q.id === questionId);
+  if (!question) throw notFound("Question not found in this attempt");
+  return { attempt, question };
+}
+
+/** The saved answer to one question with the attempt's progress (the reply to every answer change). */
+async function answerReply(db, attempt, questionId) {
+  const row = (await db.query("SELECT * FROM attempt_answers WHERE attempt_id = $1 AND question_id = $2", [attempt.id, questionId])).rows[0];
+  const answered = (await db.query(
+    `SELECT COUNT(*)::int AS n FROM attempt_answers WHERE attempt_id = $1
+       AND (cardinality(selected_option_ids) > 0 OR COALESCE(text_answer, '') <> '' OR cardinality(upload_asset_ids) > 0)`,
+    [attempt.id]
+  )).rows[0].n;
+  return {
+    questionId,
+    answer: row ? answerOut(row, await answerFiles(db, [row])) : { optionIds: [], text: null, files: [] },
+    answeredCount: answered,
+    questionCount: attempt.questions.length,
+    remainingSeconds: remainingSeconds(attempt),
+  };
+}
+
 /** Saves (or clears) the answer to one question of an open attempt. */
 async function saveAnswer(userId, attemptId, questionId, input) {
   return withTransaction(async (db) => {
-    const attempt = await ownAttempt(db, userId, attemptId);
-    if (attempt.status !== "in_progress") {
-      throw conflict(attempt.timed_out ? "ATTEMPT_TIME_UP" : "ATTEMPT_SUBMITTED", attempt.timed_out ? "Time is up; your attempt was submitted" : "This attempt was already submitted");
-    }
-    const question = attempt.questions.find((q) => q.id === questionId);
-    if (!question) throw notFound("Question not found in this attempt");
+    const { attempt, question } = await openQuestion(db, userId, attemptId, questionId);
     const answer = assertAnswerShape(question, input);
     await db.query(
       `INSERT INTO attempt_answers (attempt_id, question_id, selected_option_ids, text_answer)
@@ -183,19 +219,93 @@ async function saveAnswer(userId, attemptId, questionId, input) {
          text_answer = EXCLUDED.text_answer, answered_at = NOW()`,
       [attemptId, questionId, answer.optionIds, answer.text]
     );
-    const answered = (await db.query(
-      "SELECT COUNT(*)::int AS n FROM attempt_answers WHERE attempt_id = $1 AND (cardinality(selected_option_ids) > 0 OR COALESCE(text_answer, '') <> '')",
-      [attemptId]
-    )).rows[0].n;
-    return {
-      questionId,
-      answer: { optionIds: answer.optionIds, text: answer.text },
-      answeredCount: answered,
-      questionCount: attempt.questions.length,
-      remainingSeconds: remainingSeconds(attempt),
-    };
+    return answerReply(db, attempt, questionId);
   });
 }
+
+const uploadError = (status, code, message) => new AppError(status, code, message, [{ location: "body", field: "file", message }]);
+
+/**
+ * Adds an uploaded photo or video to the answer of an evidence question. The type is
+ * detected from the file's content. The file is stored first and removed again if the
+ * answer can't take it (attempt submitted meanwhile, too many files).
+ */
+async function addEvidence(userId, attemptId, questionId, file) {
+  let key = null;
+  try {
+    const type = await detectFileType(file.path);
+    if (!type || (type.kind !== "image" && type.kind !== "video")) {
+      throw uploadError(400, "UNSUPPORTED_FILE_TYPE", "Upload a photo (JPEG, PNG or WebP) or a video (MP4, MOV or WebM).");
+    }
+    const max = EVIDENCE_LIMITS[type.kind];
+    if (file.size > max) {
+      const mb = Math.floor(max / 1048576);
+      throw uploadError(413, "FILE_TOO_LARGE", type.kind === "video" ? `Videos can be at most ${mb} MB` : `Photos can be at most ${mb} MB`);
+    }
+    // Check before storing, so a wrong question or closed attempt costs no disk space.
+    await withTransaction(async (db) => {
+      const { question } = await openQuestion(db, userId, attemptId, questionId);
+      if (question.type !== "upload") throw uploadError(400, "INVALID_ANSWER", "This question doesn't take uploads");
+    });
+
+    const id = crypto.randomUUID();
+    const now = new Date();
+    key = `evidence/${now.getUTCFullYear()}/${String(now.getUTCMonth() + 1).padStart(2, "0")}/${id}.${type.ext}`;
+    await storage.put(file.path, key);
+
+    return await withTransaction(async (db) => {
+      const { attempt, question } = await openQuestion(db, userId, attemptId, questionId);
+      if (question.type !== "upload") throw uploadError(400, "INVALID_ANSWER", "This question doesn't take uploads");
+      const current = (await db.query(
+        "SELECT upload_asset_ids FROM attempt_answers WHERE attempt_id = $1 AND question_id = $2",
+        [attemptId, questionId]
+      )).rows[0]?.upload_asset_ids ?? [];
+      if (current.length >= MAX_EVIDENCE_FILES) {
+        throw uploadError(409, "TOO_MANY_FILES", `You can upload up to ${MAX_EVIDENCE_FILES} files for one question. Remove one to add another.`);
+      }
+      await db.query(
+        `INSERT INTO media_assets (id, kind, original_name, mime_type, size_bytes, storage_driver, storage_key, uploaded_by, purpose)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, 'evidence')`,
+        [id, type.kind, cleanFileName(file.originalname), type.mimeType, file.size, storage.name, key, userId]
+      );
+      await db.query(
+        `INSERT INTO attempt_answers (attempt_id, question_id, upload_asset_ids) VALUES ($1, $2, ARRAY[$3::uuid])
+         ON CONFLICT (attempt_id, question_id) DO UPDATE
+           SET upload_asset_ids = attempt_answers.upload_asset_ids || $3::uuid, answered_at = NOW()`,
+        [attemptId, questionId, id]
+      );
+      return answerReply(db, attempt, questionId);
+    });
+  } catch (err) {
+    if (key) await storage.remove(key); // don't leave an orphan file behind
+    throw err;
+  } finally {
+    await fs.rm(file.path, { force: true }); // no-op once moved into storage
+  }
+}
+
+/** Removes one uploaded file from an open attempt's answer, and deletes it. */
+async function removeEvidence(userId, attemptId, questionId, fileId) {
+  let key = null;
+  const reply = await withTransaction(async (db) => {
+    const { attempt } = await openQuestion(db, userId, attemptId, questionId);
+    const { rowCount } = await db.query(
+      `UPDATE attempt_answers SET upload_asset_ids = array_remove(upload_asset_ids, $3::uuid), answered_at = NOW()
+       WHERE attempt_id = $1 AND question_id = $2 AND $3::uuid = ANY(upload_asset_ids)`,
+      [attemptId, questionId, fileId]
+    );
+    if (!rowCount) throw notFound("File not found");
+    const { rows } = await db.query(
+      "DELETE FROM media_assets WHERE id = $1 AND purpose = 'evidence' AND uploaded_by = $2 RETURNING storage_key",
+      [fileId, userId]
+    );
+    key = rows[0]?.storage_key ?? null;
+    return answerReply(db, attempt, questionId);
+  });
+  if (key) await storage.remove(key);
+  return reply;
+}
+
 
 /** Submits an open attempt. Submitting one that already closed returns its current state. */
 async function submitAttempt(userId, attemptId) {
@@ -210,4 +320,4 @@ async function submitAttempt(userId, attemptId) {
   });
 }
 
-module.exports = { listForCourse, getForStudent, startAttempt, getAttempt, saveAnswer, submitAttempt };
+module.exports = { listForCourse, getForStudent, startAttempt, getAttempt, saveAnswer, addEvidence, removeEvidence, submitAttempt };

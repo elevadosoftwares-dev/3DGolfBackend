@@ -11,6 +11,7 @@ const { toCsv } = require("../../lib/csv");
 const { signedMediaUrl } = require("../../lib/mediaUrls");
 const notify = require("../notifications/notify");
 const { renderCertificatePdf } = require("./pdf");
+const { fullLayout } = require("./design");
 const { catchUpCompletion } = require("../enrolments/completion");
 const { scopeWhere } = require("../../lib/scope");
 
@@ -43,10 +44,12 @@ const TEMPLATE_SQL = `SELECT t.*,
     (SELECT COUNT(*)::int FROM course_certificate_settings s WHERE s.template_id = t.id) AS course_count,
     (SELECT COUNT(*)::int FROM certificates c WHERE c.template_id = t.id) AS certificate_count,
     lg.mime_type AS logo_mime, lg.original_name AS logo_name, lg.size_bytes AS logo_size, lg.title AS logo_title,
-    sg.mime_type AS signature_mime, sg.original_name AS signature_name, sg.size_bytes AS signature_size, sg.title AS signature_title
+    sg.mime_type AS signature_mime, sg.original_name AS signature_name, sg.size_bytes AS signature_size, sg.title AS signature_title,
+    dg.kind AS design_kind, dg.mime_type AS design_mime, dg.original_name AS design_name, dg.size_bytes AS design_size, dg.title AS design_title
   FROM certificate_templates t
   LEFT JOIN media_assets lg ON lg.id = t.logo_asset_id
-  LEFT JOIN media_assets sg ON sg.id = t.signature_asset_id`;
+  LEFT JOIN media_assets sg ON sg.id = t.signature_asset_id
+  LEFT JOIN media_assets dg ON dg.id = t.design_asset_id`;
 
 const imageRef = (id, mime, name, size, title) =>
   id ? { id, kind: "image", title: title ?? null, mimeType: mime, originalName: name, sizeBytes: Number(size), url: signedMediaUrl(id).url } : null;
@@ -63,6 +66,11 @@ function toTemplate(r) {
     logo: imageRef(r.logo_asset_id, r.logo_mime, r.logo_name, r.logo_size, r.logo_title),
     signature: imageRef(r.signature_asset_id, r.signature_mime, r.signature_name, r.signature_size, r.signature_title),
     accentColor: r.accent_color,
+    // The client's own design (image or PDF) printed behind the details; null = built-in layout.
+    design: r.design_asset_id
+      ? { id: r.design_asset_id, kind: r.design_kind, title: r.design_title ?? null, mimeType: r.design_mime, originalName: r.design_name, sizeBytes: Number(r.design_size), url: signedMediaUrl(r.design_asset_id).url }
+      : null,
+    designLayout: fullLayout(r.design_layout),
     translations: r.translations ?? {},
     usage: { courses: r.course_count, certificates: r.certificate_count },
     createdAt: r.created_at,
@@ -80,6 +88,8 @@ const TEMPLATE_COLUMNS = {
   logoAssetId: "logo_asset_id",
   signatureAssetId: "signature_asset_id",
   accentColor: "accent_color",
+  designAssetId: "design_asset_id",
+  designLayout: "design_layout",
   translations: "translations",
 };
 
@@ -99,6 +109,14 @@ async function assertImages(db, input) {
     if (!a || a.purpose !== "content") throw fieldError("ASSET_NOT_FOUND", "File not found", field);
     if (a.kind !== "image" || !["image/png", "image/jpeg"].includes(a.mime_type)) {
       throw fieldError("WRONG_FILE_KIND", "Use a PNG or JPEG image", field);
+    }
+  }
+  if (input.designAssetId) {
+    const { rows } = await db.query("SELECT mime_type, purpose FROM media_assets WHERE id = $1", [input.designAssetId]);
+    const a = rows[0];
+    if (!a || a.purpose !== "content") throw fieldError("ASSET_NOT_FOUND", "File not found", "designAssetId");
+    if (!["image/png", "image/jpeg", "application/pdf"].includes(a.mime_type)) {
+      throw fieldError("WRONG_FILE_KIND", "Use a PDF, PNG or JPEG file", "designAssetId");
     }
   }
 }
@@ -181,10 +199,19 @@ async function deleteTemplate(actor, id, ctx) {
   });
 }
 
-/** A sample certificate with this template, marked SAMPLE. */
-async function previewTemplate(id) {
-  const t = await findTemplate({ query }, id);
-  if (!t) throw notFound("Template not found");
+/**
+ * A sample certificate with this template, marked SAMPLE. `draft` previews unsaved design
+ * changes ({ designAssetId, designLayout }) without saving them.
+ */
+async function previewTemplate(id, draft = {}) {
+  const saved = await findTemplate({ query }, id);
+  if (!saved) throw notFound("Template not found");
+  if (draft.designAssetId) await assertImages({ query }, { designAssetId: draft.designAssetId });
+  const t = {
+    ...saved,
+    ...(draft.designAssetId !== undefined && { design_asset_id: draft.designAssetId }),
+    ...(draft.designLayout !== undefined && { design_layout: draft.designLayout }),
+  };
   const number = "3DG-SAMP-LE00";
   return renderCertificatePdf({
     number,
@@ -199,6 +226,7 @@ async function previewTemplate(id) {
     expiresAt: null,
     logoAssetId: t.logo_asset_id,
     signatureAssetId: t.signature_asset_id,
+    designAssetId: t.design_asset_id,
     watermark: "sample",
   });
 }
@@ -357,6 +385,8 @@ function contentFrom({ template, studentName, courseTitle, credentialName, numbe
     signatoryName: template.signatory_name,
     signatoryTitle: t.signatoryTitle,
     accentColor: template.accent_color,
+    // Where the details go on the template's own design (null: built-in layout).
+    design: template.design_asset_id ? fullLayout(template.design_layout) : null,
     templateName: template.name,
     studentName,
     courseTitle,
@@ -386,15 +416,15 @@ async function insertCertificate(db, { enrolment, templateId, issueType, overrid
   const validity = settings?.validity_months ?? null;
   const { rows } = await db.query(
     `INSERT INTO certificates (number, user_id, course_id, enrolment_id, template_id, issue_type, override, issue_reason,
-       issued_by, awarded_at, expires_at, content, logo_asset_id, signature_asset_id, replaces_id)
+       issued_by, awarded_at, expires_at, content, logo_asset_id, signature_asset_id, replaces_id, design_asset_id)
      VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, COALESCE($10, NOW()),
        CASE WHEN $11::boolean THEN $12::timestamptz WHEN $13::int IS NULL THEN NULL ELSE NOW() + make_interval(months => $13::int) END,
-       $14, $15, $16, $17)
+       $14, $15, $16, $17, $18)
      RETURNING id`,
     [
       number, enrolment.user_id, enrolment.course_id, enrolment.id, template.id, issueType, override, reason,
       actor?.id ?? null, awardedAt, expiresAt !== undefined, expiresAt ?? null, validity,
-      JSON.stringify(content), template.logo_asset_id, template.signature_asset_id, replaces,
+      JSON.stringify(content), template.logo_asset_id, template.signature_asset_id, replaces, template.design_asset_id,
     ]
   );
   return findCertificate(db, rows[0].id);
@@ -570,6 +600,7 @@ const pdfInput = (r) => ({
   expiresAt: r.expires_at,
   logoAssetId: r.logo_asset_id,
   signatureAssetId: r.signature_asset_id,
+  designAssetId: r.design_asset_id,
   watermark: r.status === "active" ? null : r.status,
 });
 

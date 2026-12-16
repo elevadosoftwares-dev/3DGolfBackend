@@ -54,10 +54,18 @@ async function register(input, ctx) {
       throw conflict("EMAIL_TAKEN", "An account with this email already exists");
     }
     const { rows } = await db.query(
-      `INSERT INTO users (role_id, email, password_hash, first_name, last_name, status)
-       SELECT id, $1, $2, $3, $4, 'pending' FROM roles WHERE name = 'student'
+      `INSERT INTO users (role_id, email, password_hash, first_name, last_name, status, country_code, profession, profession_other)
+       SELECT id, $1, $2, $3, $4, 'pending', $5, $6, $7 FROM roles WHERE name = 'student'
        RETURNING id`,
-      [input.email, await hashPassword(input.password), input.firstName, input.lastName]
+      [
+        input.email,
+        await hashPassword(input.password),
+        input.firstName,
+        input.lastName,
+        input.country,
+        input.profession,
+        input.profession === "other" ? input.professionOther : null,
+      ]
     );
     const userId = rows[0].id;
 

@@ -5,6 +5,7 @@ const authenticate = require("../../middleware/authenticate");
 const { singleFile, requireFile } = require("../../middleware/upload");
 const { requestContext } = require("../../lib/http");
 const f = require("../../lib/schemas");
+const profile = require("../../lib/profile");
 const me = require("./me.service");
 const privacy = require("../privacy/privacy.service");
 
@@ -19,10 +20,20 @@ router.get("/", async (req, res) => {
 router.patch(
   "/",
   validate({
-    body: z
-      .object({ firstName: f.name, lastName: f.name, phone: f.phone })
-      .partial()
-      .strict(),
+    // Country and profession can be changed but not cleared (required for students).
+    body: profile.withProfessionRule(
+      z
+        .object({
+          firstName: f.name,
+          lastName: f.name,
+          phone: f.phone,
+          country: profile.country,
+          profession: profile.profession,
+          professionOther: profile.professionOther,
+        })
+        .partial()
+        .strict()
+    ),
   }),
   async (req, res) => {
     res.json(await me.updateProfile(req.user.id, req.valid.body));
@@ -71,6 +82,8 @@ router.patch(
         emailCourseUpdates: z.boolean(),
         emailAssessmentReminders: z.boolean(),
         emailCertificationNotices: z.boolean(),
+        emailNewCourses: z.boolean(),
+        emailLearningProgress: z.boolean(),
       })
       .partial()
       .strict(),

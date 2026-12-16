@@ -4,6 +4,7 @@ const validate = require("../../middleware/validate");
 const { requirePermission } = require("../../middleware/authorize");
 const { requestContext, paginationSchema } = require("../../lib/http");
 const f = require("../../lib/schemas");
+const profile = require("../../lib/profile");
 const { sendCsv, datedFilename } = require("../../lib/csv");
 const users = require("./users.service");
 const staff = require("../courses/staff.service");
@@ -40,6 +41,8 @@ router.get(
       q: z.string().trim().max(100).optional(),
       role: roleName.optional(),
       status: z.enum(["pending", "active", "inactive"]).optional(),
+      country: profile.country.optional(),
+      profession: profile.profession.optional(),
       sort: z.enum(["newest", "oldest", "name", "lastLogin"]).default("newest"),
     }),
   }),
@@ -56,6 +59,8 @@ router.get(
       q: z.string().trim().max(100).optional(),
       role: roleName.optional(),
       status: z.enum(["pending", "active", "inactive"]).optional(),
+      country: profile.country.optional(),
+      profession: profile.profession.optional(),
       sort: z.enum(["newest", "oldest", "name", "lastLogin"]).default("newest"),
     }),
   }),
@@ -91,7 +96,20 @@ router.patch(
   requirePermission("users.manage"),
   validate({
     params: z.object({ id: f.uuid }),
-    body: z.object({ firstName: f.name, lastName: f.name, phone: f.phone, role: roleName }).partial().strict(),
+    body: profile.withProfessionRule(
+      z
+        .object({
+          firstName: f.name,
+          lastName: f.name,
+          phone: f.phone,
+          role: roleName,
+          country: profile.country,
+          profession: profile.profession,
+          professionOther: profile.professionOther,
+        })
+        .partial()
+        .strict()
+    ),
   }),
   async (req, res) => {
     res.json(await users.updateUser(req.user, req.valid.params.id, req.valid.body, requestContext(req)));

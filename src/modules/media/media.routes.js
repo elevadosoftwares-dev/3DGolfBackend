@@ -97,6 +97,38 @@ router.post(
   }
 );
 
+// Automatic captions: WebVTT text from a video's speech, returned for checking (not saved).
+// Can take a few minutes for long videos.
+router.post(
+  "/:id/auto-captions",
+  requirePermission("courses.manage"),
+  validate({
+    params: z.object({ id: f.uuid }),
+    body: z.object({ spokenLanguage: f.languageCode, captionLanguage: f.languageCode }).strict(),
+  }),
+  async (req, res) => {
+    req.setTimeout?.(20 * 60 * 1000);
+    res.json(await media.autoCaptions(req.valid.params.id, req.valid.body));
+  }
+);
+// Saves checked caption text as a WebVTT file in the library.
+router.post(
+  "/captions",
+  requirePermission("courses.manage"),
+  validate({
+    body: z.object({
+      text: z.string().max(2 * 1024 * 1024).refine((t) => /^\uFEFF?WEBVTT(\s|$)/.test(t), "Captions must start with WEBVTT"),
+      title: z.string().trim().max(200).optional(),
+      languageCode: placeLanguage,
+      folderId: f.uuid.nullable().optional(),
+    }).strict(),
+  }),
+  async (req, res) => {
+    const { text, title, languageCode, folderId } = req.valid.body;
+    res.status(201).json(await media.createCaptionFromText(req.user, { text, title, languageCode, folderId: folderId ?? null }, requestContext(req)));
+  }
+);
+
 router.get("/:id", requirePermission("courses.read"), idParam, async (req, res) => {
   res.json(await media.getAsset(req.valid.params.id));
 });

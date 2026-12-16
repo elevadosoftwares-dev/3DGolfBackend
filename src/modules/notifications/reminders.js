@@ -4,6 +4,7 @@
 // the same reminder twice. Reminders that were due while nothing ran are still sent if the
 // moment passed less than CATCH_UP_DAYS ago.
 const { withTransaction } = require("../../config/db");
+const env = require("../../config/env");
 const { loadEligibility } = require("../assessments/common");
 const { enqueue, fmt, loadSettings } = require("./queue");
 const notify = require("./notify");
@@ -163,9 +164,55 @@ async function retakeReminders(db, settings, now) {
   return queued;
 }
 
+/** "2026-W51": the ISO week of a moment (UTC), so each student gets one progress email a week. */
+function isoWeek(now) {
+  const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
+  const day = d.getUTCDay() || 7;
+  d.setUTCDate(d.getUTCDate() + 4 - day);
+  const yearStart = Date.UTC(d.getUTCFullYear(), 0, 1);
+  const week = Math.ceil(((d.getTime() - yearStart) / DAY_MS + 1) / 7);
+  return `${d.getUTCFullYear()}-W${String(week).padStart(2, "0")}`;
+}
+
+/**
+ * Weekly learning progress, for students who turned it on: one email listing every course
+ * they are still taking. Only students with the setting on are looked at.
+ */
+async function progressEmails(db, now) {
+  const week = isoWeek(now);
+  const { rows } = await db.query(
+    `${notify.ENROLMENT_SQL}
+     JOIN users u ON u.id = e.user_id
+     JOIN roles r ON r.id = u.role_id AND r.name = 'student'
+     WHERE up.email_learning_progress AND u.status = 'active' AND u.anonymised_at IS NULL
+       AND e.revoked_at IS NULL AND e.completed_at IS NULL AND (e.expires_at IS NULL OR e.expires_at > $1::timestamptz)
+       AND NOT EXISTS (SELECT 1 FROM notifications n WHERE n.dedupe_key = 'learning_progress:' || e.user_id || ':' || $2::text)
+     ORDER BY e.user_id, e.granted_at`,
+    [now, week]
+  );
+  const byUser = new Map();
+  for (const e of rows) {
+    if (!byUser.has(e.user_id)) byUser.set(e.user_id, []);
+    byUser.get(e.user_id).push(e);
+  }
+  let queued = 0;
+  for (const [userId, list] of byUser) {
+    const r = await enqueue(db, {
+      templateKey: "learning_progress", userId, relatedType: "user", relatedId: userId,
+      dedupeKey: `learning_progress:${userId}:${week}`,
+      data: {
+        progressSummary: (ctx) => list.map((e) => `• ${notify.progressLine(e)(ctx)}`).join("\n"),
+        coursesLink: `${env.USER_APP_URL}/courses`,
+      },
+    });
+    if (r) queued++;
+  }
+  return queued;
+}
+
 /**
  * Queues every reminder that is due. Only one server runs it at a time.
- * @returns {Promise<{ ran: boolean, courses?: number, certificates?: number, retakes?: number }>}
+ * @returns {Promise<{ ran: boolean, courses?: number, certificates?: number, retakes?: number, progress?: number }>}
  */
 async function runReminders(now = new Date()) {
   return withTransaction(async (db) => {
@@ -177,10 +224,11 @@ async function runReminders(now = new Date()) {
       courses: await courseReminders(db, settings, now),
       certificates: await certificateReminders(db, settings, now),
       retakes: await retakeReminders(db, settings, now),
+      progress: await progressEmails(db, now),
     };
     await db.query("UPDATE notification_settings SET reminders_ran_at = NOW()");
     return out;
   });
 }
 
-module.exports = { runReminders, dueStep };
+module.exports = { runReminders, dueStep, isoWeek };

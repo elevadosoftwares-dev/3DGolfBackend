@@ -6,6 +6,7 @@ const { loadDraft } = require("./draft");
 const { catchUpCompletion } = require("../enrolments/completion");
 const { buildSnapshot, snapshotAssetIds, hydrateSnapshot } = require("./snapshot");
 const { scopeWhere } = require("../../lib/scope");
+const notify = require("../notifications/notify");
 const {
   assertLanguageActive,
   assertAsset,
@@ -438,6 +439,8 @@ async function publishCourse(actor, id, { languages, changeNote }, ctx) {
     );
     // Lessons removed in this version may leave students with everything done.
     await catchUpCompletion(db, { courseId: id });
+    // First time live: tell students who asked to hear about new courses.
+    if (!draft.firstPublishedAt) await notify.newCoursePublished(db, id);
     await auditCourse(db, actor, "course.published", id, {
       before: { status: draft.status },
       after: {

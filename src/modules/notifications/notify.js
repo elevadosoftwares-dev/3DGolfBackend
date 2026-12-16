@@ -51,6 +51,53 @@ async function enrolmentConfirmed(db, enrolmentId) {
   });
 }
 
+/**
+ * A course went live for the first time: tells students who asked for new course emails and
+ * aren't enrolled yet, with the title and summary in their language. Students with the setting
+ * off are not even queued (one skipped row per student would flood the email log).
+ */
+async function newCoursePublished(db, courseId) {
+  const { rows } = await db.query(
+    `SELECT u.id AS user_id, c.slug, sv.title, sv.summary
+     FROM courses c
+     CROSS JOIN users u
+     JOIN roles r ON r.id = u.role_id AND r.name = 'student'
+     JOIN user_preferences up ON up.user_id = u.id AND up.email_new_courses
+     JOIN LATERAL (
+       SELECT v.snapshot->>'title' AS title, v.snapshot->>'summary' AS summary
+       FROM course_live_versions lv JOIN course_versions v ON v.id = lv.version_id
+       WHERE lv.course_id = c.id AND lv.language_code IN (up.language_code, c.fallback_language_code)
+       ORDER BY (lv.language_code = up.language_code) DESC
+       LIMIT 1
+     ) sv ON TRUE
+     WHERE c.id = $1 AND u.status = 'active' AND u.anonymised_at IS NULL
+       AND NOT EXISTS (SELECT 1 FROM enrolments e WHERE e.user_id = u.id AND e.course_id = c.id)`,
+    [courseId]
+  );
+  let queued = 0;
+  for (const r of rows) {
+    const out = await enqueue(db, {
+      templateKey: "new_course_published", userId: r.user_id, relatedType: "course", relatedId: courseId,
+      dedupeKey: `new_course:${courseId}:${r.user_id}`,
+      data: { courseTitle: r.title ?? r.slug, courseSummary: r.summary ?? "", courseLink: `${env.USER_APP_URL}/explore/${encodeURIComponent(r.slug)}` },
+    });
+    if (out) queued++;
+  }
+  return queued;
+}
+
+/** One line per course for the weekly progress email, in the student's language. */
+const progressLine = (e) => (ctx) => {
+  const total = e.total_lessons;
+  const done = Math.min(e.completed_lessons, total);
+  const percent = total ? Math.round((done / total) * 100) : 0;
+  return fmt.phrase("progressLine")(ctx)
+    .replace("{title}", e.course_title)
+    .replace("{percent}", String(percent))
+    .replace("{done}", String(done))
+    .replace("{total}", String(total));
+};
+
 // ---- Payments --------------------------------------------------------------
 
 /** Receipt for a recorded payment (complimentary places get the enrolment email instead). */
@@ -183,6 +230,9 @@ module.exports = {
   enrolmentById,
   enrolmentOf,
   courseLink,
+  newCoursePublished,
+  progressLine,
+  ENROLMENT_SQL,
   assessmentLink,
   accessEndsText,
 };
