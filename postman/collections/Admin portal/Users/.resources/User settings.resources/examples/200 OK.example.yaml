@@ -1,0 +1,116 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/users/:id/settings"
+  method: GET
+  pathVariables:
+    - key: id
+      value: aa25ed48-99d3-4257-8cee-6aebca44a18a
+      description: user UUID
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "preferences": {
+          "languageCode": "en",
+          "languageName": "English",
+          "languageNativeName": "English",
+          "timezone": "UTC",
+          "captionsEnabled": false,
+          "emailCourseUpdates": true,
+          "emailAssessmentReminders": true,
+          "emailCertificationNotices": true,
+          "emailNewCourses": false,
+          "emailLearningProgress": false,
+          "emailNotifications": true,
+          "updatedAt": "2026-12-18T07:29:53.572Z",
+          "saved": true
+        },
+        "emailSettings": {
+          "emailCourseUpdates": {
+            "enabled": true,
+            "emails": [
+              "Course access ending soon",
+              "Course access ended",
+              "Course announcement"
+            ],
+            "skipped": 0,
+            "lastSkippedAt": null
+          },
+          "emailAssessmentReminders": {
+            "enabled": true,
+            "emails": [
+              "Assessment result",
+              "Retake available",
+              "Retake deadline reminder"
+            ],
+            "skipped": 0,
+            "lastSkippedAt": null
+          },
+          "emailCertificationNotices": {
+            "enabled": true,
+            "emails": [
+              "Certificate expiring soon",
+              "Certificate expired"
+            ],
+            "skipped": 0,
+            "lastSkippedAt": null
+          },
+          "emailNewCourses": {
+            "enabled": false,
+            "emails": [
+              "New course available"
+            ],
+            "skipped": 0,
+            "lastSkippedAt": null
+          },
+          "emailLearningProgress": {
+            "enabled": false,
+            "emails": [
+              "Weekly learning progress"
+            ],
+            "skipped": 0,
+            "lastSkippedAt": null
+          }
+        },
+        "consents": {
+          "current": {
+            "terms": "1.0",
+            "privacyPolicy": "1.0"
+          },
+          "items": [
+            {
+              "type": "marketing",
+              "version": null,
+              "granted": false,
+              "updatedAt": "2026-12-18T07:29:53.572Z"
+            },
+            {
+              "type": "privacy_policy",
+              "version": "1.0",
+              "granted": true,
+              "updatedAt": "2026-12-18T07:29:53.572Z"
+            },
+            {
+              "type": "terms",
+              "version": "1.0",
+              "granted": true,
+              "updatedAt": "2026-12-18T07:29:53.572Z"
+            }
+          ]
+        },
+        "sessions": [
+          {
+            "id": "c449dcb2-697a-450b-9e16-e51f32a9f7b4",
+            "userAgent": "node",
+            "ipAddress": "::1",
+            "createdAt": "2026-12-18T07:29:54.172Z",
+            "lastUsedAt": "2026-12-18T07:29:54.172Z",
+            "expiresAt": "2027-01-17T07:29:54.172Z"
+          }
+        ]
+      }

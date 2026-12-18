@@ -1,0 +1,32 @@
+$kind: http-request
+description: |-
+  Replaces the course's staff list. **Permission:** `users.manage`.
+
+  | Field | Type | Required | Rules |
+  |---|---|---|---|
+  | `userIds` | uuid[] | Yes | max 100 staff user ids; `[]` = nobody |
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 400 | `NOT_STAFF` | a student account in the list |
+  | 404 | `NOT_FOUND` | unknown course |
+url: "{{baseUrl}}/api/admin/courses/:id/staff"
+method: PUT
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{courseId}}"
+    description: course UUID
+body:
+  type: json
+  content: |-
+    {
+      "userIds": [
+        "{{userId}}"
+      ]
+    }
+examples: ./.resources/Set course staff.resources/examples
+order: 11000

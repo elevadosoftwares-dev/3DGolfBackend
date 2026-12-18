@@ -1,0 +1,24 @@
+$kind: http-request
+description: |-
+  Removes one uploaded file from an answer before the attempt is submitted (the file is deleted). Response: same as **Upload evidence file**, with the remaining `files`.
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 404 | `NOT_FOUND` | unknown attempt, question or file |
+  | 409 | `ATTEMPT_SUBMITTED` | the attempt was already submitted |
+url: "{{baseUrl}}/api/app/attempts/:id/answers/:questionId/files/:fileId"
+method: DELETE
+pathVariables:
+  - key: id
+    value: "{{attemptId}}"
+    description: attempt UUID
+  - key: questionId
+    value: "{{attemptQuestionId}}"
+    description: question id
+  - key: fileId
+    value: "{{evidenceFileId}}"
+    description: file id from `files[].id`
+examples: ./.resources/Remove evidence file.resources/examples
+order: 8000

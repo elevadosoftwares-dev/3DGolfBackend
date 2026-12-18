@@ -1,0 +1,35 @@
+$kind: http-request
+description: |-
+  **Cannot be undone.** Closes a student's account on request: removes their name, email, phone, photo, preferences and uploads, ends their sessions and deactivates the account. Records needed for accounting and certificates are kept without personal details. **Permission:** `users.manage`.
+
+  | Field | Type | Required | Rules |
+  |---|---|---|---|
+  | `reason` | string | No | max 500, kept in the audit log |
+  | `ticketId` | uuid | No | the data request it answers; it is resolved and its messages removed |
+
+  Response: the user (anonymised).
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 400 | `NOT_A_STUDENT` | staff accounts are deactivated instead |
+  | 400 | `ALREADY_ANONYMISED` | already done |
+  | 404 | `NOT_FOUND` | no such user |
+url: "{{baseUrl}}/api/admin/users/:id/anonymise"
+method: POST
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{userId}}"
+    description: student UUID
+body:
+  type: json
+  content: |-
+    {
+      "reason": "Deletion request from the student",
+      "ticketId": "{{supportRequestId}}"
+    }
+examples: ./.resources/Anonymise student.resources/examples
+order: 15000

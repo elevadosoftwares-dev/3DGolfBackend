@@ -1,0 +1,3 @@
+$kind: collection
+description: "The support inbox: students' requests, replies, internal notes, assignment, and the contact details shown to students. **Permission:** `support.manage`. Staff limited to assigned courses only see requests about those courses."
+order: 23000

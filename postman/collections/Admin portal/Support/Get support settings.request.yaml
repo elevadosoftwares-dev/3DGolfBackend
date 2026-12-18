@@ -1,0 +1,6 @@
+$kind: http-request
+description: Contact details shown to students and where new requests are emailed.
+url: "{{baseUrl}}/api/admin/support/settings"
+method: GET
+examples: ./.resources/Get support settings.resources/examples
+order: 7000

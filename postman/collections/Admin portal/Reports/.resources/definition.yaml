@@ -1,0 +1,3 @@
+$kind: collection
+description: Reports for a date range, as JSON for the screen or CSV to download. **Permission:** `reports.read`. Staff limited to assigned courses get only their courses.
+order: 25000

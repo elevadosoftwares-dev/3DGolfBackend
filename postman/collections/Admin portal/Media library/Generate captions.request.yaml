@@ -1,0 +1,39 @@
+$kind: http-request
+description: |-
+  Makes WebVTT captions from a video's speech (OpenAI Whisper) and returns them for checking; **nothing is saved**. Save the checked text with **Save captions**. Can take a few minutes for long videos. **Permission:** `courses.manage`.
+
+  | Field | Type | Required | Rules |
+  |---|---|---|---|
+  | `spokenLanguage` | string | Yes | language code of the speech |
+  | `captionLanguage` | string | Yes | the spoken language, or `en` (translated to English) |
+
+  Response: `{ text: "WEBVTT\n\n…", spokenLanguage, captionLanguage, durationSeconds }`.
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 400 | `WRONG_FILE_KIND` | not a video |
+  | 400 | `CAPTION_LANGUAGE` | caption language is neither the spoken language nor English |
+  | 404 | `NOT_FOUND` | unknown file |
+  | 422 | `VIDEO_TOO_LARGE_FOR_CAPTIONS` | over 25 MB and ffmpeg isn't installed to extract the audio |
+  | 422 | `VIDEO_TOO_LONG_FOR_CAPTIONS` | longer than about 1 h 40 min |
+  | 502 | `CAPTIONS_FAILED` | the caption service failed |
+  | 503 | `CAPTIONS_NOT_CONFIGURED` | no OpenAI key on the server (the example) |
+url: "{{baseUrl}}/api/admin/media/:id/auto-captions"
+method: POST
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{assetId}}"
+    description: video UUID
+body:
+  type: json
+  content: |-
+    {
+      "spokenLanguage": "en",
+      "captionLanguage": "en"
+    }
+examples: ./.resources/Generate captions.resources/examples
+order: 11000

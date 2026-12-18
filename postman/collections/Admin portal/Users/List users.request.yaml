@@ -7,11 +7,13 @@ description: |-
   | `q` | string | – | matches email, first, last or full name (case-insensitive), max 100 |
   | `role` | string | – | `admin` \| `instructor` \| `student` |
   | `status` | string | – | `pending` \| `active` \| `inactive` |
+  | `country` | string | – | ISO 3166-1 alpha-2 code, e.g. `IN` |
+  | `profession` | string | – | `golf_coach` \| `fitness_coach` \| `golf_learner` \| `golf_enthusiast` \| `biomedical_expert` \| `other` |
   | `sort` | string | `newest` | `newest` \| `oldest` \| `name` \| `lastLogin` |
   | `page` | integer | 1 | ≥ 1 |
   | `pageSize` | integer | 20 | 1-100 |
 
-  All params are optional. Response: `{ data: User[], pagination: { page, pageSize, total, totalPages } }`. User objects: `id, email, firstName, lastName, phone, avatarUrl, role, status (pending|active|inactive), emailVerified, lastLoginAt, createdAt, updatedAt`.
+  All params are optional. Response: `{ data: User[], pagination: { page, pageSize, total, totalPages } }`. User objects: `id, email, firstName, lastName, phone, avatarUrl, role, status (pending|active|inactive), emailVerified, lastLoginAt, createdAt, updatedAt, country, profession, professionOther, profileComplete`.
 
   **Errors**
 
@@ -31,6 +33,14 @@ queryParams:
   - key: status
     value: active
     description: filter
+  - key: country
+    value: IN
+    description: ISO country code
+    disabled: true
+  - key: profession
+    value: golf_coach
+    description: profession key
+    disabled: true
   - key: sort
     value: newest
   - key: page

@@ -1,0 +1,77 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/support/requests?status=active&sort=waiting&page=1&pageSize=20"
+  method: GET
+  queryParams:
+    - key: q
+      value: video
+      description: number, subject or student; max 100
+      disabled: true
+    - key: status
+      value: active
+      description: "`open` \\| `answered` \\| `resolved` \\| `active` (open or answered)"
+    - key: category
+      value: course
+      description: "`course` \\| `assessment` \\| `certificate` \\| `payment` \\| `technical` \\| `account` \\| `data_request` \\| `other`"
+      disabled: true
+    - key: assigned
+      value: me
+      description: "`me` \\| `unassigned` \\| a staff user id"
+      disabled: true
+    - key: courseId
+      value: "{{courseId}}"
+      disabled: true
+    - key: userId
+      value: "{{userId}}"
+      description: one student
+      disabled: true
+    - key: sort
+      value: waiting
+      description: "`waiting` (default: longest waiting first) \\| `newest` \\| `updated`"
+    - key: page
+      value: "1"
+    - key: pageSize
+      value: "20"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "data": [
+          {
+            "id": "c5029bc0-afdf-441b-8d18-ff8f03ac6d43",
+            "number": "SUP-1005",
+            "subject": "Video does not play",
+            "category": "course",
+            "dataRequest": null,
+            "status": "open",
+            "course": null,
+            "lastMessage": "It happens on Wi-Fi and on mobile data.",
+            "messageCount": 2,
+            "lastMessageAt": "2026-12-18T07:29:55.325Z",
+            "createdAt": "2026-12-18T07:29:55.289Z",
+            "resolvedAt": null,
+            "priority": "normal",
+            "student": {
+              "id": "aa25ed48-99d3-4257-8cee-6aebca44a18a",
+              "name": "Sam Player",
+              "email": "sam.mxso4c3c@example.com",
+              "anonymised": false
+            },
+            "assignedTo": null,
+            "firstResponseAt": null,
+            "lastStaffReplyAt": null,
+            "updatedAt": "2026-12-18T07:29:55.325Z"
+          }
+        ],
+        "pagination": {
+          "page": 1,
+          "pageSize": 20,
+          "total": 1,
+          "totalPages": 1
+        }
+      }

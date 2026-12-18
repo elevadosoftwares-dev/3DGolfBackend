@@ -1,0 +1,11 @@
+$kind: http-request
+description: "The student's support requests, newest activity first. Response: an array of requests without `messages`; `hasNewReply` is true when the team replied since the student last opened it."
+url: "{{baseUrl}}/api/app/support/requests"
+method: GET
+queryParams:
+  - key: status
+    value: active
+    description: "`active` (open or answered) \\| `resolved`; leave out for all"
+    disabled: true
+examples: ./.resources/List my requests.resources/examples
+order: 2000

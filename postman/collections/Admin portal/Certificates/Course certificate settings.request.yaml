@@ -2,7 +2,7 @@ $kind: http-request
 description: |-
   Whether a course awards a certificate and how. Courses without settings don't. **Permission:** `certificates.read`.
 
-  Response: `{ courseId, enabled, template { id, name } | null, credentialName, defaultCredentialName, validityMonths, updatedAt, certificates { active, expired, revoked } }`. `defaultCredentialName` (the course title) is printed when `credentialName` is empty.
+  Response: `{ courseId, enabled, template { id, name } | null, credentialName, defaultCredentialName, validityMonths, renewBeforeDays, renewGraceDays, renewalExpiryFrom, renewalOptions [ { id, courseId, course { id, slug, title, status }, sameCourse, title, freeAccess } ], updatedAt, certificates { active, expired, revoked } }`. `defaultCredentialName` (the course title) is printed when `credentialName` is empty.
 
   **Errors**
 

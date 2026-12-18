@@ -1,0 +1,39 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/courses/:id/staff"
+  method: PUT
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: id
+      value: "0470ef38-3262-458a-ad62-85fe71386d4b"
+      description: course UUID
+  body:
+    type: json
+    content: |-
+      {
+        "userIds": [
+          "ec9919f6-a071-4d5c-895a-7c18a059e8f9"
+        ]
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "id": "ec9919f6-a071-4d5c-895a-7c18a059e8f9",
+          "firstName": "Jordan",
+          "lastName": "Lee",
+          "email": "coach.mxso4c3c@example.com",
+          "status": "pending",
+          "role": "instructor",
+          "roleLabel": "Instructor",
+          "limitedToAssigned": false,
+          "assignedAt": "2026-12-18T07:29:55.103Z"
+        }
+      ]

@@ -1,0 +1,52 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/app-texts?app=student&language=ta"
+  method: GET
+  queryParams:
+    - key: app
+      value: student
+      description: "`student` (default)"
+    - key: language
+      value: ta
+      description: language code
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "app": "student",
+        "language": "ta",
+        "isSource": false,
+        "total": 805,
+        "translated": 805,
+        "items": [
+          {
+            "key": " (done)",
+            "area": "student",
+            "value": " (முடிந்தது)",
+            "updatedAt": "2026-12-18T07:27:23.465Z"
+          },
+          {
+            "key": " (met)",
+            "area": "general",
+            "value": " (பூர்த்தியானது)",
+            "updatedAt": "2026-12-18T07:27:23.465Z"
+          },
+          {
+            "key": " (not met)",
+            "area": "general",
+            "value": " (பூர்த்தியாகவில்லை)",
+            "updatedAt": "2026-12-18T07:27:23.465Z"
+          },
+          {
+            "key": " (not yet)",
+            "area": "student",
+            "value": " (இன்னும் இல்லை)",
+            "updatedAt": "2026-12-18T07:27:23.465Z"
+          }
+        ]
+      }

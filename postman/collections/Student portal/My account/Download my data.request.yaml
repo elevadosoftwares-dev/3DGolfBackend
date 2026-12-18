@@ -1,0 +1,6 @@
+$kind: http-request
+description: "A copy of everything stored about the signed-in user, as a JSON file download (`my-data-YYYY-MM-DD.json`): account, preferences, consents, enrolments, progress, attempts, certificates, certificate renewals, orders, support requests and sign-in history. Audited as `user.data_exported`."
+url: "{{baseUrl}}/api/app/me/data-export"
+method: GET
+examples: ./.resources/Download my data.resources/examples
+order: 14000

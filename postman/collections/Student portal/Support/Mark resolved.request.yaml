@@ -1,0 +1,17 @@
+$kind: http-request
+description: |-
+  The student closes their own request ("My problem is solved"). Replying later opens it again. Response: the request.
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 404 | `NOT_FOUND` | not the student's request |
+url: "{{baseUrl}}/api/app/support/requests/:id/resolve"
+method: POST
+pathVariables:
+  - key: id
+    value: "{{supportRequestId}}"
+    description: request UUID
+examples: ./.resources/Mark resolved.resources/examples
+order: 5000

@@ -1,0 +1,43 @@
+$kind: http-request
+description: |-
+  For photo/video questions (`type: upload`): adds one file to the answer, `multipart/form-data` with the file in the field **`file`**. Call once per file. The type is checked from the file content, not its name. Allowed kinds and limits come from the question (`question.upload`).
+
+  Response: `{ questionId, answer { optionIds, text, files [ { id, kind (image|video), mimeType, originalName, sizeBytes, url, urlExpiresAt } ] }, answeredCount, questionCount, remainingSeconds }`; `url` is a signed, expiring link.
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 400 | `FILE_REQUIRED` | no field named `file` |
+  | 400 | `UNSUPPORTED_FILE_TYPE` | not a supported photo or video |
+  | 400 | `INVALID_ANSWER` | the question doesn't take uploads |
+  | 409 | `TOO_MANY_FILES` | the question's file limit is reached; remove one first |
+  | 409 | `ATTEMPT_SUBMITTED` | the attempt was already submitted |
+  | 413 | `FILE_TOO_LARGE` | over the photo or video size limit |
+url: "{{baseUrl}}/api/app/attempts/:id/answers/:questionId/files"
+method: POST
+pathVariables:
+  - key: id
+    value: "{{attemptId}}"
+    description: attempt UUID
+  - key: questionId
+    value: "{{attemptQuestionId}}"
+    description: question id from the attempt
+body:
+  type: formdata
+  content:
+    - type: file
+      key: file
+      src: []
+      description: one photo (JPEG, PNG, WebP) or video (MP4, MOV, WebM)
+scripts:
+  - type: afterResponse
+    code: |-
+      // Saves the new file's id for Remove evidence file.
+      if (pm.response.code === 201) {
+        const files = pm.response.json().answer.files;
+        pm.collectionVariables.set('evidenceFileId', files[files.length - 1].id);
+      }
+    language: text/javascript
+examples: ./.resources/Upload evidence file.resources/examples
+order: 7000

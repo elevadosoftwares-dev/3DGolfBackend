@@ -1,0 +1,114 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/users/:id/data-export"
+  method: GET
+  pathVariables:
+    - key: id
+      value: aa25ed48-99d3-4257-8cee-6aebca44a18a
+      description: user UUID
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+    Content-Disposition: attachment; filename="personal-data-aa25ed48.json"
+  body:
+    type: json
+    content: |-
+      {
+        "exportedAt": "2026-12-18T07:29:55.707Z",
+        "about": "Everything 3D Golf Decoded stores about your account. Dates are in UTC.",
+        "profile": {
+          "id": "aa25ed48-99d3-4257-8cee-6aebca44a18a",
+          "email": "sam.mxso4c3c@example.com",
+          "firstName": "Sam",
+          "lastName": "Player",
+          "phone": null,
+          "status": "active",
+          "country": "IN",
+          "profession": "golf_coach",
+          "professionOther": null,
+          "role": "student",
+          "emailVerifiedAt": "2026-12-18T07:29:53.894Z",
+          "lastLoginAt": "2026-12-18T07:29:54.172Z",
+          "createdAt": "2026-12-18T07:29:53.572Z"
+        },
+        "preferences": {
+          "languageCode": "en",
+          "timeZone": "UTC",
+          "emailCourseUpdates": true,
+          "emailAssessmentReminders": true,
+          "emailCertificationNotices": true,
+          "emailNewCourses": false,
+          "emailLearningProgress": false,
+          "emailNotifications": true
+        },
+        "consents": [
+          {
+            "type": "terms",
+            "version": "1.0",
+            "granted": true,
+            "recordedAt": "2026-12-18T07:29:53.572Z",
+            "ipAddress": "::1"
+          },
+          {
+            "type": "privacy_policy",
+            "version": "1.0",
+            "granted": true,
+            "recordedAt": "2026-12-18T07:29:53.572Z",
+            "ipAddress": "::1"
+          }
+        ],
+        "devices": [
+          {
+            "device": "node",
+            "ipAddress": "::1",
+            "signedInAt": "2026-12-18T07:29:54.172Z",
+            "lastUsedAt": "2026-12-18T07:29:54.172Z",
+            "signedOutAt": null
+          }
+        ],
+        "enrolments": [],
+        "assessmentAttempts": [],
+        "certificates": [],
+        "certificateRenewals": [],
+        "payments": [],
+        "orders": [],
+        "supportRequests": [
+          {
+            "number": "SUP-1005",
+            "subject": "Video does not play",
+            "category": "course",
+            "status": "resolved",
+            "createdAt": "2026-12-18T07:29:55.289Z",
+            "messages": [
+              {
+                "from": "you",
+                "message": "Lesson 1.2 stops after a few seconds on my phone.",
+                "sentAt": "2026-12-18T12:59:55.289314+05:30"
+              },
+              {
+                "from": "you",
+                "message": "It happens on Wi-Fi and on mobile data.",
+                "sentAt": "2026-12-18T12:59:55.325898+05:30"
+              }
+            ]
+          }
+        ],
+        "emailsSent": [
+          {
+            "type": "support_reply",
+            "subject": "Re: Video does not play (SUP-1005)",
+            "status": "sent",
+            "createdAt": "2026-12-18T07:29:55.360Z",
+            "sentAt": "2026-12-18T07:29:55.368Z"
+          },
+          {
+            "type": "support_received",
+            "subject": "We received your request SUP-1005",
+            "status": "sent",
+            "createdAt": "2026-12-18T07:29:55.289Z",
+            "sentAt": "2026-12-18T07:29:55.306Z"
+          }
+        ]
+      }

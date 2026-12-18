@@ -12,10 +12,12 @@ response:
     content: |-
       {
         "languageCode": "en",
-        "timezone": "Asia/Kolkata",
+        "timezone": "UTC",
         "captionsEnabled": false,
         "emailCourseUpdates": true,
         "emailAssessmentReminders": true,
-        "emailCertificationNotices": true
+        "emailCertificationNotices": true,
+        "emailNewCourses": false,
+        "emailLearningProgress": false,
+        "emailNotifications": true
       }
-order: 1000

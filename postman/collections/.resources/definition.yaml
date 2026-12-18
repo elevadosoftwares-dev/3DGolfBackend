@@ -142,3 +142,6 @@ variables:
   couponId: ""
   previewLessonId: ""
   gradeQuestionId: ""
+  supportRequestId: ""
+  renewalOptionId: ""
+  evidenceFileId: ""

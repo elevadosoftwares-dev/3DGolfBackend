@@ -1,0 +1,45 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/users/:id/anonymise"
+  method: POST
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: id
+      value: "6b6d3056-b714-4361-bc82-1e99fee608cd"
+      description: student UUID
+  body:
+    type: json
+    content: |-
+      {
+        "reason": "Deletion request from the student"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "id": "6b6d3056-b714-4361-bc82-1e99fee608cd",
+        "email": "deleted-6b6d3056@deleted.invalid",
+        "firstName": "Deleted",
+        "lastName": "user",
+        "phone": null,
+        "country": "IN",
+        "profession": "golf_coach",
+        "professionOther": null,
+        "profileComplete": true,
+        "avatarUrl": null,
+        "role": "student",
+        "roleLabel": "Student",
+        "status": "inactive",
+        "emailVerified": true,
+        "lastLoginAt": "2026-12-18T07:29:54.760Z",
+        "createdAt": "2026-12-18T07:29:54.177Z",
+        "updatedAt": "2026-12-18T07:29:55.746Z",
+        "anonymisedAt": "2026-12-18T07:29:55.746Z",
+        "limitedToAssignedCourses": false
+      }

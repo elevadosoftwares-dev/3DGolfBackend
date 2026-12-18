@@ -1,0 +1,37 @@
+$kind: http-request
+description: |-
+  Partial update; send at least one field.
+
+  | Field | Type | Required | Rules |
+  |---|---|---|---|
+  | `status` | string | No | `open` \| `answered` \| `resolved` |
+  | `priority` | string | No | `low` \| `normal` \| `high` |
+  | `assignedTo` | uuid \| null | No | from **Assignable staff**; `null` = unassigned |
+  | `category` | string | No | `course` \| `assessment` \| `certificate` \| `payment` \| `technical` \| `account` \| `data_request` \| `other` |
+  | `dataRequest` | string | No | `export` \| `deletion` \| `correction` |
+  | `courseId` | uuid \| null | No | the course it is about |
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 400 | `CANNOT_ASSIGN` | the person can't handle support requests |
+  | 400 | `COURSE_NOT_ASSIGNED` | a course outside the staff member's courses |
+  | 404 | `NOT_FOUND` | unknown request |
+url: "{{baseUrl}}/api/admin/support/requests/:id"
+method: PATCH
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{supportRequestId}}"
+    description: request UUID
+body:
+  type: json
+  content: |-
+    {
+      "priority": "high",
+      "assignedTo": null
+    }
+examples: ./.resources/Update request.resources/examples
+order: 6000

@@ -1,0 +1,17 @@
+$kind: http-request
+description: |-
+  A user's preferences (language, time zone, captions, email notification choices) and consents, read only. **Permission:** `users.read`.
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 404 | `NOT_FOUND` | no such user |
+url: "{{baseUrl}}/api/admin/users/:id/settings"
+method: GET
+pathVariables:
+  - key: id
+    value: "{{userId}}"
+    description: user UUID
+examples: ./.resources/User settings.resources/examples
+order: 11000

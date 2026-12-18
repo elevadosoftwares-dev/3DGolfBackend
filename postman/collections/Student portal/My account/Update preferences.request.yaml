@@ -7,9 +7,12 @@ description: |-
   | `languageCode` | string | No | an active code from **List languages** |
   | `timezone` | string | No | IANA zone, e.g. `Europe/London` |
   | `captionsEnabled` | boolean | No | show video captions by default |
+  | `emailNotifications` | boolean | No | **main switch**: `false` = no optional emails at all (the choices below are kept for when it is switched on again) |
   | `emailCourseUpdates` | boolean | No | course announcements and updates |
   | `emailAssessmentReminders` | boolean | No | assessment and retake reminders |
   | `emailCertificationNotices` | boolean | No | certificate and renewal notices |
+  | `emailNewCourses` | boolean | No | an email when a new course is published |
+  | `emailLearningProgress` | boolean | No | a weekly email about the student's progress |
 
   Transactional emails (verification, password, payment receipts) are always sent.
 
@@ -31,9 +34,12 @@ body:
       "languageCode": "en",
       "timezone": "Europe/London",
       "captionsEnabled": true,
+      "emailNotifications": true,
       "emailCourseUpdates": true,
       "emailAssessmentReminders": true,
-      "emailCertificationNotices": false
+      "emailCertificationNotices": false,
+      "emailNewCourses": true,
+      "emailLearningProgress": false
     }
 examples: ./.resources/Update preferences.resources/examples
 order: 8000

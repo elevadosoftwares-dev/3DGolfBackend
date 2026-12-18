@@ -1,0 +1,18 @@
+$kind: http-request
+description: |-
+  Stops the renewal in progress. Progress already made in the course stays. Response: the certificate, with `renewal.current: null`.
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 404 | `NOT_FOUND` | not the student's certificate |
+  | 409 | `NO_RENEWAL` | no renewal in progress |
+url: "{{baseUrl}}/api/app/certificates/:id/renewal"
+method: DELETE
+pathVariables:
+  - key: id
+    value: "{{certificateId}}"
+    description: certificate UUID
+examples: ./.resources/Stop renewal.resources/examples
+order: 6000

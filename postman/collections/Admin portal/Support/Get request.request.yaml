@@ -1,0 +1,19 @@
+$kind: http-request
+description: |-
+  One request with all messages, internal notes included (`messages[].internal`).
+
+  Request: `{ id, number (SUP-1001…), subject, category, dataRequest, status (open | answered | resolved), course { id, title } | null, lastMessage, messageCount, lastMessageAt, createdAt, resolvedAt, hasNewReply, messages [ { id, body, fromStaff, internal, author { name }, createdAt } ] }` Staff also get `priority, student { id, name, email, anonymised }, assignedTo { id, name } | null, firstResponseAt, lastStaffReplyAt, updatedAt`, and internal notes.
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 404 | `NOT_FOUND` | unknown request, or outside the staff member's courses |
+url: "{{baseUrl}}/api/admin/support/requests/:id"
+method: GET
+pathVariables:
+  - key: id
+    value: "{{supportRequestId}}"
+    description: request UUID
+examples: ./.resources/Get request.resources/examples
+order: 4000

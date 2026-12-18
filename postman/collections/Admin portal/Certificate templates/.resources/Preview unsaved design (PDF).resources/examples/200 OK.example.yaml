@@ -1,0 +1,84 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/certificate-templates/:id/preview"
+  method: POST
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: id
+      value: "66cd66f1-12fc-44f3-8dea-2375fffa37ad"
+      description: template UUID
+  body:
+    type: json
+    content: |-
+      {
+        "designLayout": {
+          "textColor": "#1F2328",
+          "showLabels": true,
+          "fields": {
+            "studentName": {
+              "show": true,
+              "x": 50,
+              "y": 47,
+              "size": 32,
+              "align": "center",
+              "bold": true
+            },
+            "credentialName": {
+              "show": true,
+              "x": 50,
+              "y": 58,
+              "size": 18,
+              "align": "center",
+              "bold": true
+            },
+            "courseTitle": {
+              "show": false,
+              "x": 50,
+              "y": 65,
+              "size": 12,
+              "align": "center",
+              "bold": false
+            },
+            "awardedAt": {
+              "show": true,
+              "x": 25,
+              "y": 85,
+              "size": 12,
+              "align": "center",
+              "bold": false
+            },
+            "expiresAt": {
+              "show": false,
+              "x": 50,
+              "y": 85,
+              "size": 12,
+              "align": "center",
+              "bold": false
+            },
+            "certificateNumber": {
+              "show": true,
+              "x": 75,
+              "y": 85,
+              "size": 11,
+              "align": "center",
+              "bold": false
+            },
+            "qrCode": {
+              "show": true,
+              "x": 90,
+              "y": 82,
+              "size": 64
+            }
+          }
+        }
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/pdf
+    Content-Disposition: inline; filename="certificate-sample.pdf"
+  body:
+    type: text
+    content: "%PDF-1.7 … (binary PDF, shown inline)"

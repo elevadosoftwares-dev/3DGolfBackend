@@ -1,0 +1,19 @@
+$kind: http-request
+description: |-
+  One request with its conversation. Opening it clears `hasNewReply`.
+
+  Request: `{ id, number (SUP-1001…), subject, category, dataRequest, status (open | answered | resolved), course { id, title } | null, lastMessage, messageCount, lastMessageAt, createdAt, resolvedAt, hasNewReply, messages [ { id, body, fromStaff, internal, author { name }, createdAt } ] }`. Students never see internal notes.
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 404 | `NOT_FOUND` | not the student's request |
+url: "{{baseUrl}}/api/app/support/requests/:id"
+method: GET
+pathVariables:
+  - key: id
+    value: "{{supportRequestId}}"
+    description: request UUID
+examples: ./.resources/Get my request.resources/examples
+order: 3000

@@ -1,0 +1,33 @@
+$kind: http-request
+description: |-
+  Replaces the courses a staff member is assigned to. **Permission:** `users.manage`.
+
+  | Field | Type | Required | Rules |
+  |---|---|---|---|
+  | `courseIds` | uuid[] | Yes | max 500; `[]` = none |
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 400 | `NOT_STAFF` | the user is a student |
+  | 400 | `COURSE_NOT_FOUND` | unknown course id |
+  | 404 | `NOT_FOUND` | no such user |
+url: "{{baseUrl}}/api/admin/users/:id/courses"
+method: PUT
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{userId}}"
+    description: staff user UUID
+body:
+  type: json
+  content: |-
+    {
+      "courseIds": [
+        "{{courseId}}"
+      ]
+    }
+examples: ./.resources/Set staff courses.resources/examples
+order: 13000

@@ -13,24 +13,79 @@ response:
       {
         "data": [
           {
-            "id": "eec8c07b-6338-4f76-9f02-f1aee70b9815",
-            "number": "3DG-FZJC-9MXQ",
+            "id": "99e21cdb-fab3-4e83-aa5c-888b5428d228",
+            "number": "3DG-SZ5B-Y9HY",
             "status": "active",
             "course": {
-              "id": "ae8efbc6-6d73-45e4-ab6a-35145e58c7eb",
-              "title": "Putting Coach Programme"
+              "id": "0470ef38-3262-458a-ad62-85fe71386d4b",
+              "title": "3D Golf Foundation Certification"
             },
-            "studentName": "Samuel Player",
-            "credentialName": "3D Golf Certified Putting Coach",
-            "awardedAt": "2026-12-02T05:52:29.088Z",
-            "issuedAt": "2026-12-02T05:52:29.088Z",
-            "expiresAt": "2028-12-02T05:52:29.088Z",
-            "verifyUrl": "http://localhost:5173/student/verify/3DG-FZJC-9MXQ",
+            "studentName": "Ren c",
+            "credentialName": "3D Golf Foundation Certification",
+            "awardedAt": "2026-12-17T04:58:06.908Z",
+            "issuedAt": "2026-12-17T04:58:06.908Z",
+            "expiresAt": "2027-01-17T07:29:54.793Z",
+            "verifyUrl": "http://localhost:5181/verify/3DG-SZ5B-Y9HY",
             "canDownload": true,
             "revokedAt": null,
-            "canRequestRenewal": true,
-            "renewalRequestedAt": null
+            "canRequestRenewal": false,
+            "renewalRequestedAt": null,
+            "renewal": {
+              "opensAt": "2026-10-19T07:29:54.793Z",
+              "closesAt": null,
+              "state": "open",
+              "options": [
+                {
+                  "id": "d656c626-81b4-42c3-97d2-26e87865eb0d",
+                  "title": "Watch the full Foundation video again",
+                  "course": {
+                    "id": "0470ef38-3262-458a-ad62-85fe71386d4b",
+                    "slug": "foundation-certification",
+                    "title": "3D Golf Foundation Certification",
+                    "published": true
+                  },
+                  "sameCourse": true,
+                  "freeAccess": true,
+                  "hasAccess": true
+                },
+                {
+                  "id": "1d636cd2-983f-4e19-9198-5267ab5ec91a",
+                  "title": null,
+                  "course": {
+                    "id": "8147555c-4974-456d-91e7-850fcb525f14",
+                    "slug": "master-certification",
+                    "title": "3D Golf Master Certification",
+                    "published": true
+                  },
+                  "sameCourse": false,
+                  "freeAccess": false,
+                  "hasAccess": false
+                }
+              ],
+              "current": {
+                "id": "16a98545-8dfe-4261-9890-f5146d398ba1",
+                "optionId": "d656c626-81b4-42c3-97d2-26e87865eb0d",
+                "title": "Watch the full Foundation video again",
+                "course": {
+                  "id": "0470ef38-3262-458a-ad62-85fe71386d4b",
+                  "slug": "foundation-certification",
+                  "title": "3D Golf Foundation Certification",
+                  "published": true
+                },
+                "freeAccess": true,
+                "startedAt": "2026-12-18T07:29:56.164Z",
+                "hasAccess": true,
+                "lessonsDone": 0,
+                "lessonsTotal": 6,
+                "assessments": [
+                  {
+                    "id": "686adc94-7b10-42d5-9bba-d308413bda93",
+                    "title": "Renewal check mxr398rv",
+                    "passed": false
+                  }
+                ]
+              }
+            }
           }
         ]
       }
-order: 1000

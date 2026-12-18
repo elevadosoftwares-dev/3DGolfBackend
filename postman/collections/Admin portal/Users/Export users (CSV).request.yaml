@@ -2,7 +2,7 @@ $kind: http-request
 description: |-
   Student (or any user) records as `text/csv`, same filters as **List users**, at most 10,000 rows. File name: `students-YYYY-MM-DD.csv` when `role=student`, otherwise `users-…`. **Permission:** `users.read`.
 
-  Columns: User ID, First name, Last name, Email, Phone, Role, Status, Email verified, Language, Enrolments, Courses completed, Last login, Created at. Audited as `user.exported`.
+  Columns: User ID, First name, Last name, Email, Phone, Country, Profession, Role, Status, Email verified, Language, Enrolments, Courses completed, Last login, Created at. Audited as `user.exported`.
 
   Cells starting with `=`, `+`, `-` or `@` are prefixed with `'` so spreadsheets don't run them as formulas.
 url: "{{baseUrl}}/api/admin/users/export?role=student&sort=newest"
@@ -15,6 +15,14 @@ queryParams:
     value: student
   - key: status
     value: ""
+    disabled: true
+  - key: country
+    value: IN
+    description: ISO country code
+    disabled: true
+  - key: profession
+    value: golf_coach
+    description: profession key
     disabled: true
   - key: sort
     value: newest

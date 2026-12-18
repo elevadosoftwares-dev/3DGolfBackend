@@ -1,6 +1,6 @@
 $kind: http-request
 description: |-
-  The student asks for a certificate to be renewed (the button the certificate expiry emails lead to). Staff see it in the certificate register (filter `renewal=requested`); reissuing the certificate with a new expiry closes it as renewed. Returns the student certificate (`canRequestRenewal: false`, `renewalRequestedAt`).
+  For courses **without renewal options** (`renewal.options` is empty; otherwise use **Start renewal**): the student asks for a certificate to be renewed (the button the certificate expiry emails lead to). Staff see it in the certificate register (filter `renewal=requested`); reissuing the certificate with a new expiry closes it as renewed. Returns the student certificate (`canRequestRenewal: false`, `renewalRequestedAt`).
 
   | Field | Type | Required | Rules |
   |---|---|---|---|

@@ -1,0 +1,36 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/app-texts/:language?app=student"
+  method: PUT
+  headers:
+    Content-Type: application/json
+  queryParams:
+    - key: app
+      value: student
+      description: "`student` (default)"
+  pathVariables:
+    - key: language
+      value: ta
+      description: language code (not `en`)
+  body:
+    type: json
+    content: |-
+      {
+        "texts": {
+          "Waiting for reply": "பதிலுக்காகக் காத்திருக்கிறது"
+        }
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "saved": 0,
+        "removed": 0,
+        "done": 805,
+        "total": 805
+      }

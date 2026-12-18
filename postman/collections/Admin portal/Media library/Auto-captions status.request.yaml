@@ -1,0 +1,6 @@
+$kind: http-request
+description: "Whether automatic captions are set up (the server has an `OPENAI_API_KEY`), so the lesson editor can explain why the button is off. **Permission:** `courses.read`. Response: `{ available: boolean }`."
+url: "{{baseUrl}}/api/admin/media/auto-captions/status"
+method: GET
+examples: ./.resources/Auto-captions status.resources/examples
+order: 10000

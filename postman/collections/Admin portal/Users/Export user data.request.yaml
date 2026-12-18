@@ -1,0 +1,17 @@
+$kind: http-request
+description: |-
+  For data requests: everything stored about a user as a JSON file download (`personal-data-<id>.json`), the same content as the student's **Download my data**. **Permission:** `users.manage`. Audited.
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 404 | `NOT_FOUND` | no such user |
+url: "{{baseUrl}}/api/admin/users/:id/data-export"
+method: GET
+pathVariables:
+  - key: id
+    value: "{{userId}}"
+    description: user UUID
+examples: ./.resources/Export user data.resources/examples
+order: 14000

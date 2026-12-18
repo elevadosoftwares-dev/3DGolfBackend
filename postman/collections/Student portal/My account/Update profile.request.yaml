@@ -7,6 +7,11 @@ description: |-
   | `firstName` | string | No | 1-100 chars, trimmed |
   | `lastName` | string | No | 1-100 chars, trimmed |
   | `phone` | string | No | max 30; digits, spaces, `+ ( ) -`; send `""` to clear |
+  | `country` | string | No | ISO 3166-1 alpha-2 code, e.g. `IN`, `GB` (the apps show country names in the user's language) |
+  | `profession` | string | No | `golf_coach` \| `fitness_coach` \| `golf_learner` \| `golf_enthusiast` \| `biomedical_expert` \| `other` |
+  | `professionOther` | string | When `other` | max 100; what the profession is |
+
+  Country and profession can be changed but not cleared. Students who registered before country and profession were added have `profileComplete: false` in **Get my account**; the student app asks for them on the next sign-in.
 
   **Errors**
 
@@ -23,7 +28,10 @@ body:
     {
       "firstName": "Samuel",
       "lastName": "Player",
-      "phone": "+91 98765 43210"
+      "phone": "+91 98765 43210",
+      "country": "IN",
+      "profession": "other",
+      "professionOther": "Golf course manager"
     }
 examples: ./.resources/Update profile.resources/examples
 order: 2000

@@ -2,7 +2,15 @@ $kind: http-request
 description: |-
   The student's certificates, newest first: `{ data: [Certificate] }`. Replaced certificates are left out (their replacement is listed).
 
-  **Certificate (student)**: `{ id, number, status (active | expired | revoked), course { id, title }, studentName, credentialName, awardedAt, issuedAt, expiresAt, verifyUrl, canDownload, revokedAt, canRequestRenewal, renewalRequestedAt }`. `canRequestRenewal` is true for a current certificate with an expiry date and no open request (see **Ask to renew certificate**).
+  **Certificate (student)**: `{ id, number, status (active | expired | revoked), course { id, title }, studentName, credentialName, awardedAt, issuedAt, expiresAt, verifyUrl, canDownload, revokedAt, canRequestRenewal, renewalRequestedAt, renewal }`. `canRequestRenewal` is true for a current certificate with an expiry date and no open request (see **Ask to renew certificate**).
+
+  `renewal` (`null` for certificates that never expire): `{ opensAt, closesAt, state, options [ { id, title, course { id, slug, title, published }, sameCourse, freeAccess, hasAccess } ], current }`.
+
+  - `state`: `not_yet` (opens at `opensAt`), `open`, `closed` (the grace period after expiry passed: contact support).
+  - `options`: ways to renew set by the admin; start one with **Start renewal**. When there are none, `canRequestRenewal` decides whether to show **Ask to renew**.
+  - `current`: the renewal in progress, or `null`; see **Start renewal**.
+
+  The example shows one certificate.
 url: "{{baseUrl}}/api/app/certificates"
 method: GET
 examples: ./.resources/My certificates.resources/examples

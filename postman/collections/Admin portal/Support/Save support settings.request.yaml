@@ -1,0 +1,27 @@
+$kind: http-request
+description: |-
+  All fields optional; send `""` or `null` to clear one.
+
+  | Field | Type | Required | Rules |
+  |---|---|---|---|
+  | `contactEmail` | string \| null | No | email shown to students |
+  | `contactPhone` | string \| null | No | phone shown to students |
+  | `hours` | string \| null | No | max 200, e.g. opening hours |
+  | `responseTimeHours` | integer | No | 1-720; "We usually reply within …" |
+  | `notifyEmail` | string \| null | No | new requests and student replies are emailed here |
+url: "{{baseUrl}}/api/admin/support/settings"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "contactEmail": "help@golf.example.com",
+      "contactPhone": "+91 44 4000 1234",
+      "hours": "Mon-Fri, 9am-6pm IST",
+      "responseTimeHours": 24,
+      "notifyEmail": "support-team@golf.example.com"
+    }
+examples: ./.resources/Save support settings.resources/examples
+order: 8000

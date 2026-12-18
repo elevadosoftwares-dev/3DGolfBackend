@@ -1,0 +1,39 @@
+$kind: http-request
+description: |-
+  The inbox. All params optional. Response: `{ data: Request[], pagination }`; items have no `messages`.
+
+  Request: `{ id, number (SUP-1001…), subject, category, dataRequest, status (open | answered | resolved), course { id, title } | null, lastMessage, messageCount, lastMessageAt, createdAt, resolvedAt, hasNewReply, messages [ { id, body, fromStaff, internal, author { name }, createdAt } ] }` Staff also get `priority, student { id, name, email, anonymised }, assignedTo { id, name } | null, firstResponseAt, lastStaffReplyAt, updatedAt`, and internal notes.
+url: "{{baseUrl}}/api/admin/support/requests?status=active&sort=waiting&page=1&pageSize=20"
+method: GET
+queryParams:
+  - key: q
+    value: video
+    description: number, subject or student; max 100
+    disabled: true
+  - key: status
+    value: active
+    description: "`open` \\| `answered` \\| `resolved` \\| `active` (open or answered)"
+  - key: category
+    value: course
+    description: "`course` \\| `assessment` \\| `certificate` \\| `payment` \\| `technical` \\| `account` \\| `data_request` \\| `other`"
+    disabled: true
+  - key: assigned
+    value: me
+    description: "`me` \\| `unassigned` \\| a staff user id"
+    disabled: true
+  - key: courseId
+    value: "{{courseId}}"
+    disabled: true
+  - key: userId
+    value: "{{userId}}"
+    description: one student
+    disabled: true
+  - key: sort
+    value: waiting
+    description: "`waiting` (default: longest waiting first) \\| `newest` \\| `updated`"
+  - key: page
+    value: "1"
+  - key: pageSize
+    value: "20"
+examples: ./.resources/List requests.resources/examples
+order: 1000

@@ -1,0 +1,10 @@
+$kind: http-request
+description: Instructors and other staff assigned to the course. Staff whose role is limited to assigned courses only see these courses. **Permission:** `courses.read`.
+url: "{{baseUrl}}/api/admin/courses/:id/staff"
+method: GET
+pathVariables:
+  - key: id
+    value: "{{courseId}}"
+    description: course UUID
+examples: ./.resources/Course staff.resources/examples
+order: 10000

@@ -1,0 +1,31 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/public/app-texts/:language?app=student"
+  method: GET
+  queryParams:
+    - key: app
+      value: student
+      description: "`student` (default)"
+  pathVariables:
+    - key: language
+      value: ta
+      description: language code
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "language": "ta",
+        "texts": {
+          " (done)": " (முடிந்தது)",
+          " (met)": " (பூர்த்தியானது)",
+          " (not met)": " (பூர்த்தியாகவில்லை)",
+          " (not yet)": " (இன்னும் இல்லை)",
+          " · about {minutes} minutes": " · சுமார் {minutes} நிமிடங்கள்",
+          " · best score {scorePercent}%": " · சிறந்த மதிப்பெண் {scorePercent}%"
+        }
+      }

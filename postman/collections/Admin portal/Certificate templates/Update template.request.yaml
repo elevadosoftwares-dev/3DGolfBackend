@@ -13,6 +13,9 @@ description: |-
   | `logoAssetId` | uuid \| null | No | a **PNG or JPEG** image from the media library, printed at the top |
   | `signatureAssetId` | uuid \| null | No | a **PNG or JPEG** image (scanned signature), printed above the signature line |
   | `accentColor` | string | No | `#RRGGBB`, frame and heading colour. Default `#3F8F1F` |
+  | `designAssetId` | uuid \| null | No | the client's own design (PDF, PNG or JPEG); `null` = back to the built-in layout. See **Create template** |
+  | `designLayout` | object | No | where the details go on the design; see **Create template** |
+  | `translations` | object | No | printed texts in other languages |
 
   **Errors**
 

@@ -1,0 +1,3 @@
+$kind: collection
+description: Translations of the texts in the apps (buttons, labels, messages). English is the source; each other language is translated here or loaded from `db/seed-data/app-texts.<app>.<code>.json`.
+order: 24000

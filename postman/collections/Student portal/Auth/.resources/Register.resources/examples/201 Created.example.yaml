@@ -10,12 +10,14 @@ request:
       {
         "firstName": "Sam",
         "lastName": "Player",
-        "email": "sam@example.com",
+        "email": "sam.new.mxso4c3c@example.com",
         "password": "Passw0rd1",
         "acceptTerms": true,
         "marketingConsent": false,
         "languageCode": "en",
-        "timezone": "Asia/Kolkata"
+        "timezone": "Asia/Kolkata",
+        "country": "IN",
+        "profession": "golf_coach"
       }
 response:
   statusCode: 201
@@ -27,20 +29,25 @@ response:
     content: |-
       {
         "user": {
-          "id": "f4c79322-9a40-4daa-8da1-607345a0da7f",
-          "email": "sam@example.com",
+          "id": "a58f636e-2ff7-4496-b963-cbeb737e58b9",
+          "email": "sam.new.mxso4c3c@example.com",
           "firstName": "Sam",
           "lastName": "Player",
           "phone": null,
+          "country": "IN",
+          "profession": "golf_coach",
+          "professionOther": null,
+          "profileComplete": true,
           "avatarUrl": null,
           "role": "student",
           "roleLabel": "Student",
           "status": "pending",
           "emailVerified": false,
           "lastLoginAt": null,
-          "createdAt": "2026-12-02T05:52:19.704Z",
-          "updatedAt": "2026-12-02T05:52:19.704Z"
+          "createdAt": "2026-12-18T07:29:55.849Z",
+          "updatedAt": "2026-12-18T07:29:55.849Z",
+          "anonymisedAt": null,
+          "limitedToAssignedCourses": false
         },
         "message": "Account created. Check your email to verify your address."
       }
-order: 1000

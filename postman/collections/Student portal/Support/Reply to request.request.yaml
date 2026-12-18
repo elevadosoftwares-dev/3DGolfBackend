@@ -1,0 +1,29 @@
+$kind: http-request
+description: |-
+  Adds a message. A resolved request opens again. Response: the request with its messages.
+
+  | Field | Type | Required | Rules |
+  |---|---|---|---|
+  | `message` | string | Yes | 1-10,000 |
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 404 | `NOT_FOUND` | not the student's request |
+url: "{{baseUrl}}/api/app/support/requests/:id/messages"
+method: POST
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{supportRequestId}}"
+    description: request UUID
+body:
+  type: json
+  content: |-
+    {
+      "message": "It happens on Wi-Fi and on mobile data."
+    }
+examples: ./.resources/Reply to request.resources/examples
+order: 4000

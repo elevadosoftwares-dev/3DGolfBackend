@@ -1,0 +1,21 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/support/staff"
+  method: GET
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "id": "daf118c6-9b8b-4edd-9f16-151f1c852e04",
+          "firstName": "System",
+          "lastName": "Admin",
+          "email": "admin@example.com",
+          "roleLabel": "Admin"
+        }
+      ]

@@ -11,9 +11,12 @@ request:
         "languageCode": "en",
         "timezone": "Europe/London",
         "captionsEnabled": true,
+        "emailNotifications": true,
         "emailCourseUpdates": true,
         "emailAssessmentReminders": true,
-        "emailCertificationNotices": false
+        "emailCertificationNotices": false,
+        "emailNewCourses": true,
+        "emailLearningProgress": false
       }
 response:
   statusCode: 200
@@ -29,6 +32,8 @@ response:
         "captionsEnabled": true,
         "emailCourseUpdates": true,
         "emailAssessmentReminders": true,
-        "emailCertificationNotices": false
+        "emailCertificationNotices": false,
+        "emailNewCourses": true,
+        "emailLearningProgress": false,
+        "emailNotifications": true
       }
-order: 1000

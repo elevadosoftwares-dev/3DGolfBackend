@@ -1,0 +1,44 @@
+$kind: http-request
+description: |-
+  One of the reports: `enrolments` \| `progress` \| `revenue` \| `assessments` \| `retakes` \| `certificates` \| `staff`. At most three years. JSON response: `{ report, from, to, groupBy, courseId, limitedToAssignedCourses, totals { … }, series [ { period, … } ], rows [ … ] }`; the totals, series and rows fields depend on the report.
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 400 | `INVALID_RANGE` | `from` after `to` |
+  | 400 | `RANGE_TOO_LONG` | more than three years |
+  | 403 | `FORBIDDEN` | a course outside the staff member's courses |
+url: "{{baseUrl}}/api/admin/reports/:report?from=2026-11-18&to=2026-12-17&tz=Asia/Kolkata&format=json"
+method: GET
+queryParams:
+  - key: from
+    value: "2026-11-18"
+    description: YYYY-MM-DD; default 29 days before `to`
+  - key: to
+    value: "2026-12-17"
+    description: YYYY-MM-DD; default today
+  - key: tz
+    value: Asia/Kolkata
+    description: IANA zone the days are counted in; default `UTC`
+  - key: courseId
+    value: "{{courseId}}"
+    description: one course
+    disabled: true
+  - key: userId
+    value: "{{userId}}"
+    description: one staff member (`staff` report)
+    disabled: true
+  - key: groupBy
+    value: week
+    description: "`day` \\| `week` \\| `month`; default by range length"
+    disabled: true
+  - key: format
+    value: json
+    description: "`json` (default) \\| `csv` (download, audited as `report.exported`)"
+pathVariables:
+  - key: report
+    value: enrolments
+    description: "`enrolments` \\| `progress` \\| `revenue` \\| `assessments` \\| `retakes` \\| `certificates` \\| `staff`"
+examples: ./.resources/Run report.resources/examples
+order: 1000

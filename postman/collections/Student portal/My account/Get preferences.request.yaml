@@ -1,5 +1,8 @@
 $kind: http-request
-description: Language, time zone, captions and email notification choices. Format all dates for display in `timezone`; the API always returns UTC ISO timestamps.
+description: |-
+  Language, time zone, captions and email notification choices. Format all dates for display in `timezone`; the API always returns UTC ISO timestamps.
+
+  `emailNotifications` is the main switch: when `false`, none of the optional emails are sent, whatever the other choices say.
 url: "{{baseUrl}}/api/app/me/preferences"
 method: GET
 examples: ./.resources/Get preferences.resources/examples

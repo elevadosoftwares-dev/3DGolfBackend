@@ -1,0 +1,47 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/app/attempts/:id/answers/:questionId/files"
+  method: POST
+  pathVariables:
+    - key: id
+      value: "8e87f586-d56f-4506-9134-201bc313a0f1"
+      description: attempt UUID
+    - key: questionId
+      value: d4be48b9-bf81-4258-9252-e695dff152d5
+      description: question id from the attempt
+  body:
+    type: formdata
+    content:
+      - type: file
+        key: file
+        src: drill.png
+        description: one photo (JPEG, PNG, WebP) or video (MP4, MOV, WebM)
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "questionId": "d4be48b9-bf81-4258-9252-e695dff152d5",
+        "answer": {
+          "optionIds": [],
+          "text": null,
+          "files": [
+            {
+              "id": "5f0a2302-d414-4cdf-a29d-a14d2b73bb53",
+              "kind": "image",
+              "mimeType": "image/png",
+              "originalName": "drill.png",
+              "sizeBytes": 70,
+              "url": "http://localhost:3981/api/media/5f0a2302-d414-4cdf-a29d-a14d2b73bb53?exp=1797593400&dl=0&sig=0LDlBstlJCfCniJs9wR5CJzAMRkxYJ9Sgf2GDLmVtKE",
+              "urlExpiresAt": "2026-12-18T11:30:00.000Z"
+            }
+          ]
+        },
+        "answeredCount": 1,
+        "questionCount": 1,
+        "remainingSeconds": null
+      }

@@ -13,6 +13,9 @@ description: |-
   | `logoAssetId` | uuid \| null | No | a **PNG or JPEG** image from the media library, printed at the top |
   | `signatureAssetId` | uuid \| null | No | a **PNG or JPEG** image (scanned signature), printed above the signature line |
   | `accentColor` | string | No | `#RRGGBB`, frame and heading colour. Default `#3F8F1F` |
+  | `designAssetId` | uuid \| null | No | the client's own certificate design: a **PDF, PNG or JPEG** from the media library. When set, the details are printed on it at the places in `designLayout` (the built-in layout and the wording fields are not used) |
+  | `designLayout` | object | No | `{ textColor "#RRGGBB", showLabels, fields { studentName, credentialName, courseTitle, awardedAt, expiresAt, certificateNumber: { show, x, y, size 6-96, align left|center|right, bold }, qrCode: { show, x, y, size 24-200 } } }`; `x`/`y` are % of the page width/height (0-100) from the top left |
+  | `translations` | object | No | `{ "<lang>": { heading, statement, footerText, signatoryTitle } }`, the printed texts in other languages |
 
   _The test script saves `{{templateId}}`._
 

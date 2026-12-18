@@ -1,0 +1,6 @@
+$kind: http-request
+description: People who can be assigned requests (staff with `support.manage`), for the **Assigned to** list.
+url: "{{baseUrl}}/api/admin/support/staff"
+method: GET
+examples: ./.resources/Assignable staff.resources/examples
+order: 3000

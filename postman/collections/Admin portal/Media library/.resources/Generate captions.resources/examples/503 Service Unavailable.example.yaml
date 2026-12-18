@@ -1,0 +1,31 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/media/:id/auto-captions"
+  method: POST
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: id
+      value: "3f5a37ac-5bec-4c17-b9f6-6ba73e370782"
+      description: video UUID
+  body:
+    type: json
+    content: |-
+      {
+        "spokenLanguage": "en",
+        "captionLanguage": "en"
+      }
+response:
+  statusCode: 503
+  statusText: Service Unavailable
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "error": {
+          "code": "CAPTIONS_NOT_CONFIGURED",
+          "message": "Automatic captions are not set up. Add an OpenAI API key (OPENAI_API_KEY) to the server settings."
+        }
+      }

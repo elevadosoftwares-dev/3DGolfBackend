@@ -1,0 +1,41 @@
+$kind: http-request
+description: |-
+  Starts renewing a certificate with one of the course's renewal options (`certificates[].renewal.options` in **My certificates**). Starting another option replaces the current one.
+
+  When the student completes the option's course again (lessons and required assessments, counting only what they do **after** the certificate was issued), the certificate is renewed automatically: it is reissued with the same award date and a new expiry, and the old one is superseded.
+
+  If the option is the course the certificate is for, the student's lesson progress is cleared (kept on the renewal record) so they can go through it again. When the option has no free access and the student doesn't have the course, `renewal.current.hasAccess` is `false`: send them to the store to buy it.
+
+  | Field | Type | Required | Rules |
+  |---|---|---|---|
+  | `optionId` | uuid | Yes | from `renewal.options[].id` |
+
+  Response: the certificate (same shape as an item in **My certificates**) with `renewal.current { id, optionId, title, course { id, slug, title, published }, freeAccess, startedAt, hasAccess, lessonsDone, lessonsTotal, assessments [ { id, title, passed } ] }`. `lessonsDone` and `assessments[].passed` count only what was done after the certificate was issued.
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 404 | `NOT_FOUND` | not the student's certificate, or an unknown option |
+  | 403 | `CERTIFICATE_REVOKED` | the certificate was revoked |
+  | 403 | `ACCESS_REVOKED` | the student's access to the renewal course was removed |
+  | 409 | `NO_EXPIRY` | the certificate never expires |
+  | 409 | `RENEWAL_NOT_OPEN` | too early; `details.opensAt` |
+  | 409 | `RENEWAL_CLOSED` | the grace period after expiry has passed; `details.closesAt` |
+  | 409 | `COURSE_NOT_AVAILABLE` | the renewal course is not published |
+url: "{{baseUrl}}/api/app/certificates/:id/renewal"
+method: POST
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{certificateId}}"
+    description: certificate UUID
+body:
+  type: json
+  content: |-
+    {
+      "optionId": "{{renewalOptionId}}"
+    }
+examples: ./.resources/Start renewal.resources/examples
+order: 5000

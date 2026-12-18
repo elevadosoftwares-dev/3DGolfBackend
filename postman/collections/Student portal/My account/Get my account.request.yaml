@@ -4,6 +4,8 @@ description: |-
 
   `permissions` lists every permission key the user has (admins get all keys). Use it to show or hide menu items and buttons; the API still enforces them.
 
+  Profile fields include `country`, `profession`, `professionOther` and `profileComplete`. When a **student** has `profileComplete: false` (registered before country and profession were required), ask for them and save with **Update profile**.
+
   **Errors**
 
   | Status | Code | When |

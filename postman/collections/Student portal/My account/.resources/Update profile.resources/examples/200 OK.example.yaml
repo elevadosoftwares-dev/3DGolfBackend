@@ -10,7 +10,10 @@ request:
       {
         "firstName": "Samuel",
         "lastName": "Player",
-        "phone": "+91 98765 43210"
+        "phone": "+91 98765 43210",
+        "country": "IN",
+        "profession": "other",
+        "professionOther": "Golf course manager"
       }
 response:
   statusCode: 200
@@ -21,27 +24,35 @@ response:
     type: json
     content: |-
       {
-        "id": "f4c79322-9a40-4daa-8da1-607345a0da7f",
-        "email": "sam@example.com",
+        "id": "aa25ed48-99d3-4257-8cee-6aebca44a18a",
+        "email": "sam.mxso4c3c@example.com",
         "firstName": "Samuel",
         "lastName": "Player",
         "phone": "+91 98765 43210",
+        "country": "IN",
+        "profession": "other",
+        "professionOther": "Golf course manager",
+        "profileComplete": true,
         "avatarUrl": null,
         "role": "student",
         "roleLabel": "Student",
         "status": "active",
         "emailVerified": true,
-        "lastLoginAt": "2026-12-02T05:52:20.879Z",
-        "createdAt": "2026-12-02T05:52:19.704Z",
-        "updatedAt": "2026-12-02T05:52:20.909Z",
+        "lastLoginAt": "2026-12-18T07:29:54.172Z",
+        "createdAt": "2026-12-18T07:29:53.572Z",
+        "updatedAt": "2026-12-18T07:29:56.130Z",
+        "anonymisedAt": null,
+        "limitedToAssignedCourses": false,
         "permissions": [],
         "preferences": {
           "languageCode": "en",
-          "timezone": "Asia/Kolkata",
+          "timezone": "UTC",
           "captionsEnabled": false,
           "emailCourseUpdates": true,
           "emailAssessmentReminders": true,
-          "emailCertificationNotices": true
+          "emailCertificationNotices": true,
+          "emailNewCourses": false,
+          "emailLearningProgress": false,
+          "emailNotifications": true
         }
       }
-order: 1000

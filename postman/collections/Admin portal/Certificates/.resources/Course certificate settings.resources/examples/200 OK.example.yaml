@@ -4,7 +4,7 @@ request:
   method: GET
   pathVariables:
     - key: courseId
-      value: ae8efbc6-6d73-45e4-ab6a-35145e58c7eb
+      value: "0470ef38-3262-458a-ad62-85fe71386d4b"
       description: course UUID
 response:
   statusCode: 200
@@ -15,20 +15,51 @@ response:
     type: json
     content: |-
       {
-        "courseId": "ae8efbc6-6d73-45e4-ab6a-35145e58c7eb",
+        "courseId": "0470ef38-3262-458a-ad62-85fe71386d4b",
         "enabled": true,
         "template": {
-          "id": "9de6e7df-084e-4650-a37e-1b1d2b187d3d",
-          "name": "Academy standard"
+          "id": "53f386db-d43b-4c8a-bc7f-0a1ce2808d75",
+          "name": "Design 1797326798757"
         },
-        "credentialName": "3D Golf Certified Putting Coach",
-        "defaultCredentialName": "Putting Coach Programme",
-        "validityMonths": 24,
-        "updatedAt": "2026-12-02T05:52:28.986Z",
+        "credentialName": null,
+        "credentialNameTranslations": {},
+        "defaultCredentialName": "3D Golf Foundation Certification",
+        "validityMonths": 12,
+        "renewBeforeDays": 90,
+        "renewGraceDays": null,
+        "renewalExpiryFrom": "expiry",
+        "renewalOptions": [
+          {
+            "id": "d656c626-81b4-42c3-97d2-26e87865eb0d",
+            "courseId": "0470ef38-3262-458a-ad62-85fe71386d4b",
+            "course": {
+              "id": "0470ef38-3262-458a-ad62-85fe71386d4b",
+              "slug": "foundation-certification",
+              "title": "3D Golf Foundation Certification",
+              "status": "published"
+            },
+            "sameCourse": true,
+            "title": "Watch the full Foundation video again",
+            "freeAccess": true
+          },
+          {
+            "id": "1d636cd2-983f-4e19-9198-5267ab5ec91a",
+            "courseId": "8147555c-4974-456d-91e7-850fcb525f14",
+            "course": {
+              "id": "8147555c-4974-456d-91e7-850fcb525f14",
+              "slug": "master-certification",
+              "title": "3D Golf Master Certification",
+              "status": "published"
+            },
+            "sameCourse": false,
+            "title": null,
+            "freeAccess": false
+          }
+        ],
+        "updatedAt": "2026-12-18T07:29:55.171Z",
         "certificates": {
-          "active": 1,
-          "expired": 0,
-          "revoked": 1
+          "active": 9,
+          "expired": 1,
+          "revoked": 0
         }
       }
-order: 2000

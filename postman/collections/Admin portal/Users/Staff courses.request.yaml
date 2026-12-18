@@ -1,0 +1,10 @@
+$kind: http-request
+description: Courses a staff member is assigned to. **Permission:** `users.read`.
+url: "{{baseUrl}}/api/admin/users/:id/courses"
+method: GET
+pathVariables:
+  - key: id
+    value: "{{userId}}"
+    description: staff user UUID
+examples: ./.resources/Staff courses.resources/examples
+order: 12000

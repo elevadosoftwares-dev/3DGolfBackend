@@ -1,0 +1,97 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/reports/:report?from=2026-11-19&to=2026-12-18&tz=Asia/Kolkata&format=json"
+  method: GET
+  queryParams:
+    - key: from
+      value: "2026-11-19"
+      description: YYYY-MM-DD; default 29 days before `to`
+    - key: to
+      value: "2026-12-18"
+      description: YYYY-MM-DD; default today
+    - key: tz
+      value: Asia/Kolkata
+      description: IANA zone the days are counted in; default `UTC`
+    - key: courseId
+      value: "{{courseId}}"
+      description: one course
+      disabled: true
+    - key: userId
+      value: "{{userId}}"
+      description: one staff member (`staff` report)
+      disabled: true
+    - key: groupBy
+      value: week
+      description: "`day` \\| `week` \\| `month`; default by range length"
+      disabled: true
+    - key: format
+      value: json
+      description: "`json` (default) \\| `csv` (download, audited as `report.exported`)"
+  pathVariables:
+    - key: report
+      value: enrolments
+      description: "`enrolments` \\| `progress` \\| `revenue` \\| `assessments` \\| `retakes` \\| `certificates` \\| `staff`"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "report": "enrolments",
+        "from": "2026-11-19",
+        "to": "2026-12-18",
+        "groupBy": "day",
+        "courseId": null,
+        "limitedToAssignedCourses": false,
+        "summary": {
+          "registrations": 42,
+          "enrolments": 27,
+          "completions": 7,
+          "activeEnrolments": 27
+        },
+        "series": [
+          {
+            "period": "2026-11-19",
+            "registrations": 0,
+            "enrolments": 0,
+            "completions": 0
+          },
+          {
+            "period": "2026-11-20",
+            "registrations": 0,
+            "enrolments": 0,
+            "completions": 0
+          },
+          {
+            "period": "2026-11-21",
+            "registrations": 0,
+            "enrolments": 0,
+            "completions": 0
+          }
+        ],
+        "rows": [
+          {
+            "courseId": "0470ef38-3262-458a-ad62-85fe71386d4b",
+            "course": "3D Golf Foundation Certification",
+            "newEnrolments": 20,
+            "completions": 4,
+            "active": 20,
+            "expired": 0,
+            "revoked": 0,
+            "total": 20
+          },
+          {
+            "courseId": "8147555c-4974-456d-91e7-850fcb525f14",
+            "course": "3D Golf Master Certification",
+            "newEnrolments": 7,
+            "completions": 3,
+            "active": 7,
+            "expired": 0,
+            "revoked": 0,
+            "total": 7
+          }
+        ]
+      }

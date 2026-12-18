@@ -1,0 +1,33 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/app/attempts/:id/answers/:questionId/files/:fileId"
+  method: DELETE
+  pathVariables:
+    - key: id
+      value: "8e87f586-d56f-4506-9134-201bc313a0f1"
+      description: attempt UUID
+    - key: questionId
+      value: d4be48b9-bf81-4258-9252-e695dff152d5
+      description: question id
+    - key: fileId
+      value: "5f0a2302-d414-4cdf-a29d-a14d2b73bb53"
+      description: file id from `files[].id`
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "questionId": "d4be48b9-bf81-4258-9252-e695dff152d5",
+        "answer": {
+          "optionIds": [],
+          "text": null,
+          "files": []
+        },
+        "answeredCount": 0,
+        "questionCount": 1,
+        "remainingSeconds": null
+      }

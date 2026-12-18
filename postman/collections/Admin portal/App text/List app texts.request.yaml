@@ -1,0 +1,20 @@
+$kind: http-request
+description: |-
+  Every text the app uses, with its translation in one language (empty when not translated yet) and the progress. **Permission:** `courses.read`. The example shows 4 texts.
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 404 | `NOT_FOUND` | unknown language |
+url: "{{baseUrl}}/api/admin/app-texts?app=student&language=ta"
+method: GET
+queryParams:
+  - key: app
+    value: student
+    description: "`student` (default)"
+  - key: language
+    value: ta
+    description: language code
+examples: ./.resources/List app texts.resources/examples
+order: 1000

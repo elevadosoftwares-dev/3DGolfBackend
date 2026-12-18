@@ -1,0 +1,23 @@
+$kind: http-request
+description: |-
+  The translated texts an app shows in one language, set by admins under **App text** (an app falls back to English for any text that is missing). Keyed by the English text. Cached for 60 seconds.
+
+  The example shows 6 of the texts.
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 404 | `NOT_FOUND` | unknown or inactive language |
+url: "{{baseUrl}}/api/public/app-texts/:language?app=student"
+method: GET
+queryParams:
+  - key: app
+    value: student
+    description: "`student` (default)"
+pathVariables:
+  - key: language
+    value: ta
+    description: language code
+examples: ./.resources/Get app texts.resources/examples
+order: 10000

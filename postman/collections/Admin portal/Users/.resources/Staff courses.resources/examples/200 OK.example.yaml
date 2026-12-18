@@ -1,0 +1,25 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/users/:id/courses"
+  method: GET
+  pathVariables:
+    - key: id
+      value: ec9919f6-a071-4d5c-895a-7c18a059e8f9
+      description: staff user UUID
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "id": "0470ef38-3262-458a-ad62-85fe71386d4b",
+          "slug": "foundation-certification",
+          "status": "published",
+          "title": "3D Golf Foundation Certification",
+          "assignedAt": "2026-12-18T07:29:55.103Z"
+        }
+      ]

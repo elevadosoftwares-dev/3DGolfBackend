@@ -1,0 +1,43 @@
+$kind: http-request
+description: |-
+  Sends a question to the team. The team is emailed (**Support settings → notifyEmail**) and the student gets a copy.
+
+  | Field | Type | Required | Rules |
+  |---|---|---|---|
+  | `category` | string | Yes | `course` \| `assessment` \| `certificate` \| `payment` \| `technical` \| `account` \| `data_request` \| `other` |
+  | `dataRequest` | string | When `data_request` | `export` \| `deletion` \| `correction` |
+  | `courseId` | uuid \| null | No | one of the student's courses |
+  | `subject` | string | Yes | 3-200 |
+  | `message` | string | Yes | 1-10,000 |
+
+  Request: `{ id, number (SUP-1001…), subject, category, dataRequest, status (open | answered | resolved), course { id, title } | null, lastMessage, messageCount, lastMessageAt, createdAt, resolvedAt, hasNewReply, messages [ { id, body, fromStaff, internal, author { name }, createdAt } ] }`. Students never see internal notes.
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 400 | `VALIDATION_ERROR` | missing or invalid field (`dataRequest` missing for `data_request`) |
+  | 400 | `COURSE_NOT_FOUND` | not one of the student's courses |
+url: "{{baseUrl}}/api/app/support/requests"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "category": "course",
+      "courseId": null,
+      "subject": "Video does not play",
+      "message": "Lesson 1.2 stops after a few seconds on my phone."
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      // Saves the id so the following requests can use {{supportRequestId}}.
+      if (pm.response.code === 201) {
+        pm.collectionVariables.set('supportRequestId', pm.response.json().id);
+      }
+    language: text/javascript
+examples: ./.resources/Create request.resources/examples
+order: 1000

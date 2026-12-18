@@ -1,0 +1,91 @@
+$kind: http-request
+description: |-
+  Like **Preview template (PDF)**, but with design changes that aren't saved yet (the editor's **Preview** button). Returns `application/pdf` shown inline, with sample details. **Permission:** `certificates.read`.
+
+  | Field | Type | Required | Rules |
+  |---|---|---|---|
+  | `designAssetId` | uuid \| null | No | the design file (PDF, PNG or JPEG from the media library); leave out to use the saved one |
+  | `designLayout` | object | No | where each detail goes; same shape as in **Create template** |
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 400 | `WRONG_FILE_KIND` | the design isn't a PDF, PNG or JPEG |
+  | 404 | `NOT_FOUND` | unknown template |
+url: "{{baseUrl}}/api/admin/certificate-templates/:id/preview"
+method: POST
+headers:
+  Content-Type: application/json
+pathVariables:
+  - key: id
+    value: "{{templateId}}"
+    description: template UUID
+body:
+  type: json
+  content: |-
+    {
+      "designAssetId": "{{assetId}}",
+      "designLayout": {
+        "textColor": "#1F2328",
+        "showLabels": true,
+        "fields": {
+          "studentName": {
+            "show": true,
+            "x": 50,
+            "y": 45,
+            "size": 28,
+            "align": "center",
+            "bold": true
+          },
+          "credentialName": {
+            "show": true,
+            "x": 50,
+            "y": 55,
+            "size": 16,
+            "align": "center",
+            "bold": false
+          },
+          "courseTitle": {
+            "show": false,
+            "x": 50,
+            "y": 60,
+            "size": 12,
+            "align": "center",
+            "bold": false
+          },
+          "awardedAt": {
+            "show": true,
+            "x": 25,
+            "y": 80,
+            "size": 10,
+            "align": "left",
+            "bold": false
+          },
+          "expiresAt": {
+            "show": true,
+            "x": 75,
+            "y": 80,
+            "size": 10,
+            "align": "right",
+            "bold": false
+          },
+          "certificateNumber": {
+            "show": true,
+            "x": 50,
+            "y": 90,
+            "size": 9,
+            "align": "center",
+            "bold": false
+          },
+          "qrCode": {
+            "show": true,
+            "x": 88,
+            "y": 85,
+            "size": 64
+          }
+        }
+      }
+    }
+examples: ./.resources/Preview unsaved design (PDF).resources/examples
+order: 7000

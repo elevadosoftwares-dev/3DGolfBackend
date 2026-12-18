@@ -8,10 +8,19 @@ description: |-
   | `templateId` | uuid \| null | Yes | required when `enabled` |
   | `credentialName` | string \| null | Yes | max 200; the qualification printed on the certificate. `null`/empty = the course title |
   | `validityMonths` | integer \| null | Yes | 1-600; certificates expire this many months after issue. `null` = never expire. Applies to certificates issued from now on |
+  | `renewBeforeDays` | integer | No | 0-3650, default 90. Renewing opens this many days before expiry |
+  | `renewGraceDays` | integer \| null | No | 0-3650. Days after expiry renewing is still allowed. `null` = any time after expiry, `0` = not after expiry |
+  | `renewalExpiryFrom` | string | No | `expiry` (default): the new expiry counts from the old expiry date (or today, if it has passed). `renewal`: counts from the day the renewal is completed |
+  | `renewalOptions` | array | No | max 10; **the whole list, in order** (replaces the saved options). Leave out to keep them. Empty list = no options: students can only **Ask to renew** |
+  | `renewalOptions[].courseId` | uuid | Yes | the course to complete again (this course) or a next-level course; each course once |
+  | `renewalOptions[].title` | string \| null | No | max 200, shown to the student; empty = "Complete <course title>" |
+  | `renewalOptions[].freeAccess` | boolean | No | default `false`. `true` = renewing students get access to the course without paying; `false` = they buy it (or already have it) |
 
   Switching certificates **on** also issues them to students who already meet the requirements; the response adds **`issuedNow`** (how many).
 
-  Response: `{ courseId, enabled, template { id, name } | null, credentialName, defaultCredentialName, validityMonths, updatedAt, certificates { active, expired, revoked } }`. `defaultCredentialName` (the course title) is printed when `credentialName` is empty.
+  **Renewal** (only for certificates that expire): students renew from **My certificates** by completing one of the `renewalOptions` again (**Start renewal**). With no options, they can only **Ask to renew** and staff reissue by hand.
+
+  Response: `{ courseId, enabled, template { id, name } | null, credentialName, defaultCredentialName, validityMonths, renewBeforeDays, renewGraceDays, renewalExpiryFrom, renewalOptions [ { id, courseId, course { id, slug, title, status }, sameCourse, title, freeAccess } ], updatedAt, certificates { active, expired, revoked } }`. `defaultCredentialName` (the course title) is printed when `credentialName` is empty.
 
   **Errors**
 
@@ -19,6 +28,8 @@ description: |-
   |---|---|---|
   | 400 | `TEMPLATE_REQUIRED` | `enabled` without `templateId` |
   | 400 | `TEMPLATE_NOT_FOUND` | unknown template |
+  | 400 | `DUPLICATE_RENEWAL_COURSE` | the same course twice in `renewalOptions` |
+  | 400 | `COURSE_NOT_FOUND` | unknown course in `renewalOptions` |
   | 404 | `NOT_FOUND` | unknown course |
 url: "{{baseUrl}}/api/admin/courses/:courseId/certificate-settings"
 method: PUT
@@ -35,7 +46,22 @@ body:
       "enabled": true,
       "templateId": "{{templateId}}",
       "credentialName": "3D Golf Certified Putting Coach",
-      "validityMonths": 24
+      "validityMonths": 24,
+      "renewBeforeDays": 90,
+      "renewGraceDays": null,
+      "renewalExpiryFrom": "expiry",
+      "renewalOptions": [
+        {
+          "courseId": "{{courseId}}",
+          "title": "Watch the full course again and pass the assessment",
+          "freeAccess": true
+        },
+        {
+          "courseId": "<next-level course id>",
+          "title": "Take the Master course and pass its assessment",
+          "freeAccess": false
+        }
+      ]
     }
 examples: ./.resources/Save course certificate settings.resources/examples
 order: 2000

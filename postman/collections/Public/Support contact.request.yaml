@@ -1,0 +1,6 @@
+$kind: http-request
+description: "How to reach the team, for the help page and the footer: `{ email, phone, hours, responseTimeHours }` (each may be `null`). Set by admins in **Support → Save support settings**. Cached for 5 minutes."
+url: "{{baseUrl}}/api/public/support"
+method: GET
+examples: ./.resources/Support contact.resources/examples
+order: 11000

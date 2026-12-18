@@ -1,0 +1,6 @@
+$kind: http-request
+description: "Counts for the inbox tabs and the menu badge: `{ open, answered, unassigned, mine, dataRequests }` (`mine` = assigned to the caller and not resolved)."
+url: "{{baseUrl}}/api/admin/support/summary"
+method: GET
+examples: ./.resources/Inbox summary.resources/examples
+order: 2000

@@ -1,0 +1,38 @@
+$kind: http-request
+description: |-
+  Saves translations (only the ones sent; others stay). An empty value removes a translation. **Permission:** `languages.manage`.
+
+  | Field | Type | Required | Rules |
+  |---|---|---|---|
+  | `texts` | object | Yes | 1-2000 entries `{ "<English text>": "<translation>" }`; keys max 1000, values max 5000. Keep every `{placeholder}` exactly |
+
+  **Errors**
+
+  | Status | Code | When |
+  |---|---|---|
+  | 400 | `SOURCE_LANGUAGE` | English needs no translation |
+  | 400 | `UNKNOWN_TEXT` | a key the app doesn't use (`details[].field`) |
+  | 400 | `PLACEHOLDER_MISMATCH` | a translation changes the `{placeholders}` |
+  | 404 | `NOT_FOUND` | unknown language |
+url: "{{baseUrl}}/api/admin/app-texts/:language?app=student"
+method: PUT
+headers:
+  Content-Type: application/json
+queryParams:
+  - key: app
+    value: student
+    description: "`student` (default)"
+pathVariables:
+  - key: language
+    value: ta
+    description: language code (not `en`)
+body:
+  type: json
+  content: |-
+    {
+      "texts": {
+        "Waiting for reply": "பதிலுக்காகக் காத்திருக்கிறது"
+      }
+    }
+examples: ./.resources/Save app texts.resources/examples
+order: 2000

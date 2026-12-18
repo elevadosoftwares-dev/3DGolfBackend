@@ -1,0 +1,35 @@
+$kind: http-request
+description: |-
+  Saves caption text (usually from **Generate captions**, after checking it) as a `.vtt` file in the media library. Attach it to a video lesson as its captions. **Permission:** `courses.manage`.
+
+  | Field | Type | Required | Rules |
+  |---|---|---|---|
+  | `text` | string | Yes | WebVTT, must start with `WEBVTT`; max 2 MB |
+  | `title` | string | No | max 200, library name |
+  | `languageCode` | string \| null | No | the language's place in the library; `null` = Shared |
+  | `folderId` | uuid \| null | No | a folder to save in |
+
+  Response: the media file (same as **Upload file**).
+url: "{{baseUrl}}/api/admin/media/captions"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "text": "WEBVTT\n\n00:00:00.000 --> 00:00:04.000\nWelcome to the 3D Golf putting course.",
+      "title": "Putting intro (English captions)",
+      "languageCode": "en",
+      "folderId": null
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      // Saves the id so the following requests can use {{assetId}}.
+      if (pm.response.code === 201) {
+        pm.collectionVariables.set('assetId', pm.response.json().id);
+      }
+    language: text/javascript
+examples: ./.resources/Save captions.resources/examples
+order: 12000

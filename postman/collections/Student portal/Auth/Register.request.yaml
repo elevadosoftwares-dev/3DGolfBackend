@@ -14,6 +14,9 @@ description: |-
   | `marketingConsent` | boolean | No | default `false` |
   | `languageCode` | string | No | from **List languages**; unknown values fall back to the default |
   | `timezone` | string | No | IANA zone, e.g. `Intl.DateTimeFormat().resolvedOptions().timeZone`; invalid values fall back to `UTC` |
+  | `country` | string | Yes | ISO 3166-1 alpha-2 code, e.g. `IN`, `GB` (the apps show country names in the user's language) |
+  | `profession` | string | Yes | `golf_coach` \| `fitness_coach` \| `golf_learner` \| `golf_enthusiast` \| `biomedical_expert` \| `other` |
+  | `professionOther` | string | When `other` | max 100; what the profession is |
 
   **Errors**
 
@@ -37,7 +40,9 @@ body:
       "acceptTerms": true,
       "marketingConsent": false,
       "languageCode": "en",
-      "timezone": "Asia/Kolkata"
+      "timezone": "Asia/Kolkata",
+      "country": "IN",
+      "profession": "golf_coach"
     }
 auth:
   type: noauth

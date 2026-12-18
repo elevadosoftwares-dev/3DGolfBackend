@@ -1,0 +1,69 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/app/certificates/:id/renewal"
+  method: DELETE
+  pathVariables:
+    - key: id
+      value: "99e21cdb-fab3-4e83-aa5c-888b5428d228"
+      description: certificate UUID
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "id": "99e21cdb-fab3-4e83-aa5c-888b5428d228",
+        "number": "3DG-SZ5B-Y9HY",
+        "status": "active",
+        "course": {
+          "id": "0470ef38-3262-458a-ad62-85fe71386d4b",
+          "title": "3D Golf Foundation Certification"
+        },
+        "studentName": "Ren c",
+        "credentialName": "3D Golf Foundation Certification",
+        "awardedAt": "2026-12-17T04:58:06.908Z",
+        "issuedAt": "2026-12-17T04:58:06.908Z",
+        "expiresAt": "2027-01-17T07:29:54.793Z",
+        "verifyUrl": "http://localhost:5181/verify/3DG-SZ5B-Y9HY",
+        "canDownload": true,
+        "revokedAt": null,
+        "canRequestRenewal": false,
+        "renewalRequestedAt": null,
+        "renewal": {
+          "opensAt": "2026-10-19T07:29:54.793Z",
+          "closesAt": null,
+          "state": "open",
+          "options": [
+            {
+              "id": "d656c626-81b4-42c3-97d2-26e87865eb0d",
+              "title": "Watch the full Foundation video again",
+              "course": {
+                "id": "0470ef38-3262-458a-ad62-85fe71386d4b",
+                "slug": "foundation-certification",
+                "title": "3D Golf Foundation Certification",
+                "published": true
+              },
+              "sameCourse": true,
+              "freeAccess": true,
+              "hasAccess": true
+            },
+            {
+              "id": "1d636cd2-983f-4e19-9198-5267ab5ec91a",
+              "title": null,
+              "course": {
+                "id": "8147555c-4974-456d-91e7-850fcb525f14",
+                "slug": "master-certification",
+                "title": "3D Golf Master Certification",
+                "published": true
+              },
+              "sameCourse": false,
+              "freeAccess": false,
+              "hasAccess": false
+            }
+          ],
+          "current": null
+        }
+      }

@@ -1,0 +1,89 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/support/requests/:id"
+  method: PATCH
+  headers:
+    Content-Type: application/json
+  pathVariables:
+    - key: id
+      value: c5029bc0-afdf-441b-8d18-ff8f03ac6d43
+      description: request UUID
+  body:
+    type: json
+    content: |-
+      {
+        "priority": "high",
+        "assignedTo": "daf118c6-9b8b-4edd-9f16-151f1c852e04"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "id": "c5029bc0-afdf-441b-8d18-ff8f03ac6d43",
+        "number": "SUP-1005",
+        "subject": "Video does not play",
+        "category": "course",
+        "dataRequest": null,
+        "status": "answered",
+        "course": null,
+        "lastMessage": "Thanks. Please update the app and try again; it should play now.",
+        "messageCount": 3,
+        "lastMessageAt": "2026-12-18T07:29:55.360Z",
+        "createdAt": "2026-12-18T07:29:55.289Z",
+        "resolvedAt": null,
+        "priority": "high",
+        "student": {
+          "id": "aa25ed48-99d3-4257-8cee-6aebca44a18a",
+          "name": "Sam Player",
+          "email": "sam.mxso4c3c@example.com",
+          "anonymised": false
+        },
+        "assignedTo": {
+          "id": "daf118c6-9b8b-4edd-9f16-151f1c852e04",
+          "name": "System Admin"
+        },
+        "firstResponseAt": "2026-12-18T07:29:55.360Z",
+        "lastStaffReplyAt": "2026-12-18T07:29:55.360Z",
+        "updatedAt": "2026-12-18T07:29:55.538Z",
+        "messages": [
+          {
+            "id": "bc6a2865-6463-446a-abcf-37ab5dfc3da3",
+            "body": "Lesson 1.2 stops after a few seconds on my phone.",
+            "fromStaff": false,
+            "internal": false,
+            "author": {
+              "id": "aa25ed48-99d3-4257-8cee-6aebca44a18a",
+              "name": "Sam Player"
+            },
+            "createdAt": "2026-12-18T07:29:55.289Z"
+          },
+          {
+            "id": "01a109da-aa5a-4d7d-9de4-192d1775c37d",
+            "body": "It happens on Wi-Fi and on mobile data.",
+            "fromStaff": false,
+            "internal": false,
+            "author": {
+              "id": "aa25ed48-99d3-4257-8cee-6aebca44a18a",
+              "name": "Sam Player"
+            },
+            "createdAt": "2026-12-18T07:29:55.325Z"
+          },
+          {
+            "id": "b77564bc-41a7-4da4-a7f1-68446cdb15be",
+            "body": "Thanks. Please update the app and try again; it should play now.",
+            "fromStaff": true,
+            "internal": false,
+            "author": {
+              "id": "daf118c6-9b8b-4edd-9f16-151f1c852e04",
+              "name": "System Admin"
+            },
+            "createdAt": "2026-12-18T07:29:55.360Z"
+          }
+        ],
+        "otherRequests": []
+      }

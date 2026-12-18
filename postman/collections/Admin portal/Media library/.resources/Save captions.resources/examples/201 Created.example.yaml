@@ -1,0 +1,40 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/admin/media/captions"
+  method: POST
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "text": "WEBVTT\n\n00:00:00.000 --> 00:00:04.000\nWelcome to the 3D Golf putting course.",
+        "title": "Putting intro (English captions)",
+        "languageCode": "en",
+        "folderId": null
+      }
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "id": "b1c2c2c0-4b9a-4a30-bad1-4b241e800825",
+        "kind": "caption",
+        "title": "Putting intro (English captions)",
+        "originalName": "Putting intro English captions.vtt",
+        "mimeType": "text/vtt",
+        "sizeBytes": 77,
+        "languageCode": "en",
+        "folder": null,
+        "url": "http://localhost:3981/api/media/b1c2c2c0-4b9a-4a30-bad1-4b241e800825?exp=1797593400&dl=0&sig=bHvcBpGaG3uwsiOcuLi410h7nmnhFWzlxplKUwuZvF8",
+        "urlExpiresAt": "2026-12-18T11:30:00.000Z",
+        "uploadedBy": {
+          "id": "daf118c6-9b8b-4edd-9f16-151f1c852e04",
+          "name": "System Admin"
+        },
+        "createdAt": "2026-12-18T07:29:55.777Z"
+      }
