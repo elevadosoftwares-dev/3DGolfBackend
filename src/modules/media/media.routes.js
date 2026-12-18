@@ -7,6 +7,7 @@ const { requestContext, paginationSchema } = require("../../lib/http");
 const f = require("../../lib/schemas");
 const media = require("./media.service");
 const folders = require("./folders.service");
+const { captionsConfigured } = require("../../lib/transcribe");
 
 // Media library: videos, PDFs, captions and images, filed by language and folder.
 // Mounted at /api/admin/media.
@@ -96,6 +97,12 @@ router.post(
       .json(await media.createAsset(req.user, req.file, { title, expectedKind, languageCode: lang, folderId }, requestContext(req)));
   }
 );
+
+// Whether automatic captions are set up (an OpenAI key is configured), so the editor can
+// explain why the button is off instead of failing on click.
+router.get("/auto-captions/status", requirePermission("courses.read"), (req, res) => {
+  res.json({ available: captionsConfigured() });
+});
 
 // Automatic captions: WebVTT text from a video's speech, returned for checking (not saved).
 // Can take a few minutes for long videos.

@@ -43,7 +43,7 @@ async function recipient(db, userId) {
   const { rows } = await db.query(
     `SELECT u.id, u.email, u.first_name, u.last_name, u.status, r.name AS role,
        p.language_code, p.timezone, p.email_course_updates, p.email_assessment_reminders, p.email_certification_notices,
-       p.email_new_courses, p.email_learning_progress
+       p.email_new_courses, p.email_learning_progress, p.email_notifications
      FROM users u JOIN roles r ON r.id = u.role_id LEFT JOIN user_preferences p ON p.user_id = u.id
      WHERE u.id = $1`,
     [userId]
@@ -115,7 +115,9 @@ async function enqueue(db, { templateKey, userId, to, data = {}, dedupeKey = nul
   let skipReason = null;
   if (!isTest) {
     if (!(await templateEnabled(db, templateKey))) skipReason = "template_off";
-    else if (user && tpl.preference && user[tpl.preference] === false) skipReason = "preference_off";
+    else if (user && tpl.preference && (user.email_notifications === false || user[tpl.preference] === false)) {
+      skipReason = "preference_off";
+    }
     else if (user && user.status === "inactive" && tpl.category !== "account") skipReason = "account_inactive";
     if (skipReason) status = "skipped";
   }

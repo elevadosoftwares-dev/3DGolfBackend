@@ -14,6 +14,7 @@ const { renderCertificatePdf } = require("./pdf");
 const { fullLayout } = require("./design");
 const { catchUpCompletion } = require("../enrolments/completion");
 const { scopeWhere } = require("../../lib/scope");
+const renewal = require("./renewal");
 
 const EXPORT_LIMIT = 10000;
 const fullName = (first, last) => [first, last].filter(Boolean).join(" ");
@@ -270,6 +271,8 @@ async function toSettings(db, course, s) {
     // What gets printed when credentialName is empty.
     defaultCredentialName: course.title ?? course.slug,
     validityMonths: s?.validity_months ?? null,
+    // Renewal rules and options (only used when certificates expire).
+    ...(await renewal.renewalSettings(db, course.id, s)),
     updatedAt: s?.updated_at ?? null,
     certificates: counts,
   };
@@ -296,6 +299,7 @@ async function saveCourseSettings(actor, courseId, input, ctx) {
       if (!rows[0]) throw fieldError("TEMPLATE_NOT_FOUND", "Template not found", "templateId");
     }
     const before = await settingsRow(db, courseId);
+    const optionsBefore = await renewal.optionRows(db, courseId);
     await db.query(
       `INSERT INTO course_certificate_settings (course_id, enabled, template_id, credential_name, validity_months, updated_by, updated_at,
          credential_name_translations)
@@ -309,11 +313,17 @@ async function saveCourseSettings(actor, courseId, input, ctx) {
           ? null
           : JSON.stringify(Object.fromEntries(Object.entries(input.credentialNameTranslations).filter(([, v]) => v)))]
     );
+    await renewal.saveRenewalSettings(db, courseId, input);
     const after = await settingsRow(db, courseId);
-    const shape = (s) => s && { enabled: s.enabled, templateId: s.template_id, credentialName: s.credential_name, credentialNameTranslations: s.credential_name_translations, validityMonths: s.validity_months };
+    const optionsAfter = await renewal.optionRows(db, courseId);
+    const shape = (s, options) => s && {
+      enabled: s.enabled, templateId: s.template_id, credentialName: s.credential_name,
+      credentialNameTranslations: s.credential_name_translations, validityMonths: s.validity_months,
+      ...renewal.renewalAudit(s, options),
+    };
     await audit(db, {
       actor, action: "certificate_settings.updated", entityType: "course", entityId: courseId,
-      before: shape(before), after: shape(after), ctx,
+      before: shape(before, optionsBefore), after: shape(after, optionsAfter), ctx,
     });
     let issuedNow = 0;
     if (after.enabled && !before?.enabled) {
@@ -456,13 +466,41 @@ async function issueIfEligible(db, enrolmentId) {
   // Locking the enrolment serialises concurrent triggers for the same student.
   const enrolment = (await db.query("SELECT * FROM enrolments WHERE id = $1 FOR UPDATE", [enrolmentId])).rows[0];
   if (!enrolment) return null;
+  // Finishing a renewal course renews the certificate it was chosen for.
+  const [renewed] = await renewal.completeRenewalsFor(db, enrolment);
   const existing = await db.query("SELECT 1 FROM certificates WHERE user_id = $1 AND course_id = $2 LIMIT 1", [enrolment.user_id, enrolment.course_id]);
-  if (existing.rows[0]) return null;
+  if (existing.rows[0]) return renewed ?? null;
   const eligibility = await eligibilityFor(db, enrolment);
-  if (!eligibility.eligible) return null;
+  if (!eligibility.eligible) return renewed ?? null;
   const settings = await settingsRow(db, enrolment.course_id);
   const cert = await insertCertificate(db, { enrolment, templateId: settings.template_id, issueType: "automatic" });
   await audit(db, { actor: null, action: "certificate.issued", entityType: "certificate", entityId: cert.id, after: certAudit(cert) });
+  await queueIssuedEmail(db, cert);
+  return cert;
+}
+
+/**
+ * Renews a certificate after the student completed a renewal option: a reissue with a new
+ * expiry date (inside the caller's transaction). The award date is kept.
+ */
+async function renewCertificate(db, old, { reason, renewalId }) {
+  const settings = await settingsRow(db, old.course_id);
+  const templateId = settings?.template_id ?? old.template_id;
+  const enrolment = (await db.query("SELECT * FROM enrolments WHERE id = $1", [old.enrolment_id])).rows[0];
+  const expiresAt = renewal.renewedExpiry(old, settings, settings?.validity_months ?? null);
+  await db.query("UPDATE certificates SET status = 'superseded', superseded_at = NOW() WHERE id = $1", [old.id]);
+  const cert = await insertCertificate(db, {
+    enrolment, templateId, issueType: "reissue", reason, replaces: old.id, awardedAt: old.awarded_at, expiresAt,
+  });
+  await audit(db, {
+    actor: null, action: "certificate.renewed", entityType: "certificate", entityId: cert.id,
+    before: certAudit(old), after: { ...certAudit(cert), renewalId },
+  });
+  await db.query(
+    `UPDATE certificate_renewal_requests SET status = 'closed', outcome = 'renewed', closed_at = NOW(), close_note = 'Renewed by the student'
+     WHERE certificate_id = $1 AND status = 'open'`,
+    [old.id]
+  );
   await queueIssuedEmail(db, cert);
   return cert;
 }
@@ -590,7 +628,7 @@ async function listCertificates({ sort, page, pageSize, ...filters }) {
 async function getCertificate(id) {
   const row = await findCertificate({ query }, id);
   if (!row) throw notFound("Certificate not found");
-  return toCertificate(row);
+  return { ...toCertificate(row), renewals: await renewal.renewalsForCertificate({ query }, id) };
 }
 
 const pdfInput = (r) => ({
@@ -769,16 +807,54 @@ function toStudentCertificate(r) {
     verifyUrl: r.content.verifyUrl,
     canDownload: status === "active" || status === "expired",
     revokedAt: r.revoked_at,
-    // Renewal can be asked for when the certificate has an expiry date and is still current.
+    // Renewal can be asked for when the certificate has an expiry date and is still current
+    // (studentCertificate turns this off when the course offers renewal options instead).
     canRequestRenewal: Boolean(r.expires_at) && r.status === "active" && !r.renewal_id,
     renewalRequestedAt: r.renewal_requested_at ?? null,
   };
 }
 
+/** A student's certificate with its renewal options and the renewal in progress, if any. */
+async function studentCertificate(db, r, lang) {
+  const out = toStudentCertificate(r);
+  const renewalInfo = await renewal.renewalForStudent(db, r, lang);
+  const hasOptions = Boolean(renewalInfo && (renewalInfo.options.length || renewalInfo.current));
+  return {
+    ...out,
+    renewal: hasOptions ? renewalInfo : null,
+    canRequestRenewal: out.canRequestRenewal && !hasOptions,
+  };
+}
+
+async function studentCertificates(db, rows, userId) {
+  const lang = await userLanguage(db, userId);
+  const out = [];
+  for (const r of rows) out.push(await studentCertificate(db, r, lang));
+  return out;
+}
+
+/** Starts renewing a certificate with one of its options (see renewal.js). */
+async function startRenewal(userId, id, { optionId }, ctx) {
+  await renewal.startRenewal(userId, id, optionId, ctx);
+  const db = { query };
+  const row = await findCertificate(db, id);
+  // A renewal completed at once leaves the old certificate replaced: return the new one.
+  const current = row.status === "superseded"
+    ? (await db.query(`${SELECT_SQL} WHERE k.replaces_id = $1`, [id])).rows[0]
+    : row;
+  return studentCertificate(db, current, await userLanguage(db, userId));
+}
+
+async function cancelRenewal(userId, id, ctx) {
+  await renewal.cancelRenewal(userId, id, ctx);
+  const db = { query };
+  return studentCertificate(db, await findCertificate(db, id), await userLanguage(db, userId));
+}
+
 /** The student's certificates (replaced ones are left out; their replacement is listed). */
 async function listMine(userId) {
   const { rows } = await query(`${SELECT_SQL} WHERE k.user_id = $1 AND k.status <> 'superseded' ORDER BY k.issued_at DESC`, [userId]);
-  return { data: rows.map(toStudentCertificate) };
+  return { data: await studentCertificates({ query }, rows, userId) };
 }
 
 /** Certificate status of one of the student's courses: requirements and the certificate if any. */
@@ -798,7 +874,7 @@ async function courseCertificateForStudent(userId, courseId) {
       requiredAssessments: eligibility.requiredAssessments,
       eligible: eligibility.eligible,
     },
-    certificate: rows[0] ? toStudentCertificate(rows[0]) : null,
+    certificate: rows[0] ? (await studentCertificates({ query }, rows, userId))[0] : null,
   };
 }
 
@@ -851,7 +927,7 @@ async function requestRenewal(userId, id, { note }, ctx) {
       actor: { id: userId, role: "student" }, action: "certificate.renewal_requested", entityType: "certificate", entityId: id,
       after: { requestId: rows[0].id, note: note ?? null }, ctx,
     });
-    return toStudentCertificate(await findCertificate(db, id));
+    return studentCertificate(db, await findCertificate(db, id), await userLanguage(db, userId));
   });
 }
 
@@ -876,7 +952,7 @@ async function dismissRenewal(actor, id, { note }, ctx) {
 }
 
 module.exports = {
-  requestRenewal, dismissRenewal,
+  requestRenewal, dismissRenewal, startRenewal, cancelRenewal, renewCertificate,
   listTemplates, getTemplate, createTemplate, updateTemplate, deleteTemplate, previewTemplate,
   getCourseSettings, saveCourseSettings,
   issueIfEligible, issueAfterPass,

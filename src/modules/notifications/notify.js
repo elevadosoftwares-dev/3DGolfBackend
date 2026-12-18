@@ -62,7 +62,7 @@ async function newCoursePublished(db, courseId) {
      FROM courses c
      CROSS JOIN users u
      JOIN roles r ON r.id = u.role_id AND r.name = 'student'
-     JOIN user_preferences up ON up.user_id = u.id AND up.email_new_courses
+     JOIN user_preferences up ON up.user_id = u.id AND up.email_notifications AND up.email_new_courses
      JOIN LATERAL (
        SELECT v.snapshot->>'title' AS title, v.snapshot->>'summary' AS summary
        FROM course_live_versions lv JOIN course_versions v ON v.id = lv.version_id
@@ -212,7 +212,8 @@ function certificateRevoked(db, cert) {
 /** Where certificate reminders send students to renew. */
 async function renewalLink(db, cert) {
   const settings = await loadSettings(db);
-  if (!settings.renewal_url) return `${env.USER_APP_URL}/courses`;
+  // The Certificates page shows the renewal options (or "Ask to renew").
+  if (!settings.renewal_url) return `${env.USER_APP_URL}/certificates`;
   return settings.renewal_url.replaceAll("{certificateNumber}", encodeURIComponent(cert.number));
 }
 

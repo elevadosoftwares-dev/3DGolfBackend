@@ -84,6 +84,7 @@ router.patch(
         emailCertificationNotices: z.boolean(),
         emailNewCourses: z.boolean(),
         emailLearningProgress: z.boolean(),
+        emailNotifications: z.boolean(),
       })
       .partial()
       .strict(),

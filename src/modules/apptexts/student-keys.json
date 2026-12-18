@@ -448,6 +448,14 @@
   "area": "account"
  },
  {
+  "key": "Choose another option",
+  "area": "certificates"
+ },
+ {
+  "key": "Choose how you want to renew it. When you have finished, you get a new certificate with a new expiry date.",
+  "area": "certificates"
+ },
+ {
   "key": "Choose one",
   "area": "help"
  },
@@ -478,6 +486,10 @@
  {
   "key": "Complete your profile",
   "area": "account"
+ },
+ {
+  "key": "Complete “{course}” and pass its assessment",
+  "area": "certificates"
  },
  {
   "key": "Completed",
@@ -538,6 +550,10 @@
  {
   "key": "Continue learning",
   "area": "dashboard"
+ },
+ {
+  "key": "Continue the course",
+  "area": "certificates"
  },
  {
   "key": "Continue your 3D Golf Decoded courses and certifications.",
@@ -900,6 +916,10 @@
   "area": "store"
  },
  {
+  "key": "Free for certificate holders",
+  "area": "certificates"
+ },
+ {
   "key": "Free preview",
   "area": "store"
  },
@@ -918,6 +938,10 @@
  {
   "key": "Get a copy of everything we store about you: your profile, settings, courses, progress, results, certificates, payments and messages.",
   "area": "account"
+ },
+ {
+  "key": "Get the course",
+  "area": "certificates"
  },
  {
   "key": "Go to cart",
@@ -1456,6 +1480,14 @@
   "area": "account"
  },
  {
+  "key": "Notifications",
+  "area": "account"
+ },
+ {
+  "key": "Notifications are off. You will not get any of these emails.",
+  "area": "account"
+ },
+ {
   "key": "Occasional emails about new courses and promotions. Course and account emails are set in Preferences.",
   "area": "account"
  },
@@ -1576,8 +1608,16 @@
   "area": "student"
  },
  {
+  "key": "Pass: {title}",
+  "area": "certificates"
+ },
+ {
   "key": "Passed",
   "area": "student"
+ },
+ {
+  "key": "Passed: {title}",
+  "area": "certificates"
  },
  {
   "key": "Password",
@@ -1780,8 +1820,32 @@
   "area": "student"
  },
  {
+  "key": "Renew certificate",
+  "area": "certificates"
+ },
+ {
+  "key": "Renew your certificate",
+  "area": "certificates"
+ },
+ {
+  "key": "Renewal opens on {day}.",
+  "area": "certificates"
+ },
+ {
+  "key": "Renewal options",
+  "area": "certificates"
+ },
+ {
   "key": "Renewal requested",
   "area": "general"
+ },
+ {
+  "key": "Renewal started. Complete the course to renew your certificate.",
+  "area": "certificates"
+ },
+ {
+  "key": "Renewing this certificate",
+  "area": "certificates"
  },
  {
   "key": "Replaced",
@@ -2072,6 +2136,10 @@
   "area": "dashboard"
  },
  {
+  "key": "Start renewal",
+  "area": "certificates"
+ },
+ {
   "key": "Start retake",
   "area": "store"
  },
@@ -2100,6 +2168,14 @@
   "area": "help"
  },
  {
+  "key": "Stop renewing",
+  "area": "certificates"
+ },
+ {
+  "key": "Stop renewing?",
+  "area": "certificates"
+ },
+ {
   "key": "Student",
   "area": "auth"
  },
@@ -2126,6 +2202,10 @@
  {
   "key": "Subtotal",
   "area": "store"
+ },
+ {
+  "key": "Switch to this option",
+  "area": "certificates"
  },
  {
   "key": "System",
@@ -2186,6 +2266,10 @@
  {
   "key": "The retake period ended {day}",
   "area": "student"
+ },
+ {
+  "key": "The time to renew this certificate has passed. Please contact support.",
+  "area": "certificates"
  },
  {
   "key": "The timer starts now and keeps running even if you close the page; your answers are submitted when time runs out.",
@@ -2316,6 +2400,10 @@
   "area": "general"
  },
  {
+  "key": "Turn off to stop all of these emails. Turn on to choose which ones you get.",
+  "area": "account"
+ },
+ {
   "key": "Turn on subtitles in lesson videos when they are available.",
   "area": "account"
  },
@@ -2432,7 +2520,11 @@
   "area": "store"
  },
  {
-  "key": "Waiting for our reply",
+  "key": "View renewal",
+  "area": "student"
+ },
+ {
+  "key": "Waiting for reply",
   "area": "help"
  },
  {
@@ -2500,6 +2592,10 @@
   "area": "help"
  },
  {
+  "key": "What is left to do",
+  "area": "certificates"
+ },
+ {
   "key": "WhatsApp",
   "area": "certificates"
  },
@@ -2524,6 +2620,10 @@
   "area": "help"
  },
  {
+  "key": "You already have access to this course",
+  "area": "certificates"
+ },
+ {
   "key": "You are not enrolled in this course",
   "area": "student"
  },
@@ -2546,6 +2646,14 @@
  {
   "key": "You can now log in with your email and password.",
   "area": "auth"
+ },
+ {
+  "key": "You can renew this certificate now.",
+  "area": "certificates"
+ },
+ {
+  "key": "You can renew this certificate until {day}.",
+  "area": "certificates"
  },
  {
   "key": "You can retake it from {day}",
@@ -2592,6 +2700,10 @@
   "area": "student"
  },
  {
+  "key": "You go through this course again: your lesson progress starts from the beginning and you take its assessment again.",
+  "area": "certificates"
+ },
+ {
   "key": "You have an attempt open",
   "area": "student"
  },
@@ -2610,6 +2722,14 @@
  {
   "key": "You must accept the terms and privacy policy",
   "area": "auth"
+ },
+ {
+  "key": "You need access to “{course}” for this renewal.",
+  "area": "certificates"
+ },
+ {
+  "key": "You need to buy this course",
+  "area": "certificates"
  },
  {
   "key": "You passed",
@@ -2688,6 +2808,10 @@
   "area": "store"
  },
  {
+  "key": "Your certificate has been renewed",
+  "area": "certificates"
+ },
+ {
   "key": "Your certificate has expired. Ask to renew it below.",
   "area": "student"
  },
@@ -2726,6 +2850,10 @@
  {
   "key": "Your profile, password, language, notifications, devices and privacy.",
   "area": "account"
+ },
+ {
+  "key": "Your progress in the course stays as it is. You can start renewing again while renewal is open.",
+  "area": "certificates"
  },
  {
   "key": "Your progress is saved: renew your access to carry on where you left off.",
@@ -2982,6 +3110,10 @@
  {
   "key": "{documentCount} PDF lessons",
   "area": "store"
+ },
+ {
+  "key": "{done} of {total} lessons done",
+  "area": "certificates"
  },
  {
   "key": "{estimatedMinutes} min",

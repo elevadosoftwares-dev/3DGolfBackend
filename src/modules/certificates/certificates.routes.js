@@ -122,6 +122,22 @@ courseSettingsRoutes.put(
       // { "ta": "credential name in Tamil" }; left out = keep the saved ones.
       credentialNameTranslations: z.record(f.languageCode, z.string().trim().max(200)).optional(),
       validityMonths: z.number().int().min(1).max(600).nullable(),
+      // Renewal (left out = keep the saved rules and options).
+      renewBeforeDays: z.number().int().min(0).max(3650).optional(),
+      // null = renew any time after expiry; 0 = not after expiry
+      renewGraceDays: z.number().int().min(0).max(3650).nullable().optional(),
+      renewalExpiryFrom: z.enum(["expiry", "renewal"]).optional(),
+      // The whole list, in order; replaces the saved options.
+      renewalOptions: z
+        .array(
+          z.object({
+            courseId: f.uuid,
+            title: optionalText(200).optional(),
+            freeAccess: z.boolean().default(false),
+          })
+        )
+        .max(10)
+        .optional(),
     }),
   }),
   async (req, res) => {
@@ -214,6 +230,17 @@ studentRoutes.post(
     res.status(201).json(await certs.requestRenewal(req.user.id, req.valid.params.id, req.valid.body, requestContext(req)));
   }
 );
+// Renewal: start with one of the course's options (starting another replaces it), or stop.
+studentRoutes.post(
+  "/:id/renewal",
+  validate({ params: idParam, body: z.object({ optionId: f.uuid }) }),
+  async (req, res) => {
+    res.status(201).json(await certs.startRenewal(req.user.id, req.valid.params.id, req.valid.body, requestContext(req)));
+  }
+);
+studentRoutes.delete("/:id/renewal", validate({ params: idParam }), async (req, res) => {
+  res.json(await certs.cancelRenewal(req.user.id, req.valid.params.id, requestContext(req)));
+});
 studentRoutes.get("/:id/pdf", validate({ params: idParam }), async (req, res) => {
   sendPdf(res, await certs.pdfForStudent(req.user.id, req.valid.params.id));
 });

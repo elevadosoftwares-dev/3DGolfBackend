@@ -184,7 +184,7 @@ async function progressEmails(db, now) {
     `${notify.ENROLMENT_SQL}
      JOIN users u ON u.id = e.user_id
      JOIN roles r ON r.id = u.role_id AND r.name = 'student'
-     WHERE up.email_learning_progress AND u.status = 'active' AND u.anonymised_at IS NULL
+     WHERE up.email_notifications AND up.email_learning_progress AND u.status = 'active' AND u.anonymised_at IS NULL
        AND e.revoked_at IS NULL AND e.completed_at IS NULL AND (e.expires_at IS NULL OR e.expires_at > $1::timestamptz)
        AND NOT EXISTS (SELECT 1 FROM notifications n WHERE n.dedupe_key = 'learning_progress:' || e.user_id || ':' || $2::text)
      ORDER BY e.user_id, e.granted_at`,

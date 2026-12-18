@@ -346,4 +346,4 @@ async function exportEnrolments(actor, { sort, courseIds, ...filters }, ctx) {
   return toCsv([header, ...lines]);
 }
 
-module.exports = { listEnrolments, getEnrolment, enrol, extend, revoke, restore, exportEnrolments };
+module.exports = { listEnrolments, getEnrolment, enrol, extend, revoke, restore, exportEnrolments, defaultExpiry };

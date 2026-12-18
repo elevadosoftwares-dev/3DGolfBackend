@@ -102,8 +102,8 @@ async function getForStudent(userId, courseId, assessmentId) {
     const enrolment = await requireEnrolment(db, userId, courseId);
     const a = await findForStudent(db, courseId, assessmentId);
     await closeOverdueFor(db, a.id, userId);
-    const { result, attempts } = await loadEligibility(db, a, userId, enrolment);
-    if (a.status !== "published" && !attempts.length) throw notFound("Assessment not found");
+    const { result, attempts, allAttempts } = await loadEligibility(db, a, userId, enrolment);
+    if (a.status !== "published" && !allAttempts.length) throw notFound("Assessment not found");
     return {
       ...toSummary(a, await userLanguage(db, userId)),
       retake: {
@@ -113,7 +113,8 @@ async function getForStudent(userId, courseId, assessmentId) {
       },
       eligibility: result,
       bestResult: bestResult(attempts),
-      attempts: attempts.map(attemptListItem).reverse(),
+      // The whole history (during a renewal, eligibility counts only the renewal round).
+      attempts: allAttempts.map(attemptListItem).reverse(),
     };
   });
 }

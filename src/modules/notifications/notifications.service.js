@@ -175,7 +175,7 @@ function toSettings(r) {
     certificateExpiryDays: r.certificate_expiry_days,
     retakeDeadlineDays: r.retake_deadline_days,
     renewalUrl: r.renewal_url,
-    defaultRenewalUrl: `${env.USER_APP_URL}/courses`,
+    defaultRenewalUrl: `${env.USER_APP_URL}/certificates`,
     maxAttempts: r.max_attempts,
     remindersRanAt: r.reminders_ran_at,
     updatedAt: r.updated_at,

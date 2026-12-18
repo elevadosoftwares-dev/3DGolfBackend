@@ -4,6 +4,7 @@ const { AppError } = require("../../lib/errors");
 const { servedVersion, flattenLessons } = require("../enrolments/common");
 const { buildAttemptQuestions, gradeAnswer, totals, eligibility, isOverdue } = require("./engine");
 const { issueAfterPass } = require("../certificates/certificates.service");
+const { attemptRoundSince } = require("../certificates/renewal");
 const { userLanguage, localise, phrase } = require("../../lib/translations");
 
 /** Course title in the course's fallback language (`c` must be in scope, gives `ct`). */
@@ -77,15 +78,25 @@ async function studentAttempts(db, assessmentId, userId) {
   return rows;
 }
 
-/** Everything `eligibility` needs, loaded from the database. Close overdue attempts first. */
+/**
+ * Everything `eligibility` needs, loaded from the database. Close overdue attempts first.
+ * While the student renews a certificate with this course, only attempts from the renewal
+ * round count (`attempts`): an assessment passed before can be taken again, with fresh
+ * attempts. `allAttempts` is the whole history.
+ */
 async function loadEligibility(db, assessment, userId, enrolment, { lock = false } = {}) {
   const e = enrolment === undefined ? await findEnrolment(db, userId, assessment.course_id) : enrolment;
-  const attempts = await studentAttempts(db, assessment.id, userId);
+  const allAttempts = await studentAttempts(db, assessment.id, userId);
+  const since = await attemptRoundSince(db, userId, assessment.course_id);
+  const attempts = since
+    ? allAttempts.filter((t) => t.status === "in_progress" || new Date(t.started_at) >= new Date(since))
+    : allAttempts;
   const grant = await activeGrant(db, assessment.id, userId);
   const feeCredit = await activeFeeCredit(db, assessment.id, userId, lock);
   const unlocked = await isUnlocked(db, assessment, e);
   return {
     attempts,
+    allAttempts,
     grant,
     feeCredit,
     enrolment: e,
@@ -152,6 +163,11 @@ async function createAttempt(db, { assessment, enrolment, attempts, grant, feeCr
   const lang = await userLanguage(db, enrolment.user_id);
   const questions = buildAttemptQuestions(assessment, await assessmentQuestions(db, assessment.id, lang));
   const isRetake = attempts.length > 0;
+  // Numbers run on over the whole history (a renewal round starts its own count of attempts).
+  const number = (await db.query(
+    "SELECT COALESCE(MAX(attempt_number), 0) + 1 AS n FROM assessment_attempts WHERE assessment_id = $1 AND user_id = $2",
+    [assessment.id, enrolment.user_id]
+  )).rows[0].n;
   const usedGrant = isRetake && grant ? grant : null;
   const paidBy = isRetake && result.feePaid ? feeCredit : null;
   const fee =
@@ -162,7 +178,7 @@ async function createAttempt(db, { assessment, enrolment, attempts, grant, feeCr
        result_visibility, deadline_at, max_points, is_retake, retake_fee_status, retake_grant_id, retake_payment_id, language_code)
      VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14) RETURNING *`,
     [
-      assessment.id, enrolment.id, enrolment.user_id, attempts.length + 1, JSON.stringify(questions), assessment.passing_score,
+      assessment.id, enrolment.id, enrolment.user_id, number, JSON.stringify(questions), assessment.passing_score,
       assessment.result_visibility, deadline, questions.reduce((s, q) => s + q.points, 0), isRetake, fee, usedGrant?.id ?? null,
       paidBy?.id ?? null, lang,
     ]

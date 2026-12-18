@@ -169,6 +169,7 @@ async function getUserSettings(id) {
     emailCertificationNotices: p?.email_certification_notices ?? true,
     emailNewCourses: p?.email_new_courses ?? false,
     emailLearningProgress: p?.email_learning_progress ?? false,
+    emailNotifications: p?.email_notifications ?? true,
     updatedAt: p?.updated_at ?? null,
     saved: Boolean(p),
   };

@@ -28,7 +28,8 @@ async function exportUserData(userId) {
   const [preferences] = await one(
     `SELECT language_code AS "languageCode", timezone AS "timeZone", email_course_updates AS "emailCourseUpdates",
             email_assessment_reminders AS "emailAssessmentReminders", email_certification_notices AS "emailCertificationNotices",
-            email_new_courses AS "emailNewCourses", email_learning_progress AS "emailLearningProgress"
+            email_new_courses AS "emailNewCourses", email_learning_progress AS "emailLearningProgress",
+            email_notifications AS "emailNotifications"
      FROM user_preferences WHERE user_id = $1`
   ).catch(() => [null]);
   const data = {
@@ -66,6 +67,11 @@ async function exportUserData(userId) {
               revoked_at AS "revokedAt"
        FROM certificates WHERE user_id = $1 ORDER BY issued_at`
     ),
+    certificateRenewals: await one(
+      `SELECT k.number AS certificate, r.option_title AS option, r.status, r.started_at AS "startedAt",
+              r.completed_at AS "completedAt", r.cancelled_at AS "cancelledAt"
+       FROM certificate_renewals r JOIN certificates k ON k.id = r.certificate_id WHERE r.user_id = $1 ORDER BY r.started_at`
+    ).catch(() => []),
     payments: await one(
       `SELECT ${COURSE_TITLE} AS course, p.purpose, p.method, p.amount_minor AS "amountMinor", p.currency,
               p.paid_at AS "paidAt", p.voided_at AS "voidedAt"

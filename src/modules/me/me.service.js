@@ -20,6 +20,7 @@ const toPreferences = (row) => ({
   emailCertificationNotices: row.email_certification_notices,
   emailNewCourses: row.email_new_courses,
   emailLearningProgress: row.email_learning_progress,
+  emailNotifications: row.email_notifications,
 });
 
 async function getPreferencesRow(db, userId) {
@@ -162,6 +163,7 @@ async function updatePreferences(userId, input) {
     emailCertificationNotices: "email_certification_notices",
     emailNewCourses: "email_new_courses",
     emailLearningProgress: "email_learning_progress",
+    emailNotifications: "email_notifications",
   };
   await getPreferencesRow({ query }, userId);
   const sets = [];
